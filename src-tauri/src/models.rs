@@ -6,7 +6,6 @@ pub struct Anime {
     pub title: String,
     pub url: String,
     pub image: String,
-    pub to_watch: bool,
     pub description: String,
     pub tag: String,
 }

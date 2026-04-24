@@ -25,3 +25,5 @@ export type Anime = {
   description: string;
   tag: string;
 }
+
+export type Values = (string | number)[];

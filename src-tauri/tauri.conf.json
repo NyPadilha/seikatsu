@@ -16,8 +16,8 @@
         "maximized": true,
         "resizable": true,
         "title": "Seikatsu",
-        "width": 1400,
-        "height": 900,
+        "width": 1920,
+        "height": 1000,
         "minWidth": 1080,
         "minHeight": 800,
         "decorations": false

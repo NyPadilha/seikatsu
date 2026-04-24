@@ -1,5 +1,6 @@
 import type React from "react";
 import { Route, Routes } from "react-router-dom";
+import TitleBar from "./components/TitleBar";
 import Animelist from "./pages/Animelist";
 import Home from "./pages/Home";
 import "./App.scss";
@@ -7,7 +8,7 @@ import "./App.scss";
 const App: React.FC = () => {
 	return (
 		<main>
-			<div id="nav"></div>
+			<TitleBar />
 			<Routes>
 				<Route path="/" element={<Home />} />
 				<Route path="/animelist" element={<Animelist />} />

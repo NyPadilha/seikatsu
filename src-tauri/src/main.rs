@@ -22,7 +22,8 @@ async fn main() {
                 .build(),
         )
         .invoke_handler(tauri::generate_handler![
-            commands::watchlist::add_new_season_scraper,
+            commands::animelist::add_new_season_scraper,
+            commands::animelist::add_new_anime_scraper,
             // commands::investments::brokerage_note_reader,
             // commands::investments::parse_xp_renda_fixa_note_reader,
             // commands::investments::get_ifix,

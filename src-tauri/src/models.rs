@@ -9,3 +9,9 @@ pub struct Anime {
     pub description: String,
     pub tag: String,
 }
+
+#[derive(Clone, Serialize, Deserialize, Debug)]
+pub struct A {
+    pub title: String,
+    pub image: String,
+}

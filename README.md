@@ -1,6 +1,8 @@
 # Tauri + React + Typescript
 
-## Books
+## Metas
+
+## Training
 
 ## Finance
 

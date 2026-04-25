@@ -1,10 +1,136 @@
-// color Pallette
-$black: #111111;
-$gray: #3A3A3A;
-$lesserGray: #7a7a7a;
-$white: #ffffff;
-$yellow: #FEBD29;
+// background
+$bg-default-default: #1E1E1E;
+$bg-default-default-hover: #383838;
+$bg-default-secondary: #2C2C2C;
+$bg-default-secondary-hover: #1E1E1E;
+$bg-default-tertiary: #444444;
+$bg-default-tertiary-hover: #383838;
+$bg-neutral-default: #B2B2B2;
+$bg-neutral-hover: #949494;
+$bg-neutral-secondary: #303030;
+$bg-neutral-secondary-hover: #242424;
+$bg-neutral-tertiary: #303030;
+$bg-neutral-tertiary-hover: #242424;
+$bg-brand-default: #F5F5F5;
+$bg-brand-hover: #D9D9D9;
+$bg-brand-secondary: #444444;
+$bg-brand-secondary-hover: #757575;
+$bg-brand-tertiary: #444444;
+$bg-brand-tertiary-hover: #2C2C2C;
+$bg-positive-default: #008043;
+$bg-positive-hover: #02542D;
+$bg-positive-secondary: #02542D;
+$bg-positive-secondary-hover: #024023;
+$bg-positive-tertiary: #024023;
+$bg-positive-tertiary-hover: #062D1B;
+$bg-warning-default: #E8B931;
+$bg-warning-hover: #E5A000;
+$bg-warning-secondary: #682D03;
+$bg-warning-secondary-hover: #522504;
+$bg-warning-tertiary: #522504;
+$bg-warning-tertiary-hover: #401B01;
+$bg-danger-default: #C00F0C;
+$bg-danger-hover: #900B09;
+$bg-danger-secondary: #690807;
+$bg-danger-secondary-hover: #4D0B0A;
+$bg-danger-tertiary: #4D0B0A;
+$bg-danger-tertiary-hover: #300603;
+$bg-disabled-default: #383838;
 
+// icon
+$icon-default-default: #FFFFFF;
+$icon-default-secondary: #FFFFFF;
+$icon-default-tertiary: #FFFFFF;
+$icon-neutral-default: #E3E3E3;
+$icon-neutral-secondary: #CDCDCD;
+$icon-neutral-tertiary: #B2B2B2;
+$icon-neutral-on-neutral: #242424;
+$icon-neutral-on-neutral-secondary: #F3F3F3;
+$icon-neutral-on-neutral-tertiary: #F3F3F3;
+$icon-brand-default: #F5F5F5;
+$icon-brand-secondary: #D9D9D9;
+$icon-brand-tertiary: #B3B3B3;
+$icon-brand-on-brand: #1E1E1E;
+$icon-brand-on-brand-secondary: #F5F5F5;
+$icon-brand-on-brand-tertiary: #F5F5F5;
+$icon-positive-default: #CFF7D3;
+$icon-positive-secondary: #85E0A3;
+$icon-positive-tertiary: #009951;
+$icon-positive-on-positive: #EBFFEE;
+$icon-positive-on-positive-secondary: #EBFFEE;
+$icon-positive-on-positive-tertiary: #EBFFEE;
+$icon-warning-default: #FFF1C2;
+$icon-warning-secondary: #E8B931;
+$icon-warning-tertiary: #BF6A02;
+$icon-warning-on-warning: #401B01;
+$icon-warning-on-warning-secondary: #FFFBEB;
+$icon-warning-on-warning-tertiary: #FFFBEB;
+$icon-danger-default: #FDD3D0;
+$icon-danger-secondary: #F4776A;
+$icon-danger-tertiary: #EC221F;
+$icon-danger-on-danger: #FEE9E7;
+$icon-danger-on-danger-secondary: #FEE9E7;
+$icon-danger-on-danger-tertiary: #FEE9E7;
+$icon-disabled-default: #757575;
+$icon-disabled-on-disabled: #B3B3B3;
+
+// text
+$text-default-default: #FFFFFF;
+$text-default-secondary: #FFFFFF;
+$text-default-tertiary: #FFFFFF;
+$text-neutral-default: #E3E3E3;
+$text-neutral-secondary: #CDCDCD;
+$text-neutral-tertiary: #B2B2B2;
+$text-neutral-on-neutral: #242424;
+$text-neutral-on-neutral-secondary: #F3F3F3;
+$text-neutral-on-neutral-tertiary: #F3F3F3;
+$text-brand-default: #F5F5F5;
+$text-brand-secondary: #D9D9D9;
+$text-brand-tertiary: #B3B3B3;
+$text-brand-on-brand: #1E1E1E;
+$text-brand-on-brand-secondary: #F5F5F5;
+$text-brand-on-brand-tertiary: #F5F5F5;
+$text-positive-default: #CFF7D3;
+$text-positive-secondary: #85E0A3;
+$text-positive-tertiary: #009951;
+$text-positive-on-positive: #EBFFEE;
+$text-positive-on-positive-secondary: #EBFFEE;
+$text-positive-on-positive-tertiary: #EBFFEE;
+$text-warning-default: #FFF1C2;
+$text-warning-secondary: #E8B931;
+$text-warning-tertiary: #BF6A02;
+$text-warning-on-warning: #401B01;
+$text-warning-on-warning-secondary: #FFFBEB;
+$text-warning-on-warning-tertiary: #FFFBEB;
+$text-danger-default: #FDD3D0;
+$text-danger-secondary: #F4776A;
+$text-danger-tertiary: #EC221F;
+$text-danger-on-danger: #FEE9E7;
+$text-danger-on-danger-secondary: #FEE9E7;
+$text-danger-on-danger-tertiary: #FEE9E7;
+$text-disabled-default: #757575;
+$text-disabled-on-disabled: #B3B3B3;
+
+// border
+$border-default-default: #444444;
+$border-default-secondary: #757575;
+$border-default-tertiary: #B3B3B3;
+$border-neutral-default: #F3F3F3;
+$border-neutral-secondary: #949494;
+$border-neutral-tertiary: #767676;
+$border-brand-default: #F5F5F5;
+$border-brand-secondary: #D9D9D9;
+$border-brand-tertiary: #B3B3B3;
+$border-positive-default: #CFF7D3;
+$border-positive-secondary: #85E0A3;
+$border-positive-tertiary: #009951;
+$border-warning-default: #FFF1C2;
+$border-warning-secondary: #E8B931;
+$border-warning-tertiary: #BF6A02;
+$border-danger-default: #FDD3D0;
+$border-danger-secondary: #F4776A;
+$border-danger-tertiary: #EC221F;
+$border-disabled-default: #444444;
 
 // functions
 @mixin flex($direction, $justify, $align) {
@@ -21,26 +147,26 @@ $yellow: #FEBD29;
 
 // scroll bar
 ::-webkit-scrollbar {
-  width: 1px;
+  width: 2px;
 }
 
 ::-webkit-scrollbar-track {
-  background: $black;
+  background: $bg-default-secondary;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: $gray;
+  background: $bg-default-default;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: $black;
+  background: $bg-default-default-hover;
 }
 
 // styles
 :root {
-  font-family: Roboto Regular, sans-serif;
-  color: $white;
-  background-color: $gray;
+  font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  color: $text-default-tertiary;
+  background-color: $bg-default-secondary;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -55,6 +181,7 @@ body {
 
 main {
   @include flex(column, flex-start, center);
+  margin-top: 36px
 }
 
 #titlebar {
@@ -63,6 +190,10 @@ main {
   background-color: #000000;
   width: 100%;
   height: 36px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
 
   .home-btn {
     @include flex(row, center, center);
@@ -88,17 +219,17 @@ main {
       justify-content: center;
       border: none;
       background: transparent;
-      color: #ccc;
+      color: $icon-default-default;
       cursor: pointer;
     }
 
     button:hover {
-      background: rgba(255, 255, 255, 0.1);
+      background: $bg-default-default;
     }
 
     .close:hover {
-      background: #e81123;
-      color: white;
+      background: $bg-danger-default;
+      color: $icon-default-default;
     }
   }
 }
@@ -107,17 +238,355 @@ main {
   padding-top: 50px;
 
   .card {
-    color: $white;
+    color: $text-default-default;
     text-decoration: none;
     width: 200px;
     height: 180px;
-    background-color: $black;
+    background-color: $bg-default-default;
     border: black 1px solid;
     border-radius: 3px;
     box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.75);
     background-size: cover;
     background-repeat: no-repeat;
   }
+
+  .card.animelist {
+    background-image: url("/mal_img.png");
+    background-position: center;
+  }
 }
 
-#animelist {}
+#animelist {
+  width: 100%;
+
+  .tag-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+  }
+
+  .tag-modal,
+  .new-anime-modal {
+    @include flex(column, center, center);
+    @include marginPadding0;
+    background-color: $bg-default-default;
+    text-align: center;
+    color: $text-neutral-tertiary;
+    border-radius: 7px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+    border: $bg-brand-default 2px solid;
+    box-shadow: 0px 0px 10px 0px $bg-brand-default;
+    padding-top: 14px;
+
+    section {
+      @include flex(row, center, flex-start);
+
+      div {
+        @include flex(column, center, center);
+
+        h1 {
+          width: 110px;
+          font-size: 16px;
+          font-weight: 800;
+          margin: 3px 0 10px 0;
+        }
+      }
+    }
+  }
+
+  .tag-modal {
+    width: 260px;
+    padding-bottom: 10px;
+
+    button {
+      width: 80px;
+      height: 25px;
+      background-color: $bg-brand-default;
+      color: $text-brand-on-brand;
+      border: $bg-brand-default 1px solid;
+      border-radius: 3px;
+      margin: 5px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    button:hover {
+      background-color: $bg-warning-default;
+      border: $bg-warning-default 1px solid;
+      color: $text-brand-on-brand;
+    }
+
+    .new-season {
+      width: 100px;
+    }
+
+    .finished-airing {
+      width: 120px;
+    }
+  }
+
+  .new-season-bar,
+  .finished-airing-bar,
+  .main-bar,
+  .weekday-bar {
+    @include flex(row, space-between, center);
+    @include marginPadding0;
+    background-color: $bg-default-default;
+    width: 80%;
+    height: 50px;
+    border-radius: 7px;
+    margin: 9px;
+
+    h2,
+    p,
+    button {
+      @include marginPadding0;
+      color: $text-neutral-tertiary;
+    }
+
+    button {
+      background-color: $bg-brand-default;
+      color: $text-brand-on-brand;
+      font-size: 16px;
+      height: 30px;
+      width: 150px;
+      border: none;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    button:hover {
+      background-color: $bg-warning-default;
+      border: $bg-warning-default 1px solid;
+      color: $text-brand-on-brand;
+    }
+  }
+
+  .new-season-bar {
+    div {
+      @include flex(row, center, center);
+
+      p {
+        margin: 3px 20px 0 20px
+      }
+
+      .inv {
+        color: $bg-default-default;
+      }
+    }
+
+    button {
+      margin: 0 50px;
+    }
+  }
+
+  .finished-airing-bar {
+    button {
+      background-color: $bg-default-default;
+      color: $text-neutral-tertiary;
+      width: 20px;
+      height: 20px;
+      margin: 0 50px;
+    }
+
+    button:hover {
+      background-color: $bg-default-default;
+      color: $text-neutral-tertiary;
+      border: none;
+    }
+
+    .inv {
+      color: $bg-default-default;
+    }
+  }
+
+  .main-bar {
+    width: 82%;
+
+    button {
+      background-color: $bg-default-default;
+      color: $text-neutral-tertiary;
+      width: 20px;
+      height: 20px;
+      margin: 0 50px;
+    }
+
+    button:hover {
+      background-color: $bg-default-default;
+      color: $text-neutral-tertiary;
+      border: none;
+    }
+  }
+
+  .weekday {
+    @include flex(column, center, center);
+    @include marginPadding0;
+    width: 100%;
+
+    .weekday-bar {
+      button {
+        background-color: $bg-default-default;
+        color: $text-neutral-tertiary;
+        width: 20px;
+        height: 20px;
+        margin: 0 50px;
+      }
+
+      button:hover {
+        background-color: $bg-default-default;
+        color: $text-neutral-tertiary;
+        border: none;
+      }
+
+      .inv {
+        color: $bg-default-default;
+      }
+    }
+  }
+
+  .deck {
+    @include flex(row, center, flex-start);
+    flex-wrap: wrap;
+    width: 80%;
+    margin: 0 10% 0 10%;
+
+    .to-watch {
+      border: $border-warning-secondary 2px solid;
+      box-shadow: 0px 0px 10px 0px $border-warning-secondary;
+    }
+
+    .watched {
+      border: $bg-default-default 2px solid;
+      box-shadow: 0px 0px 10px 0px $bg-default-default;
+    }
+
+    .card {
+      @include flex(column, flex-start, center);
+      text-align: center;
+      width: 225px;
+      background-color: $bg-default-default;
+      color: $text-neutral-tertiary;
+      border-radius: 7px;
+      margin: 9px;
+
+      img {
+        width: 225px;
+        height: 318px;
+      }
+
+      h3 {
+        @include flex(column, center, center);
+        @include marginPadding0;
+        font-size: 16px;
+        font-weight: 600;
+        height: 50px;
+      }
+
+      input {
+        width: 220px;
+        height: 48px;
+        background-color: $bg-default-default;
+        color: $text-default-default;
+        border: none;
+        border-radius: 0 0 7px 7px;
+        font-weight: 600;
+        font-size: 16px;
+        text-align: center;
+      }
+
+      input:focus {
+        outline: none;
+        box-shadow: none
+      }
+
+      .card-top {
+        @include flex(row, space-between, center);
+        height: 25px;
+        width: 100%;
+
+        p {
+          @include marginPadding0;
+          flex: 1;
+          font-size: 14px;
+          font-weight: 600;
+          min-height: 20px;
+        }
+
+        input {
+          background-color: $bg-default-default;
+          width: 100%;
+          height: 23px;
+          border: none;
+          font-size: 14px;
+          border-top: 1px solid transparent;
+          border-left: 1px solid transparent;
+          border-top-left-radius: 7px;
+        }
+
+        input:focus {
+          outline: none;
+          box-shadow: none;
+        }
+
+        .eps-to-watch {
+          min-width: 20px;
+          text-align: end;
+          padding-right: 4px;
+          flex: 0;
+        }
+
+        .arrows {
+          @include flex(column, center, center);
+          @include marginPadding0;
+          margin-top: -1px;
+          padding-right: 5px;
+          height: 16px;
+
+          button {
+            @include flex(column, center, center);
+            @include marginPadding0;
+            color: $text-neutral-tertiary;
+            background-color: transparent;
+            border: none;
+          }
+
+          button:hover {
+            color: $text-default-default;
+            background-color: $bg-default-default-hover;
+          }
+        }
+
+        .tag-btn,
+        .x-btn {
+          background-color: transparent;
+          color: $bg-brand-default;
+          border: none;
+          height: 100%;
+        }
+
+        .tag-btn {
+          padding-top: 2px;
+        }
+
+        .tag-btn:hover {
+          background: $bg-default-default-hover;
+        }
+
+        .x-btn {
+          border-top: 1px solid transparent;
+          border-right: 1px solid transparent;
+          border-top-right-radius: 4px;
+        }
+
+        .x-btn:hover {
+          background: $bg-danger-default;
+          color: $icon-default-default;
+        }
+      }
+    }
+  }
+}

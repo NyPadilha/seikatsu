@@ -18,11 +18,21 @@ pub async fn get_new_season() -> Result<Vec<Anime>, Box<dyn std::error::Error>> 
     let mut season = Vec::new();
 
     for anime in document.select(&anime_selector) {
-        if anime.text().collect::<Vec<_>>().contains(&"Boys Love") {
+        if anime.text().collect::<Vec<_>>().contains(&"Boys Love")
+            || anime.text().collect::<Vec<_>>().contains(&"Girls Love")
+            || anime.text().collect::<Vec<_>>().contains(&"Kids")
+        {
             continue;
         }
 
-        let title = anime.select(&title_selector).next().unwrap().inner_html();
+        let title = {
+            let raw = anime.select(&title_selector).next().unwrap().inner_html();
+            if raw.chars().count() > 40 {
+                format!("{}...", raw.chars().take(40).collect::<String>())
+            } else {
+                raw
+            }
+        };
         let date = anime.select(&date_selector).next().unwrap().inner_html();
         let url = anime
             .select(&url_selector)

@@ -420,6 +420,18 @@ main {
       color: $text-neutral-tertiary;
       border: none;
     }
+
+    div {
+      @include flex(row, center, center);
+
+      p {
+        margin: 3px 20px 0 20px
+      }
+
+      .inv {
+        color: $bg-default-default;
+      }
+    }
   }
 
   .weekday {

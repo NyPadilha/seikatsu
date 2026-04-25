@@ -148,7 +148,27 @@ const Animelist: React.FC = () => {
 				<button type="button" onClick={() => handleSetAlone(!alone)}>
 					<ChevronLeft size={18} />
 				</button>
-				<h2>{alone ? "Alone" : "Together"}</h2>
+				<div>
+					<p className="inv">99</p>
+					<h2>{alone ? "Alone" : "Together"}</h2>
+					<p>
+						{alone
+							? sunday.length +
+								monday.length +
+								tuesday.length +
+								wednesday.length +
+								thursday.length +
+								friday.length +
+								saturday.length
+							: sun.length +
+								mon.length +
+								tue.length +
+								wed.length +
+								thu.length +
+								fri.length +
+								sat.length}
+					</p>
+				</div>
 				<button type="button" onClick={() => handleSetAlone(!alone)}>
 					<ChevronRight size={18} />
 				</button>

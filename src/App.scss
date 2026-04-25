@@ -259,14 +259,16 @@ main {
 #animelist {
   width: 100%;
 
-  .tag-modal-backdrop {
+  .tag-modal-backdrop,
+  .add-anime-modal-backdrop {
     position: fixed;
     inset: 0;
     z-index: 999;
   }
 
   .tag-modal,
-  .new-anime-modal {
+  .new-anime-modal,
+  .add-anime-modal {
     @include flex(column, center, center);
     @include marginPadding0;
     background-color: $bg-default-default;
@@ -298,7 +300,8 @@ main {
     }
   }
 
-  .tag-modal {
+  .tag-modal,
+  .add-anime-modal {
     width: 260px;
     padding-bottom: 10px;
 
@@ -326,6 +329,19 @@ main {
 
     .finished-airing {
       width: 120px;
+    }
+  }
+
+  .add-anime-modal {
+    h1 {
+      width: 110px;
+      font-size: 16px;
+      font-weight: 800;
+      margin: 3px 0 15px 0;
+    }
+
+    button {
+      margin-top: 10px;
     }
   }
 

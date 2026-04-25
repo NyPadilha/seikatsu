@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
+import AddAnimeModal from "../components/animelist/AddAnimeModal";
 import AnimeCard from "../components/animelist/AnimeCard";
 import animelistSwitchCase from "../services/animelistSwitchCase";
 import {
@@ -33,6 +34,8 @@ const Animelist: React.FC = () => {
 	const [fri, setFri] = useState<Anime[]>([]);
 	const [sat, setSat] = useState<Anime[]>([]);
 	const [finishedAiring, setFinishedAiring] = useState<Anime[]>([]);
+	const [isAddAnimeModalOpen, setIsAddAnimeModalOpen] =
+		useState<boolean>(false);
 	const [alone, setAlone] = useState<boolean>(() => {
 		return localStorage.getItem("alone") === "true";
 	});
@@ -144,6 +147,12 @@ const Animelist: React.FC = () => {
 
 	return (
 		<main id="animelist">
+			{isAddAnimeModalOpen && (
+				<AddAnimeModal
+					onAdd={(anime) => setFinishedAiring((prev) => [...prev, anime])}
+					close={() => setIsAddAnimeModalOpen(false)}
+				/>
+			)}
 			<section className="main-bar">
 				<button type="button" onClick={() => handleSetAlone(!alone)}>
 					<ChevronLeft size={18} strokeWidth={4} />
@@ -317,7 +326,11 @@ const Animelist: React.FC = () => {
 				</button>
 				<h2>Finished Airing</h2>
 				<button type="button">
-					<Plus size={18} strokeWidth={4} />
+					<Plus
+						size={18}
+						strokeWidth={4}
+						onClick={() => setIsAddAnimeModalOpen(true)}
+					/>
 				</button>
 			</section>
 			<section className="deck">

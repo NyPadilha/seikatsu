@@ -20,7 +20,8 @@
         "useExhaustiveDependencies": "off"
       },
       "a11y": {
-        "noAutofocus": "off"
+        "noAutofocus": "off",
+        "useKeyWithClickEvents": "off"
       }
     }
   },

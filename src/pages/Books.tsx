@@ -1,0 +1,176 @@
+import { DiamondPlus } from "lucide-react";
+import type React from "react";
+import { useEffect, useState } from "react";
+import BookListRow from "../components/books/BookListRow";
+import { sortBooks } from "../services/bookListSorter";
+import { createBook, getAllBooks } from "../services/db/books";
+import type { Book } from "../types/IBooks";
+
+const Books: React.FC = () => {
+	const [books, setBooks] = useState<Book[]>([]);
+	const [thisYear] = useState<string>(new Date().getFullYear().toString());
+	const [booksCount, setBooksCount] = useState<number>(0);
+	const [monthCount, setMonthCount] = useState<number>(0);
+	const [statusFilter, setStatusFilter] = useState<string | null>(null);
+	const [dateFilter, setDateFilter] = useState<"year" | "month" | null>(null);
+	const [thisMonth] = useState<string>(
+		`${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, "0")}`,
+	);
+
+	const addNewBook = async () => {
+		const newBook: Omit<Book, "id"> = {
+			title: "New Book",
+			author: "Unknown",
+			status: "want-to-read",
+			rating: 0,
+			read_times: 0,
+			type: "book",
+		};
+		const createdBook = await createBook(newBook);
+		setBooks([...books, createdBook]);
+	};
+
+	const filteredBooks = books.filter((b) => {
+		if (statusFilter && b.status !== statusFilter) return false;
+		if (dateFilter === "year" && b.read_date?.slice(0, 4) !== thisYear)
+			return false;
+		if (dateFilter === "month" && b.read_date?.slice(0, 7) !== thisMonth)
+			return false;
+		return true;
+	});
+
+	useEffect(() => {
+		const yearCount = books.filter((b) => {
+			const d = b.read_date;
+			if (!d) return false;
+			return d.slice(0, 4) === thisYear;
+		}).length;
+
+		const monthCount = books.filter((b) => {
+			const d = b.read_date;
+			if (!d) return false;
+			return d.slice(0, 7) === thisMonth;
+		}).length;
+
+		setBooksCount(yearCount);
+		setMonthCount(monthCount);
+	}, [books]);
+
+	useEffect(() => {
+		async function fetchBooks() {
+			const books = await getAllBooks();
+			const sortedBooks = sortBooks(books);
+
+			setBooks(sortedBooks);
+		}
+
+		fetchBooks();
+	}, []);
+
+	return (
+		<main id="books">
+			<section className="calculator"></section>
+			<section className="booklist">
+				<div className="head">
+					<h1>Book List</h1>
+					<section className="filters">
+						<div className="filter-group first">
+							{["reading", "want-to-read", "read", "on-hold", "dropped"].map(
+								(s) => (
+									<button
+										key={s}
+										type="button"
+										className={statusFilter === s ? "active" : ""}
+										onClick={() =>
+											setStatusFilter(statusFilter === s ? null : s)
+										}
+									>
+										{s}
+									</button>
+								),
+							)}
+						</div>
+						<div className="filter-group second">
+							<button
+								type="button"
+								className={dateFilter === "year" ? "active" : ""}
+								onClick={() => {
+									setDateFilter(dateFilter === "year" ? null : "year");
+									setStatusFilter(null);
+								}}
+							>
+								This Year
+							</button>
+							<button
+								type="button"
+								className={dateFilter === "month" ? "active" : ""}
+								onClick={() => {
+									setDateFilter(dateFilter === "month" ? null : "month");
+									setStatusFilter(null);
+								}}
+							>
+								This Month
+							</button>
+						</div>
+						{(statusFilter || dateFilter) && (
+							<button
+								type="button"
+								className="clear"
+								onClick={() => {
+									setStatusFilter(null);
+									setDateFilter(null);
+								}}
+							>
+								Clear Filters
+							</button>
+						)}
+					</section>
+
+					<section className="counts">
+						<div>
+							<h2 className="text">Books Read This Year</h2>
+							<h2 className="count">{booksCount}</h2>
+						</div>
+						<div>
+							<h2 className="text">Books Read This Month</h2>
+							<h2 className="count">{monthCount}</h2>
+						</div>
+					</section>
+				</div>
+				<table>
+					<thead>
+						<tr>
+							<th className="type"></th>
+							<th className="title">Title</th>
+							<th className="author">Author</th>
+							<th className="status">Status</th>
+							<th className="rating">Rating</th>
+							<th className="read-times">Read Times</th>
+							<th className="delete" onClick={addNewBook}>
+								<DiamondPlus size={16} />
+							</th>
+						</tr>
+					</thead>
+					<tbody>
+						{filteredBooks.map((book) => (
+							<BookListRow
+								key={book.id}
+								book={book}
+								onDelete={(id: number) => {
+									setBooks(books.filter((book) => book.id !== id));
+								}}
+								onUpdate={async () => {
+									const books = await getAllBooks();
+									const sortedBooks = sortBooks(books);
+									setBooks(sortedBooks);
+								}}
+							/>
+						))}
+					</tbody>
+				</table>
+			</section>
+		</main>
+	);
+};
+
+export default Books;

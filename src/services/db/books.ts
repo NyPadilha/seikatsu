@@ -63,6 +63,7 @@ export const updateBook = async (
     values.push(updates.type);
   }
   if (fields.length === 0) return;
+  
 
   const query = `UPDATE books SET ${fields.join(", ")} WHERE id = $${idx}`;
   values.push(id);

@@ -1,1 +1,1 @@
-pub mod watchlist;
+pub mod animelist;

@@ -20,5 +20,23 @@ pub fn all_migrations() -> Vec<Migration> {
             "#,
             kind: MigrationKind::Up,
         },
+        // ---------- Books ----------
+        Migration {
+            version: 5,
+            description: "create books table",
+            sql: r#"
+                CREATE TABLE IF NOT EXISTS books (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    type TEXT NOT NULL,        -- book, magazine, bible
+                    title TEXT NOT NULL,
+                    author TEXT NOT NULL,
+                    status TEXT NOT NULL,     -- on-hold, reading, read, rereading, want-to-read, dropped
+                    rating INTEGER NOT NULL DEFAULT 0,  -- 1 to 10
+                    read_times INTEGER NOT NULL DEFAULT 0,
+                    read_date TEXT            -- ISO string
+                );
+            "#,
+            kind: MigrationKind::Up,
+        },
     ]
 }

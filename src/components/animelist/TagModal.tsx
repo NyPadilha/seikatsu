@@ -1,5 +1,3 @@
-/** biome-ignore-all lint/a11y/noStaticElementInteractions: <explanation> */
-/** biome-ignore-all lint/a11y/useKeyWithClickEvents: <explanation> */
 import { updateAnime } from "../../services/db/anime";
 import type { Tag } from "../../types/IAnime";
 import "../../App.scss";

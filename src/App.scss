@@ -237,36 +237,52 @@ main {
 #home {
   padding-top: 50px;
 
-  .card {
-    color: $text-default-default;
-    text-decoration: none;
-    width: 200px;
-    height: 180px;
-    background-color: $bg-default-default;
-    border: black 1px solid;
-    border-radius: 3px;
-    box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.75);
-    background-size: cover;
-    background-repeat: no-repeat;
-  }
 
-  .card.animelist {
-    background-image: url("/mal_img.png");
-    background-position: center;
+  .central {
+    @include flex(row, flex-start, flex-start);
+    min-width: 424px;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    .card {
+      color: $text-default-default;
+      text-decoration: none;
+      width: 200px;
+      height: 180px;
+      background-color: $bg-default-default;
+      border: black 1px solid;
+      border-radius: 3px;
+      box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.75);
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    .card.animelist {
+      background-image: url("/mal_img.png");
+      background-position: center;
+    }
+
+
+    .card.books {
+      background-image: url("/books.png");
+      background-position: center bottom 3px;
+    }
   }
 }
 
 #animelist {
   width: 100%;
 
-  .tag-modal-backdrop {
+  .tag-modal-backdrop,
+  .add-anime-modal-backdrop {
     position: fixed;
     inset: 0;
     z-index: 999;
   }
 
   .tag-modal,
-  .new-anime-modal {
+  .new-anime-modal,
+  .add-anime-modal {
     @include flex(column, center, center);
     @include marginPadding0;
     background-color: $bg-default-default;
@@ -298,7 +314,8 @@ main {
     }
   }
 
-  .tag-modal {
+  .tag-modal,
+  .add-anime-modal {
     width: 260px;
     padding-bottom: 10px;
 
@@ -326,6 +343,19 @@ main {
 
     .finished-airing {
       width: 120px;
+    }
+  }
+
+  .add-anime-modal {
+    h1 {
+      width: 110px;
+      font-size: 16px;
+      font-weight: 800;
+      margin: 3px 0 15px 0;
+    }
+
+    button {
+      margin-top: 10px;
     }
   }
 
@@ -371,7 +401,8 @@ main {
       @include flex(row, center, center);
 
       p {
-        margin: 3px 20px 0 20px
+        margin: 3px 20px 0 20px;
+        font-weight: 600;
       }
 
       .inv {
@@ -425,7 +456,8 @@ main {
       @include flex(row, center, center);
 
       p {
-        margin: 3px 20px 0 20px
+        margin: 3px 20px 0 20px;
+        font-weight: 600;
       }
 
       .inv {
@@ -597,6 +629,364 @@ main {
         .x-btn:hover {
           background: $bg-danger-default;
           color: $icon-default-default;
+        }
+      }
+    }
+  }
+}
+
+#books {
+  @include flex(row, flex-start, flex-start);
+  width: 100%;
+  gap: 30px;
+  padding: 20px 30px 0 30px;
+  box-sizing: border-box;
+  align-items: flex-start;
+
+  .calculator {
+    @include flex(column, flex-start, center);
+    position: sticky;
+    top: 56px;
+    width: 280px;
+    min-width: 240px;
+    padding: 0 20px;
+
+    .book-calculator {
+      background-color: $bg-default-default;
+      border-radius: 7px;
+      box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.75);
+      padding: 20px;
+      width: 100%;
+
+      h2 {
+        font-size: 16px;
+        font-weight: 800;
+        color: $text-neutral-tertiary;
+        margin: 0 0 16px 0;
+        text-align: center;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .calc-inputs {
+        @include flex(column, flex-start, stretch);
+        gap: 8px;
+        margin-bottom: 16px;
+
+        label {
+          @include flex(row, space-between, center);
+          gap: 8px;
+
+          span {
+            font-size: 11px;
+            font-weight: 600;
+            color: $text-neutral-tertiary;
+            white-space: nowrap;
+            min-width: 90px;
+          }
+
+          input {
+            background-color: $bg-default-secondary;
+            border: 1px solid $border-default-default;
+            border-radius: 3px;
+            color: $text-neutral-secondary;
+            font-size: 12px;
+            font-family: 'Inter Variable', sans-serif;
+            font-weight: 600;
+            text-align: right;
+            padding: 4px 8px;
+            width: 80px;
+
+            &:focus {
+              outline: none;
+              border-color: $border-warning-secondary;
+              color: $text-warning-secondary;
+            }
+
+            &::-webkit-outer-spin-button,
+            &::-webkit-inner-spin-button {
+              -webkit-appearance: none;
+            }
+          }
+        }
+      }
+
+      .calc-results {
+        @include flex(column, flex-start, stretch);
+        gap: 0;
+        border-top: 1px solid $border-default-default;
+        padding-top: 12px;
+
+        div {
+          @include flex(row, space-between, center);
+          padding: 6px 0;
+          border-bottom: 1px solid rgba(68, 68, 68, 0.4);
+
+          &:last-child {
+            border-bottom: none;
+          }
+
+          span {
+            font-size: 11px;
+            color: $text-neutral-tertiary;
+          }
+
+          strong {
+            font-size: 12px;
+            font-weight: 700;
+            color: $text-warning-secondary;
+          }
+        }
+      }
+    }
+  }
+
+  .booklist {
+    @include flex(column, center, center);
+    @include marginPadding0;
+    flex: 1;
+
+    .head {
+      @include flex(row, center, center);
+      background-color: $bg-default-default;
+      border-radius: 7px 7px 0px 0px;
+      box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.75);
+      width: 100%;
+
+      h1 {
+        font-size: 26px;
+        font-weight: 800;
+        color: $text-neutral-tertiary;
+        text-align: center;
+        padding: 0 20px 0 50px;
+        width: 20%;
+      }
+
+      .filters {
+        @include flex(row, center, center);
+        width: 50%;
+
+        button {
+          background-color: $bg-brand-default;
+          border: none;
+          border-radius: 3px;
+          margin: 5px;
+          color: $text-brand-on-brand;
+          height: 18px;
+        }
+
+        button:hover {
+          background-color: $bg-brand-hover;
+        }
+
+        button.active {
+          background-color: $bg-warning-default;
+          color: $text-brand-on-brand;
+          box-shadow: 0px 0px 6px 0px $bg-warning-default;
+        }
+
+        button.active:hover {
+          background-color: $bg-warning-hover;
+        }
+
+        .clear {
+          min-width: 90px;
+          margin: 0 10px;
+          background-color: $bg-danger-default;
+          color: $text-danger-on-danger;
+          height: 25px;
+        }
+
+        .clear:hover {
+          background-color: $bg-danger-hover;
+        }
+
+        .filter-group {
+          @include flex(row, center, center);
+          flex-wrap: wrap;
+        }
+
+        .first {
+          max-width: 250px;
+        }
+
+        .second {
+          max-width: 120px;
+        }
+      }
+
+      .counts {
+        @include flex(column, center, center);
+        width: 170px;
+        min-width: 150px;
+        padding: 0 50px;
+
+        div {
+          @include flex(row, center, center);
+          width: 100%;
+
+          h2 {
+            font-size: 10px;
+            font-weight: 600;
+            color: $text-neutral-tertiary;
+            text-align: center;
+          }
+
+          .text {
+            width: 80%;
+          }
+
+          .count {
+            width: 20%;
+          }
+        }
+      }
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-spacing: 0;
+      color: $text-neutral-tertiary;
+      background-color: $bg-default-default;
+      border-radius: 0px 0px 7px 7px;
+      box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.75);
+
+      tr {
+        th {
+          font-size: 12px;
+          border-bottom: $bg-default-tertiary 1px solid;
+          padding: 5px;
+        }
+
+        td {
+          font-size: 12px;
+          border-bottom: rgb(58, 58, 58, 0.4) 1px solid;
+          padding: 5px;
+          text-align: center;
+          width: 10%;
+
+          input {
+            @include marginPadding0();
+            background-color: $bg-default-default;
+            font-size: 12px;
+            color: $text-neutral-tertiary;
+            text-align: center;
+            border: none;
+            width: 100%;
+          }
+
+          input:focus {
+            font-size: 12px;
+            outline: none;
+            background-color: $bg-default-default;
+            box-shadow: 0 $bg-default-default;
+          }
+
+          input[type="number"]::-webkit-outer-spin-button,
+          input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+          }
+
+          .status-select {
+            background-color: $bg-default-default;
+            border: none;
+            border-radius: 3px;
+          }
+
+          .status--read {
+            background-color: #11734b;
+          }
+
+          .status--reading {
+            background-color: #0a53a8;
+          }
+
+          .status--rereading {
+            background-color: #5287c4;
+          }
+
+          .status--on-hold {
+            background-color: $bg-warning-default;
+          }
+
+          .status--dropped {
+            background-color: #8a1515;
+          }
+
+          .status--want-to-read {
+            background-color: #573414;
+          }
+        }
+
+        .title {
+          width: 35%;
+          text-align: start;
+          padding-left: 10px;
+
+          input {
+            text-align: start;
+          }
+        }
+
+        .author {
+          width: 20%;
+          text-align: start;
+
+          input {
+            text-align: start;
+          }
+        }
+
+        .status {
+          width: 15%;
+        }
+
+        .read-times,
+        .rating {
+          width: 10%;
+        }
+
+        .delete,
+        .type {
+          @include marginPadding0();
+          width: 5%;
+        }
+
+        .rating {
+          .stars {
+            @include flex(row, flex-start, center);
+            gap: 2px;
+
+            svg {
+              color: $text-neutral-tertiary;
+            }
+          }
+
+          .star-half-wrap {
+            position: relative;
+            display: inline-flex;
+
+            .star-half-filled {
+              position: absolute;
+              left: 0;
+              top: 0;
+              clip-path: inset(0 50% 0 0);
+            }
+          }
+
+          &.rating--perfect .stars svg {
+            color: #00d4ff;
+            filter: drop-shadow(0 0 4px #337e8d);
+          }
+        }
+
+        .delete {
+          padding-top: 3px;
+        }
+
+        .delete:hover {
+          color: $icon-danger-tertiary;
         }
       }
     }

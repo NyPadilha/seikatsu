@@ -146,7 +146,7 @@ const Animelist: React.FC = () => {
 		<main id="animelist">
 			<section className="main-bar">
 				<button type="button" onClick={() => handleSetAlone(!alone)}>
-					<ChevronLeft size={18} />
+					<ChevronLeft size={18} strokeWidth={4} />
 				</button>
 				<div>
 					<p className="inv">99</p>
@@ -170,7 +170,7 @@ const Animelist: React.FC = () => {
 					</p>
 				</div>
 				<button type="button" onClick={() => handleSetAlone(!alone)}>
-					<ChevronRight size={18} />
+					<ChevronRight size={18} strokeWidth={4} />
 				</button>
 			</section>
 
@@ -206,9 +206,9 @@ const Animelist: React.FC = () => {
 							<h2>{label}</h2>
 							<button type="button" onClick={() => toggleDay(key)}>
 								{openDays[key] ? (
-									<ChevronUp size={18} />
+									<ChevronUp size={18} strokeWidth={4} />
 								) : (
-									<ChevronDown size={18} />
+									<ChevronDown size={18} strokeWidth={4} />
 								)}
 							</button>
 						</section>
@@ -317,7 +317,7 @@ const Animelist: React.FC = () => {
 				</button>
 				<h2>Finished Airing</h2>
 				<button type="button">
-					<Plus size={18} />
+					<Plus size={18} strokeWidth={4} />
 				</button>
 			</section>
 			<section className="deck">

@@ -371,7 +371,8 @@ main {
       @include flex(row, center, center);
 
       p {
-        margin: 3px 20px 0 20px
+        margin: 3px 20px 0 20px;
+        font-weight: 600;
       }
 
       .inv {
@@ -425,7 +426,8 @@ main {
       @include flex(row, center, center);
 
       p {
-        margin: 3px 20px 0 20px
+        margin: 3px 20px 0 20px;
+        font-weight: 600;
       }
 
       .inv {

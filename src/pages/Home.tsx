@@ -6,8 +6,10 @@ import "../App.scss";
 const Home: React.FC = () => {
 	return (
 		<main id="home">
-			<Link to="/animelist" className="card animelist"></Link>
-			<Link to="/books" className="card books"></Link>
+			<section className="central">
+				<Link to="/animelist" className="card animelist"></Link>
+				<Link to="/books" className="card books"></Link>
+			</section>
 		</main>
 	);
 };

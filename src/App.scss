@@ -237,22 +237,36 @@ main {
 #home {
   padding-top: 50px;
 
-  .card {
-    color: $text-default-default;
-    text-decoration: none;
-    width: 200px;
-    height: 180px;
-    background-color: $bg-default-default;
-    border: black 1px solid;
-    border-radius: 3px;
-    box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.75);
-    background-size: cover;
-    background-repeat: no-repeat;
-  }
 
-  .card.animelist {
-    background-image: url("/mal_img.png");
-    background-position: center;
+  .central {
+    @include flex(row, flex-start, flex-start);
+    min-width: 424px;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    .card {
+      color: $text-default-default;
+      text-decoration: none;
+      width: 200px;
+      height: 180px;
+      background-color: $bg-default-default;
+      border: black 1px solid;
+      border-radius: 3px;
+      box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.75);
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    .card.animelist {
+      background-image: url("/mal_img.png");
+      background-position: center;
+    }
+
+
+    .card.books {
+      background-image: url("/books.png");
+      background-position: center bottom 3px;
+    }
   }
 }
 
@@ -622,19 +636,122 @@ main {
 }
 
 #books {
+  @include flex(row, flex-start, flex-start);
   width: 100%;
+  gap: 30px;
+  padding: 20px 30px 0 30px;
+  box-sizing: border-box;
+  align-items: flex-start;
+
+  .calculator {
+    @include flex(column, flex-start, center);
+    position: sticky;
+    top: 56px;
+    width: 280px;
+    min-width: 240px;
+    padding: 0 20px;
+
+    .book-calculator {
+      background-color: $bg-default-default;
+      border-radius: 7px;
+      box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.75);
+      padding: 20px;
+      width: 100%;
+
+      h2 {
+        font-size: 16px;
+        font-weight: 800;
+        color: $text-neutral-tertiary;
+        margin: 0 0 16px 0;
+        text-align: center;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .calc-inputs {
+        @include flex(column, flex-start, stretch);
+        gap: 8px;
+        margin-bottom: 16px;
+
+        label {
+          @include flex(row, space-between, center);
+          gap: 8px;
+
+          span {
+            font-size: 11px;
+            font-weight: 600;
+            color: $text-neutral-tertiary;
+            white-space: nowrap;
+            min-width: 90px;
+          }
+
+          input {
+            background-color: $bg-default-secondary;
+            border: 1px solid $border-default-default;
+            border-radius: 3px;
+            color: $text-neutral-secondary;
+            font-size: 12px;
+            font-family: 'Inter Variable', sans-serif;
+            font-weight: 600;
+            text-align: right;
+            padding: 4px 8px;
+            width: 80px;
+
+            &:focus {
+              outline: none;
+              border-color: $border-warning-secondary;
+              color: $text-warning-secondary;
+            }
+
+            &::-webkit-outer-spin-button,
+            &::-webkit-inner-spin-button {
+              -webkit-appearance: none;
+            }
+          }
+        }
+      }
+
+      .calc-results {
+        @include flex(column, flex-start, stretch);
+        gap: 0;
+        border-top: 1px solid $border-default-default;
+        padding-top: 12px;
+
+        div {
+          @include flex(row, space-between, center);
+          padding: 6px 0;
+          border-bottom: 1px solid rgba(68, 68, 68, 0.4);
+
+          &:last-child {
+            border-bottom: none;
+          }
+
+          span {
+            font-size: 11px;
+            color: $text-neutral-tertiary;
+          }
+
+          strong {
+            font-size: 12px;
+            font-weight: 700;
+            color: $text-warning-secondary;
+          }
+        }
+      }
+    }
+  }
 
   .booklist {
     @include flex(column, center, center);
     @include marginPadding0;
-    width: 70%;
+    flex: 1;
 
     .head {
       @include flex(row, center, center);
       background-color: $bg-default-default;
       border-radius: 7px 7px 0px 0px;
       box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.75);
-      width: 90%;
+      width: 100%;
 
       h1 {
         font-size: 26px;
@@ -727,7 +844,7 @@ main {
     }
 
     table {
-      width: 90%;
+      width: 100%;
       border-collapse: collapse;
       border-spacing: 0;
       color: $text-neutral-tertiary;

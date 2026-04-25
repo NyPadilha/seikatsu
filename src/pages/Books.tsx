@@ -1,6 +1,7 @@
 import { DiamondPlus } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
+import BookCalculator from "../components/books/BookCalculator";
 import BookListRow from "../components/books/BookListRow";
 import { sortBooks } from "../services/bookListSorter";
 import { createBook, getAllBooks } from "../services/db/books";
@@ -69,7 +70,9 @@ const Books: React.FC = () => {
 
 	return (
 		<main id="books">
-			<section className="calculator"></section>
+			<section className="calculator">
+				<BookCalculator />
+			</section>
 			<section className="booklist">
 				<div className="head">
 					<h1>Book List</h1>

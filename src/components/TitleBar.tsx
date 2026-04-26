@@ -1,8 +1,8 @@
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import { House, Minus, X } from "lucide-react";
+import { ChevronLeft, House, Minus, X } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const win = getCurrentWindow();
 
@@ -74,21 +74,32 @@ const TitleBar: React.FC = () => {
 		</svg>
 	);
 
+	const navigate = useNavigate();
+
+	const goBack = () => {
+		navigate(-1);
+	};
+
 	return (
 		<div id="titlebar">
-			<Link className="home-btn" to="/">
-				<House size={16} color="#ffffff" />
-			</Link>
+			<div className="nav">
+				<Link className="home-btn" to="/">
+					<House size={16} />
+				</Link>
+				<button type="button" onClick={goBack} className="back">
+					<ChevronLeft size={16} strokeWidth={3} />
+				</button>
+			</div>
 
 			<div className="window-controls">
 				<button type="button" onClick={minimize}>
-					<Minus size={13} color="#ffffff" />
+					<Minus size={13} />
 				</button>
 				<button type="button" onClick={maximize}>
 					{isMax ? <RestoreIcon /> : <MaximizeIcon />}
 				</button>
 				<button type="button" onClick={close} className="close">
-					<X size={14} color="#ffffff" />
+					<X size={14} />
 				</button>
 			</div>
 		</div>

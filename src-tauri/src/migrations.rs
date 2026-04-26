@@ -2,7 +2,7 @@ use tauri_plugin_sql::{Migration, MigrationKind};
 
 pub fn all_migrations() -> Vec<Migration> {
     vec![
-        // ---------- ANIMELIST ----------
+        // ---------- animelist ----------
         Migration {
             version: 1,
             description: "create animelist table",
@@ -34,6 +34,43 @@ pub fn all_migrations() -> Vec<Migration> {
                     rating INTEGER NOT NULL DEFAULT 0,  -- 1 to 10
                     read_times INTEGER NOT NULL DEFAULT 0,
                     read_date TEXT            -- ISO string
+                );
+            "#,
+            kind: MigrationKind::Up,
+        },
+        // ---------- Finance ----------
+        Migration {
+            version: 6,
+            description: "create finance tables - accounts and categories",
+            sql: r#"
+                CREATE TABLE IF NOT EXISTS categories (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    name TEXT NOT NULL UNIQUE,
+                    type TEXT NOT NULL CHECK(type IN ('income', 'expense'))
+                );
+
+                INSERT OR IGNORE INTO categories (name, type) VALUES
+                    ('Salary', 'income'),
+                    ('Other Income', 'income'),
+                    ('Refund', 'income'),
+                    ('Food', 'expense'),
+                    ('Housing', 'expense'),
+                    ('Transport', 'expense'),
+                    ('Health', 'expense'),
+                    ('Leisure', 'expense'),
+                    ('Setup', 'expense'),
+                    ('Club', 'expense'),
+                    ('Book', 'expense'),
+                    ('Course', 'expense'),
+                    ('Tithe', 'expense'),
+                    ('Other', 'expense');
+
+                CREATE TABLE IF NOT EXISTS accounts (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    name TEXT NOT NULL UNIQUE,
+                    type TEXT NOT NULL CHECK(type IN ('cash', 'bank', 'credit', 'investment', 'wallet')),
+                    balance_cents INTEGER NOT NULL DEFAULT 0,
+                    archived INTEGER NOT NULL DEFAULT 0
                 );
             "#,
             kind: MigrationKind::Up,

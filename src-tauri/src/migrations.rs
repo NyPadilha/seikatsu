@@ -157,5 +157,106 @@ pub fn all_migrations() -> Vec<Migration> {
             "#,
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 9,
+            description: "create investment tables",
+            sql: r#"
+                -- Master registry of all tradeable papers
+                CREATE TABLE IF NOT EXISTS papers (
+                    ticker TEXT PRIMARY KEY,
+                    name TEXT NOT NULL,
+                    category TEXT NOT NULL CHECK(category IN (
+                        'BR Stocks', 'FIIs', 'BDRs', 'ETFs', 'US Stocks'
+                    )),
+                    sector TEXT,
+                    sub_category TEXT
+                );
+
+                -- Full trade history (buys and sells)
+                CREATE TABLE IF NOT EXISTS trades (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    ticker TEXT NOT NULL,
+                    date TEXT NOT NULL,
+                    quantity INTEGER NOT NULL,       -- positive = buy, negative = sell
+                    price_cents INTEGER NOT NULL,    -- price per unit in centavos
+                    total_cents INTEGER NOT NULL,    -- total operation value in centavos
+                    fees_cents INTEGER NOT NULL DEFAULT 0,
+                    irrf_cents INTEGER NOT NULL DEFAULT 0,
+                    broker TEXT NOT NULL,
+                    FOREIGN KEY (ticker) REFERENCES papers(ticker)
+                );
+
+                CREATE INDEX IF NOT EXISTS idx_trades_ticker ON trades(ticker);
+                CREATE INDEX IF NOT EXISTS idx_trades_date ON trades(date);
+
+                -- Current portfolio positions (derived from trades, kept in sync)
+                CREATE TABLE IF NOT EXISTS assets (
+                    ticker TEXT PRIMARY KEY,
+                    quantity INTEGER NOT NULL DEFAULT 0,
+                    avg_price_cents INTEGER NOT NULL DEFAULT 0,  -- weighted average cost
+                    total_paid_cents INTEGER NOT NULL DEFAULT 0,
+                    FOREIGN KEY (ticker) REFERENCES papers(ticker)
+                );
+
+                -- Fixed income positions (imported from XP note)
+                CREATE TABLE IF NOT EXISTS fixed_income_assets (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    name TEXT NOT NULL,
+                    indexer TEXT NOT NULL,       -- CDI, IPCA+, prefixed
+                    rate TEXT NOT NULL,          -- e.g. "100% CDI", "IPCA+5%"
+                    issuance TEXT NOT NULL,      -- YYYY-MM-DD
+                    maturity TEXT NOT NULL,      -- YYYY-MM-DD
+                    quantity INTEGER NOT NULL DEFAULT 1,
+                    applied_cents INTEGER NOT NULL,   -- original investment
+                    gross_cents INTEGER NOT NULL,     -- current gross value
+                    net_cents INTEGER NOT NULL,       -- current net value
+                    broker TEXT NOT NULL
+                );
+
+                CREATE INDEX IF NOT EXISTS idx_fixed_maturity ON fixed_income_assets(maturity);
+
+                -- Dividends, JSCP, REIT income, amortization
+                CREATE TABLE IF NOT EXISTS earnings (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    date TEXT NOT NULL,
+                    ticker TEXT NOT NULL,
+                    type TEXT NOT NULL CHECK(type IN (
+                        'Dividends', 'JSCP', 'REIT Income', 'Amortization'
+                    )),
+                    price_cents INTEGER NOT NULL,    -- value per unit
+                    quantity INTEGER NOT NULL,
+                    total_cents INTEGER NOT NULL,    -- price * quantity
+                    broker TEXT NOT NULL
+                );
+
+                CREATE INDEX IF NOT EXISTS idx_earnings_date ON earnings(date);
+                CREATE INDEX IF NOT EXISTS idx_earnings_ticker ON earnings(ticker);
+
+                -- Crypto holdings (manual tracking)
+                CREATE TABLE IF NOT EXISTS crypto_assets (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    coin TEXT NOT NULL,          -- BTC, ETH, SOL etc
+                    symbol TEXT NOT NULL,        -- for API lookup
+                    quantity REAL NOT NULL,      -- crypto uses decimals
+                    avg_price_cents INTEGER NOT NULL,
+                    total_paid_cents INTEGER NOT NULL,
+                    exchange TEXT NOT NULL       -- Binance, Foxbit etc
+                );
+
+                -- Monthly cash flow snapshot (manually filled)
+                CREATE TABLE IF NOT EXISTS monthly_cash_flow (
+                    date TEXT PRIMARY KEY,           -- YYYY-MM
+                    received_cents INTEGER NOT NULL DEFAULT 0,
+                    invested_cents INTEGER NOT NULL DEFAULT 0,
+                    investments_cents INTEGER NOT NULL DEFAULT 0,
+                    ibov INTEGER NOT NULL DEFAULT 0,
+                    ifix INTEGER NOT NULL DEFAULT 0,
+                    profitability REAL NOT NULL DEFAULT 0,
+                    cdi REAL NOT NULL DEFAULT 0,
+                    ipca REAL NOT NULL DEFAULT 0
+                );
+            "#,
+            kind: MigrationKind::Up,
+        },
     ]
 }

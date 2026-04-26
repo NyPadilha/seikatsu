@@ -87,3 +87,97 @@ export interface MonthlyChartData {
     income: number;
     expense: number;
 }
+
+export type AssetCategory = 'BR Stocks' | 'FIIs' | 'BDRs' | 'ETFs' | 'US Stocks';
+export type EarningType = 'Dividends' | 'JSCP' | 'REIT Income' | 'Amortization';
+
+export interface Paper {
+    ticker: string;
+    name: string;
+    category: AssetCategory;
+    sector: string;
+    sub_category: string;
+}
+
+export interface Trade {
+    id: number;
+    ticker: string;
+    date: string;
+    quantity: number;         // positive = buy, negative = sell
+    price_cents: number;
+    total_cents: number;
+    fees_cents: number;
+    irrf_cents: number;
+    broker: string;
+}
+
+export type NewTrade = Omit<Trade, 'id'>;
+
+export interface Asset {
+    ticker: string;
+    quantity: number;
+    avg_price_cents: number;
+    total_paid_cents: number;
+}
+
+export interface AssetWithPaper extends Asset {
+    name: string;
+    category: AssetCategory;
+    sector: string;
+    sub_category: string;
+}
+
+export interface FixedIncomeAsset {
+    id: number;
+    name: string;
+    indexer: string;
+    rate: string;
+    issuance: string;
+    maturity: string;
+    quantity: number;
+    applied_cents: number;
+    gross_cents: number;
+    net_cents: number;
+    broker: string;
+}
+
+export interface Earning {
+    id: number;
+    date: string;
+    ticker: string;
+    type: EarningType;
+    price_cents: number;
+    quantity: number;
+    total_cents: number;
+    broker: string;
+}
+
+export type NewEarning = Omit<Earning, 'id'>;
+
+export interface CryptoAsset {
+    id: number;
+    coin: string;
+    symbol: string;
+    quantity: number;           // real number, not cents
+    avg_price_cents: number;
+    total_paid_cents: number;
+    exchange: string;
+}
+
+export interface MonthlyFlow {
+    date: string;
+    received_cents: number;
+    invested_cents: number;
+    investments_cents: number;
+    ibov: number;
+    ifix: number;
+    profitability: number;
+    cdi: number;
+    ipca: number;
+}
+
+// For the price context
+export interface AssetPrice {
+    ticker: string;
+    price_cents: number;
+}

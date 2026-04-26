@@ -1,0 +1,126 @@
+import { X } from "lucide-react";
+import type React from "react";
+import { useState } from "react";
+import { createTransaction } from "../../services/db/finance";
+import { brlInputToCents } from "../../services/formats";
+import type { Account, Category } from "../../types/IFinance";
+
+const today = () => new Date().toISOString().split("T")[0];
+
+interface TransactionModalProps {
+	type: "income" | "expense";
+	accounts: Account[];
+	categories: Category[];
+	onSave: () => void;
+	onClose: () => void;
+}
+
+const TransactionModal: React.FC<TransactionModalProps> = ({
+	type,
+	accounts,
+	categories,
+	onSave,
+	onClose,
+}) => {
+	const [date, setDate] = useState(today());
+	const [valueInput, setValueInput] = useState("");
+	const [categoryId, setCategoryId] = useState<number>(
+		categories.find((c) => c.type === type)?.id ?? 0,
+	);
+	const [accountId, setAccountId] = useState<number>(accounts[0]?.id ?? 0);
+	const [obs, setObs] = useState("");
+
+	const filtered = categories.filter((c) => c.type === type);
+
+	const handleSave = async () => {
+		const cents = brlInputToCents(valueInput);
+		if (!cents || !categoryId || !accountId) return;
+		await createTransaction({
+			date,
+			value_cents: cents,
+			type,
+			category_id: categoryId,
+			obs: obs || null,
+			account_id: accountId,
+		});
+		onSave();
+		onClose();
+	};
+
+	return (
+		<div className="daily-modal-backdrop" onClick={onClose}>
+			<div className="daily-modal" onClick={(e) => e.stopPropagation()}>
+				<button type="button" className="modal-close" onClick={onClose}>
+					<X size={14} />
+				</button>
+				<h2 className={type === "income" ? "title-income" : "title-expense"}>
+					{type === "income" ? "Add Income" : "Add Expense"}
+				</h2>
+				<label>
+					<span>Date</span>
+					<input
+						type="date"
+						value={date}
+						onChange={(e) => setDate(e.target.value)}
+					/>
+				</label>
+				<label>
+					<span>Value (R$)</span>
+					<input
+						type="number"
+						step="0.01"
+						placeholder="0.00"
+						value={valueInput}
+						onChange={(e) => setValueInput(e.target.value)}
+						autoFocus
+					/>
+				</label>
+				<label>
+					<span>Category</span>
+					<select
+						value={categoryId}
+						onChange={(e) => setCategoryId(Number(e.target.value))}
+					>
+						{filtered.map((c) => (
+							<option key={c.id} value={c.id}>
+								{c.name}
+							</option>
+						))}
+					</select>
+				</label>
+				<label>
+					<span>Account</span>
+					<select
+						value={accountId}
+						onChange={(e) => setAccountId(Number(e.target.value))}
+					>
+						{accounts.map((a) => (
+							<option key={a.id} value={a.id}>
+								{a.name}
+							</option>
+						))}
+					</select>
+				</label>
+				<label>
+					<span>Observation</span>
+					<input
+						type="text"
+						placeholder="Optional"
+						value={obs}
+						onChange={(e) => setObs(e.target.value)}
+						onKeyDown={(e) => e.key === "Enter" && handleSave()}
+					/>
+				</label>
+				<button
+					type="button"
+					className={`modal-save ${type}`}
+					onClick={handleSave}
+				>
+					Add {type === "income" ? "Income" : "Expense"}
+				</button>
+			</div>
+		</div>
+	);
+};
+
+export default TransactionModal;

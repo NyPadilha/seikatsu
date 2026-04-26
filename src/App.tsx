@@ -19,9 +19,9 @@ const App: React.FC = () => {
 				<Route path="/animelist" element={<Animelist />} />
 				<Route path="/books" element={<Books />} />
 				<Route path="/finance" element={<Finance />} />
-				<Route path="/finance/accounts" element={<Accounts />} />
-				<Route path="/finance/categories" element={<Categories />} />
-				<Route path="/finance/daily" element={<Daily />} />
+				<Route path="/accounts" element={<Accounts />} />
+				<Route path="/categories" element={<Categories />} />
+				<Route path="/daily" element={<Daily />} />
 				{/* 
 				<Route path="/financial-assets" element={<FinancialAssets />} />
 				<Route path="/investments" element={<Investments />} />

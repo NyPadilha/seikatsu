@@ -5,13 +5,13 @@ const Finance: React.FC = () => {
 	return (
 		<main id="finance">
 			<section className="nav">
-				<Link to="/finance/daily" className="btn">
+				<Link to="/daily" className="btn">
 					Daily
 				</Link>
-				<Link to="/finance/accounts" className="btn">
+				<Link to="/accounts" className="btn">
 					Accounts
 				</Link>
-				<Link to="/finance/categories" className="btn">
+				<Link to="/categories" className="btn">
 					Categories
 				</Link>
 			</section>

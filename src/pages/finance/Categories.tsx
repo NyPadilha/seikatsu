@@ -1,4 +1,3 @@
-/** biome-ignore-all lint/a11y/useKeyWithClickEvents: <explanation> */
 import { Plus, X } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";

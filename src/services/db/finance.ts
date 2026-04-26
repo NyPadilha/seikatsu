@@ -1,5 +1,5 @@
 import Database, { type QueryResult } from "@tauri-apps/plugin-sql";
-import type { Account, AccountType, Category } from "../../types/IFinance";
+import type { Account, Category } from "../../types/IFinance";
 
 let db: Database | null = null;
 const initDb = async (): Promise<Database> => {

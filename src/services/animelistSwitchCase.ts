@@ -1,5 +1,18 @@
 import type { Anime } from "../types/IAnime";
 
+const sortAlphabetical = (list: Anime[]) =>
+  list.sort((a, b) => a.title.localeCompare(b.title));
+
+const sortByDate = (list: Anime[]) =>
+  list.sort((a, b) => {
+    const [dayA, monthA] = a.description.split("/").map(Number);
+    const [dayB, monthB] = b.description.split("/").map(Number);
+
+    return monthA !== monthB
+      ? monthA - monthB
+      : dayA - dayB;
+  });
+
 export default function animelistSwitchCase(
 	anime: Anime,
 	setSunday: React.Dispatch<React.SetStateAction<Anime[]>>,
@@ -21,66 +34,52 @@ export default function animelistSwitchCase(
 ) {
 	switch (anime.tag) {
 		case "sunday":
-			setSunday((prev) => [...prev, anime]);
+			setSunday((prev) => sortAlphabetical([...prev, anime]));
 			break;
 		case "monday":
-			setMonday((prev) => [...prev, anime]);
+			setMonday((prev) => sortAlphabetical([...prev, anime]));
 			break;
 		case "tuesday":
-			setTuesday((prev) => [...prev, anime]);
+			setTuesday((prev) => sortAlphabetical([...prev, anime]));
 			break;
 		case "wednesday":
-			setWednesday((prev) => [...prev, anime]);
+			setWednesday((prev) => sortAlphabetical([...prev, anime]));
 			break;
 		case "thursday":
-			setThursday((prev) => [...prev, anime]);
+			setThursday((prev) => sortAlphabetical([...prev, anime]));
 			break;
 		case "friday":
-			setFriday((prev) => [...prev, anime]);
+			setFriday((prev) => sortAlphabetical([...prev, anime]));
 			break;
 		case "saturday":
-			setSaturday((prev) => [...prev, anime]);
+			setSaturday((prev) => sortAlphabetical([...prev, anime]));
 			break;
 		case "new_season":
-			setNewSeason((prev) => {
-				const updatedList = [...prev, anime];
-
-				updatedList.sort((a, b) => {
-					const [dayA, monthA] = a.description.split("/").map(Number);
-					const [dayB, monthB] = b.description.split("/").map(Number);
-
-					// compare month first, then day
-					return monthA !== monthB
-						? monthA - monthB
-						: dayA - dayB;
-				});
-
-				return updatedList;
-			});
+			setNewSeason((prev) => sortByDate([...prev, anime]));
 			break;
 		case "sun":
-			setSun((prev) => [...prev, anime]);
+			setSun((prev) => sortAlphabetical([...prev, anime]));
 			break;
 		case "mon":
-			setMon((prev) => [...prev, anime]);
+			setMon((prev) => sortAlphabetical([...prev, anime]));
 			break;
 		case "tue":
-			setTue((prev) => [...prev, anime]);
+			setTue((prev) => sortAlphabetical([...prev, anime]));
 			break;
 		case "wed":
-			setWed((prev) => [...prev, anime]);
+			setWed((prev) => sortAlphabetical([...prev, anime]));
 			break;
 		case "thu":
-			setThu((prev) => [...prev, anime]);
+			setThu((prev) => sortAlphabetical([...prev, anime]));
 			break;
 		case "fri":
-			setFri((prev) => [...prev, anime]);
+			setFri((prev) => sortAlphabetical([...prev, anime]));
 			break;
 		case "sat":
-			setSat((prev) => [...prev, anime]);
+			setSat((prev) => sortAlphabetical([...prev, anime]));
 			break;
 		case "finished_airing":
-			setFinishedAiring((prev) => [...prev, anime]);
+			setFinishedAiring((prev) => sortAlphabetical([...prev, anime]));
 			break;
 	}
 }

@@ -55,7 +55,7 @@ const nextMonth = (ym: string) => {
 
 const formatMonth = (ym: string) => {
 	const [y, m] = ym.split("-").map(Number);
-	return new Date(y, m - 1, 1).toLocaleDateString("pt-BR", {
+	return new Date(y, m - 1, 1).toLocaleDateString("en-US", {
 		month: "long",
 		year: "numeric",
 	});
@@ -315,7 +315,7 @@ const Daily: React.FC = () => {
 						return (
 							<div key={`tx-${t.id}`} className={`daily-row ${t.type}`}>
 								<span className="row-date">
-									{t.date.slice(5).replace("-", "/")}
+									{t.date.slice(8)}/{t.date.slice(5, 7)}
 								</span>
 								<span className={`row-value ${t.type}`}>
 									{t.type === "expense" ? "−" : "+"}
@@ -339,7 +339,7 @@ const Daily: React.FC = () => {
 					return (
 						<div key={`tf-${tf.id}`} className="daily-row transfer">
 							<span className="row-date">
-								{tf.date.slice(5).replace("-", "/")}
+								{tf.date.slice(8)}/{tf.date.slice(5, 7)}
 							</span>
 							<span className="row-value transfer">
 								<ArrowLeftRight size={11} /> {centsToBrl(tf.value_cents)}

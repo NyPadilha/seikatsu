@@ -1270,22 +1270,427 @@ main {
 }
 
 #finance {
-  .nav {
+  @include flex(column, flex-start, stretch);
+  width: 100%;
+  min-height: calc(100vh - 36px);
+  padding: 0 0 40px 0;
+
+  // ── nav ──
+  .fin-nav {
     @include flex(row, center, center);
-    gap: 60px;
+    gap: 8px;
+    padding: 16px 24px;
+    background-color: $bg-default-default;
+    border-bottom: 1px solid $border-default-default;
+    flex-wrap: wrap;
 
     .btn {
-      background-color: $bg-default-default;
+      background-color: $bg-default-secondary;
+      border: 1px solid $border-default-default;
+      border-radius: 5px;
       color: $text-neutral-tertiary;
       text-decoration: none;
-      font-size: 24px;
-      font-weight: 400;
-      padding: 7px 14px;
-      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 18px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+
+      &:hover {
+        background-color: $bg-default-default-hover;
+        color: $text-neutral-secondary;
+      }
     }
 
-    .btn:hover {
-      background-color: $bg-default-default-hover;
+    .usd-rate {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 600;
+      color: $text-warning-secondary;
+      background-color: $bg-default-secondary;
+      border: 1px solid $border-default-default;
+      border-radius: 4px;
+      padding: 5px 10px;
+
+      &.unavailable {
+        color: $text-neutral-tertiary;
+      }
+    }
+  }
+
+  // ── salary row ──
+  .salary-row {
+    @include flex(row, flex-start, center);
+    gap: 12px;
+    padding: 12px 24px;
+    background-color: $bg-default-secondary;
+    border-bottom: 1px solid $border-default-default;
+
+    span {
+      font-size: 11px;
+      font-weight: 600;
+      color: $text-neutral-tertiary;
+    }
+
+    input {
+      background-color: $bg-default-default;
+      border: 1px solid $border-default-default;
+      border-radius: 4px;
+      color: $text-neutral-secondary;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: 'Inter Variable', sans-serif;
+      padding: 5px 10px;
+      width: 120px;
+      text-align: right;
+
+      &:focus {
+        outline: none;
+        border-color: $border-warning-secondary;
+      }
+
+      &::-webkit-outer-spin-button,
+      &::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+      }
+    }
+
+    .salary-note {
+      color: $text-positive-tertiary;
+      font-size: 11px;
+    }
+  }
+
+  // ── shared card ──
+  .fin-card {
+    background-color: $bg-default-default;
+    border-radius: 10px;
+    border: 1px solid $border-default-default;
+    padding: 20px;
+
+    h3 {
+      font-size: 12px;
+      font-weight: 700;
+      color: $text-neutral-tertiary;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin: 0 0 16px 0;
+    }
+  }
+
+  // ── charts row ──
+  .fin-charts-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    padding: 20px 24px 0 24px;
+  }
+
+  .pie-card {
+    min-height: 340px;
+  }
+
+  // ── budget editor ──
+  .editor-card {
+    overflow: visible;
+  }
+
+  .budget-editor {
+    @include flex(column, flex-start, stretch);
+    gap: 12px;
+    height: 100%;
+
+    .budget-editor-header {
+      @include flex(row, space-between, center);
+
+      h3 {
+        margin: 0;
+        font-size: 12px;
+        font-weight: 700;
+        color: $text-neutral-tertiary;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+
+      .total-badge {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 4px;
+
+        &.ok {
+          background-color: $bg-positive-secondary;
+          color: $text-positive-default;
+        }
+
+        &.over {
+          background-color: $bg-danger-secondary;
+          color: $text-danger-default;
+        }
+
+        &.under {
+          background-color: $bg-default-secondary;
+          color: $text-neutral-tertiary;
+        }
+      }
+    }
+
+    .budget-groups {
+      @include flex(column, flex-start, stretch);
+      gap: 10px;
+      overflow-y: auto;
+      max-height: 260px;
+      padding-right: 4px;
+
+      &::-webkit-scrollbar {
+        width: 2px;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: $bg-default-tertiary;
+      }
+    }
+
+    .budget-group-row {
+      @include flex(column, flex-start, stretch);
+      gap: 4px;
+
+      .group-top {
+        @include flex(row, flex-start, center);
+        gap: 6px;
+
+        .group-dot {
+          width: 10px;
+          height: 10px;
+          border-radius: 50%;
+          flex-shrink: 0;
+        }
+
+        .group-name {
+          font-size: 12px;
+          font-weight: 600;
+          color: $text-neutral-secondary;
+          flex: 1;
+        }
+
+        .group-pct {
+          font-size: 11px;
+          font-weight: 700;
+          color: $text-neutral-tertiary;
+          min-width: 28px;
+          text-align: right;
+        }
+
+        .group-assign {
+          background: transparent;
+          border: 1px solid $border-default-default;
+          border-radius: 3px;
+          color: $text-neutral-tertiary;
+          font-size: 9px;
+          font-weight: 600;
+          padding: 2px 5px;
+          cursor: pointer;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          font-family: 'Inter Variable', sans-serif;
+
+          &:hover {
+            border-color: $border-warning-secondary;
+            color: $text-warning-secondary;
+          }
+        }
+
+        .group-delete {
+          background: transparent;
+          border: none;
+          color: transparent;
+          cursor: pointer;
+          padding: 2px;
+          border-radius: 3px;
+
+          &:hover {
+            color: $icon-danger-tertiary;
+          }
+        }
+
+        &:hover .group-delete {
+          color: $text-neutral-tertiary;
+        }
+      }
+
+      input[type="range"] {
+        width: 100%;
+        height: 6px;
+        border-radius: 3px;
+        cursor: pointer;
+        display: block;
+      }
+
+      .assigned-cats {
+        @include flex(row, flex-start, center);
+        gap: 4px;
+        flex-wrap: wrap;
+
+        .cat-chip {
+          font-size: 9px;
+          font-weight: 600;
+          color: $text-neutral-tertiary;
+          border: 1px solid;
+          border-radius: 3px;
+          padding: 1px 5px;
+          letter-spacing: 0.03em;
+        }
+      }
+    }
+
+    .budget-add {
+      @include flex(row, flex-start, center);
+      gap: 6px;
+      border-top: 1px solid $border-default-default;
+      padding-top: 10px;
+
+      .color-picker {
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        border: 1px solid $border-default-default;
+        border-radius: 4px;
+        background: none;
+        cursor: pointer;
+      }
+
+      input[type="text"] {
+        flex: 1;
+        background-color: $bg-default-secondary;
+        border: 1px solid $border-default-default;
+        border-radius: 4px;
+        color: $text-neutral-secondary;
+        font-size: 12px;
+        font-family: 'Inter Variable', sans-serif;
+        padding: 6px 10px;
+
+        &:focus {
+          outline: none;
+          border-color: $border-warning-secondary;
+        }
+      }
+
+      button {
+        @include flex(row, center, center);
+        gap: 4px;
+        background-color: $bg-brand-default;
+        color: $text-brand-on-brand;
+        border: none;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 6px 12px;
+        cursor: pointer;
+        font-family: 'Inter Variable', sans-serif;
+        white-space: nowrap;
+
+        &:hover {
+          background-color: $bg-brand-hover;
+        }
+      }
+    }
+  }
+
+  // ── yearly chart ──
+  .yearly-card {
+    margin: 16px 24px 0 24px;
+  }
+
+  // ── modal ──
+  .fin-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  .fin-modal {
+    @include flex(column, flex-start, stretch);
+    background-color: $bg-default-default;
+    border-radius: 10px;
+    border: 1px solid $border-default-secondary;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    padding: 24px;
+    gap: 12px;
+    width: 300px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+
+    .fin-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: transparent;
+      border: none;
+      color: $text-neutral-tertiary;
+      cursor: pointer;
+      padding: 3px;
+      border-radius: 3px;
+
+      &:hover {
+        color: $icon-danger-tertiary;
+      }
+    }
+
+    h2 {
+      font-size: 13px;
+      font-weight: 800;
+      color: $text-neutral-secondary;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .assign-list {
+      @include flex(column, flex-start, stretch);
+      gap: 2px;
+      max-height: 280px;
+      overflow-y: auto;
+
+      .assign-row {
+        @include flex(row, flex-start, center);
+        gap: 8px;
+        padding: 7px 10px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 12px;
+        color: $text-neutral-tertiary;
+
+        &:hover {
+          background: $bg-default-default-hover;
+          color: $text-neutral-secondary;
+        }
+
+        &.selected {
+          background: $bg-default-secondary;
+          color: $text-neutral-secondary;
+          font-weight: 600;
+        }
+      }
+    }
+
+    .fin-modal-save {
+      background-color: $bg-brand-default;
+      color: $text-brand-on-brand;
+      border: none;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+
+      &:hover {
+        background-color: $bg-brand-hover;
+      }
     }
   }
 }

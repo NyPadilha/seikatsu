@@ -67,7 +67,23 @@ export interface CreditPayment {
     from_account_id: number;
 }
 
-// Unified list item for the Daily page
 export type DailyEntry =
     | { kind: 'transaction'; data: TransactionWithDetails }
     | { kind: 'transfer';    data: TransferWithDetails };
+
+export interface BudgetGroup {
+    id: number;
+    name: string;
+    percentage: number;
+    color: string;
+}
+
+export interface BudgetGroupWithCategories extends BudgetGroup {
+    category_ids: number[];
+}
+
+export interface MonthlyChartData {
+    month: string; // "Jan", "Feb"...
+    income: number;
+    expense: number;
+}

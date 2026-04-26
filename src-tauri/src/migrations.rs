@@ -128,5 +128,34 @@ pub fn all_migrations() -> Vec<Migration> {
             "#,
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 8,
+            description: "create budget groups tables",
+            sql: r#"
+                CREATE TABLE IF NOT EXISTS budget_groups (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    name TEXT NOT NULL UNIQUE,
+                    percentage INTEGER NOT NULL DEFAULT 0,
+                    color TEXT NOT NULL DEFAULT '#888888'
+                );
+
+                CREATE TABLE IF NOT EXISTS budget_group_categories (
+                    group_id INTEGER NOT NULL,
+                    category_id INTEGER NOT NULL,
+                    PRIMARY KEY (group_id, category_id),
+                    FOREIGN KEY (group_id) REFERENCES budget_groups(id) ON DELETE CASCADE,
+                    FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE CASCADE
+                );
+
+                -- default groups
+                INSERT OR IGNORE INTO budget_groups (name, percentage, color) VALUES
+                    ('Investments', 40, '#E8B931'),
+                    ('Fixed Costs', 35, '#3b82f6'),
+                    ('Comfort',     10, '#ec4899'),
+                    ('Goals',       10, '#a855f7'),
+                    ('Knowledge',    5, '#f97316');
+            "#,
+            kind: MigrationKind::Up,
+        },
     ]
 }

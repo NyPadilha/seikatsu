@@ -75,5 +75,58 @@ pub fn all_migrations() -> Vec<Migration> {
             "#,
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 7,
+            description: "create transactions, transfers and credit tables",
+            sql: r#"
+                CREATE TABLE IF NOT EXISTS transfers (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    date TEXT NOT NULL,
+                    from_account_id INTEGER NOT NULL,
+                    to_account_id INTEGER NOT NULL,
+                    value_cents INTEGER NOT NULL,
+                    obs TEXT,
+                    FOREIGN KEY (from_account_id) REFERENCES accounts(id),
+                    FOREIGN KEY (to_account_id) REFERENCES accounts(id)
+                );
+
+                CREATE TABLE IF NOT EXISTS transactions (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    date TEXT NOT NULL,
+                    value_cents INTEGER NOT NULL,
+                    type TEXT NOT NULL CHECK(type IN ('income', 'expense')),
+                    category_id INTEGER NOT NULL,
+                    obs TEXT,
+                    account_id INTEGER NOT NULL,
+                    FOREIGN KEY (account_id) REFERENCES accounts(id),
+                    FOREIGN KEY (category_id) REFERENCES categories(id)
+                );
+
+                CREATE TABLE IF NOT EXISTS credit_bills (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    account_id INTEGER NOT NULL,
+                    due_date TEXT NOT NULL,
+                    total_cents INTEGER NOT NULL,
+                    paid_cents INTEGER NOT NULL DEFAULT 0,
+                    closed INTEGER NOT NULL DEFAULT 0,
+                    FOREIGN KEY (account_id) REFERENCES accounts(id)
+                );
+
+                CREATE TABLE IF NOT EXISTS credit_payments (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    bill_id INTEGER NOT NULL,
+                    date TEXT NOT NULL,
+                    value_cents INTEGER NOT NULL,
+                    from_account_id INTEGER NOT NULL,
+                    FOREIGN KEY (bill_id) REFERENCES credit_bills(id),
+                    FOREIGN KEY (from_account_id) REFERENCES accounts(id)
+                );
+
+                CREATE INDEX IF NOT EXISTS idx_transactions_date ON transactions(date);
+                CREATE INDEX IF NOT EXISTS idx_transactions_account ON transactions(account_id);
+                CREATE INDEX IF NOT EXISTS idx_transfers_date ON transfers(date);
+            "#,
+            kind: MigrationKind::Up,
+        },
     ]
 }

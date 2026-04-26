@@ -320,216 +320,284 @@ main {
     position: fixed;
     inset: 0;
     z-index: 999;
+    background: rgba(0, 0, 0, 0.5);
   }
 
   .tag-modal,
-  .new-anime-modal,
   .add-anime-modal {
     @include flex(column, center, center);
-    @include marginPadding0;
     background-color: $bg-default-default;
-    text-align: center;
-    color: $text-neutral-tertiary;
-    border-radius: 7px;
+    border-radius: 10px;
     position: fixed;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 1000;
-    border: $bg-brand-default 2px solid;
-    box-shadow: 0px 0px 10px 0px $bg-brand-default;
-    padding-top: 14px;
+    border: 1px solid $border-default-secondary;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    padding: 20px;
+    gap: 10px;
+  }
+
+  .tag-modal {
+    width: 280px;
 
     section {
       @include flex(row, center, flex-start);
+      gap: 20px;
 
       div {
-        @include flex(column, center, center);
+        @include flex(column, flex-start, stretch);
+        gap: 4px;
 
         h1 {
-          width: 110px;
-          font-size: 16px;
-          font-weight: 800;
-          margin: 3px 0 10px 0;
+          font-size: 10px;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.1em;
+          color: $text-neutral-tertiary;
+          text-align: center;
+          margin: 0 0 6px 0;
+        }
+      }
+    }
+
+    button {
+      background-color: $bg-default-secondary;
+      border: 1px solid $border-default-default;
+      border-radius: 4px;
+      color: $text-neutral-tertiary;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 0;
+      width: 100%;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+
+      &:hover {
+        background-color: $bg-warning-default;
+        border-color: $bg-warning-default;
+        color: #1c1400;
+      }
+    }
+
+    .finished-airing,
+    .new-season {
+      width: 120px;
+      align-self: center;
+    }
+  }
+
+  .add-anime-modal {
+    width: 300px;
+    gap: 14px;
+
+    h1 {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: $text-neutral-tertiary;
+      margin: 0;
+    }
+
+    input {
+      background-color: $bg-default-secondary;
+      border: 1px solid $border-default-default;
+      border-radius: 4px;
+      color: $text-neutral-secondary;
+      font-size: 13px;
+      font-family: 'Inter Variable', sans-serif;
+      padding: 8px 12px;
+      width: 100%;
+      box-sizing: border-box;
+
+      &:focus {
+        outline: none;
+        border-color: $border-warning-secondary;
+      }
+
+      &::placeholder {
+        color: $text-neutral-tertiary;
+      }
+    }
+
+    button {
+      background-color: $bg-brand-default;
+      color: $text-brand-on-brand;
+      border: none;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 20px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+      align-self: stretch;
+
+      &:hover {
+        background-color: $bg-brand-hover;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  .main-bar {
+    @include flex(row, space-between, center);
+    background-color: $bg-default-default;
+    border-bottom: 1px solid $border-default-default;
+    width: 100%;
+    height: 48px;
+    padding: 0 20px;
+    box-sizing: border-box;
+    position: sticky;
+    top: 36px;
+    z-index: 100;
+
+    button {
+      background: transparent;
+      border: none;
+      color: $text-neutral-tertiary;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 4px;
+
+      &:hover {
+        color: $text-neutral-secondary;
+        background: $bg-default-default-hover;
+      }
+    }
+
+    div {
+      @include flex(row, center, center);
+      gap: 10px;
+
+      h2 {
+        font-size: 14px;
+        font-weight: 700;
+        color: $text-neutral-secondary;
+        margin: 0;
+      }
+
+      p {
+        font-size: 12px;
+        font-weight: 600;
+        color: $text-neutral-tertiary;
+        margin: 0;
+
+        &.inv {
+          color: transparent;
+          pointer-events: none;
         }
       }
     }
   }
 
-  .tag-modal,
-  .add-anime-modal {
-    width: 260px;
-    padding-bottom: 10px;
-
-    button {
-      width: 80px;
-      height: 25px;
-      background-color: $bg-brand-default;
-      color: $text-brand-on-brand;
-      border: $bg-brand-default 1px solid;
-      border-radius: 3px;
-      margin: 5px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    button:hover {
-      background-color: $bg-warning-default;
-      border: $bg-warning-default 1px solid;
-      color: $text-brand-on-brand;
-    }
-
-    .new-season {
-      width: 100px;
-    }
-
-    .finished-airing {
-      width: 120px;
-    }
+  .weekday {
+    @include flex(column, flex-start, center);
+    width: 100%;
   }
 
-  .add-anime-modal {
-    h1 {
-      width: 110px;
-      font-size: 16px;
-      font-weight: 800;
-      margin: 3px 0 15px 0;
-    }
-
-    button {
-      margin-top: 10px;
-    }
-  }
-
-  .new-season-bar,
+  .weekday-bar,
   .finished-airing-bar,
-  .main-bar,
-  .weekday-bar {
+  .new-season-bar {
     @include flex(row, space-between, center);
-    @include marginPadding0;
-    background-color: $bg-default-default;
-    width: 80%;
-    height: 50px;
-    border-radius: 7px;
-    margin: 9px;
+    width: 100%;
+    padding: 0 24px;
+    box-sizing: border-box;
+    height: 44px;
+    background-color: $bg-default-secondary;
+    border-top: 1px solid $border-default-default;
+    border-bottom: 1px solid $border-default-default;
 
-    h2,
-    p,
-    button {
-      @include marginPadding0;
-      color: $text-neutral-tertiary;
+    h2 {
+      font-size: 13px;
+      font-weight: 700;
+      color: $text-neutral-secondary;
+      margin: 0;
+      letter-spacing: 0.02em;
     }
 
     button {
-      background-color: $bg-brand-default;
-      color: $text-brand-on-brand;
-      font-size: 16px;
-      height: 30px;
-      width: 150px;
+      background: transparent;
       border: none;
+      color: $text-neutral-tertiary;
+      cursor: pointer;
+      padding: 4px;
       border-radius: 4px;
-      font-weight: 600;
-    }
 
-    button:hover {
-      background-color: $bg-warning-default;
-      border: $bg-warning-default 1px solid;
-      color: $text-brand-on-brand;
+      &:hover {
+        color: $text-neutral-secondary;
+        background: $bg-default-default-hover;
+      }
+
+      &.inv {
+        color: transparent;
+        pointer-events: none;
+      }
+    }
+  }
+
+  .finished-airing-bar button,
+  .weekday-bar .inv {
+    color: transparent;
+    pointer-events: none;
+  }
+
+  .finished-airing-bar button:last-child {
+    color: $text-neutral-tertiary;
+    pointer-events: auto;
+
+    &:hover {
+      color: $text-neutral-secondary;
+      background: $bg-default-default-hover;
     }
   }
 
   .new-season-bar {
-    div {
-      @include flex(row, center, center);
+    button {
+      background-color: $bg-default-default;
+      border: 1px solid $border-default-default;
+      border-radius: 4px;
+      color: $text-neutral-tertiary;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 12px;
+      pointer-events: auto;
 
-      p {
-        margin: 3px 20px 0 20px;
-        font-weight: 600;
+      &:hover {
+        background-color: $bg-warning-default;
+        border-color: $bg-warning-default;
+        color: #1c1400;
       }
-
-      .inv {
-        color: $bg-default-default;
-      }
-    }
-
-    button {
-      margin: 0 50px;
-    }
-  }
-
-  .finished-airing-bar {
-    button {
-      background-color: $bg-default-default;
-      color: $text-neutral-tertiary;
-      width: 20px;
-      height: 20px;
-      margin: 0 50px;
-    }
-
-    button:hover {
-      background-color: $bg-default-default;
-      color: $text-neutral-tertiary;
-      border: none;
-    }
-
-    .inv {
-      color: $bg-default-default;
-    }
-  }
-
-  .main-bar {
-    width: 82%;
-
-    button {
-      background-color: $bg-default-default;
-      color: $text-neutral-tertiary;
-      width: 20px;
-      height: 20px;
-      margin: 0 50px;
-    }
-
-    button:hover {
-      background-color: $bg-default-default;
-      color: $text-neutral-tertiary;
-      border: none;
     }
 
     div {
       @include flex(row, center, center);
+      gap: 10px;
+
+      h2 {
+        font-size: 13px;
+        font-weight: 700;
+        color: $text-neutral-secondary;
+        margin: 0;
+      }
 
       p {
-        margin: 3px 20px 0 20px;
+        font-size: 12px;
         font-weight: 600;
-      }
-
-      .inv {
-        color: $bg-default-default;
-      }
-    }
-  }
-
-  .weekday {
-    @include flex(column, center, center);
-    @include marginPadding0;
-    width: 100%;
-
-    .weekday-bar {
-      button {
-        background-color: $bg-default-default;
         color: $text-neutral-tertiary;
-        width: 20px;
-        height: 20px;
-        margin: 0 50px;
-      }
+        margin: 0;
+        min-width: 20px;
+        text-align: center;
 
-      button:hover {
-        background-color: $bg-default-default;
-        color: $text-neutral-tertiary;
-        border: none;
-      }
-
-      .inv {
-        color: $bg-default-default;
+        &.inv {
+          color: transparent;
+          pointer-events: none;
+        }
       }
     }
   }
@@ -537,140 +605,171 @@ main {
   .deck {
     @include flex(row, center, flex-start);
     flex-wrap: wrap;
-    width: 80%;
-    margin: 0 10% 0 10%;
-
-    .to-watch {
-      border: $border-warning-secondary 2px solid;
-      box-shadow: 0px 0px 10px 0px $border-warning-secondary;
-    }
-
-    .watched {
-      border: $bg-default-default 2px solid;
-      box-shadow: 0px 0px 10px 0px $bg-default-default;
-    }
+    width: 100%;
+    padding: 16px 24px;
+    box-sizing: border-box;
+    gap: 12px;
+    background-color: $bg-default-secondary;
 
     .card {
       @include flex(column, flex-start, center);
-      text-align: center;
-      width: 225px;
       background-color: $bg-default-default;
-      color: $text-neutral-tertiary;
-      border-radius: 7px;
-      margin: 9px;
+      border-radius: 8px;
+      width: 225px;
+      min-width: 225px;
+      max-width: 225px;
+      border: 1px solid $border-default-default;
+      overflow: hidden;
+      transition: box-shadow 0.15s;
+
+      &:hover {
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      }
+
+      &.to-watch {
+        border-color: $bg-warning-default;
+        box-shadow: 0 0 8px rgba(232, 185, 49, 0.2);
+      }
+
+      &.watched {
+        border-color: $border-default-default;
+      }
 
       img {
         width: 225px;
         height: 318px;
+        object-fit: cover;
+        display: block;
       }
 
       h3 {
-        @include flex(column, center, center);
-        @include marginPadding0;
-        font-size: 16px;
+        @include flex(row, center, center);
+        font-size: 13px;
         font-weight: 600;
-        height: 50px;
+        color: $text-neutral-tertiary;
+        text-align: center;
+        padding: 8px 8px;
+        margin: 0;
+        min-height: 42px;
+        width: 100%;
+        box-sizing: border-box;
+        line-height: 1.3;
       }
 
       input {
-        width: 220px;
-        height: 48px;
         background-color: $bg-default-default;
-        color: $text-default-default;
+        color: $text-neutral-secondary;
         border: none;
-        border-radius: 0 0 7px 7px;
+        border-top: 1px solid $border-default-default;
+        font-size: 13px;
         font-weight: 600;
-        font-size: 16px;
         text-align: center;
-      }
+        padding: 8px;
+        width: 100%;
+        box-sizing: border-box;
+        font-family: 'Inter Variable', sans-serif;
 
-      input:focus {
-        outline: none;
-        box-shadow: none
+        &:focus {
+          outline: none;
+          border-color: $border-warning-secondary;
+        }
       }
 
       .card-top {
         @include flex(row, space-between, center);
-        height: 25px;
         width: 100%;
+        height: 26px;
+        border-bottom: 1px solid $border-default-default;
+        padding: 0;
+        box-sizing: border-box;
 
         p {
           @include marginPadding0;
-          flex: 1;
-          font-size: 14px;
+          font-size: 12px;
           font-weight: 600;
-          min-height: 20px;
+          color: $text-neutral-tertiary;
+          flex: 1;
+          padding-left: 6px;
         }
 
         input {
-          background-color: $bg-default-default;
-          width: 100%;
-          height: 23px;
           border: none;
-          font-size: 14px;
-          border-top: 1px solid transparent;
-          border-left: 1px solid transparent;
-          border-top-left-radius: 7px;
-        }
-
-        input:focus {
-          outline: none;
-          box-shadow: none;
+          border-bottom: none;
+          border-top: none;
+          font-size: 12px;
+          padding: 0 6px;
+          height: 100%;
+          width: 100%;
+          border-radius: 0;
         }
 
         .eps-to-watch {
-          min-width: 20px;
-          text-align: end;
-          padding-right: 4px;
+          min-width: 18px;
+          text-align: right;
+          padding-right: 2px;
+          font-size: 12px;
+          font-weight: 700;
+          color: $text-neutral-secondary;
           flex: 0;
         }
 
         .arrows {
           @include flex(column, center, center);
-          @include marginPadding0;
-          margin-top: -1px;
-          padding-right: 5px;
-          height: 16px;
+          height: 26px;
+          margin: 0;
+          padding-right: 2px;
 
           button {
-            @include flex(column, center, center);
+            @include flex(row, flex-start, flex-start);
             @include marginPadding0;
-            color: $text-neutral-tertiary;
-            background-color: transparent;
+            background: transparent;
             border: none;
+            color: $text-neutral-tertiary;
+            cursor: pointer;
+            height: 13px;
+            padding: 0;
+
+            &:hover {
+              color: $text-neutral-secondary;
+            }
           }
 
-          button:hover {
-            color: $text-default-default;
-            background-color: $bg-default-default-hover;
+          .up {
+            @include flex(row, flex-start, flex-end);
           }
-        }
-
-        .tag-btn,
-        .x-btn {
-          background-color: transparent;
-          color: $bg-brand-default;
-          border: none;
-          height: 100%;
         }
 
         .tag-btn {
-          padding-top: 2px;
-        }
+          background: transparent;
+          border: none;
+          height: 100%;
+          width: 24px;
+          padding: 0;
+          cursor: pointer;
+          @include flex(row, center, center);
+          color: $text-neutral-tertiary;
 
-        .tag-btn:hover {
-          background: $bg-default-default-hover;
+          &:hover {
+            background: $bg-default-default-hover;
+          }
         }
 
         .x-btn {
-          border-top: 1px solid transparent;
-          border-right: 1px solid transparent;
-          border-top-right-radius: 4px;
-        }
+          background: transparent;
+          border: none;
+          border-left: 1px solid $border-default-default;
+          height: 100%;
+          width: 26px;
+          padding: 0;
+          cursor: pointer;
+          @include flex(row, center, center);
+          color: $text-neutral-tertiary;
+          flex-shrink: 0;
 
-        .x-btn:hover {
-          background: $bg-danger-default;
-          color: $icon-default-default;
+          &:hover {
+            background: $bg-danger-default;
+            color: white;
+          }
         }
       }
     }
@@ -1070,7 +1169,6 @@ main {
     }
   }
 
-  // Book Add Modal
   .book-modal-backdrop {
     position: fixed;
     inset: 0;
@@ -1622,6 +1720,522 @@ main {
 
       &:hover {
         background-color: $bg-brand-hover;
+      }
+    }
+  }
+}
+
+#daily {
+  @include flex(column, flex-start, stretch);
+  width: 100%;
+  min-height: calc(100vh - 36px);
+
+  .daily-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  .daily-modal {
+    @include flex(column, flex-start, stretch);
+    background-color: $bg-default-default;
+    border-radius: 10px;
+    border: 1px solid $border-default-secondary;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    padding: 24px;
+    gap: 12px;
+    width: 320px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: transparent;
+      border: none;
+      color: $text-neutral-tertiary;
+      cursor: pointer;
+      padding: 3px;
+      border-radius: 3px;
+
+      &:hover {
+        color: $icon-danger-tertiary;
+      }
+    }
+
+    h2 {
+      font-size: 13px;
+      font-weight: 800;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+
+      &.title-income {
+        color: $text-positive-tertiary;
+      }
+
+      &.title-expense {
+        color: $text-danger-tertiary;
+      }
+
+      &.title-transfer {
+        color: $text-warning-secondary;
+      }
+
+      &.title-credit {
+        color: #a78bfa;
+      }
+    }
+
+    label {
+      @include flex(column, flex-start, stretch);
+      gap: 4px;
+
+      span {
+        font-size: 10px;
+        font-weight: 600;
+        color: $text-neutral-tertiary;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      input,
+      select {
+        background-color: $bg-default-secondary;
+        border: 1px solid $border-default-default;
+        border-radius: 4px;
+        color: $text-neutral-secondary;
+        font-size: 13px;
+        font-family: 'Inter Variable', sans-serif;
+        padding: 7px 10px;
+
+        &:focus {
+          outline: none;
+          border-color: $border-warning-secondary;
+        }
+      }
+
+      select option {
+        background-color: $bg-default-secondary;
+      }
+    }
+
+    .bill-info {
+      @include flex(row, space-between, center);
+      background-color: $bg-default-secondary;
+      border-radius: 4px;
+      padding: 8px 10px;
+      font-size: 11px;
+      color: $text-neutral-tertiary;
+
+      .remaining {
+        color: $text-danger-secondary;
+        font-weight: 700;
+      }
+    }
+
+    .bill-shortcuts {
+      @include flex(row, flex-start, center);
+      gap: 8px;
+
+      button {
+        background-color: $bg-default-secondary;
+        border: 1px solid $border-default-default;
+        border-radius: 4px;
+        color: $text-neutral-tertiary;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 5px 10px;
+        cursor: pointer;
+        font-family: 'Inter Variable', sans-serif;
+
+        &:hover {
+          border-color: $border-warning-secondary;
+          color: $text-warning-secondary;
+        }
+      }
+    }
+
+    .no-bills {
+      font-size: 13px;
+      color: $text-neutral-tertiary;
+      text-align: center;
+      padding: 12px 0;
+      margin: 0;
+    }
+
+    .modal-save {
+      border: none;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px;
+      cursor: pointer;
+      margin-top: 4px;
+      font-family: 'Inter Variable', sans-serif;
+      letter-spacing: 0.03em;
+
+      &.income {
+        background-color: $bg-positive-default;
+        color: #d1fae5;
+
+        &:hover {
+          background-color: $bg-positive-hover;
+        }
+      }
+
+      &.expense {
+        background-color: $bg-danger-default;
+        color: #fecaca;
+
+        &:hover {
+          background-color: $bg-danger-hover;
+        }
+      }
+
+      &.transfer {
+        background-color: $bg-warning-default;
+        color: #1c1400;
+
+        &:hover {
+          background-color: $bg-warning-hover;
+        }
+      }
+
+      &.credit {
+        background-color: #7c3aed;
+        color: #ede9fe;
+
+        &:hover {
+          background-color: #6d28d9;
+        }
+      }
+    }
+  }
+
+  .daily-header {
+    @include flex(row, space-between, center);
+    padding: 14px 24px;
+    background-color: $bg-default-default;
+    border-bottom: 1px solid $border-default-default;
+    position: sticky;
+    top: 36px;
+    z-index: 100;
+
+    .month-nav {
+      @include flex(row, flex-start, center);
+      gap: 12px;
+
+      span {
+        font-size: 15px;
+        font-weight: 700;
+        color: $text-neutral-secondary;
+        min-width: 160px;
+        text-align: center;
+        text-transform: capitalize;
+      }
+
+      button {
+        background: transparent;
+        border: none;
+        color: $text-neutral-tertiary;
+        cursor: pointer;
+        padding: 4px;
+        border-radius: 4px;
+        @include flex(row, center, center);
+
+        &:hover {
+          color: $text-neutral-secondary;
+          background: $bg-default-default-hover;
+        }
+      }
+    }
+
+    .daily-actions {
+      @include flex(row, flex-end, center);
+      gap: 8px;
+
+      button {
+        @include flex(row, center, center);
+        gap: 5px;
+        border: none;
+        border-radius: 5px;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 7px 14px;
+        cursor: pointer;
+        font-family: 'Inter Variable', sans-serif;
+        letter-spacing: 0.02em;
+
+        &.btn-income {
+          background-color: $bg-positive-default;
+          color: #d1fae5;
+
+          &:hover {
+            background-color: $bg-positive-hover;
+          }
+        }
+
+        &.btn-expense {
+          background-color: $bg-danger-default;
+          color: #fecaca;
+
+          &:hover {
+            background-color: $bg-danger-hover;
+          }
+        }
+
+        &.btn-transfer {
+          background-color: $bg-warning-default;
+          color: #1c1400;
+
+          &:hover {
+            background-color: $bg-warning-hover;
+          }
+        }
+
+        &.btn-paybill {
+          background-color: #7c3aed;
+          color: #ede9fe;
+
+          &:hover {
+            background-color: #6d28d9;
+          }
+        }
+      }
+    }
+  }
+
+  .daily-summary {
+    @include flex(row, center, center);
+    background-color: $bg-default-default;
+    border-bottom: 1px solid $border-default-default;
+    padding: 12px 24px;
+    gap: 0;
+
+    .summary-divider {
+      width: 1px;
+      height: 32px;
+      background-color: $border-default-default;
+      margin: 0 24px;
+    }
+
+    .summary-item {
+      @include flex(column, center, center);
+      gap: 2px;
+      min-width: 120px;
+
+      span {
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: $text-neutral-tertiary;
+      }
+
+      strong {
+        font-size: 16px;
+        font-weight: 800;
+      }
+
+      &.income strong {
+        color: $text-positive-tertiary;
+      }
+
+      &.expense strong {
+        color: $text-danger-tertiary;
+      }
+
+      &.balance {
+        &.positive strong {
+          color: $text-positive-tertiary;
+        }
+
+        &.negative strong {
+          color: $text-danger-tertiary;
+        }
+      }
+    }
+  }
+
+  .daily-filters {
+    @include flex(row, flex-start, center);
+    gap: 8px;
+    padding: 10px 24px;
+    background-color: $bg-default-secondary;
+    border-bottom: 1px solid $border-default-default;
+    flex-wrap: wrap;
+
+    select {
+      background-color: $bg-default-default;
+      border: 1px solid $border-default-default;
+      border-radius: 4px;
+      color: $text-neutral-tertiary;
+      font-size: 11px;
+      font-family: 'Inter Variable', sans-serif;
+      padding: 5px 8px;
+      cursor: pointer;
+
+      &:focus {
+        outline: none;
+        border-color: $border-warning-secondary;
+      }
+
+      option {
+        background-color: $bg-default-default;
+      }
+    }
+
+    .type-filters {
+      @include flex(row, flex-start, center);
+      gap: 4px;
+
+      button {
+        background-color: $bg-default-default;
+        border: 1px solid $border-default-default;
+        border-radius: 4px;
+        color: $text-neutral-tertiary;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 10px;
+        cursor: pointer;
+        text-transform: capitalize;
+        font-family: 'Inter Variable', sans-serif;
+
+        &:hover {
+          border-color: $border-default-secondary;
+          color: $text-neutral-secondary;
+        }
+
+        &.active {
+          background-color: $bg-warning-default;
+          border-color: $bg-warning-default;
+          color: #1c1400;
+        }
+      }
+    }
+
+    .clear-filters {
+      background-color: $bg-danger-default;
+      border: none;
+      border-radius: 4px;
+      color: #fecaca;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+
+      &:hover {
+        background-color: $bg-danger-hover;
+      }
+    }
+  }
+
+  // ── list ──
+  .daily-list {
+    @include flex(column, flex-start, stretch);
+    flex: 1;
+    padding: 0;
+
+    .empty-state {
+      text-align: center;
+      padding: 48px;
+      font-size: 13px;
+      color: $text-neutral-tertiary;
+    }
+
+    .daily-row {
+      @include flex(row, flex-start, center);
+      padding: 9px 24px;
+      border-bottom: 1px solid rgba(68, 68, 68, 0.25);
+      gap: 12px;
+      transition: background-color 0.1s;
+
+      &:hover {
+        background-color: $bg-default-default;
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .row-date {
+        font-size: 12px;
+        font-weight: 600;
+        color: $text-neutral-tertiary;
+        min-width: 36px;
+        flex-shrink: 0;
+      }
+
+      .row-value {
+        font-size: 13px;
+        font-weight: 700;
+        min-width: 110px;
+        text-align: right;
+        flex-shrink: 0;
+        @include flex(row, flex-end, center);
+        gap: 4px;
+
+        &.income {
+          color: $text-positive-tertiary;
+        }
+
+        &.expense {
+          color: $text-danger-tertiary;
+        }
+
+        &.transfer {
+          color: $text-warning-secondary;
+        }
+      }
+
+      .row-category {
+        font-size: 11px;
+        font-weight: 600;
+        color: $text-neutral-tertiary;
+        min-width: 80px;
+        flex-shrink: 0;
+      }
+
+      .row-obs {
+        font-size: 11px;
+        color: $text-neutral-tertiary;
+        flex: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .row-account {
+        font-size: 11px;
+        color: $text-neutral-tertiary;
+        min-width: 120px;
+        text-align: right;
+        flex-shrink: 0;
+      }
+
+      .row-delete {
+        background: transparent;
+        border: none;
+        color: transparent;
+        cursor: pointer;
+        padding: 3px;
+        border-radius: 3px;
+        flex-shrink: 0;
+
+        &:hover {
+          color: $icon-danger-tertiary;
+        }
+      }
+
+      &:hover .row-delete {
+        color: $text-neutral-tertiary;
       }
     }
   }

@@ -9,6 +9,7 @@ const Home: React.FC = () => {
 			<section className="central">
 				<Link to="/animelist" className="card animelist"></Link>
 				<Link to="/books" className="card books"></Link>
+				<Link to="/finance" className="card finance"></Link>
 			</section>
 		</main>
 	);

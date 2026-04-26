@@ -21,3 +21,9 @@ export const formatDateToDB = (date: string): string => {
   const [day, month, year] = date.split("/");
   return `${year}-${month}-${day}`;
 };
+
+export const centsToBrl = (cents: number): string =>
+    (cents / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+export const brlInputToCents = (value: string): number =>
+    Math.round(parseFloat(value.replace(",", ".")) * 100);

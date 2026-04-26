@@ -128,7 +128,11 @@ const AnimeCard: React.FC<AnimeCardProps> = ({ anime, onDelete, onUpdate }) => {
 				)}
 				<p className="eps-to-watch">{epsToWatch}</p>
 				<div className="arrows">
-					<button type="button" onClick={() => handleEpsToWatch("up")}>
+					<button
+						type="button"
+						className="up"
+						onClick={() => handleEpsToWatch("up")}
+					>
 						<ChevronUp size={8} />
 					</button>
 					<button type="button" onClick={() => handleEpsToWatch("down")}>

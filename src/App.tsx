@@ -7,7 +7,16 @@ import Finance from "./pages/Finance";
 import Accounts from "./pages/finance/Accounts";
 import Categories from "./pages/finance/Categories";
 import Daily from "./pages/finance/Daily";
+import FinancialAssets from "./pages/finance/FinancialAssets";
+import Investments from "./pages/finance/Investments";
+import Assets from "./pages/finance/investments/Assets";
+import Earnings from "./pages/finance/investments/Earnings";
+import FixedIncome from "./pages/finance/investments/FixedIncome";
+import MonthlyCashFlow from "./pages/finance/investments/MonthlyCashFlow";
 import Home from "./pages/Home";
+import Metas from "./pages/Metas";
+import Trainings from "./pages/Trainings";
+import Travels from "./pages/Travels";
 import "./App.scss";
 
 const App: React.FC = () => {
@@ -22,18 +31,15 @@ const App: React.FC = () => {
 				<Route path="/accounts" element={<Accounts />} />
 				<Route path="/categories" element={<Categories />} />
 				<Route path="/daily" element={<Daily />} />
-				{/* 
 				<Route path="/financial-assets" element={<FinancialAssets />} />
 				<Route path="/investments" element={<Investments />} />
-				<Route path="/metas" element={<Metas />} />
-				<Route path="/training" element={<Training />} />
-				<Route path="/first-allocation" element={<FirstAllocation />} />
 				<Route path="/monthly-cash-flow" element={<MonthlyCashFlow />} />
 				<Route path="/assets" element={<Assets />} />
-				<Route path="/trades" element={<Trades />} />
-				<Route path="/paper-list" element={<PaperList />} />
 				<Route path="/fixed-income" element={<FixedIncome />} />
-				<Route path="/earnings" element={<Earnings />} /> */}
+				<Route path="/earnings" element={<Earnings />} />
+				<Route path="/metas" element={<Metas />} />
+				<Route path="/training" element={<Trainings />} />
+				<Route path="/travels" element={<Travels />} />
 			</Routes>
 		</main>
 	);

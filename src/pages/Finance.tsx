@@ -14,6 +14,12 @@ const Finance: React.FC = () => {
 				<Link to="/categories" className="btn">
 					Categories
 				</Link>
+				<Link to="/financial-assets" className="btn">
+					Financial Assets
+				</Link>
+				<Link to="/investments" className="btn">
+					Investments
+				</Link>
 			</section>
 		</main>
 	);

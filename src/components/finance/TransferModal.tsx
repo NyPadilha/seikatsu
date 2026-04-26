@@ -1,0 +1,117 @@
+import { X } from "lucide-react";
+import type React from "react";
+import { useState } from "react";
+import { createTransfer } from "../../services/db/finance";
+import { brlInputToCents } from "../../services/formats";
+import type { Account } from "../../types/IFinance";
+
+const today = () => new Date().toISOString().split("T")[0];
+
+interface TransferModalProps {
+	accounts: Account[];
+	onSave: () => void;
+	onClose: () => void;
+}
+
+const TransferModal: React.FC<TransferModalProps> = ({
+	accounts,
+	onSave,
+	onClose,
+}) => {
+	const [date, setDate] = useState(today());
+	const [fromId, setFromId] = useState<number>(accounts[0]?.id ?? 0);
+	const [toId, setToId] = useState<number>(
+		accounts[1]?.id ?? accounts[0]?.id ?? 0,
+	);
+	const [valueInput, setValueInput] = useState("");
+	const [obs, setObs] = useState("");
+
+	const handleSave = async () => {
+		const cents = brlInputToCents(valueInput);
+		if (!cents || fromId === toId) return;
+		await createTransfer({
+			date,
+			from_account_id: fromId,
+			to_account_id: toId,
+			value_cents: cents,
+			obs: obs || null,
+		});
+		onSave();
+		onClose();
+	};
+
+	return (
+		<div className="daily-modal-backdrop" onClick={onClose}>
+			<div className="daily-modal" onClick={(e) => e.stopPropagation()}>
+				<button type="button" className="modal-close" onClick={onClose}>
+					<X size={14} />
+				</button>
+				<h2 className="title-transfer">Transfer</h2>
+				<label>
+					<span>Date</span>
+					<input
+						type="date"
+						value={date}
+						onChange={(e) => setDate(e.target.value)}
+					/>
+				</label>
+				<label>
+					<span>From</span>
+					<select
+						value={fromId}
+						onChange={(e) => setFromId(Number(e.target.value))}
+					>
+						{accounts.map((a) => (
+							<option key={a.id} value={a.id}>
+								{a.name}
+							</option>
+						))}
+					</select>
+				</label>
+				<label>
+					<span>To</span>
+					<select
+						value={toId}
+						onChange={(e) => setToId(Number(e.target.value))}
+					>
+						{accounts.map((a) => (
+							<option key={a.id} value={a.id}>
+								{a.name}
+							</option>
+						))}
+					</select>
+				</label>
+				<label>
+					<span>Value (R$)</span>
+					<input
+						type="number"
+						step="0.01"
+						placeholder="0.00"
+						value={valueInput}
+						onChange={(e) => setValueInput(e.target.value)}
+						autoFocus
+					/>
+				</label>
+				<label>
+					<span>Observation</span>
+					<input
+						type="text"
+						placeholder="Optional"
+						value={obs}
+						onChange={(e) => setObs(e.target.value)}
+						onKeyDown={(e) => e.key === "Enter" && handleSave()}
+					/>
+				</label>
+				<button
+					type="button"
+					className="modal-save transfer"
+					onClick={handleSave}
+				>
+					Transfer
+				</button>
+			</div>
+		</div>
+	);
+};
+
+export default TransferModal;

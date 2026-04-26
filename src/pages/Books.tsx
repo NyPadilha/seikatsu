@@ -1,10 +1,11 @@
 import { DiamondPlus } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
+import AddBookModal from "../components/books/AddBookModal";
 import BookCalculator from "../components/books/BookCalculator";
 import BookListRow from "../components/books/BookListRow";
 import { sortBooks } from "../services/bookListSorter";
-import { createBook, getAllBooks } from "../services/db/books";
+import { getAllBooks } from "../services/db/books";
 import type { Book } from "../types/IBooks";
 
 const Books: React.FC = () => {
@@ -14,22 +15,10 @@ const Books: React.FC = () => {
 	const [monthCount, setMonthCount] = useState<number>(0);
 	const [statusFilter, setStatusFilter] = useState<string | null>(null);
 	const [dateFilter, setDateFilter] = useState<"year" | "month" | null>(null);
+	const [showAddModal, setShowAddModal] = useState(false);
 	const [thisMonth] = useState<string>(
 		`${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, "0")}`,
 	);
-
-	const addNewBook = async () => {
-		const newBook: Omit<Book, "id"> = {
-			title: "New Book",
-			author: "Unknown",
-			status: "want-to-read",
-			rating: 0,
-			read_times: 0,
-			type: "book",
-		};
-		const createdBook = await createBook(newBook);
-		setBooks([...books, createdBook]);
-	};
 
 	const filteredBooks = books.filter((b) => {
 		if (statusFilter && b.status !== statusFilter) return false;
@@ -149,7 +138,7 @@ const Books: React.FC = () => {
 							<th className="status">Status</th>
 							<th className="rating">Rating</th>
 							<th className="read-times">Read Times</th>
-							<th className="delete" onClick={addNewBook}>
+							<th className="delete" onClick={() => setShowAddModal(true)}>
 								<DiamondPlus size={16} />
 							</th>
 						</tr>
@@ -172,6 +161,15 @@ const Books: React.FC = () => {
 					</tbody>
 				</table>
 			</section>
+
+			{showAddModal && (
+				<AddBookModal
+					onAdd={(book) => {
+						setBooks((prev) => [...prev, book]);
+					}}
+					close={() => setShowAddModal(false)}
+				/>
+			)}
 		</main>
 	);
 };

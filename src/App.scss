@@ -258,6 +258,23 @@ main {
 #home {
   padding-top: 50px;
 
+  .time-progress {
+    @include flex(row, flex-start, flex-start);
+    width: 360px;
+    height: 140px;
+    background-color: $bg-default-default;
+    border: $bg-default-default 1px solid;
+    border-radius: 9px;
+    box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.75);
+    margin-bottom: 50px;
+
+    .progress-bar {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 9px;
+    }
+  }
 
   .central {
     @include flex(row, flex-start, flex-start);
@@ -663,33 +680,32 @@ main {
 #books {
   @include flex(row, flex-start, flex-start);
   width: 100%;
-  gap: 30px;
-  padding: 20px 30px 0 30px;
+  gap: 50px;
+  padding: 20px 50px 40px 70px;
   box-sizing: border-box;
-  align-items: flex-start;
 
   .calculator {
     @include flex(column, flex-start, center);
     position: sticky;
     top: 56px;
-    width: 280px;
-    min-width: 240px;
-    padding: 0 20px;
+    width: 260px;
+    min-width: 220px;
 
     .book-calculator {
       background-color: $bg-default-default;
-      border-radius: 7px;
-      box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.75);
+      border-radius: 10px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
       padding: 20px;
       width: 100%;
+      border: 1px solid $border-default-default;
 
       h2 {
-        font-size: 16px;
-        font-weight: 800;
+        font-size: 11px;
+        font-weight: 700;
         color: $text-neutral-tertiary;
         margin: 0 0 16px 0;
         text-align: center;
-        letter-spacing: 0.05em;
+        letter-spacing: 0.12em;
         text-transform: uppercase;
       }
 
@@ -707,20 +723,20 @@ main {
             font-weight: 600;
             color: $text-neutral-tertiary;
             white-space: nowrap;
-            min-width: 90px;
+            min-width: 80px;
           }
 
           input {
             background-color: $bg-default-secondary;
             border: 1px solid $border-default-default;
-            border-radius: 3px;
+            border-radius: 4px;
             color: $text-neutral-secondary;
             font-size: 12px;
             font-family: 'Inter Variable', sans-serif;
             font-weight: 600;
             text-align: right;
-            padding: 4px 8px;
-            width: 80px;
+            padding: 5px 8px;
+            width: 72px;
 
             &:focus {
               outline: none;
@@ -738,14 +754,14 @@ main {
 
       .calc-results {
         @include flex(column, flex-start, stretch);
-        gap: 0;
         border-top: 1px solid $border-default-default;
         padding-top: 12px;
+        gap: 0;
 
         div {
           @include flex(row, space-between, center);
           padding: 6px 0;
-          border-bottom: 1px solid rgba(68, 68, 68, 0.4);
+          border-bottom: 1px solid rgba(68, 68, 68, 0.3);
 
           &:last-child {
             border-bottom: none;
@@ -767,102 +783,102 @@ main {
   }
 
   .booklist {
-    @include flex(column, center, center);
-    @include marginPadding0;
+    @include flex(column, flex-start, stretch);
     flex: 1;
+    min-width: 0;
+    gap: 0;
 
     .head {
-      @include flex(row, center, center);
+      @include flex(row, space-between, center);
       background-color: $bg-default-default;
-      border-radius: 7px 7px 0px 0px;
-      box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.75);
-      width: 100%;
+      border-radius: 10px 10px 0 0;
+      border-bottom: none;
+      padding: 12px 20px;
+      gap: 12px;
 
       h1 {
-        font-size: 26px;
+        font-size: 16px;
         font-weight: 800;
-        color: $text-neutral-tertiary;
-        text-align: center;
-        padding: 0 20px 0 50px;
-        width: 20%;
+        color: $text-neutral-secondary;
+        white-space: nowrap;
+        margin: 0;
+        min-width: 80px;
       }
 
       .filters {
         @include flex(row, center, center);
-        width: 50%;
+        gap: 6px;
+        flex-wrap: wrap;
+        flex: 1;
 
         button {
-          background-color: $bg-brand-default;
-          border: none;
-          border-radius: 3px;
-          margin: 5px;
-          color: $text-brand-on-brand;
-          height: 18px;
-        }
+          background-color: $bg-default-secondary;
+          border: 1px solid $border-default-default;
+          border-radius: 4px;
+          color: $text-neutral-tertiary;
+          font-size: 10px;
+          font-weight: 600;
+          padding: 3px 8px;
+          cursor: pointer;
+          text-transform: capitalize;
+          letter-spacing: 0.03em;
 
-        button:hover {
-          background-color: $bg-brand-hover;
-        }
+          &:hover {
+            border-color: $border-default-secondary;
+            color: $text-neutral-secondary;
+          }
 
-        button.active {
-          background-color: $bg-warning-default;
-          color: $text-brand-on-brand;
-          box-shadow: 0px 0px 6px 0px $bg-warning-default;
-        }
+          &.active {
+            background-color: $bg-warning-default;
+            border-color: $bg-warning-default;
+            color: $text-brand-on-brand;
+            box-shadow: 0 0 8px rgba(232, 185, 49, 0.4);
+          }
 
-        button.active:hover {
-          background-color: $bg-warning-hover;
-        }
+          &.clear {
+            background-color: $bg-danger-default;
+            border-color: $bg-danger-default;
+            color: $text-danger-on-danger;
+            padding: 3px 10px;
 
-        .clear {
-          min-width: 90px;
-          margin: 0 10px;
-          background-color: $bg-danger-default;
-          color: $text-danger-on-danger;
-          height: 25px;
-        }
-
-        .clear:hover {
-          background-color: $bg-danger-hover;
+            &:hover {
+              background-color: $bg-danger-hover;
+            }
+          }
         }
 
         .filter-group {
           @include flex(row, center, center);
+          gap: 4px;
           flex-wrap: wrap;
         }
 
-        .first {
-          max-width: 250px;
-        }
-
         .second {
-          max-width: 120px;
+          margin: 0 20px;
         }
       }
 
       .counts {
-        @include flex(column, center, center);
-        width: 170px;
-        min-width: 150px;
-        padding: 0 50px;
+        @include flex(column, center, flex-end);
+        gap: 2px;
+        min-width: 130px;
 
         div {
-          @include flex(row, center, center);
-          width: 100%;
+          @include flex(row, flex-end, center);
+          gap: 8px;
 
           h2 {
+            margin: 0;
             font-size: 10px;
             font-weight: 600;
             color: $text-neutral-tertiary;
-            text-align: center;
-          }
 
-          .text {
-            width: 80%;
-          }
-
-          .count {
-            width: 20%;
+            &.count {
+              color: $text-warning-secondary;
+              font-weight: 700;
+              min-width: 18px;
+              text-align: right;
+            }
           }
         }
       }
@@ -871,41 +887,57 @@ main {
     table {
       width: 100%;
       border-collapse: collapse;
-      border-spacing: 0;
-      color: $text-neutral-tertiary;
       background-color: $bg-default-default;
-      border-radius: 0px 0px 7px 7px;
-      box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.75);
+      border: 1px solid $border-default-default;
+      border-radius: 0 0 10px 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
 
-      tr {
+      thead tr {
+        border-bottom: 1px solid $border-default-default;
+
         th {
-          font-size: 12px;
-          border-bottom: $bg-default-tertiary 1px solid;
-          padding: 5px;
+          font-size: 10px;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+          color: $text-neutral-tertiary;
+          padding: 10px 8px;
+          text-align: center;
+        }
+      }
+
+      tbody tr {
+        border-bottom: 1px solid rgba(68, 68, 68, 0.25);
+        transition: background-color 0.1s;
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        &:hover {
+          background-color: $bg-default-default-hover;
         }
 
         td {
           font-size: 12px;
-          border-bottom: rgb(58, 58, 58, 0.4) 1px solid;
-          padding: 5px;
+          color: $text-neutral-tertiary;
+          padding: 5px 8px;
           text-align: center;
-          width: 10%;
 
           input {
-            @include marginPadding0();
-            background-color: $bg-default-default;
+            @include marginPadding0;
+            background-color: transparent;
             font-size: 12px;
-            color: $text-neutral-tertiary;
-            text-align: center;
+            color: $text-neutral-secondary;
             border: none;
+            border-bottom: 1px solid $border-warning-secondary;
             width: 100%;
-          }
+            font-family: 'Inter Variable', sans-serif;
 
-          input:focus {
-            font-size: 12px;
-            outline: none;
-            background-color: $bg-default-default;
-            box-shadow: 0 $bg-default-default;
+            &:focus {
+              outline: none;
+            }
           }
 
           input[type="number"]::-webkit-outer-spin-button,
@@ -914,57 +946,76 @@ main {
           }
 
           .status-select {
-            background-color: $bg-default-default;
             border: none;
-            border-radius: 3px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            font-family: 'Inter Variable', sans-serif;
+            padding: 3px 6px;
+            text-align: center;
+            cursor: pointer;
+            letter-spacing: 0.03em;
+
+            option {
+              background-color: $bg-default-secondary;
+              color: $text-neutral-secondary;
+            }
           }
 
           .status--read {
             background-color: #11734b;
+            color: #d1fae5;
           }
 
           .status--reading {
-            background-color: #0a53a8;
+            background-color: #1d4ed8;
+            color: #dbeafe;
           }
 
           .status--rereading {
             background-color: #5287c4;
+            color: #dbeafe;
           }
 
           .status--on-hold {
             background-color: $bg-warning-default;
+            color: #1c1400;
           }
 
           .status--dropped {
-            background-color: #8a1515;
+            background-color: $bg-danger-hover;
+            color: #fecaca;
           }
 
           .status--want-to-read {
-            background-color: #573414;
+            background-color: $bg-danger-tertiary-hover;
+            color: #fed7aa;
           }
         }
 
         .title {
           width: 35%;
-          text-align: start;
-          padding-left: 10px;
+          text-align: left;
+          padding-left: 12px;
+          color: $text-neutral-secondary;
+          font-weight: 500;
 
           input {
-            text-align: start;
+            text-align: left;
           }
         }
 
         .author {
-          width: 20%;
-          text-align: start;
+          width: 18%;
+          text-align: left;
 
           input {
-            text-align: start;
+            text-align: left;
           }
         }
 
         .status {
-          width: 15%;
+          width: 12%;
         }
 
         .read-times,
@@ -972,16 +1023,26 @@ main {
           width: 10%;
         }
 
-        .delete,
-        .type {
-          @include marginPadding0();
-          width: 5%;
+        .type,
+        .delete {
+          width: 4%;
+          padding: 0;
+          color: $text-neutral-tertiary;
+          cursor: pointer;
+        }
+
+        .type:hover {
+          color: $text-neutral-secondary;
+        }
+
+        .delete:hover {
+          color: $icon-danger-tertiary;
         }
 
         .rating {
           .stars {
-            @include flex(row, flex-start, center);
-            gap: 2px;
+            @include flex(row, center, center);
+            gap: 1px;
 
             svg {
               color: $text-neutral-tertiary;
@@ -1002,17 +1063,109 @@ main {
 
           &.rating--perfect .stars svg {
             color: #00d4ff;
-            filter: drop-shadow(0 0 4px #337e8d);
+            filter: drop-shadow(0 0 3px #337e8d);
           }
         }
+      }
+    }
+  }
 
-        .delete {
-          padding-top: 3px;
-        }
+  // Book Add Modal
+  .book-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(0, 0, 0, 0.5);
+  }
 
-        .delete:hover {
-          color: $icon-danger-tertiary;
+  .book-modal {
+    @include flex(column, flex-start, stretch);
+    background-color: $bg-default-default;
+    border-radius: 10px;
+    border: 1px solid $border-default-secondary;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    padding: 24px;
+    gap: 14px;
+    width: 300px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+
+    .book-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: transparent;
+      border: none;
+      color: $text-neutral-tertiary;
+      cursor: pointer;
+      padding: 3px;
+      border-radius: 3px;
+
+      &:hover {
+        color: $icon-danger-tertiary;
+      }
+    }
+
+    h2 {
+      font-size: 13px;
+      font-weight: 800;
+      color: $text-neutral-secondary;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    label {
+      @include flex(column, flex-start, stretch);
+      gap: 4px;
+
+      span {
+        font-size: 10px;
+        font-weight: 600;
+        color: $text-neutral-tertiary;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      input,
+      select {
+        background-color: $bg-default-secondary;
+        border: 1px solid $border-default-default;
+        border-radius: 4px;
+        color: $text-neutral-secondary;
+        font-size: 13px;
+        font-family: 'Inter Variable', sans-serif;
+        padding: 7px 10px;
+
+        &:focus {
+          outline: none;
+          border-color: $border-warning-secondary;
         }
+      }
+
+      select option {
+        background-color: $bg-default-secondary;
+      }
+    }
+
+    .book-modal-save {
+      background-color: $bg-brand-default;
+      color: $text-brand-on-brand;
+      border: none;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px;
+      cursor: pointer;
+      margin-top: 4px;
+      font-family: 'Inter Variable', sans-serif;
+      letter-spacing: 0.03em;
+
+      &:hover {
+        background-color: $bg-brand-hover;
       }
     }
   }

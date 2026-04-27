@@ -63,21 +63,59 @@ export const createTrade = async (trade: NewTrade): Promise<Trade> => {
     const res: QueryResult = await db.execute(
         `INSERT INTO trades (ticker, date, quantity, price_cents, total_cents, fees_cents, irrf_cents, broker)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id`,
-        [trade.ticker, trade.date, trade.quantity, trade.price_cents,
-         trade.total_cents, trade.fees_cents, trade.irrf_cents, trade.broker]
+        [
+            trade.ticker,
+            trade.date,
+            trade.quantity,
+            trade.price_cents,
+            trade.total_cents,
+            trade.fees_cents,
+            trade.irrf_cents,
+            trade.broker,
+        ]
     );
     await recalculateAsset(trade.ticker);
     return { ...trade, id: Number(res.lastInsertId) };
 };
-
+ 
 export const deleteTrade = async (id: number): Promise<void> => {
     const db = await getDb();
-    const rows = await db.select<{ ticker: string }[]>(
-        "SELECT ticker FROM trades WHERE id = $1", [id]
+ 
+    const rows = await db.select<{
+        ticker: string;
+        quantity: number;
+        total_cents: number;
+        fees_cents: number;
+        irrf_cents: number;
+        broker: string;
+    }[]>(
+        "SELECT ticker, quantity, total_cents, fees_cents, irrf_cents, broker FROM trades WHERE id = $1",
+        [id]
     );
-    const { ticker } = rows[0];
+ 
+    if (rows.length === 0) return;
+    const { ticker, quantity, total_cents, fees_cents, broker } = rows[0];
+ 
     await db.execute("DELETE FROM trades WHERE id = $1", [id]);
     await recalculateAsset(ticker);
+ 
+    const accounts = await db.select<{ id: number; balance_cents: number }[]>(
+        "SELECT id, balance_cents FROM accounts WHERE name = $1 AND type = 'investment'",
+        [broker]
+    );
+    if (accounts.length === 0) return;
+ 
+    // Reverse the balance effect:
+    // buy  → money had left (total + fees), so add it back
+    // sell → money had entered (total - fees), so subtract it
+    const reversal = quantity > 0
+    ? total_cents + fees_cents
+    : -(total_cents - fees_cents);
+ 
+    await db.execute(
+        "UPDATE accounts SET balance_cents = balance_cents + $1 WHERE id = $2",
+        [reversal, accounts[0].id]
+    );
 };
 
 // Recalculate asset position from trade history

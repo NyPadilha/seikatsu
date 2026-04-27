@@ -103,30 +103,30 @@ export interface Trade {
     id: number;
     ticker: string;
     date: string;
-    quantity: number;         // positive = buy, negative = sell
+    quantity: number;
     price_cents: number;
     total_cents: number;
     fees_cents: number;
     irrf_cents: number;
     broker: string;
 }
-
+ 
 export type NewTrade = Omit<Trade, 'id'>;
-
+ 
 export interface Asset {
     ticker: string;
     quantity: number;
     avg_price_cents: number;
     total_paid_cents: number;
 }
-
+ 
 export interface AssetWithPaper extends Asset {
     name: string;
     category: AssetCategory;
     sector: string;
     sub_category: string;
 }
-
+ 
 export interface FixedIncomeAsset {
     id: number;
     name: string;
@@ -140,7 +140,7 @@ export interface FixedIncomeAsset {
     net_cents: number;
     broker: string;
 }
-
+ 
 export interface Earning {
     id: number;
     date: string;
@@ -151,19 +151,19 @@ export interface Earning {
     total_cents: number;
     broker: string;
 }
-
+ 
 export type NewEarning = Omit<Earning, 'id'>;
-
+ 
 export interface CryptoAsset {
     id: number;
     coin: string;
     symbol: string;
-    quantity: number;           // real number, not cents
+    quantity: number;
     avg_price_cents: number;
     total_paid_cents: number;
     exchange: string;
 }
-
+ 
 export interface MonthlyFlow {
     date: string;
     received_cents: number;
@@ -175,9 +175,27 @@ export interface MonthlyFlow {
     cdi: number;
     ipca: number;
 }
-
-// For the price context
+ 
 export interface AssetPrice {
     ticker: string;
     price_cents: number;
+}
+ 
+export interface ScrapedTrade {
+    date: string;
+    asset: string;
+    quantity: number;
+    price_cents: number;
+    total_cents: number;
+    fees_cents: number;
+    irrf_cents: number;
+}
+ 
+export interface ScrapedBrokerageNote {
+    trades: ScrapedTrade[];
+}
+ 
+export interface PendingTrade extends ScrapedTrade {
+    ticker: string;
+    matched: boolean;
 }

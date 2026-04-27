@@ -136,7 +136,9 @@ const AnimeCard: React.FC<AnimeCardProps> = ({ anime, onDelete, onUpdate }) => {
 						autoFocus
 					/>
 				) : (
-					<p onDoubleClick={() => handleDCDesc()}>{description}</p>
+					<p className="desc" onDoubleClick={() => handleDCDesc()}>
+						{description.length > 0 ? description : " "}
+					</p>
 				)}
 				<p className="eps-to-watch">{epsToWatch}</p>
 				<div className="arrows">

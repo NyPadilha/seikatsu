@@ -20,7 +20,7 @@ const Home: React.FC = () => {
 					Goals
 				</Link>
 				<Link to="/training" className="card training">
-					Training
+					Trainings
 				</Link>
 				<Link to="/travels" className="card travels">
 					Travels

@@ -5744,3 +5744,540 @@ main {
     }
   }
 }
+
+#training {
+  @include flex(column, flex-start, stretch);
+  width: 100%;
+  min-height: calc(100vh - 36px);
+
+  // ── modals ──
+  .tr-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(0, 0, 0, 0.55);
+  }
+
+  .tr-modal {
+    @include flex(column, flex-start, stretch);
+    background-color: $bg-default-default;
+    border-radius: 10px;
+    border: 1px solid $border-default-secondary;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    padding: 24px;
+    gap: 12px;
+    width: 360px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+
+    .tr-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: transparent;
+      border: none;
+      color: $text-neutral-tertiary;
+      cursor: pointer;
+      padding: 3px;
+      border-radius: 3px;
+
+      &:hover {
+        color: $icon-danger-tertiary;
+      }
+    }
+
+    h2 {
+      font-size: 13px;
+      font-weight: 800;
+      color: $text-neutral-secondary;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .tr-modal-row {
+      @include flex(row, flex-start, stretch);
+      gap: 10px;
+
+      label {
+        flex: 1;
+      }
+    }
+
+    label {
+      @include flex(column, flex-start, stretch);
+      gap: 4px;
+
+      span {
+        font-size: 10px;
+        font-weight: 600;
+        color: $text-neutral-tertiary;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      input,
+      select {
+        background-color: $bg-default-secondary;
+        border: 1px solid $border-default-default;
+        border-radius: 4px;
+        color: $text-neutral-secondary;
+        font-size: 12px;
+        font-family: 'Inter Variable', sans-serif;
+        padding: 7px 10px;
+        width: 100%;
+        box-sizing: border-box;
+
+        &:focus {
+          outline: none;
+          border-color: $border-warning-secondary;
+        }
+      }
+
+      select option {
+        background-color: $bg-default-secondary;
+      }
+    }
+
+    .tr-modal-save {
+      background-color: $bg-brand-default;
+      color: $text-brand-on-brand;
+      border: none;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+      margin-top: 4px;
+
+      &:hover:not(:disabled) {
+        background-color: $bg-brand-hover;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  // ── header ──
+  .tr-header {
+    @include flex(row, space-between, center);
+    padding: 16px 24px;
+    background-color: $bg-default-default;
+    border-bottom: 1px solid $border-default-default;
+    position: sticky;
+    top: 36px;
+    z-index: 100;
+
+    h1 {
+      font-size: 14px;
+      font-weight: 800;
+      color: $text-neutral-secondary;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .tr-add-btn {
+      @include flex(row, center, center);
+      gap: 5px;
+      background-color: $bg-brand-default;
+      color: $text-brand-on-brand;
+      border: none;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+
+      &:hover {
+        background-color: $bg-brand-hover;
+      }
+    }
+  }
+
+  // ── sensitivity card ──
+  .tr-sens-card {
+    @include flex(column, flex-start, stretch);
+    gap: 14px;
+    margin: 20px 24px 0 24px;
+    background-color: $bg-default-default;
+    border: 1px solid $border-default-default;
+    border-radius: 10px;
+    padding: 18px 20px;
+
+    h3 {
+      font-size: 12px;
+      font-weight: 700;
+      color: $text-neutral-tertiary;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin: 0;
+    }
+
+    .tr-sens-inputs {
+      @include flex(row, flex-start, stretch);
+      gap: 12px;
+
+      label {
+        @include flex(column, flex-start, stretch);
+        gap: 4px;
+        flex: 1;
+
+        span {
+          font-size: 10px;
+          font-weight: 600;
+          color: $text-neutral-tertiary;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+        }
+
+        input {
+          background-color: $bg-default-secondary;
+          border: 1px solid $border-default-default;
+          border-radius: 4px;
+          color: $text-neutral-secondary;
+          font-size: 13px;
+          font-weight: 600;
+          font-family: 'Inter Variable', sans-serif;
+          padding: 7px 10px;
+
+          &:focus {
+            outline: none;
+            border-color: $border-warning-secondary;
+          }
+
+          &::-webkit-outer-spin-button,
+          &::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+          }
+        }
+      }
+    }
+
+    .tr-sens-results {
+      @include flex(row, flex-start, center);
+      background-color: $bg-default-secondary;
+      border-radius: 8px;
+      padding: 12px 16px;
+      gap: 0;
+
+      .tr-sens-divider {
+        width: 1px;
+        height: 32px;
+        background: $border-default-default;
+        margin: 0 20px;
+      }
+
+      .tr-sens-result {
+        @include flex(column, center, center);
+        gap: 3px;
+        flex: 1;
+
+        span {
+          font-size: 9px;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+          color: $text-neutral-tertiary;
+        }
+
+        strong {
+          font-size: 18px;
+          font-weight: 800;
+          color: $text-warning-secondary;
+        }
+      }
+    }
+
+    .tr-save-sens {
+      align-self: flex-start;
+      background-color: $bg-default-secondary;
+      border: 1px solid $border-default-default;
+      border-radius: 4px;
+      color: $text-neutral-tertiary;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 14px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+      transition: all 0.2s;
+
+      &:hover {
+        border-color: $border-warning-secondary;
+        color: $text-warning-secondary;
+      }
+
+      &.saved {
+        background-color: $bg-positive-default;
+        border-color: $bg-positive-default;
+        color: #d1fae5;
+      }
+    }
+  }
+
+  // ── workout grid ──
+  .tr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+    padding: 20px 24px;
+
+    .tr-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px;
+      font-size: 13px;
+      color: $text-neutral-tertiary;
+    }
+  }
+
+  // ── workout card ──
+  .tr-card {
+    @include flex(column, flex-start, stretch);
+    background-color: $bg-default-default;
+    border: 1px solid $border-default-default;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: box-shadow 0.15s;
+
+    &:hover {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .tr-card-header {
+      @include flex(column, flex-start, stretch);
+      gap: 8px;
+      padding: 14px 14px 10px 14px;
+      border-bottom: 1px solid $border-default-default;
+      background-color: $bg-default-secondary;
+
+      .tr-card-title-row {
+        @include flex(row, space-between, center);
+        gap: 8px;
+
+        .tr-card-name {
+          font-size: 14px;
+          font-weight: 700;
+          color: $text-neutral-secondary;
+          margin: 0;
+          cursor: text;
+          flex: 1;
+
+          &:hover {
+            color: $text-warning-secondary;
+          }
+        }
+
+        .tr-name-input {
+          flex: 1;
+          background-color: $bg-default-default;
+          border: 1px solid $border-warning-secondary;
+          border-radius: 4px;
+          color: $text-neutral-secondary;
+          font-size: 14px;
+          font-weight: 700;
+          font-family: 'Inter Variable', sans-serif;
+          padding: 3px 8px;
+
+          &:focus {
+            outline: none;
+          }
+        }
+
+        .tr-card-actions {
+          @include flex(row, flex-end, center);
+          gap: 4px;
+
+          .tr-youtube-btn {
+            @include flex(row, center, center);
+            color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+            border: none;
+            border-radius: 4px;
+            padding: 5px 7px;
+            cursor: pointer;
+            text-decoration: none;
+
+            &:hover {
+              background: rgba(239, 68, 68, 0.2);
+            }
+          }
+
+          .tr-delete-btn {
+            background: transparent;
+            border: none;
+            color: $text-neutral-tertiary;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+            @include flex(row, center, center);
+
+            &:hover {
+              color: $icon-danger-tertiary;
+              background: $bg-danger-secondary;
+            }
+          }
+        }
+      }
+
+      .tr-card-meta {
+        @include flex(row, flex-start, center);
+        gap: 6px;
+
+        .tr-sets-badge,
+        .tr-rest-badge {
+          font-size: 10px;
+          font-weight: 600;
+          padding: 2px 8px;
+          border-radius: 10px;
+          background-color: $bg-default-default;
+          color: $text-neutral-tertiary;
+          border: 1px solid $border-default-default;
+        }
+
+        .tr-sets-badge {
+          color: $text-warning-secondary;
+          border-color: $bg-warning-secondary;
+          background-color: $bg-warning-secondary;
+        }
+      }
+    }
+
+    .tr-exercises {
+      @include flex(column, flex-start, stretch);
+      padding: 8px 0;
+      flex: 1;
+
+      .tr-no-exercises {
+        font-size: 12px;
+        color: $text-neutral-tertiary;
+        text-align: center;
+        padding: 16px;
+        margin: 0;
+      }
+
+      .tr-exercise-row {
+        @include flex(row, flex-start, center);
+        gap: 8px;
+        padding: 6px 14px;
+        border-bottom: 1px solid rgba(68, 68, 68, 0.15);
+        transition: background-color 0.1s;
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        &:hover {
+          background-color: $bg-default-default-hover;
+        }
+
+        &:hover .tr-ex-delete {
+          color: $text-neutral-tertiary;
+        }
+
+        .tr-type-badge {
+          font-size: 9px;
+          font-weight: 700;
+          padding: 2px 6px;
+          border-radius: 3px;
+          text-transform: uppercase;
+          letter-spacing: 0.04em;
+          flex-shrink: 0;
+          min-width: 56px;
+          text-align: center;
+        }
+
+        .tr-ex-name {
+          flex: 1;
+          font-size: 12px;
+          color: $text-neutral-secondary;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+
+        .tr-ex-value {
+          @include flex(row, flex-end, center);
+          gap: 4px;
+          flex-shrink: 0;
+
+          .tr-fatigue {
+            font-size: 10px;
+            color: #ef4444;
+            font-weight: 600;
+          }
+
+          .tr-suffix {
+            font-size: 10px;
+            color: $text-neutral-tertiary;
+          }
+        }
+
+        .tr-value-input {
+          background: $bg-default-secondary;
+          border: 1px solid $border-default-default;
+          border-radius: 3px;
+          color: $text-neutral-secondary;
+          font-size: 12px;
+          font-weight: 700;
+          font-family: 'Inter Variable', sans-serif;
+          padding: 2px 6px;
+          width: 44px;
+          text-align: center;
+
+          &:focus {
+            outline: none;
+            border-color: $border-warning-secondary;
+          }
+
+          &::-webkit-outer-spin-button,
+          &::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+          }
+        }
+
+        .tr-ex-delete {
+          background: transparent;
+          border: none;
+          color: transparent;
+          cursor: pointer;
+          padding: 2px;
+          border-radius: 3px;
+          flex-shrink: 0;
+
+          &:hover {
+            color: $icon-danger-tertiary !important;
+          }
+        }
+      }
+    }
+
+    .tr-add-exercise-btn {
+      @include flex(row, center, center);
+      gap: 4px;
+      background-color: transparent;
+      border: none;
+      border-top: 1px solid $border-default-default;
+      color: $text-neutral-tertiary;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 9px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+      width: 100%;
+
+      &:hover {
+        background-color: $bg-default-default-hover;
+        color: $text-neutral-secondary;
+      }
+    }
+  }
+}

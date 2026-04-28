@@ -315,5 +315,38 @@ pub fn all_migrations() -> Vec<Migration> {
             "#,
             kind: MigrationKind::Up,
         },
+        // ---------- Training ----------
+        Migration {
+            version: 13,
+            description: "create training tables",
+            sql: r#"
+                CREATE TABLE IF NOT EXISTS workouts (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    name TEXT NOT NULL,
+                    youtube_url TEXT,
+                    sets INTEGER NOT NULL DEFAULT 3,
+                    rest_seconds INTEGER NOT NULL DEFAULT 60
+                );
+
+                CREATE TABLE IF NOT EXISTS workout_exercises (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    workout_id INTEGER NOT NULL,
+                    name TEXT NOT NULL,
+                    type TEXT NOT NULL CHECK(type IN ('Fatigue', 'Reps', 'Reps/Side', 'Sec')),
+                    value INTEGER,
+                    sort_order INTEGER NOT NULL DEFAULT 0,
+                    FOREIGN KEY (workout_id) REFERENCES workouts(id) ON DELETE CASCADE
+                );
+
+                CREATE TABLE IF NOT EXISTS sensitivity_settings (
+                    id INTEGER PRIMARY KEY CHECK(id = 1),
+                    valorant_sens REAL NOT NULL DEFAULT 0.4,
+                    dpi INTEGER NOT NULL DEFAULT 800
+                );
+
+                INSERT OR IGNORE INTO sensitivity_settings (id, valorant_sens, dpi) VALUES (1, 0.4, 800);
+            "#,
+            kind: MigrationKind::Up,
+        },
     ]
 }

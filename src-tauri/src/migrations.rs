@@ -258,5 +258,13 @@ pub fn all_migrations() -> Vec<Migration> {
             "#,
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 10,
+            description: "add coingecko_id to crypto_assets",
+            sql: r#"
+                ALTER TABLE crypto_assets ADD COLUMN coingecko_id TEXT NOT NULL DEFAULT '';
+            "#,
+            kind: MigrationKind::Up,
+        },
     ]
 }

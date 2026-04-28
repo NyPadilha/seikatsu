@@ -11,6 +11,7 @@ import FinancialAssets from "./pages/finance/FinancialAssets";
 import Investments from "./pages/finance/Investments";
 import Home from "./pages/Home";
 import Assets from "./pages/investments/Assets";
+import Crypto from "./pages/investments/Crypto";
 import Earnings from "./pages/investments/Earnings";
 import FixedIncome from "./pages/investments/FixedIncome";
 import MonthlyCashFlow from "./pages/investments/MonthlyCashFlow";
@@ -37,6 +38,7 @@ const App: React.FC = () => {
 				<Route path="/assets" element={<Assets />} />
 				<Route path="/fixed-income" element={<FixedIncome />} />
 				<Route path="/earnings" element={<Earnings />} />
+				<Route path="/crypto" element={<Crypto />} />
 				<Route path="/metas" element={<Metas />} />
 				<Route path="/training" element={<Trainings />} />
 				<Route path="/travels" element={<Travels />} />

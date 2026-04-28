@@ -4040,3 +4040,490 @@ main {
     }
   }
 }
+
+#crypto {
+  @include flex(column, flex-start, stretch);
+  width: 100%;
+  min-height: calc(100vh - 36px);
+
+  // ── modals ──
+  .crypto-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(0, 0, 0, 0.55);
+  }
+
+  .crypto-modal {
+    @include flex(column, flex-start, stretch);
+    background-color: $bg-default-default;
+    border-radius: 10px;
+    border: 1px solid $border-default-secondary;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    padding: 24px;
+    gap: 12px;
+    width: 400px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+
+    .crypto-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: transparent;
+      border: none;
+      color: $text-neutral-tertiary;
+      cursor: pointer;
+      padding: 3px;
+      border-radius: 3px;
+
+      &:hover {
+        color: $icon-danger-tertiary;
+      }
+    }
+
+    h2 {
+      font-size: 13px;
+      font-weight: 800;
+      color: $text-neutral-secondary;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .crypto-asset-subtitle {
+      font-size: 11px;
+      color: $text-neutral-tertiary;
+      margin: 0;
+    }
+
+    .crypto-sell-info {
+      background-color: $bg-default-secondary;
+      border-radius: 6px;
+      padding: 10px 12px;
+      @include flex(column, flex-start, stretch);
+      gap: 6px;
+
+      .crypto-sell-row {
+        @include flex(row, space-between, center);
+        font-size: 12px;
+
+        span {
+          color: $text-neutral-tertiary;
+        }
+
+        strong {
+          color: $text-neutral-secondary;
+          font-weight: 700;
+        }
+      }
+    }
+
+    .crypto-partial-note {
+      font-size: 11px;
+      color: $text-positive-tertiary;
+      margin: 0;
+      background-color: $bg-positive-secondary;
+      padding: 6px 10px;
+      border-radius: 4px;
+    }
+
+    .crypto-total-note {
+      font-size: 11px;
+      color: $text-neutral-tertiary;
+      margin: 0;
+
+      strong {
+        color: $text-warning-secondary;
+      }
+    }
+
+    .crypto-row {
+      @include flex(row, flex-start, stretch);
+      gap: 10px;
+
+      label {
+        flex: 1;
+      }
+    }
+
+    label {
+      @include flex(column, flex-start, stretch);
+      gap: 4px;
+
+      span {
+        font-size: 10px;
+        font-weight: 600;
+        color: $text-neutral-tertiary;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      input,
+      select {
+        background-color: $bg-default-secondary;
+        border: 1px solid $border-default-default;
+        border-radius: 4px;
+        color: $text-neutral-secondary;
+        font-size: 12px;
+        font-family: 'Inter Variable', sans-serif;
+        padding: 7px 10px;
+        width: 100%;
+        box-sizing: border-box;
+
+        &:focus {
+          outline: none;
+          border-color: $border-warning-secondary;
+        }
+      }
+
+      select option {
+        background-color: $bg-default-secondary;
+      }
+    }
+
+    .crypto-modal-save {
+      border: none;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+      margin-top: 4px;
+
+      &.buy {
+        background-color: $bg-positive-default;
+        color: #d1fae5;
+
+        &:hover {
+          background-color: $bg-positive-hover;
+        }
+      }
+
+      &.sell {
+        background-color: $bg-warning-default;
+        color: #1c1400;
+
+        &:hover {
+          background-color: $bg-warning-hover;
+        }
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  // ── header ──
+  .crypto-header {
+    @include flex(row, space-between, center);
+    padding: 16px 24px;
+    background-color: $bg-default-default;
+    border-bottom: 1px solid $border-default-default;
+    position: sticky;
+    top: 36px;
+    z-index: 100;
+
+    .crypto-header-left {
+      @include flex(row, flex-start, center);
+      gap: 24px;
+
+      h1 {
+        font-size: 14px;
+        font-weight: 800;
+        color: $text-neutral-secondary;
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+    }
+
+    .crypto-totals {
+      @include flex(row, flex-start, center);
+    }
+
+    .crypto-total-divider {
+      width: 1px;
+      height: 24px;
+      background: $border-default-default;
+      margin: 0 16px;
+    }
+
+    .crypto-total-item {
+      @include flex(column, center, flex-start);
+      gap: 2px;
+
+      span {
+        font-size: 9px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: $text-neutral-tertiary;
+      }
+
+      strong {
+        font-size: 13px;
+        font-weight: 700;
+        color: $text-neutral-secondary;
+
+        &.positive {
+          color: $text-positive-tertiary;
+        }
+
+        &.negative {
+          color: $text-danger-tertiary;
+        }
+      }
+    }
+
+    .crypto-header-actions {
+      @include flex(row, flex-end, center);
+      gap: 8px;
+    }
+
+    .crypto-refresh-btn {
+      @include flex(row, center, center);
+      gap: 6px;
+      background-color: $bg-default-secondary;
+      border: 1px solid $border-default-default;
+      border-radius: 5px;
+      color: $text-neutral-tertiary;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 7px 14px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+
+      &:hover:not(:disabled) {
+        border-color: $border-warning-secondary;
+        color: $text-warning-secondary;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .spinning {
+        animation: spin 1s linear infinite;
+      }
+    }
+
+    .crypto-add-btn {
+      background-color: $bg-positive-default;
+      color: #d1fae5;
+      border: none;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 18px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+
+      &:hover {
+        background-color: $bg-positive-hover;
+      }
+    }
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  // ── grid ──
+  .crypto-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+    padding: 20px 24px;
+
+    .crypto-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px;
+      font-size: 13px;
+      color: $text-neutral-tertiary;
+    }
+  }
+
+  // ── card ──
+  .crypto-card {
+    @include flex(column, flex-start, stretch);
+    background-color: $bg-default-default;
+    border-radius: 10px;
+    border: 1px solid $border-default-default;
+    border-top: 3px solid transparent;
+    padding: 16px;
+    gap: 12px;
+    transition: box-shadow 0.15s;
+
+    &:hover {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    &.positive {
+      border-top-color: $bg-positive-default;
+    }
+
+    &.negative {
+      border-top-color: $bg-danger-default;
+    }
+
+    .crypto-card-top {
+      @include flex(row, space-between, flex-start);
+
+      .crypto-card-identity {
+        @include flex(column, flex-start, flex-start);
+        gap: 2px;
+
+        .crypto-symbol {
+          font-size: 16px;
+          font-weight: 800;
+          color: $text-neutral-secondary;
+          letter-spacing: 0.05em;
+        }
+
+        .crypto-coin {
+          font-size: 11px;
+          color: $text-neutral-tertiary;
+        }
+      }
+
+      .crypto-card-right {
+        @include flex(column, flex-start, flex-end);
+        gap: 4px;
+
+        .trend-icon {
+          &.positive {
+            color: $text-positive-tertiary;
+          }
+
+          &.negative {
+            color: $text-danger-tertiary;
+          }
+        }
+
+        .crypto-exchange {
+          font-size: 10px;
+          color: $text-neutral-tertiary;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+        }
+      }
+    }
+
+    .crypto-card-stats {
+      @include flex(row, space-between, center);
+      background-color: $bg-default-secondary;
+      border-radius: 6px;
+      padding: 8px 10px;
+
+      .crypto-stat {
+        @include flex(column, center, center);
+        gap: 2px;
+        flex: 1;
+        min-width: 0; // ← allow shrinking
+
+        span {
+          font-size: 9px;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          color: $text-neutral-tertiary;
+        }
+
+        strong {
+          font-size: 10px; // ← smaller to fit big values
+          font-weight: 700;
+          color: $text-neutral-secondary;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          max-width: 100%;
+
+          &.no-price {
+            color: $text-neutral-tertiary;
+          }
+        }
+      }
+    }
+
+    .crypto-card-values {
+      @include flex(column, flex-start, stretch);
+      gap: 4px;
+
+      .crypto-value-row {
+        @include flex(row, space-between, center);
+        font-size: 12px;
+
+        span {
+          color: $text-neutral-tertiary;
+        }
+
+        strong {
+          color: $text-neutral-secondary;
+          font-weight: 700;
+        }
+      }
+    }
+
+    .crypto-profit {
+      @include flex(row, center, center);
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px;
+      border-radius: 5px;
+
+      &.positive {
+        color: $text-positive-tertiary;
+        background-color: $bg-positive-secondary;
+
+        svg {
+          color: $text-positive-tertiary;
+        }
+      }
+
+      &.negative {
+        color: $text-danger-tertiary;
+        background-color: $bg-danger-secondary;
+
+        svg {
+          color: $text-danger-tertiary;
+        }
+      }
+    }
+
+    .crypto-sell-btn {
+      background-color: $bg-default-secondary;
+      border: 1px solid $border-default-default;
+      border-radius: 5px;
+      color: $text-neutral-tertiary;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 7px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+      width: 100%;
+      transition: all 0.15s;
+
+      &:hover {
+        background-color: $bg-warning-default;
+        border-color: $bg-warning-default;
+        color: #1c1400;
+      }
+    }
+  }
+}

@@ -201,3 +201,8 @@ export const calcNetValue = (
 
 	return Math.round(net);
 };
+
+export const formatQty = (q: number) => {
+	if (q >= 1) return q.toFixed(4);
+	return q.toFixed(8);
+};

@@ -158,6 +158,7 @@ export interface CryptoAsset {
     id: number;
     coin: string;
     symbol: string;
+    coingecko_id: string;
     quantity: number;
     avg_price_cents: number;
     total_paid_cents: number;

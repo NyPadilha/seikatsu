@@ -3741,3 +3741,302 @@ main {
     }
   }
 }
+
+#earnings {
+  @include flex(column, flex-start, stretch);
+  width: 100%;
+  min-height: calc(100vh - 36px);
+
+  // ── modal ──
+  .earn-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(0, 0, 0, 0.55);
+  }
+
+  .earn-modal {
+    @include flex(column, flex-start, stretch);
+    background-color: $bg-default-default;
+    border-radius: 10px;
+    border: 1px solid $border-default-secondary;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    padding: 24px;
+    gap: 12px;
+    width: 380px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+
+    .earn-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: transparent;
+      border: none;
+      color: $text-neutral-tertiary;
+      cursor: pointer;
+      padding: 3px;
+      border-radius: 3px;
+
+      &:hover {
+        color: $icon-danger-tertiary;
+      }
+    }
+
+    h2 {
+      font-size: 13px;
+      font-weight: 800;
+      color: $text-neutral-secondary;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .earn-row {
+      @include flex(row, flex-start, stretch);
+      gap: 10px;
+
+      label {
+        flex: 1;
+      }
+    }
+
+    label {
+      @include flex(column, flex-start, stretch);
+      gap: 4px;
+
+      span {
+        font-size: 10px;
+        font-weight: 600;
+        color: $text-neutral-tertiary;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      input,
+      select {
+        background-color: $bg-default-secondary;
+        border: 1px solid $border-default-default;
+        border-radius: 4px;
+        color: $text-neutral-secondary;
+        font-size: 12px;
+        font-family: 'Inter Variable', sans-serif;
+        padding: 7px 10px;
+        width: 100%;
+        box-sizing: border-box;
+
+        &:focus {
+          outline: none;
+          border-color: $border-warning-secondary;
+        }
+      }
+
+      select option {
+        background-color: $bg-default-secondary;
+      }
+    }
+
+    .earn-per-share {
+      font-size: 11px;
+      color: $text-neutral-tertiary;
+      margin: 0;
+
+      strong {
+        color: $text-positive-tertiary;
+      }
+    }
+
+    .earn-modal-save {
+      background-color: $bg-positive-default;
+      color: #d1fae5;
+      border: none;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+      margin-top: 4px;
+
+      &:hover:not(:disabled) {
+        background-color: $bg-positive-hover;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  // ── header ──
+  .earn-header {
+    @include flex(row, space-between, center);
+    padding: 16px 24px;
+    background-color: $bg-default-default;
+    border-bottom: 1px solid $border-default-default;
+    position: sticky;
+    top: 36px;
+    z-index: 100;
+
+    .earn-header-left {
+      @include flex(row, flex-start, center);
+      gap: 16px;
+
+      h1 {
+        font-size: 14px;
+        font-weight: 800;
+        color: $text-neutral-secondary;
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+
+      .earn-total {
+        font-size: 12px;
+        color: $text-neutral-tertiary;
+
+        strong {
+          color: $text-positive-tertiary;
+        }
+      }
+    }
+
+    .earn-add-btn {
+      @include flex(row, center, center);
+      gap: 5px;
+      background-color: $bg-positive-default;
+      color: #d1fae5;
+      border: none;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+
+      &:hover {
+        background-color: $bg-positive-hover;
+      }
+    }
+  }
+
+  // ── table ──
+  .earn-table-wrap {
+    padding: 20px 24px;
+
+    .earn-empty {
+      text-align: center;
+      padding: 60px;
+      font-size: 13px;
+      color: $text-neutral-tertiary;
+    }
+  }
+
+  .earn-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: $bg-default-default;
+    border: 1px solid $border-default-default;
+    border-radius: 8px;
+    overflow: hidden;
+
+    thead tr {
+      border-bottom: 1px solid $border-default-default;
+
+      th {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: $text-neutral-tertiary;
+        padding: 10px 14px;
+        text-align: left;
+      }
+    }
+
+    tbody tr {
+      border-bottom: 1px solid rgba(68, 68, 68, 0.25);
+      transition: background-color 0.1s;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      &:hover {
+        background-color: $bg-default-default-hover;
+      }
+
+      td {
+        font-size: 12px;
+        color: $text-neutral-tertiary;
+        padding: 9px 14px;
+      }
+
+      .earn-ticker {
+        font-weight: 700;
+        color: $text-neutral-secondary;
+        letter-spacing: 0.05em;
+      }
+
+      .earn-type-badge {
+        font-size: 10px;
+        font-weight: 600;
+        padding: 2px 7px;
+        border-radius: 3px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+
+        &.dividends {
+          background-color: rgba(0, 128, 67, 0.15);
+          color: $text-positive-tertiary;
+        }
+
+        &.jscp {
+          background-color: rgba(59, 130, 246, 0.15);
+          color: #60a5fa;
+        }
+
+        &.reit-income {
+          background-color: rgba(232, 185, 49, 0.15);
+          color: $text-warning-secondary;
+        }
+
+        &.amortization {
+          background-color: rgba(168, 85, 247, 0.15);
+          color: #c084fc;
+        }
+      }
+
+      .earn-total-cell {
+        font-weight: 700;
+        color: $text-positive-tertiary;
+      }
+
+      .earn-broker {
+        color: $text-neutral-tertiary;
+        font-size: 11px;
+      }
+
+      .earn-delete {
+        background: transparent;
+        border: none;
+        color: transparent;
+        cursor: pointer;
+        padding: 3px;
+        border-radius: 3px;
+
+        &:hover {
+          color: $icon-danger-tertiary;
+        }
+      }
+
+      &:hover .earn-delete {
+        color: $text-neutral-tertiary;
+      }
+    }
+  }
+}

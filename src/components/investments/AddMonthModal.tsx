@@ -21,19 +21,13 @@ import {
 	prevMonth,
 	toYYYYMM,
 } from "../../services/monthlyCashFlowHelper";
-import type { MonthlyFlow } from "../../types/IFinance";
 
 interface AddMonthModalProps {
-	existing: MonthlyFlow[];
 	onSave: () => void;
 	onClose: () => void;
 }
 
-const AddMonthModal: React.FC<AddMonthModalProps> = ({
-	existing,
-	onSave,
-	onClose,
-}) => {
+const AddMonthModal: React.FC<AddMonthModalProps> = ({ onSave, onClose }) => {
 	const now = new Date();
 	const lastMonth = prevMonth(toYYYYMM(now));
 	const [date, setDate] = useState(lastMonth);
@@ -80,7 +74,10 @@ const AddMonthModal: React.FC<AddMonthModalProps> = ({
 			const portfolioValue =
 				assets.reduce((s, a) => s + a.avg_price_cents * a.quantity, 0) +
 				fixedIncome.reduce((s, f) => s + f.net_cents, 0) +
-				crypto.reduce((s, c) => s + c.total_paid_cents, 0);
+				crypto.reduce((s, c) => s + c.total_paid_cents, 0) +
+				accs
+					.filter((a) => a.type === "investment")
+					.reduce((s, a) => s + a.balance_cents, 0);
 
 			setReceivedCents(received);
 			setInvestedCents(invested);

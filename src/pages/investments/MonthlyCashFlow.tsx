@@ -70,11 +70,7 @@ const MonthlyCashFlow: React.FC = () => {
 	return (
 		<main id="monthly-cashflow">
 			{showAdd && (
-				<AddMonthModal
-					existing={flows}
-					onSave={fetchAll}
-					onClose={() => setShowAdd(false)}
-				/>
+				<AddMonthModal onSave={fetchAll} onClose={() => setShowAdd(false)} />
 			)}
 			{showInitial && (
 				<InitialModal

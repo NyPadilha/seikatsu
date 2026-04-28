@@ -30,4 +30,5 @@ regex = "1.10.2"
 pdf-extract = "0.7.5"
 dirs = "5.0"
 tauri-plugin-fs = "2"
+tauri-plugin-dialog = "2"
 

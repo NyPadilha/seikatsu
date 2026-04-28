@@ -1,0 +1,405 @@
+import {
+	ArrowDownLeft,
+	ArrowUpRight,
+	FileUp,
+	List,
+	Plus,
+	X,
+} from "lucide-react";
+import type React from "react";
+import { useEffect, useMemo, useState } from "react";
+import papersData from "../../assets/papers.json";
+import AddPaperModal from "../../components/investments/AddPaperModal";
+import BrokerageNoteModal from "../../components/investments/BrokerageNoteModal";
+import TokenModal from "../../components/investments/TokenModal";
+import { getActiveAccounts } from "../../services/db/finance";
+import {
+	createPaper,
+	deletePaper,
+	deleteTrade,
+	getAllAssets,
+	getAllPapers,
+	getAllTrades,
+	updatePaper,
+} from "../../services/db/investments";
+import { centsToBrl } from "../../services/formats";
+import {
+	CATEGORIES,
+	fetchPrices,
+	getBrapiToken,
+} from "../../services/investmentsHelper";
+import type {
+	Account,
+	AssetCategory,
+	AssetWithPaper,
+	Paper,
+	Trade,
+} from "../../types/IFinance";
+
+type View = "assets" | "trades" | "papers";
+
+const Assets: React.FC = () => {
+	const [view, setView] = useState<View>("assets");
+	const [assets, setAssets] = useState<AssetWithPaper[]>([]);
+	const [trades, setTrades] = useState<Trade[]>([]);
+	const [papers, setPapers] = useState<Paper[]>([]);
+	const [prices, setPrices] = useState<Record<string, number>>({});
+	const [showBrokerageModal, setShowBrokerageModal] = useState(false);
+	const [showAddPaper, setShowAddPaper] = useState(false);
+	const [investmentAccounts, setInvestmentAccounts] = useState<Account[]>([]);
+	const [showTokenModal, setShowTokenModal] = useState(false);
+
+	const fetchAll = async () => {
+		const [a, t, p, accs] = await Promise.all([
+			getAllAssets(),
+			getAllTrades(),
+			getAllPapers(),
+			getActiveAccounts(),
+		]);
+		setAssets(a);
+		setTrades(t);
+		setPapers(p);
+		setInvestmentAccounts(accs.filter((a) => a.type === "investment"));
+		// fetch prices for current assets
+		if (a.length > 0) {
+			const token = getBrapiToken();
+			if (!token) {
+				setShowTokenModal(true); // no token → prompt
+			} else {
+				const tickers = a.map((x) => x.ticker);
+				const priceMap = await fetchPrices(tickers);
+				setPrices(priceMap);
+			}
+		}
+	};
+
+	useEffect(() => {
+		const seedPapers = async () => {
+			const existing = await getAllPapers();
+			if (existing.length >= 100) return; // already seeded
+
+			for (const p of papersData) {
+				await createPaper({
+					ticker: p.ticker,
+					name: p.name,
+					category: p.category as AssetCategory,
+					sector: p.sector,
+					sub_category: p.sub_category,
+				});
+			}
+		};
+
+		fetchAll();
+		seedPapers();
+	}, []);
+
+	// group assets by category
+	const grouped = useMemo(() => {
+		const map: Record<string, AssetWithPaper[]> = {};
+		for (const cat of CATEGORIES) {
+			const group = assets.filter((a) => a.category === cat);
+			if (group.length > 0) map[cat] = group;
+		}
+		return map;
+	}, [assets]);
+
+	const totalValue = useMemo(
+		() =>
+			assets.reduce((s, a) => {
+				const price = prices[a.ticker] ?? a.avg_price_cents;
+				return s + price * a.quantity;
+			}, 0),
+		[assets, prices],
+	);
+
+	const handleDeleteTrade = async (id: number) => {
+		await deleteTrade(id);
+		fetchAll();
+	};
+
+	const handleDeletePaper = async (ticker: string) => {
+		await deletePaper(ticker);
+		fetchAll();
+	};
+
+	return (
+		<main id="assets">
+			{showBrokerageModal && (
+				<BrokerageNoteModal
+					papers={papers}
+					accounts={investmentAccounts}
+					onImport={fetchAll}
+					onClose={() => setShowBrokerageModal(false)}
+				/>
+			)}
+			{showAddPaper && (
+				<AddPaperModal
+					onAdd={fetchAll}
+					onClose={() => setShowAddPaper(false)}
+				/>
+			)}
+
+			{/* ── nav ── */}
+			<div className="assets-nav">
+				<div className="assets-nav-left">
+					<button
+						type="button"
+						className={view === "assets" ? "active" : ""}
+						onClick={() => setView("assets")}
+					>
+						Assets
+					</button>
+					<button
+						type="button"
+						className={view === "trades" ? "active" : ""}
+						onClick={() => setView("trades")}
+					>
+						<List size={13} /> Trades
+					</button>
+					<button type="button" onClick={() => setShowBrokerageModal(true)}>
+						<FileUp size={13} /> Upload Note
+					</button>
+					<button
+						type="button"
+						className={view === "papers" ? "active" : ""}
+						onClick={() => setView("papers")}
+					>
+						Paper List
+					</button>
+					<button
+						type="button"
+						onClick={() => setShowTokenModal(true)}
+						title="API Token"
+					>
+						⚙
+					</button>
+				</div>
+				<span className="total-portfolio">
+					Portfolio: {centsToBrl(totalValue)}
+				</span>
+			</div>
+			{showTokenModal && (
+				<TokenModal
+					onSave={async () => {
+						const current = await getAllAssets();
+						if (current.length > 0) {
+							const priceMap = await fetchPrices(current.map((a) => a.ticker));
+							setPrices(priceMap);
+						}
+					}}
+					onClose={() => setShowTokenModal(false)}
+				/>
+			)}
+
+			{/* ── assets view ── */}
+			{view === "assets" && (
+				<div className="assets-content">
+					{Object.keys(grouped).length === 0 && (
+						<div className="empty-state">
+							No assets yet. Import a brokerage note to get started.
+						</div>
+					)}
+					{CATEGORIES.filter((c) => grouped[c]).map((cat) => (
+						<div key={cat} className="category-section">
+							<div className="category-header">
+								<h2>{cat}</h2>
+								<span className="category-total">
+									{centsToBrl(
+										grouped[cat].reduce((s, a) => {
+											const price = prices[a.ticker] ?? a.avg_price_cents;
+											return s + price * a.quantity;
+										}, 0),
+									)}
+								</span>
+							</div>
+							<div className="assets-grid">
+								{grouped[cat].map((asset) => {
+									const currentPrice = prices[asset.ticker] ?? 0;
+									const marketValue = currentPrice * asset.quantity;
+									const costBasis = asset.avg_price_cents * asset.quantity;
+									const profit = marketValue - costBasis;
+									const profitPct =
+										costBasis > 0 ? (profit / costBasis) * 100 : 0;
+									const isPositive = profit >= 0;
+
+									return (
+										<div
+											key={asset.ticker}
+											className={`asset-card ${isPositive ? "positive" : "negative"}`}
+										>
+											<div className="asset-card-top">
+												<span className="asset-ticker">{asset.ticker}</span>
+												{isPositive ? (
+													<ArrowUpRight
+														size={14}
+														className="trend-icon positive"
+													/>
+												) : (
+													<ArrowDownLeft
+														size={14}
+														className="trend-icon negative"
+													/>
+												)}
+											</div>
+											<div className="asset-name">{asset.name}</div>
+											<div className="asset-sector">
+												{asset.sub_category || asset.sector}
+											</div>
+											<div className="asset-stats">
+												<div className="stat">
+													<span>Qty</span>
+													<strong>{asset.quantity}</strong>
+												</div>
+												<div className="stat">
+													<span>Avg</span>
+													<strong>{centsToBrl(asset.avg_price_cents)}</strong>
+												</div>
+												<div className="stat">
+													<span>Price</span>
+													<strong
+														className={currentPrice > 0 ? "" : "no-price"}
+													>
+														{currentPrice > 0 ? centsToBrl(currentPrice) : "—"}
+													</strong>
+												</div>
+											</div>
+											<div className="asset-values">
+												<span className="market-value">
+													{centsToBrl(marketValue)}
+												</span>
+												<span
+													className={`profit ${isPositive ? "positive" : "negative"}`}
+												>
+													{isPositive ? "+" : ""}
+													{centsToBrl(profit)} ({profitPct.toFixed(1)}%)
+												</span>
+											</div>
+										</div>
+									);
+								})}
+							</div>
+						</div>
+					))}
+				</div>
+			)}
+
+			{/* ── trades view ── */}
+			{view === "trades" && (
+				<div className="trades-content">
+					<table className="inv-table">
+						<thead>
+							<tr>
+								<th>Date</th>
+								<th>Ticker</th>
+								<th>Qty</th>
+								<th>Price</th>
+								<th>Total</th>
+								<th>Fees</th>
+								<th>IRRF</th>
+								<th>Broker</th>
+								<th />
+							</tr>
+						</thead>
+						<tbody>
+							{trades.map((t) => (
+								<tr
+									key={t.id}
+									className={t.quantity > 0 ? "buy-row" : "sell-row"}
+								>
+									<td>
+										{t.date.slice(8)}/{t.date.slice(5, 7)}/{t.date.slice(0, 4)}
+									</td>
+									<td className="ticker-cell">{t.ticker}</td>
+									<td className={t.quantity > 0 ? "qty-buy" : "qty-sell"}>
+										{t.quantity > 0 ? `+${t.quantity}` : t.quantity}
+									</td>
+									<td>{centsToBrl(t.price_cents)}</td>
+									<td>{centsToBrl(t.total_cents)}</td>
+									<td>{t.fees_cents > 0 ? centsToBrl(t.fees_cents) : "—"}</td>
+									<td>{t.irrf_cents > 0 ? centsToBrl(t.irrf_cents) : "—"}</td>
+									<td>{t.broker}</td>
+									<td>
+										<button
+											type="button"
+											className="delete-btn"
+											onClick={() => handleDeleteTrade(t.id)}
+										>
+											<X size={12} />
+										</button>
+									</td>
+								</tr>
+							))}
+						</tbody>
+					</table>
+				</div>
+			)}
+
+			{/* ── papers view ── */}
+			{view === "papers" && (
+				<div className="papers-content">
+					<div className="papers-header">
+						<button
+							type="button"
+							className="inv-btn-primary"
+							onClick={() => setShowAddPaper(true)}
+						>
+							<Plus size={13} /> Add Paper
+						</button>
+					</div>
+					<table className="inv-table">
+						<thead>
+							<tr>
+								<th>Ticker</th>
+								<th>Name</th>
+								<th>Category</th>
+								<th>Sector</th>
+								<th>Sub Category</th>
+								<th />
+							</tr>
+						</thead>
+						<tbody>
+							{papers.map((p) => (
+								<tr key={p.ticker}>
+									<td className="ticker-cell">{p.ticker}</td>
+									<td>{p.name}</td>
+									<td>{p.category}</td>
+									<td>
+										<input
+											type="text"
+											defaultValue={p.sector}
+											onBlur={(e) =>
+												updatePaper(p.ticker, { sector: e.target.value })
+											}
+											className="inline-input"
+										/>
+									</td>
+									<td>
+										<input
+											type="text"
+											defaultValue={p.sub_category}
+											onBlur={(e) =>
+												updatePaper(p.ticker, { sub_category: e.target.value })
+											}
+											className="inline-input"
+										/>
+									</td>
+									<td>
+										<button
+											type="button"
+											className="delete-btn"
+											onClick={() => handleDeletePaper(p.ticker)}
+										>
+											<X size={12} />
+										</button>
+									</td>
+								</tr>
+							))}
+						</tbody>
+					</table>
+				</div>
+			)}
+		</main>
+	);
+};
+
+export default Assets;

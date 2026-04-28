@@ -376,7 +376,6 @@ const Animelist: React.FC = () => {
 					Get New Season
 				</button>
 				<div>
-					<p className="inv">99</p>
 					<h2>New Season</h2>
 					<p>{newSeason.length}</p>
 				</div>

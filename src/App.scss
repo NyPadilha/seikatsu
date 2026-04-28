@@ -706,11 +706,16 @@ main {
         .eps-to-watch {
           min-width: 18px;
           text-align: right;
-          padding-right: 2px;
+          padding-right: 3px;
           font-size: 12px;
           font-weight: 700;
           color: $text-neutral-secondary;
           flex: 0;
+        }
+
+        .desc {
+          min-width: 100px;
+          min-height: 15px;
         }
 
         .arrows {
@@ -1270,22 +1275,427 @@ main {
 }
 
 #finance {
-  .nav {
+  @include flex(column, flex-start, stretch);
+  width: 100%;
+  min-height: calc(100vh - 36px);
+  padding: 0 0 40px 0;
+
+  // ── nav ──
+  .fin-nav {
     @include flex(row, center, center);
-    gap: 60px;
+    gap: 8px;
+    padding: 16px 24px;
+    background-color: $bg-default-default;
+    border-bottom: 1px solid $border-default-default;
+    flex-wrap: wrap;
 
     .btn {
-      background-color: $bg-default-default;
+      background-color: $bg-default-secondary;
+      border: 1px solid $border-default-default;
+      border-radius: 5px;
       color: $text-neutral-tertiary;
       text-decoration: none;
-      font-size: 24px;
-      font-weight: 400;
-      padding: 7px 14px;
-      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 18px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+
+      &:hover {
+        background-color: $bg-default-default-hover;
+        color: $text-neutral-secondary;
+      }
     }
 
-    .btn:hover {
-      background-color: $bg-default-default-hover;
+    .usd-rate {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 600;
+      color: $text-warning-secondary;
+      background-color: $bg-default-secondary;
+      border: 1px solid $border-default-default;
+      border-radius: 4px;
+      padding: 5px 10px;
+
+      &.unavailable {
+        color: $text-neutral-tertiary;
+      }
+    }
+  }
+
+  // ── salary row ──
+  .salary-row {
+    @include flex(row, flex-start, center);
+    gap: 12px;
+    padding: 12px 24px;
+    background-color: $bg-default-secondary;
+    border-bottom: 1px solid $border-default-default;
+
+    span {
+      font-size: 11px;
+      font-weight: 600;
+      color: $text-neutral-tertiary;
+    }
+
+    input {
+      background-color: $bg-default-default;
+      border: 1px solid $border-default-default;
+      border-radius: 4px;
+      color: $text-neutral-secondary;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: 'Inter Variable', sans-serif;
+      padding: 5px 10px;
+      width: 120px;
+      text-align: right;
+
+      &:focus {
+        outline: none;
+        border-color: $border-warning-secondary;
+      }
+
+      &::-webkit-outer-spin-button,
+      &::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+      }
+    }
+
+    .salary-note {
+      color: $text-positive-tertiary;
+      font-size: 11px;
+    }
+  }
+
+  // ── shared card ──
+  .fin-card {
+    background-color: $bg-default-default;
+    border-radius: 10px;
+    border: 1px solid $border-default-default;
+    padding: 20px;
+
+    h3 {
+      font-size: 12px;
+      font-weight: 700;
+      color: $text-neutral-tertiary;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin: 0 0 16px 0;
+    }
+  }
+
+  // ── charts row ──
+  .fin-charts-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    padding: 20px 24px 0 24px;
+  }
+
+  .pie-card {
+    min-height: 340px;
+  }
+
+  // ── budget editor ──
+  .editor-card {
+    overflow: visible;
+  }
+
+  .budget-editor {
+    @include flex(column, flex-start, stretch);
+    gap: 12px;
+    height: 100%;
+
+    .budget-editor-header {
+      @include flex(row, space-between, center);
+
+      h3 {
+        margin: 0;
+        font-size: 12px;
+        font-weight: 700;
+        color: $text-neutral-tertiary;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+
+      .total-badge {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 4px;
+
+        &.ok {
+          background-color: $bg-positive-secondary;
+          color: $text-positive-default;
+        }
+
+        &.over {
+          background-color: $bg-danger-secondary;
+          color: $text-danger-default;
+        }
+
+        &.under {
+          background-color: $bg-default-secondary;
+          color: $text-neutral-tertiary;
+        }
+      }
+    }
+
+    .budget-groups {
+      @include flex(column, flex-start, stretch);
+      gap: 10px;
+      overflow-y: auto;
+      max-height: 260px;
+      padding-right: 4px;
+
+      &::-webkit-scrollbar {
+        width: 2px;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: $bg-default-tertiary;
+      }
+    }
+
+    .budget-group-row {
+      @include flex(column, flex-start, stretch);
+      gap: 4px;
+
+      .group-top {
+        @include flex(row, flex-start, center);
+        gap: 6px;
+
+        .group-dot {
+          width: 10px;
+          height: 10px;
+          border-radius: 50%;
+          flex-shrink: 0;
+        }
+
+        .group-name {
+          font-size: 12px;
+          font-weight: 600;
+          color: $text-neutral-secondary;
+          flex: 1;
+        }
+
+        .group-pct {
+          font-size: 11px;
+          font-weight: 700;
+          color: $text-neutral-tertiary;
+          min-width: 28px;
+          text-align: right;
+        }
+
+        .group-assign {
+          background: transparent;
+          border: 1px solid $border-default-default;
+          border-radius: 3px;
+          color: $text-neutral-tertiary;
+          font-size: 9px;
+          font-weight: 600;
+          padding: 2px 5px;
+          cursor: pointer;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          font-family: 'Inter Variable', sans-serif;
+
+          &:hover {
+            border-color: $border-warning-secondary;
+            color: $text-warning-secondary;
+          }
+        }
+
+        .group-delete {
+          background: transparent;
+          border: none;
+          color: transparent;
+          cursor: pointer;
+          padding: 2px;
+          border-radius: 3px;
+
+          &:hover {
+            color: $icon-danger-tertiary;
+          }
+        }
+
+        &:hover .group-delete {
+          color: $text-neutral-tertiary;
+        }
+      }
+
+      input[type="range"] {
+        width: 100%;
+        height: 6px;
+        border-radius: 3px;
+        cursor: pointer;
+        display: block;
+      }
+
+      .assigned-cats {
+        @include flex(row, flex-start, center);
+        gap: 4px;
+        flex-wrap: wrap;
+
+        .cat-chip {
+          font-size: 9px;
+          font-weight: 600;
+          color: $text-neutral-tertiary;
+          border: 1px solid;
+          border-radius: 3px;
+          padding: 1px 5px;
+          letter-spacing: 0.03em;
+        }
+      }
+    }
+
+    .budget-add {
+      @include flex(row, flex-start, center);
+      gap: 6px;
+      border-top: 1px solid $border-default-default;
+      padding-top: 10px;
+
+      .color-picker {
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        border: 1px solid $border-default-default;
+        border-radius: 4px;
+        background: none;
+        cursor: pointer;
+      }
+
+      input[type="text"] {
+        flex: 1;
+        background-color: $bg-default-secondary;
+        border: 1px solid $border-default-default;
+        border-radius: 4px;
+        color: $text-neutral-secondary;
+        font-size: 12px;
+        font-family: 'Inter Variable', sans-serif;
+        padding: 6px 10px;
+
+        &:focus {
+          outline: none;
+          border-color: $border-warning-secondary;
+        }
+      }
+
+      button {
+        @include flex(row, center, center);
+        gap: 4px;
+        background-color: $bg-brand-default;
+        color: $text-brand-on-brand;
+        border: none;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 6px 12px;
+        cursor: pointer;
+        font-family: 'Inter Variable', sans-serif;
+        white-space: nowrap;
+
+        &:hover {
+          background-color: $bg-brand-hover;
+        }
+      }
+    }
+  }
+
+  // ── yearly chart ──
+  .yearly-card {
+    margin: 16px 24px 0 24px;
+  }
+
+  // ── modal ──
+  .fin-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  .fin-modal {
+    @include flex(column, flex-start, stretch);
+    background-color: $bg-default-default;
+    border-radius: 10px;
+    border: 1px solid $border-default-secondary;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    padding: 24px;
+    gap: 12px;
+    width: 300px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+
+    .fin-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: transparent;
+      border: none;
+      color: $text-neutral-tertiary;
+      cursor: pointer;
+      padding: 3px;
+      border-radius: 3px;
+
+      &:hover {
+        color: $icon-danger-tertiary;
+      }
+    }
+
+    h2 {
+      font-size: 13px;
+      font-weight: 800;
+      color: $text-neutral-secondary;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .assign-list {
+      @include flex(column, flex-start, stretch);
+      gap: 2px;
+      max-height: 280px;
+      overflow-y: auto;
+
+      .assign-row {
+        @include flex(row, flex-start, center);
+        gap: 8px;
+        padding: 7px 10px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 12px;
+        color: $text-neutral-tertiary;
+
+        &:hover {
+          background: $bg-default-default-hover;
+          color: $text-neutral-secondary;
+        }
+
+        &.selected {
+          background: $bg-default-secondary;
+          color: $text-neutral-secondary;
+          font-weight: 600;
+        }
+      }
+    }
+
+    .fin-modal-save {
+      background-color: $bg-brand-default;
+      color: $text-brand-on-brand;
+      border: none;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+
+      &:hover {
+        background-color: $bg-brand-hover;
+      }
     }
   }
 }
@@ -2235,6 +2645,1396 @@ main {
       }
 
       &:hover .row-delete {
+        color: $text-neutral-tertiary;
+      }
+    }
+  }
+}
+
+#assets {
+  @include flex(column, flex-start, stretch);
+  width: 100%;
+  min-height: calc(100vh - 36px);
+
+  // ── modals ──
+  .inv-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  .inv-modal {
+    @include flex(column, flex-start, stretch);
+    background-color: $bg-default-default;
+    border-radius: 10px;
+    border: 1px solid $border-default-secondary;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    padding: 24px;
+    gap: 12px;
+    width: 340px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+
+    &.brokerage-modal {
+      width: 640px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .inv-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: transparent;
+      border: none;
+      color: $text-neutral-tertiary;
+      cursor: pointer;
+      padding: 3px;
+      border-radius: 3px;
+
+      &:hover {
+        color: $icon-danger-tertiary;
+      }
+    }
+
+    h2 {
+      font-size: 13px;
+      font-weight: 800;
+      color: $text-neutral-secondary;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    label {
+      @include flex(column, flex-start, stretch);
+      gap: 4px;
+
+      span {
+        font-size: 10px;
+        font-weight: 600;
+        color: $text-neutral-tertiary;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      input,
+      select {
+        background-color: $bg-default-secondary;
+        border: 1px solid $border-default-default;
+        border-radius: 4px;
+        color: $text-neutral-secondary;
+        font-size: 13px;
+        font-family: 'Inter Variable', sans-serif;
+        padding: 7px 10px;
+
+        &:focus {
+          outline: none;
+          border-color: $border-warning-secondary;
+        }
+      }
+
+      select option {
+        background-color: $bg-default-secondary;
+      }
+    }
+
+    .error-msg {
+      font-size: 11px;
+      color: $text-danger-secondary;
+      margin: 0;
+    }
+
+    .preview-info {
+      font-size: 11px;
+      color: $text-neutral-tertiary;
+      margin: 0;
+    }
+
+    .pending-list {
+      @include flex(column, flex-start, stretch);
+      gap: 4px;
+      max-height: 340px;
+      overflow-y: auto;
+
+      .pending-row {
+        @include flex(row, flex-start, center);
+        gap: 8px;
+        padding: 6px 8px;
+        border-radius: 5px;
+        background-color: $bg-default-secondary;
+
+        &.matched {
+          border-left: 3px solid $bg-positive-default;
+        }
+
+        &.unmatched {
+          border-left: 3px solid $bg-warning-default;
+        }
+
+        .pending-date {
+          font-size: 10px;
+          color: $text-neutral-tertiary;
+          min-width: 50px;
+        }
+
+        .pending-asset {
+          font-size: 11px;
+          color: $text-neutral-secondary;
+          flex: 1;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+
+        .pending-qty {
+          font-size: 11px;
+          font-weight: 700;
+          min-width: 30px;
+          text-align: right;
+        }
+
+        .pending-price {
+          font-size: 11px;
+          color: $text-neutral-tertiary;
+          min-width: 70px;
+          text-align: right;
+        }
+
+        input {
+          background-color: $bg-default-default;
+          border: 1px solid $border-default-default;
+          border-radius: 3px;
+          font-size: 11px;
+          font-weight: 700;
+          font-family: 'Inter Variable', sans-serif;
+          padding: 3px 6px;
+          width: 70px;
+          text-transform: uppercase;
+
+          &.ticker-ok {
+            color: $text-positive-tertiary;
+            border-color: $bg-positive-default;
+          }
+
+          &.ticker-warn {
+            color: $text-warning-secondary;
+            border-color: $bg-warning-default;
+          }
+
+          &:focus {
+            outline: none;
+          }
+        }
+      }
+    }
+
+    .modal-footer {
+      @include flex(row, space-between, center);
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .inv-modal-save {
+      background-color: $bg-brand-default;
+      color: $text-brand-on-brand;
+      border: none;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px 16px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+      flex: 1;
+
+      &:hover {
+        background-color: $bg-brand-hover;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+
+    .inv-btn-ghost {
+      background: transparent;
+      border: 1px solid $border-default-default;
+      border-radius: 4px;
+      color: $text-neutral-tertiary;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 9px 16px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+
+      &:hover {
+        border-color: $border-default-secondary;
+        color: $text-neutral-secondary;
+      }
+    }
+  }
+
+  // ── nav ──
+  .assets-nav {
+    @include flex(row, space-between, center);
+    padding: 12px 24px;
+    background-color: $bg-default-default;
+    border-bottom: 1px solid $border-default-default;
+    position: sticky;
+    top: 36px;
+    z-index: 100;
+
+    .assets-nav-left {
+      @include flex(row, flex-start, center);
+      gap: 6px;
+
+      button {
+        @include flex(row, center, center);
+        gap: 5px;
+        background-color: $bg-default-secondary;
+        border: 1px solid $border-default-default;
+        border-radius: 5px;
+        color: $text-neutral-tertiary;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 6px 14px;
+        cursor: pointer;
+        font-family: 'Inter Variable', sans-serif;
+
+        &:hover {
+          border-color: $border-default-secondary;
+          color: $text-neutral-secondary;
+        }
+
+        &.active {
+          background-color: $bg-default-default-hover;
+          border-color: $border-warning-secondary;
+          color: $text-warning-secondary;
+        }
+      }
+    }
+
+    .total-portfolio {
+      font-size: 13px;
+      font-weight: 700;
+      color: $text-warning-secondary;
+    }
+  }
+
+  // ── shared buttons ──
+  .inv-btn-primary {
+    @include flex(row, center, center);
+    gap: 5px;
+    background-color: $bg-brand-default;
+    color: $text-brand-on-brand;
+    border: none;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 14px;
+    cursor: pointer;
+    font-family: 'Inter Variable', sans-serif;
+
+    &:hover {
+      background-color: $bg-brand-hover;
+    }
+  }
+
+  // ── assets view ──
+  .assets-content {
+    @include flex(column, flex-start, stretch);
+    padding: 20px 24px;
+    gap: 28px;
+
+    .empty-state {
+      text-align: center;
+      padding: 60px;
+      font-size: 13px;
+      color: $text-neutral-tertiary;
+    }
+  }
+
+  .category-section {
+    @include flex(column, flex-start, stretch);
+    gap: 12px;
+  }
+
+  .category-header {
+    @include flex(row, space-between, center);
+    padding-bottom: 8px;
+    border-bottom: 1px solid $border-default-default;
+
+    h2 {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: $text-neutral-tertiary;
+      margin: 0;
+    }
+
+    .category-total {
+      font-size: 12px;
+      font-weight: 700;
+      color: $text-warning-secondary;
+    }
+  }
+
+  .assets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  .asset-card {
+    @include flex(column, flex-start, stretch);
+    background-color: $bg-default-default;
+    border-radius: 10px;
+    padding: 14px;
+    gap: 8px;
+    border: 1px solid $border-default-default;
+    border-top: 3px solid transparent;
+    transition: box-shadow 0.15s;
+
+    &:hover {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    &.positive {
+      border-top-color: $bg-positive-default;
+    }
+
+    &.negative {
+      border-top-color: $bg-danger-default;
+    }
+
+    .asset-card-top {
+      @include flex(row, space-between, center);
+
+      .asset-ticker {
+        font-size: 14px;
+        font-weight: 800;
+        color: $text-neutral-secondary;
+        letter-spacing: 0.05em;
+      }
+
+      .trend-icon {
+        &.positive {
+          color: $text-positive-tertiary;
+        }
+
+        &.negative {
+          color: $text-danger-tertiary;
+        }
+      }
+    }
+
+    .asset-name {
+      font-size: 11px;
+      color: $text-neutral-tertiary;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .asset-sector {
+      font-size: 10px;
+      color: $text-neutral-tertiary;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .asset-stats {
+      @include flex(row, space-between, center);
+      background-color: $bg-default-secondary;
+      border-radius: 5px;
+      padding: 6px 8px;
+      gap: 4px;
+
+      .stat {
+        @include flex(column, center, center);
+        flex: 1;
+        gap: 2px;
+
+        span {
+          font-size: 9px;
+          font-weight: 600;
+          color: $text-neutral-tertiary;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+        }
+
+        strong {
+          font-size: 11px;
+          font-weight: 700;
+          color: $text-neutral-secondary;
+
+          &.no-price {
+            color: $text-neutral-tertiary;
+          }
+        }
+      }
+    }
+
+    .asset-values {
+      @include flex(row, space-between, center);
+      padding-top: 4px;
+      border-top: 1px solid rgba(68, 68, 68, 0.3);
+
+      .market-value {
+        font-size: 13px;
+        font-weight: 700;
+        color: $text-neutral-secondary;
+      }
+
+      .profit {
+        font-size: 11px;
+        font-weight: 700;
+
+        &.positive {
+          color: $text-positive-tertiary;
+        }
+
+        &.negative {
+          color: $text-danger-tertiary;
+        }
+      }
+    }
+  }
+
+  // ── trades & papers tables ──
+  .trades-content,
+  .papers-content {
+    padding: 20px 24px;
+
+    .papers-header {
+      margin-bottom: 16px;
+    }
+  }
+
+  .inv-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: $bg-default-default;
+    border: 1px solid $border-default-default;
+    border-radius: 8px;
+    overflow: hidden;
+
+    thead tr {
+      border-bottom: 1px solid $border-default-default;
+
+      th {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: $text-neutral-tertiary;
+        padding: 10px 12px;
+        text-align: left;
+      }
+    }
+
+    tbody tr {
+      border-bottom: 1px solid rgba(68, 68, 68, 0.25);
+      transition: background-color 0.1s;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      &:hover {
+        background-color: $bg-default-default-hover;
+      }
+
+      &.buy-row td:first-child {
+        border-left: 2px solid $bg-positive-default;
+      }
+
+      &.sell-row td:first-child {
+        border-left: 2px solid $bg-danger-default;
+      }
+
+      td {
+        font-size: 12px;
+        color: $text-neutral-tertiary;
+        padding: 8px 12px;
+
+        &.ticker-cell {
+          font-weight: 700;
+          color: $text-neutral-secondary;
+          letter-spacing: 0.05em;
+        }
+
+        &.qty-buy {
+          color: $text-positive-tertiary;
+          font-weight: 700;
+        }
+
+        &.qty-sell {
+          color: $text-danger-tertiary;
+          font-weight: 700;
+        }
+
+        .inline-input {
+          background: transparent;
+          border: none;
+          border-bottom: 1px solid transparent;
+          color: $text-neutral-tertiary;
+          font-size: 12px;
+          font-family: 'Inter Variable', sans-serif;
+          padding: 2px 0;
+          width: 100%;
+
+          &:focus {
+            outline: none;
+            border-bottom-color: $border-warning-secondary;
+            color: $text-neutral-secondary;
+          }
+        }
+
+        .delete-btn {
+          background: transparent;
+          border: none;
+          color: transparent;
+          cursor: pointer;
+          padding: 3px;
+          border-radius: 3px;
+
+          &:hover {
+            color: $icon-danger-tertiary;
+          }
+        }
+      }
+
+      &:hover .delete-btn {
+        color: $text-neutral-tertiary;
+      }
+    }
+  }
+}
+
+#fixed-income {
+  @include flex(column, flex-start, stretch);
+  width: 100%;
+  min-height: calc(100vh - 36px);
+
+  // ── modals ──
+  .fi-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(0, 0, 0, 0.55);
+  }
+
+  .fi-modal {
+    @include flex(column, flex-start, stretch);
+    background-color: $bg-default-default;
+    border-radius: 10px;
+    border: 1px solid $border-default-secondary;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    padding: 24px;
+    gap: 12px;
+    width: 440px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+
+    .fi-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: transparent;
+      border: none;
+      color: $text-neutral-tertiary;
+      cursor: pointer;
+      padding: 3px;
+      border-radius: 3px;
+
+      &:hover {
+        color: $icon-danger-tertiary;
+      }
+    }
+
+    h2 {
+      font-size: 13px;
+      font-weight: 800;
+      color: $text-neutral-secondary;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .fi-asset-name {
+      font-size: 12px;
+      color: $text-neutral-tertiary;
+      margin: 0;
+    }
+
+    .fi-sell-info {
+      background-color: $bg-default-secondary;
+      border-radius: 6px;
+      padding: 10px 12px;
+      @include flex(column, flex-start, stretch);
+      gap: 6px;
+
+      .fi-sell-row {
+        @include flex(row, space-between, center);
+        font-size: 12px;
+
+        span {
+          color: $text-neutral-tertiary;
+        }
+
+        strong {
+          color: $text-neutral-secondary;
+          font-weight: 700;
+        }
+      }
+    }
+
+    .fi-account-note {
+      font-size: 11px;
+      color: $text-neutral-tertiary;
+      margin: 0;
+
+      strong {
+        color: $text-warning-secondary;
+      }
+    }
+
+    .fi-partial-note {
+      font-size: 11px;
+      color: $text-positive-tertiary;
+      margin: 0;
+      background-color: $bg-positive-secondary;
+      padding: 6px 10px;
+      border-radius: 4px;
+    }
+
+    .fi-total-note {
+      font-size: 11px;
+      color: $text-neutral-tertiary;
+      margin: 0;
+
+      strong {
+        color: $text-warning-secondary;
+      }
+    }
+
+    .fi-row {
+      @include flex(row, flex-start, stretch);
+      gap: 10px;
+
+      label {
+        flex: 1;
+      }
+    }
+
+    label {
+      @include flex(column, flex-start, stretch);
+      gap: 4px;
+
+      span {
+        font-size: 10px;
+        font-weight: 600;
+        color: $text-neutral-tertiary;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      input,
+      select {
+        background-color: $bg-default-secondary;
+        border: 1px solid $border-default-default;
+        border-radius: 4px;
+        color: $text-neutral-secondary;
+        font-size: 12px;
+        font-family: 'Inter Variable', sans-serif;
+        padding: 7px 10px;
+        width: 100%;
+        box-sizing: border-box;
+
+        &:focus {
+          outline: none;
+          border-color: $border-warning-secondary;
+        }
+      }
+
+      select option {
+        background-color: $bg-default-secondary;
+      }
+    }
+
+    .fi-modal-save {
+      border: none;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+      margin-top: 4px;
+
+      &.buy {
+        background-color: $bg-positive-default;
+        color: #d1fae5;
+
+        &:hover {
+          background-color: $bg-positive-hover;
+        }
+      }
+
+      &.sell {
+        background-color: $bg-warning-default;
+        color: #1c1400;
+
+        &:hover {
+          background-color: $bg-warning-hover;
+        }
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  // ── header ──
+  .fi-header {
+    @include flex(row, space-between, center);
+    padding: 16px 24px;
+    background-color: $bg-default-default;
+    border-bottom: 1px solid $border-default-default;
+    position: sticky;
+    top: 36px;
+    z-index: 100;
+
+    .fi-header-left {
+      @include flex(row, flex-start, center);
+      gap: 24px;
+
+      h1 {
+        font-size: 14px;
+        font-weight: 800;
+        color: $text-neutral-secondary;
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+    }
+
+    .fi-totals {
+      @include flex(row, flex-start, center);
+    }
+
+    .fi-total-divider {
+      width: 1px;
+      height: 24px;
+      background: $border-default-default;
+      margin: 0 16px;
+    }
+
+    .fi-total-item {
+      @include flex(column, center, flex-start);
+      gap: 2px;
+
+      span {
+        font-size: 9px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: $text-neutral-tertiary;
+      }
+
+      strong {
+        font-size: 13px;
+        font-weight: 700;
+        color: $text-neutral-secondary;
+
+        &.positive {
+          color: $text-positive-tertiary;
+        }
+      }
+    }
+
+    .fi-header-actions {
+      @include flex(row, flex-end, center);
+      gap: 8px;
+    }
+
+    .fi-refresh-btn {
+      @include flex(row, center, center);
+      gap: 6px;
+      background-color: $bg-default-secondary;
+      border: 1px solid $border-default-default;
+      border-radius: 5px;
+      color: $text-neutral-tertiary;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 7px 14px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+
+      &:hover:not(:disabled) {
+        border-color: $border-warning-secondary;
+        color: $text-warning-secondary;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .spinning {
+        animation: spin 1s linear infinite;
+      }
+    }
+
+    .fi-buy-btn {
+      background-color: $bg-positive-default;
+      color: #d1fae5;
+      border: none;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 18px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+
+      &:hover {
+        background-color: $bg-positive-hover;
+      }
+    }
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  // ── grid ──
+  .fi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+    padding: 20px 24px;
+
+    .fi-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px;
+      font-size: 13px;
+      color: $text-neutral-tertiary;
+    }
+  }
+
+  // ── card ──
+  .fi-card {
+    @include flex(column, flex-start, stretch);
+    background-color: $bg-default-default;
+    border-radius: 10px;
+    border: 1px solid $border-default-default;
+    border-top: 3px solid $bg-positive-default;
+    padding: 16px;
+    gap: 12px;
+    transition: box-shadow 0.15s;
+
+    &:hover {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    &.matured {
+      border-top-color: $bg-warning-default;
+    }
+
+    &.soon {
+      border-top-color: #f59e0b;
+    }
+
+    .fi-card-header {
+      @include flex(row, space-between, flex-start);
+      gap: 8px;
+
+      .fi-card-title {
+        @include flex(column, flex-start, flex-start);
+        gap: 3px;
+        flex: 1;
+        min-width: 0;
+
+        .fi-card-name {
+          font-size: 12px;
+          font-weight: 700;
+          color: $text-neutral-secondary;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          width: 100%;
+        }
+
+        .fi-card-meta {
+          @include flex(row, flex-start, center);
+          gap: 6px;
+        }
+
+        .fi-card-broker {
+          font-size: 10px;
+          color: $text-neutral-tertiary;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+        }
+
+        .fi-card-qty {
+          font-size: 10px;
+          font-weight: 700;
+          color: $text-warning-secondary;
+          background-color: $bg-warning-secondary;
+          padding: 1px 5px;
+          border-radius: 3px;
+        }
+      }
+
+      .fi-maturity-badge {
+        font-size: 10px;
+        font-weight: 700;
+        padding: 3px 7px;
+        border-radius: 4px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        background-color: $bg-default-secondary;
+        color: $text-neutral-tertiary;
+
+        &.matured {
+          background-color: $bg-warning-secondary;
+          color: $text-warning-secondary;
+        }
+
+        &.soon {
+          background-color: rgba(245, 158, 11, 0.15);
+          color: #f59e0b;
+        }
+      }
+    }
+
+    .fi-rate-row {
+      @include flex(row, flex-start, center);
+      gap: 8px;
+
+      .fi-indexer {
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 6px;
+        border-radius: 3px;
+        background-color: $bg-default-secondary;
+        color: $text-neutral-tertiary;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .fi-rate {
+        font-size: 12px;
+        font-weight: 600;
+        color: $text-neutral-secondary;
+      }
+    }
+
+    .fi-card-values {
+      @include flex(row, space-between, center);
+      background-color: $bg-default-secondary;
+      border-radius: 6px;
+      padding: 8px 10px;
+
+      .fi-value-item {
+        @include flex(column, center, center);
+        gap: 2px;
+        flex: 1;
+
+        span {
+          font-size: 9px;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          color: $text-neutral-tertiary;
+        }
+
+        strong {
+          font-size: 12px;
+          font-weight: 700;
+          color: $text-neutral-secondary;
+
+          &.positive {
+            color: $text-positive-tertiary;
+          }
+        }
+      }
+    }
+
+    .fi-card-footer {
+      @include flex(row, space-between, center);
+
+      .fi-profit {
+        @include flex(row, flex-start, center);
+        gap: 4px;
+        font-size: 11px;
+        font-weight: 700;
+        color: $text-positive-tertiary;
+
+        svg {
+          color: $text-positive-tertiary;
+        }
+      }
+
+      .fi-card-dates {
+        @include flex(row, flex-end, center);
+        gap: 4px;
+        font-size: 10px;
+        color: $text-neutral-tertiary;
+
+        svg {
+          opacity: 0.6;
+        }
+      }
+    }
+
+    .fi-sell-btn {
+      background-color: $bg-default-secondary;
+      border: 1px solid $border-default-default;
+      border-radius: 5px;
+      color: $text-neutral-tertiary;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 7px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+      width: 100%;
+      transition: all 0.15s;
+
+      &:hover {
+        background-color: $bg-warning-default;
+        border-color: $bg-warning-default;
+        color: #1c1400;
+      }
+
+      &.matured {
+        background-color: $bg-warning-secondary;
+        border-color: $bg-warning-default;
+        color: $text-warning-secondary;
+        font-weight: 700;
+
+        &:hover {
+          background-color: $bg-warning-default;
+          color: #1c1400;
+        }
+      }
+    }
+  }
+}
+
+#earnings {
+  @include flex(column, flex-start, stretch);
+  width: 100%;
+  min-height: calc(100vh - 36px);
+
+  // ── modal ──
+  .earn-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(0, 0, 0, 0.55);
+  }
+
+  .earn-modal {
+    @include flex(column, flex-start, stretch);
+    background-color: $bg-default-default;
+    border-radius: 10px;
+    border: 1px solid $border-default-secondary;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    padding: 24px;
+    gap: 12px;
+    width: 380px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+
+    .earn-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: transparent;
+      border: none;
+      color: $text-neutral-tertiary;
+      cursor: pointer;
+      padding: 3px;
+      border-radius: 3px;
+
+      &:hover {
+        color: $icon-danger-tertiary;
+      }
+    }
+
+    h2 {
+      font-size: 13px;
+      font-weight: 800;
+      color: $text-neutral-secondary;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .earn-row {
+      @include flex(row, flex-start, stretch);
+      gap: 10px;
+
+      label {
+        flex: 1;
+      }
+    }
+
+    label {
+      @include flex(column, flex-start, stretch);
+      gap: 4px;
+
+      span {
+        font-size: 10px;
+        font-weight: 600;
+        color: $text-neutral-tertiary;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      input,
+      select {
+        background-color: $bg-default-secondary;
+        border: 1px solid $border-default-default;
+        border-radius: 4px;
+        color: $text-neutral-secondary;
+        font-size: 12px;
+        font-family: 'Inter Variable', sans-serif;
+        padding: 7px 10px;
+        width: 100%;
+        box-sizing: border-box;
+
+        &:focus {
+          outline: none;
+          border-color: $border-warning-secondary;
+        }
+      }
+
+      select option {
+        background-color: $bg-default-secondary;
+      }
+    }
+
+    .earn-per-share {
+      font-size: 11px;
+      color: $text-neutral-tertiary;
+      margin: 0;
+
+      strong {
+        color: $text-positive-tertiary;
+      }
+    }
+
+    .earn-modal-save {
+      background-color: $bg-positive-default;
+      color: #d1fae5;
+      border: none;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+      margin-top: 4px;
+
+      &:hover:not(:disabled) {
+        background-color: $bg-positive-hover;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  // ── header ──
+  .earn-header {
+    @include flex(row, space-between, center);
+    padding: 16px 24px;
+    background-color: $bg-default-default;
+    border-bottom: 1px solid $border-default-default;
+    position: sticky;
+    top: 36px;
+    z-index: 100;
+
+    .earn-header-left {
+      @include flex(row, flex-start, center);
+      gap: 16px;
+
+      h1 {
+        font-size: 14px;
+        font-weight: 800;
+        color: $text-neutral-secondary;
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+
+      .earn-total {
+        font-size: 12px;
+        color: $text-neutral-tertiary;
+
+        strong {
+          color: $text-positive-tertiary;
+        }
+      }
+    }
+
+    .earn-add-btn {
+      @include flex(row, center, center);
+      gap: 5px;
+      background-color: $bg-positive-default;
+      color: #d1fae5;
+      border: none;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+
+      &:hover {
+        background-color: $bg-positive-hover;
+      }
+    }
+  }
+
+  // ── table ──
+  .earn-table-wrap {
+    padding: 20px 24px;
+
+    .earn-empty {
+      text-align: center;
+      padding: 60px;
+      font-size: 13px;
+      color: $text-neutral-tertiary;
+    }
+  }
+
+  .earn-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: $bg-default-default;
+    border: 1px solid $border-default-default;
+    border-radius: 8px;
+    overflow: hidden;
+
+    thead tr {
+      border-bottom: 1px solid $border-default-default;
+
+      th {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: $text-neutral-tertiary;
+        padding: 10px 14px;
+        text-align: left;
+      }
+    }
+
+    tbody tr {
+      border-bottom: 1px solid rgba(68, 68, 68, 0.25);
+      transition: background-color 0.1s;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      &:hover {
+        background-color: $bg-default-default-hover;
+      }
+
+      td {
+        font-size: 12px;
+        color: $text-neutral-tertiary;
+        padding: 9px 14px;
+      }
+
+      .earn-ticker {
+        font-weight: 700;
+        color: $text-neutral-secondary;
+        letter-spacing: 0.05em;
+      }
+
+      .earn-type-badge {
+        font-size: 10px;
+        font-weight: 600;
+        padding: 2px 7px;
+        border-radius: 3px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+
+        &.dividends {
+          background-color: rgba(0, 128, 67, 0.15);
+          color: $text-positive-tertiary;
+        }
+
+        &.jscp {
+          background-color: rgba(59, 130, 246, 0.15);
+          color: #60a5fa;
+        }
+
+        &.reit-income {
+          background-color: rgba(232, 185, 49, 0.15);
+          color: $text-warning-secondary;
+        }
+
+        &.amortization {
+          background-color: rgba(168, 85, 247, 0.15);
+          color: #c084fc;
+        }
+      }
+
+      .earn-total-cell {
+        font-weight: 700;
+        color: $text-positive-tertiary;
+      }
+
+      .earn-broker {
+        color: $text-neutral-tertiary;
+        font-size: 11px;
+      }
+
+      .earn-delete {
+        background: transparent;
+        border: none;
+        color: transparent;
+        cursor: pointer;
+        padding: 3px;
+        border-radius: 3px;
+
+        &:hover {
+          color: $icon-danger-tertiary;
+        }
+      }
+
+      &:hover .earn-delete {
         color: $text-neutral-tertiary;
       }
     }

@@ -152,13 +152,13 @@ export const irRate = (days: number): number => {
 };
 
 export const fetchCdiRate = async (): Promise<number | null> => {
-    try {
-        const rate = await invoke<number>("fetch_cdi_rate");
-				console.log(rate)
-        return rate;
-    } catch {
-        return null;
-    }
+	try {
+		const rate = await invoke<number>("fetch_cdi_rate");
+		console.log("Raw CDI from Rust:", rate);
+		return rate / 100;
+	} catch {
+		return null;
+	}
 };
 
 export const calcNetValue = (
@@ -166,40 +166,35 @@ export const calcNetValue = (
 	rateStr: string,
 	indexer: string,
 	issuance: string,
-	cdiAnnual: number,
+	cdiMonthly: number, // monthly rate as decimal e.g. 0.00879
 ): number => {
 	const businessDays = weekdaysBetween(issuance, today());
 	if (businessDays <= 0) return appliedCents;
 
-	// Parse rate percentage from string, e.g. "100% CDI", "110%CDI", "12%", "IPCA+5%"
 	const pctMatch = rateStr.match(/([\d.,]+)\s*%/);
 	const pct = pctMatch
 		? Number.parseFloat(pctMatch[1].replace(",", ".")) / 100
 		: 1.0;
 
-	let annualRate = cdiAnnual; // default to CDI
+	let monthlyRate = cdiMonthly;
 
 	if (indexer === "CDI" || indexer === "SELIC") {
-		annualRate = cdiAnnual * pct;
+		monthlyRate = cdiMonthly * pct;
 	} else if (indexer === "Prefixado") {
-		annualRate = pct;
+		// pct is annual prefixed rate, convert to monthly
+		monthlyRate = (1 + pct) ** (1 / 12) - 1;
 	} else if (indexer === "IPCA+" || indexer === "IGPM+") {
-		// approximate: use CDI as proxy since we don't have IPCA from API
-		annualRate = cdiAnnual * 0.6 + pct; // rough approximation
+		monthlyRate = cdiMonthly * 0.6 + (1 + pct) ** (1 / 12) - 1;
 	} else {
-		annualRate = pct;
+		monthlyRate = cdiMonthly * pct;
 	}
 
-	// Convert annual rate to daily compound: (1 + r)^(1/252) - 1
-	const dailyRate = (1 + annualRate) ** (1 / 252) - 1;
+	// monthly → daily
+	const dailyRate = (1 + monthlyRate) ** (1 / 22) - 1;
 	const gross = appliedCents * (1 + dailyRate) ** businessDays;
 	const profit = gross - appliedCents;
-
-	// Apply IR
 	const ir = profit * irRate(businessDays);
-	const net = gross - ir;
-
-	return Math.round(net);
+	return Math.round(gross - ir);
 };
 
 export const formatQty = (q: number) => {
@@ -210,16 +205,31 @@ export const formatQty = (q: number) => {
 //// overview
 
 export const COLORS = [
-	"#E8B931", "#3b82f6", "#ec4899", "#a855f7", "#f97316",
-	"#008043", "#06b6d4", "#ef4444", "#84cc16", "#f59e0b",
-	"#6366f1", "#14b8a6", "#fb923c", "#e879f9", "#4ade80",
+	"#E8B931",
+	"#3b82f6",
+	"#ec4899",
+	"#a855f7",
+	"#f97316",
+	"#008043",
+	"#06b6d4",
+	"#ef4444",
+	"#84cc16",
+	"#f59e0b",
+	"#6366f1",
+	"#14b8a6",
+	"#fb923c",
+	"#e879f9",
+	"#4ade80",
 ];
 
 export const TARGET_KEY = "investments-targets";
 
 export const getTargets = (): Record<string, number> => {
-	try { return JSON.parse(localStorage.getItem(TARGET_KEY) ?? "{}"); }
-	catch { return {}; }
+	try {
+		return JSON.parse(localStorage.getItem(TARGET_KEY) ?? "{}");
+	} catch {
+		return {};
+	}
 };
 export const saveTargets = (t: Record<string, number>) =>
 	localStorage.setItem(TARGET_KEY, JSON.stringify(t));

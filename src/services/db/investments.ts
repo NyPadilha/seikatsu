@@ -200,6 +200,25 @@ export const deleteFixedIncome = async (id: number): Promise<void> => {
     await db.execute("DELETE FROM fixed_income_assets WHERE id = $1", [id]);
 };
 
+export const updateFixedIncome = async (
+    id: number,
+    updates: Partial<Omit<FixedIncomeAsset, 'id'>>
+): Promise<void> => {
+    const db = await getDb();
+    const fields: string[] = [];
+    const values: (string | number)[] = [];
+    let idx = 1;
+    if (updates.quantity !== undefined)      { fields.push(`quantity = $${idx++}`);      values.push(updates.quantity); }
+    if (updates.applied_cents !== undefined) { fields.push(`applied_cents = $${idx++}`); values.push(updates.applied_cents); }
+    if (updates.gross_cents !== undefined)   { fields.push(`gross_cents = $${idx++}`);   values.push(updates.gross_cents); }
+    if (updates.net_cents !== undefined)     { fields.push(`net_cents = $${idx++}`);     values.push(updates.net_cents); }
+    if (updates.name !== undefined)          { fields.push(`name = $${idx++}`);          values.push(updates.name); }
+    if (updates.rate !== undefined)          { fields.push(`rate = $${idx++}`);          values.push(updates.rate); }
+    if (fields.length === 0) return;
+    values.push(id);
+    await db.execute(`UPDATE fixed_income_assets SET ${fields.join(", ")} WHERE id = $${idx}`, values);
+};
+
 /* ====================== EARNINGS ====================== */
 
 export const getAllEarnings = async (): Promise<Earning[]> => {

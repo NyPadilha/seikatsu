@@ -101,6 +101,13 @@ const BudgetEditor: React.FC<BudgetEditorProps> = ({
 								type="button"
 								className="group-delete"
 								onClick={() => handleDelete(g.id)}
+								disabled={g.name === "Investments"}
+								style={{ opacity: g.name === "Investments" ? 0 : undefined }}
+								title={
+									g.name === "Investments"
+										? "Cannot delete Investments group"
+										: "Delete"
+								}
 							>
 								<Trash2 size={11} />
 							</button>

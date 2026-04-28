@@ -17,17 +17,21 @@ import {
 } from "recharts";
 import BudgetEditor from "../components/finance/BudgetEditor";
 import {
+	getActiveAccounts,
 	getAllCategories,
 	getBudgetGroupsWithCategories,
 	getTransactionsInRange,
+	getTransfersInRange,
 	getYearlyChartData,
 } from "../services/db/finance";
 import { centsToBrl } from "../services/formats";
 import type {
+	Account,
 	BudgetGroupWithCategories,
 	Category,
 	MonthlyChartData,
 	TransactionWithDetails,
+	TransferWithDetails,
 } from "../types/IFinance";
 
 const toYYYYMM = (d: Date) =>
@@ -84,6 +88,8 @@ const Finance: React.FC = () => {
 	const [transactions, setTransactions] = useState<TransactionWithDetails[]>(
 		[],
 	);
+	const [transfers, setTransfers] = useState<TransferWithDetails[]>([]);
+	const [accounts, setAccounts] = useState<Account[]>([]);
 	const [yearlyData, setYearlyData] = useState<MonthlyChartData[]>([]);
 	const [defaultSalary, setDefaultSalary] = useState<number>(
 		Number(localStorage.getItem(DEFAULT_SALARY_KEY) ?? DEFAULT_SALARY),
@@ -91,16 +97,20 @@ const Finance: React.FC = () => {
 
 	const fetchAll = async () => {
 		const [start, end] = monthRange(toYYYYMM(now));
-		const [g, cats, txs, yearly] = await Promise.all([
+		const [g, cats, txs, yearly, tfs, accs] = await Promise.all([
 			getBudgetGroupsWithCategories(),
 			getAllCategories(),
 			getTransactionsInRange(start, end),
 			getYearlyChartData(now.getFullYear()),
+			getTransfersInRange(start, end),
+			getActiveAccounts(),
 		]);
 		setGroups(g);
 		setCategories(cats);
 		setTransactions(txs);
 		setYearlyData(yearly);
+		setTransfers(tfs);
+		setAccounts(accs);
 	};
 
 	useEffect(() => {
@@ -138,7 +148,20 @@ const Finance: React.FC = () => {
 
 	// ── actual pie data ──
 	const actualPieData = useMemo(() => {
+		const investmentAccountIds = new Set(
+			accounts.filter((a) => a.type === "investment").map((a) => a.id),
+		);
+
+		// sum transfers TO investment accounts this month
+		const investedThisMonth = transfers
+			.filter((t) => investmentAccountIds.has(t.to_account_id))
+			.reduce((s, t) => s + t.value_cents, 0);
+
 		const groupSpend = groups.map((g) => {
+			if (g.name === "Investments") {
+				// use transfers to investment accounts instead of transactions
+				return { name: g.name, value: investedThisMonth, color: g.color };
+			}
 			const spent = transactions
 				.filter(
 					(t) => t.type === "expense" && g.category_ids.includes(t.category_id),
@@ -154,7 +177,7 @@ const Finance: React.FC = () => {
 				? [{ name: "Unspent", value: unspent, color: "#444444" }]
 				: []),
 		];
-	}, [groups, transactions, salaryBase]);
+	}, [groups, transactions, transfers, accounts, salaryBase]);
 
 	// ── salary input ──
 	const handleSalaryChange = (val: string) => {

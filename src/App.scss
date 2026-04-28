@@ -3217,3 +3217,527 @@ main {
     }
   }
 }
+
+#fixed-income {
+  @include flex(column, flex-start, stretch);
+  width: 100%;
+  min-height: calc(100vh - 36px);
+
+  // ── modals ──
+  .fi-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(0, 0, 0, 0.55);
+  }
+
+  .fi-modal {
+    @include flex(column, flex-start, stretch);
+    background-color: $bg-default-default;
+    border-radius: 10px;
+    border: 1px solid $border-default-secondary;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    padding: 24px;
+    gap: 12px;
+    width: 440px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+
+    .fi-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: transparent;
+      border: none;
+      color: $text-neutral-tertiary;
+      cursor: pointer;
+      padding: 3px;
+      border-radius: 3px;
+
+      &:hover {
+        color: $icon-danger-tertiary;
+      }
+    }
+
+    h2 {
+      font-size: 13px;
+      font-weight: 800;
+      color: $text-neutral-secondary;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .fi-asset-name {
+      font-size: 12px;
+      color: $text-neutral-tertiary;
+      margin: 0;
+    }
+
+    .fi-sell-info {
+      background-color: $bg-default-secondary;
+      border-radius: 6px;
+      padding: 10px 12px;
+      @include flex(column, flex-start, stretch);
+      gap: 6px;
+
+      .fi-sell-row {
+        @include flex(row, space-between, center);
+        font-size: 12px;
+
+        span {
+          color: $text-neutral-tertiary;
+        }
+
+        strong {
+          color: $text-neutral-secondary;
+          font-weight: 700;
+        }
+      }
+    }
+
+    .fi-account-note {
+      font-size: 11px;
+      color: $text-neutral-tertiary;
+      margin: 0;
+
+      strong {
+        color: $text-warning-secondary;
+      }
+    }
+
+    .fi-partial-note {
+      font-size: 11px;
+      color: $text-positive-tertiary;
+      margin: 0;
+      background-color: $bg-positive-secondary;
+      padding: 6px 10px;
+      border-radius: 4px;
+    }
+
+    .fi-total-note {
+      font-size: 11px;
+      color: $text-neutral-tertiary;
+      margin: 0;
+
+      strong {
+        color: $text-warning-secondary;
+      }
+    }
+
+    .fi-row {
+      @include flex(row, flex-start, stretch);
+      gap: 10px;
+
+      label {
+        flex: 1;
+      }
+    }
+
+    label {
+      @include flex(column, flex-start, stretch);
+      gap: 4px;
+
+      span {
+        font-size: 10px;
+        font-weight: 600;
+        color: $text-neutral-tertiary;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      input,
+      select {
+        background-color: $bg-default-secondary;
+        border: 1px solid $border-default-default;
+        border-radius: 4px;
+        color: $text-neutral-secondary;
+        font-size: 12px;
+        font-family: 'Inter Variable', sans-serif;
+        padding: 7px 10px;
+        width: 100%;
+        box-sizing: border-box;
+
+        &:focus {
+          outline: none;
+          border-color: $border-warning-secondary;
+        }
+      }
+
+      select option {
+        background-color: $bg-default-secondary;
+      }
+    }
+
+    .fi-modal-save {
+      border: none;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+      margin-top: 4px;
+
+      &.buy {
+        background-color: $bg-positive-default;
+        color: #d1fae5;
+
+        &:hover {
+          background-color: $bg-positive-hover;
+        }
+      }
+
+      &.sell {
+        background-color: $bg-warning-default;
+        color: #1c1400;
+
+        &:hover {
+          background-color: $bg-warning-hover;
+        }
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  // ── header ──
+  .fi-header {
+    @include flex(row, space-between, center);
+    padding: 16px 24px;
+    background-color: $bg-default-default;
+    border-bottom: 1px solid $border-default-default;
+    position: sticky;
+    top: 36px;
+    z-index: 100;
+
+    .fi-header-left {
+      @include flex(row, flex-start, center);
+      gap: 24px;
+
+      h1 {
+        font-size: 14px;
+        font-weight: 800;
+        color: $text-neutral-secondary;
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+    }
+
+    .fi-totals {
+      @include flex(row, flex-start, center);
+    }
+
+    .fi-total-divider {
+      width: 1px;
+      height: 24px;
+      background: $border-default-default;
+      margin: 0 16px;
+    }
+
+    .fi-total-item {
+      @include flex(column, center, flex-start);
+      gap: 2px;
+
+      span {
+        font-size: 9px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: $text-neutral-tertiary;
+      }
+
+      strong {
+        font-size: 13px;
+        font-weight: 700;
+        color: $text-neutral-secondary;
+
+        &.positive {
+          color: $text-positive-tertiary;
+        }
+      }
+    }
+
+    .fi-header-actions {
+      @include flex(row, flex-end, center);
+      gap: 8px;
+    }
+
+    .fi-refresh-btn {
+      @include flex(row, center, center);
+      gap: 6px;
+      background-color: $bg-default-secondary;
+      border: 1px solid $border-default-default;
+      border-radius: 5px;
+      color: $text-neutral-tertiary;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 7px 14px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+
+      &:hover:not(:disabled) {
+        border-color: $border-warning-secondary;
+        color: $text-warning-secondary;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .spinning {
+        animation: spin 1s linear infinite;
+      }
+    }
+
+    .fi-buy-btn {
+      background-color: $bg-positive-default;
+      color: #d1fae5;
+      border: none;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 18px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+
+      &:hover {
+        background-color: $bg-positive-hover;
+      }
+    }
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  // ── grid ──
+  .fi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+    padding: 20px 24px;
+
+    .fi-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px;
+      font-size: 13px;
+      color: $text-neutral-tertiary;
+    }
+  }
+
+  // ── card ──
+  .fi-card {
+    @include flex(column, flex-start, stretch);
+    background-color: $bg-default-default;
+    border-radius: 10px;
+    border: 1px solid $border-default-default;
+    border-top: 3px solid $bg-positive-default;
+    padding: 16px;
+    gap: 12px;
+    transition: box-shadow 0.15s;
+
+    &:hover {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    &.matured {
+      border-top-color: $bg-warning-default;
+    }
+
+    &.soon {
+      border-top-color: #f59e0b;
+    }
+
+    .fi-card-header {
+      @include flex(row, space-between, flex-start);
+      gap: 8px;
+
+      .fi-card-title {
+        @include flex(column, flex-start, flex-start);
+        gap: 3px;
+        flex: 1;
+        min-width: 0;
+
+        .fi-card-name {
+          font-size: 12px;
+          font-weight: 700;
+          color: $text-neutral-secondary;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          width: 100%;
+        }
+
+        .fi-card-meta {
+          @include flex(row, flex-start, center);
+          gap: 6px;
+        }
+
+        .fi-card-broker {
+          font-size: 10px;
+          color: $text-neutral-tertiary;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+        }
+
+        .fi-card-qty {
+          font-size: 10px;
+          font-weight: 700;
+          color: $text-warning-secondary;
+          background-color: $bg-warning-secondary;
+          padding: 1px 5px;
+          border-radius: 3px;
+        }
+      }
+
+      .fi-maturity-badge {
+        font-size: 10px;
+        font-weight: 700;
+        padding: 3px 7px;
+        border-radius: 4px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        background-color: $bg-default-secondary;
+        color: $text-neutral-tertiary;
+
+        &.matured {
+          background-color: $bg-warning-secondary;
+          color: $text-warning-secondary;
+        }
+
+        &.soon {
+          background-color: rgba(245, 158, 11, 0.15);
+          color: #f59e0b;
+        }
+      }
+    }
+
+    .fi-rate-row {
+      @include flex(row, flex-start, center);
+      gap: 8px;
+
+      .fi-indexer {
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 6px;
+        border-radius: 3px;
+        background-color: $bg-default-secondary;
+        color: $text-neutral-tertiary;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .fi-rate {
+        font-size: 12px;
+        font-weight: 600;
+        color: $text-neutral-secondary;
+      }
+    }
+
+    .fi-card-values {
+      @include flex(row, space-between, center);
+      background-color: $bg-default-secondary;
+      border-radius: 6px;
+      padding: 8px 10px;
+
+      .fi-value-item {
+        @include flex(column, center, center);
+        gap: 2px;
+        flex: 1;
+
+        span {
+          font-size: 9px;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          color: $text-neutral-tertiary;
+        }
+
+        strong {
+          font-size: 12px;
+          font-weight: 700;
+          color: $text-neutral-secondary;
+
+          &.positive {
+            color: $text-positive-tertiary;
+          }
+        }
+      }
+    }
+
+    .fi-card-footer {
+      @include flex(row, space-between, center);
+
+      .fi-profit {
+        @include flex(row, flex-start, center);
+        gap: 4px;
+        font-size: 11px;
+        font-weight: 700;
+        color: $text-positive-tertiary;
+
+        svg {
+          color: $text-positive-tertiary;
+        }
+      }
+
+      .fi-card-dates {
+        @include flex(row, flex-end, center);
+        gap: 4px;
+        font-size: 10px;
+        color: $text-neutral-tertiary;
+
+        svg {
+          opacity: 0.6;
+        }
+      }
+    }
+
+    .fi-sell-btn {
+      background-color: $bg-default-secondary;
+      border: 1px solid $border-default-default;
+      border-radius: 5px;
+      color: $text-neutral-tertiary;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 7px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+      width: 100%;
+      transition: all 0.15s;
+
+      &:hover {
+        background-color: $bg-warning-default;
+        border-color: $bg-warning-default;
+        color: #1c1400;
+      }
+
+      &.matured {
+        background-color: $bg-warning-secondary;
+        border-color: $bg-warning-default;
+        color: $text-warning-secondary;
+        font-weight: 700;
+
+        &:hover {
+          background-color: $bg-warning-default;
+          color: #1c1400;
+        }
+      }
+    }
+  }
+}

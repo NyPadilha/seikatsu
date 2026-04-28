@@ -122,9 +122,10 @@ export const daysUntil = (dateStr: string): number => {
 	return Math.ceil((target.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
 };
 
-export const formatDate = (dateStr: string) => {
-	const [y, m, d] = dateStr.split("-");
-	return `${d}/${m}/${y}`;
+export const formatDate = (d: string | null) => {
+    if (!d) return "—";
+    const [y, m, day] = d.split("-");
+    return `${day}/${m}/${y}`;
 };
 
 export const profitPct = (applied: number, net: number) =>

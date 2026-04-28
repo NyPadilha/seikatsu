@@ -16,8 +16,8 @@ const Home: React.FC = () => {
 				<Link to="/animelist" className="card animelist"></Link>
 				<Link to="/books" className="card books"></Link>
 				<Link to="/finance" className="card finance"></Link>
-				<Link to="/metas" className="card metas">
-					Metas
+				<Link to="/goals" className="card goals">
+					Goals
 				</Link>
 				<Link to="/training" className="card training">
 					Training

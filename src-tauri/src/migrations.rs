@@ -266,5 +266,42 @@ pub fn all_migrations() -> Vec<Migration> {
             "#,
             kind: MigrationKind::Up,
         },
+        // ---------- Goals ----------
+        Migration {
+            version: 11,
+            description: "create goals page tables",
+            sql: r#"
+                CREATE TABLE IF NOT EXISTS setup_items (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    name TEXT NOT NULL,
+                    target_price_cents INTEGER NOT NULL DEFAULT 0,
+                    paid_cents INTEGER NOT NULL DEFAULT 0,
+                    owned INTEGER NOT NULL DEFAULT 0
+                );
+
+                CREATE TABLE IF NOT EXISTS goals (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    title TEXT NOT NULL,
+                    deadline TEXT,
+                    completed INTEGER NOT NULL DEFAULT 0,
+                    type TEXT NOT NULL CHECK(type IN ('short', 'annual'))
+                );
+
+                CREATE TABLE IF NOT EXISTS buy_list (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    item TEXT NOT NULL,
+                    description TEXT,
+                    price_cents INTEGER NOT NULL DEFAULT 0
+                );
+
+                CREATE TABLE IF NOT EXISTS sell_list (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    item TEXT NOT NULL,
+                    description TEXT,
+                    price_cents INTEGER NOT NULL DEFAULT 0
+                );
+            "#,
+            kind: MigrationKind::Up,
+        },
     ]
 }

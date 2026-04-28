@@ -5185,3 +5185,395 @@ main {
     }
   }
 }
+
+#goals {
+  @include flex(column, flex-start, stretch);
+  width: 100%;
+  min-height: calc(100vh - 36px);
+
+  // ── header ──
+  .goals-header {
+    @include flex(row, space-between, center);
+    padding: 16px 24px;
+    background-color: $bg-default-default;
+    border-bottom: 1px solid $border-default-default;
+    position: sticky;
+    top: 36px;
+    z-index: 100;
+
+    h1 {
+      font-size: 14px;
+      font-weight: 800;
+      color: $text-neutral-secondary;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+  }
+
+  // ── content ──
+  .goals-content {
+    @include flex(column, flex-start, stretch);
+    gap: 24px;
+    padding: 24px;
+  }
+
+  .goals-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  // ── section ──
+  .goals-section {
+    @include flex(column, flex-start, stretch);
+    gap: 20px;
+
+    .goals-section-header {
+      @include flex(row, space-between, center);
+      margin-bottom: 4px;
+
+      h2 {
+        font-size: 13px;
+        font-weight: 800;
+        color: $text-neutral-secondary;
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+    }
+  }
+
+  .goals-subsection {
+    @include flex(column, flex-start, stretch);
+    gap: 8px;
+
+    .goals-subsection-header {
+      @include flex(row, flex-start, center);
+      gap: 8px;
+
+      h3 {
+        font-size: 12px;
+        font-weight: 700;
+        color: $text-neutral-secondary;
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        flex: 1;
+      }
+
+      .goals-count {
+        font-size: 11px;
+        color: $text-neutral-tertiary;
+        background-color: $bg-default-secondary;
+        padding: 2px 8px;
+        border-radius: 10px;
+      }
+    }
+  }
+
+  // ── buttons ──
+  .goals-add-btn {
+    @include flex(row, center, center);
+    gap: 5px;
+    background-color: $bg-default-secondary;
+    border: 1px solid $border-default-default;
+    border-radius: 5px;
+    color: $text-neutral-tertiary;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-family: 'Inter Variable', sans-serif;
+
+    &:hover {
+      border-color: $border-warning-secondary;
+      color: $text-warning-secondary;
+    }
+
+    &.small {
+      padding: 4px 8px;
+      font-size: 10px;
+    }
+  }
+
+  .goals-delete {
+    background: transparent;
+    border: none;
+    color: transparent;
+    cursor: pointer;
+    padding: 3px;
+    border-radius: 3px;
+    flex-shrink: 0;
+
+    &:hover {
+      color: $icon-danger-tertiary;
+    }
+  }
+
+  // ── table ──
+  .goals-table-wrap {
+    overflow-x: auto;
+  }
+
+  .goals-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: $bg-default-default;
+    border: 1px solid $border-default-default;
+    border-radius: 8px;
+    overflow: hidden;
+
+    &.compact {
+      font-size: 11px;
+    }
+
+    thead tr {
+      border-bottom: 1px solid $border-default-default;
+      background-color: $bg-default-secondary;
+
+      th {
+        font-size: 9px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: $text-neutral-tertiary;
+        padding: 9px 14px;
+        text-align: left;
+
+        &:not(:first-child) {
+          text-align: right;
+        }
+      }
+    }
+
+    tbody tr {
+      border-bottom: 1px solid rgba(68, 68, 68, 0.25);
+      transition: background-color 0.1s;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      &:hover {
+        background-color: $bg-default-default-hover;
+      }
+
+      &.owned-row td:first-child {
+        color: $text-positive-tertiary;
+      }
+
+      &.adding-row {
+        background-color: $bg-default-secondary;
+      }
+
+      td {
+        font-size: 12px;
+        color: $text-neutral-tertiary;
+        padding: 8px 14px;
+        text-align: right;
+
+        &:first-child {
+          text-align: left;
+        }
+
+        &.list-item-name {
+          font-weight: 600;
+          color: $text-neutral-secondary;
+          text-align: left;
+        }
+
+        &.list-item-desc {
+          text-align: left;
+        }
+
+        &.diff-positive {
+          color: $text-danger-tertiary;
+          font-weight: 600;
+        }
+
+        // needs more money
+        &.diff-negative {
+          color: $text-positive-tertiary;
+          font-weight: 600;
+        }
+
+        // overpaid
+      }
+    }
+
+    .goals-total-row {
+      background-color: $bg-default-secondary;
+      font-weight: 700;
+
+      td {
+        color: $text-neutral-secondary;
+        font-weight: 700;
+      }
+    }
+
+    &:hover .goals-delete {
+      color: $text-neutral-tertiary;
+    }
+
+    tbody tr:hover .goals-delete {
+      color: $text-neutral-tertiary;
+    }
+  }
+
+  // ── check button ──
+  .goals-check-btn {
+    @include flex(row, center, center);
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 2px solid $border-default-secondary;
+    background: transparent;
+    cursor: pointer;
+    margin: 0 auto;
+    color: $text-positive-tertiary;
+    transition: all 0.15s;
+
+    &.checked {
+      background-color: $bg-positive-default;
+      border-color: $bg-positive-default;
+      color: white;
+    }
+
+    &:hover {
+      border-color: $text-positive-tertiary;
+    }
+  }
+
+  // ── inline editing ──
+  .goals-editable {
+    cursor: text;
+    display: block;
+    min-width: 60px;
+    padding: 2px 4px;
+    border-radius: 3px;
+
+    &:hover {
+      background-color: $bg-default-secondary;
+    }
+
+    .goals-placeholder {
+      color: $text-neutral-tertiary;
+      font-style: italic;
+    }
+  }
+
+  .goals-inline-input {
+    background-color: $bg-default-secondary;
+    border: 1px solid $border-warning-secondary;
+    border-radius: 4px;
+    color: $text-neutral-secondary;
+    font-size: 12px;
+    font-family: 'Inter Variable', sans-serif;
+    padding: 4px 8px;
+    width: 100%;
+    box-sizing: border-box;
+
+    &.flex-1 {
+      flex: 1;
+    }
+
+    &.date {
+      width: 130px;
+    }
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  // ── goal items ──
+  .goals-list {
+    @include flex(column, flex-start, stretch);
+    gap: 4px;
+    background-color: $bg-default-default;
+    border: 1px solid $border-default-default;
+    border-radius: 8px;
+    padding: 8px;
+  }
+
+  .goal-item {
+    @include flex(row, flex-start, center);
+    gap: 10px;
+    padding: 7px 8px;
+    border-radius: 6px;
+    transition: background-color 0.1s;
+
+    &:hover {
+      background-color: $bg-default-default-hover;
+    }
+
+    &.completed {
+      .goal-title {
+        text-decoration: line-through;
+        color: $text-neutral-tertiary;
+      }
+    }
+
+    &.overdue:not(.completed) {
+      background-color: rgba(192, 15, 12, 0.05);
+    }
+
+    &.adding {
+      background-color: $bg-default-secondary;
+      gap: 6px;
+    }
+
+    .goal-check {
+      @include flex(row, center, center);
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      border-radius: 50%;
+      border: 2px solid $border-default-secondary;
+      background: transparent;
+      cursor: pointer;
+      color: $text-positive-tertiary;
+      transition: all 0.15s;
+
+      &.checked {
+        background-color: $bg-positive-default;
+        border-color: $bg-positive-default;
+        color: white;
+      }
+
+      &:hover {
+        border-color: $text-positive-tertiary;
+      }
+    }
+
+    .goal-title {
+      flex: 1;
+      font-size: 13px;
+      color: $text-neutral-secondary;
+    }
+
+    .goal-deadline {
+      font-size: 10px;
+      color: $text-neutral-tertiary;
+      background-color: $bg-default-secondary;
+      padding: 2px 7px;
+      border-radius: 10px;
+      white-space: nowrap;
+
+      &.overdue {
+        background-color: $bg-danger-secondary;
+        color: $text-danger-secondary;
+      }
+    }
+  }
+
+  .goals-empty {
+    font-size: 12px;
+    color: $text-neutral-tertiary;
+    text-align: center;
+    padding: 16px;
+    margin: 0;
+  }
+}

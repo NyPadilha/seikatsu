@@ -9,13 +9,13 @@ import Categories from "./pages/finance/Categories";
 import Daily from "./pages/finance/Daily";
 import FinancialAssets from "./pages/finance/FinancialAssets";
 import Investments from "./pages/finance/Investments";
+import Goals from "./pages/Goals";
 import Home from "./pages/Home";
 import Assets from "./pages/investments/Assets";
 import Crypto from "./pages/investments/Crypto";
 import Earnings from "./pages/investments/Earnings";
 import FixedIncome from "./pages/investments/FixedIncome";
 import MonthlyCashFlow from "./pages/investments/MonthlyCashFlow";
-import Metas from "./pages/Metas";
 import Trainings from "./pages/Trainings";
 import Travels from "./pages/Travels";
 import "./App.scss";
@@ -39,7 +39,7 @@ const App: React.FC = () => {
 				<Route path="/fixed-income" element={<FixedIncome />} />
 				<Route path="/earnings" element={<Earnings />} />
 				<Route path="/crypto" element={<Crypto />} />
-				<Route path="/metas" element={<Metas />} />
+				<Route path="/goals" element={<Goals />} />
 				<Route path="/training" element={<Trainings />} />
 				<Route path="/travels" element={<Travels />} />
 			</Routes>

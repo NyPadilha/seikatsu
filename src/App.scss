@@ -5577,3 +5577,170 @@ main {
     margin: 0;
   }
 }
+
+#financial-assets {
+  @include flex(column, flex-start, stretch);
+  width: 100%;
+  min-height: calc(100vh - 36px);
+  padding: 24px;
+
+  .fa-loading {
+    text-align: center;
+    padding: 60px;
+    font-size: 13px;
+    color: $text-neutral-tertiary;
+  }
+
+  // ── two column layout ──
+  .fa-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: flex-start;
+    margin: 0 25px;
+  }
+
+  .fa-column {
+    @include flex(column, flex-start, stretch);
+    gap: 0;
+
+    .fa-column-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: $text-neutral-secondary;
+      text-align: center;
+      margin: 0 0 0 0;
+      padding: 14px;
+      background-color: $bg-default-secondary;
+      border: 1px solid $border-default-default;
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+      letter-spacing: 0.05em;
+    }
+  }
+
+  // ── table ──
+  .fa-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid $border-default-default;
+    border-radius: 0 0 8px 8px;
+    overflow: hidden;
+
+    .fa-row {
+      border-bottom: 1px solid rgba(68, 68, 68, 0.2);
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      &.editable-row {
+        cursor: pointer;
+
+        &:hover {
+          background-color: $bg-default-default-hover;
+        }
+
+        &:hover .fa-zero {
+          color: $text-neutral-tertiary;
+        }
+      }
+
+      // highlight variants
+      &.fa-yellow {
+        background-color: $bg-warning-default;
+
+        td {
+          color: #1c1400 !important;
+          font-weight: 800;
+          font-size: 13px;
+        }
+      }
+
+      &.fa-dark {
+        background-color: $bg-default-secondary;
+
+        td {
+          color: $text-neutral-secondary;
+          font-weight: 700;
+        }
+      }
+    }
+
+    .fa-section-row {
+      background-color: $bg-default-default;
+      border-bottom: 1px solid $border-default-default;
+      border-top: 2px solid $border-default-secondary;
+
+      .fa-label {
+        font-size: 12px;
+        font-weight: 700;
+        color: $text-neutral-secondary;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .fa-value {
+        font-size: 12px;
+        font-weight: 700;
+        color: $text-neutral-secondary;
+      }
+    }
+
+    td {
+      padding: 8px 14px;
+      font-size: 12px;
+      color: $text-neutral-tertiary;
+    }
+
+    .fa-label {
+      width: 60%;
+
+      &.fa-indent {
+        padding-left: 28px;
+      }
+    }
+
+    .fa-currency {
+      width: 10%;
+      text-align: right;
+      color: $text-neutral-tertiary;
+      font-size: 11px;
+    }
+
+    .fa-value {
+      width: 30%;
+      text-align: right;
+
+      .fa-zero {
+        color: $text-neutral-tertiary;
+      }
+
+      .fa-has-value {
+        color: $text-neutral-secondary;
+      }
+    }
+
+    .fa-inline-input {
+      background-color: $bg-default-secondary;
+      border: 1px solid $border-warning-secondary;
+      border-radius: 4px;
+      color: $text-neutral-secondary;
+      font-size: 12px;
+      font-family: 'Inter Variable', sans-serif;
+      padding: 3px 8px;
+      width: 100%;
+      text-align: right;
+      box-sizing: border-box;
+
+      &:focus {
+        outline: none;
+      }
+
+      &::-webkit-outer-spin-button,
+      &::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+      }
+    }
+  }
+}

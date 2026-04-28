@@ -303,5 +303,17 @@ pub fn all_migrations() -> Vec<Migration> {
             "#,
             kind: MigrationKind::Up,
         },
+        // ---------- Finance ----------
+        Migration {
+            version: 12,
+            description: "create financial assets manual values",
+            sql: r#"
+                CREATE TABLE IF NOT EXISTS financial_asset_values (
+                    key TEXT PRIMARY KEY,
+                    value_cents INTEGER NOT NULL DEFAULT 0
+                );
+            "#,
+            kind: MigrationKind::Up,
+        },
     ]
 }

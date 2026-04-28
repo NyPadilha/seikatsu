@@ -347,3 +347,32 @@ export const getYearlyChartData = async (year: number): Promise<MonthlyChartData
         return { month: label, income, expense };
     });
 };
+
+/* ====================== FINANCIAL ASSETS ====================== */
+
+export const getManualValue = async (key: string): Promise<number> => {
+    const db = await getDb();
+    const rows = await db.select<{ value_cents: number }[]>(
+        "SELECT value_cents FROM financial_asset_values WHERE key = $1", [key]
+    );
+    return rows[0]?.value_cents ?? 0;
+};
+
+export const setManualValue = async (key: string, value_cents: number): Promise<void> => {
+    const db = await getDb();
+    await db.execute(
+        `INSERT INTO financial_asset_values (key, value_cents) VALUES ($1, $2)
+         ON CONFLICT(key) DO UPDATE SET value_cents = excluded.value_cents`,
+        [key, value_cents]
+    );
+};
+
+export const getAllManualValues = async (): Promise<Record<string, number>> => {
+    const db = await getDb();
+    const rows = await db.select<{ key: string; value_cents: number }[]>(
+        "SELECT key, value_cents FROM financial_asset_values"
+    );
+    const map: Record<string, number> = {};
+    for (const r of rows) map[r.key] = r.value_cents;
+    return map;
+};

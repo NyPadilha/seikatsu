@@ -4527,3 +4527,378 @@ main {
     }
   }
 }
+
+#monthly-cashflow {
+  @include flex(column, flex-start, stretch);
+  width: 100%;
+  min-height: calc(100vh - 36px);
+
+  // ── modals ──
+  .cf-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(0, 0, 0, 0.55);
+  }
+
+  .cf-modal {
+    @include flex(column, flex-start, stretch);
+    background-color: $bg-default-default;
+    border-radius: 10px;
+    border: 1px solid $border-default-secondary;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    padding: 24px;
+    gap: 12px;
+    width: 360px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+    max-height: 90vh;
+    overflow-y: auto;
+
+    &.wide {
+      width: 480px;
+    }
+
+    .cf-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: transparent;
+      border: none;
+      color: $text-neutral-tertiary;
+      cursor: pointer;
+      padding: 3px;
+      border-radius: 3px;
+
+      &:hover {
+        color: $icon-danger-tertiary;
+      }
+    }
+
+    h2 {
+      font-size: 13px;
+      font-weight: 800;
+      color: $text-neutral-secondary;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .cf-modal-desc {
+      font-size: 11px;
+      color: $text-neutral-tertiary;
+      margin: 0;
+    }
+
+    .cf-section-title {
+      @include flex(row, space-between, center);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: $text-neutral-tertiary;
+      border-top: 1px solid $border-default-default;
+      padding-top: 8px;
+      margin-top: 4px;
+    }
+
+    .cf-fetch-btn {
+      background-color: $bg-default-secondary;
+      border: 1px solid $border-default-default;
+      border-radius: 4px;
+      color: $text-neutral-tertiary;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+
+      &:hover:not(:disabled) {
+        border-color: $border-warning-secondary;
+        color: $text-warning-secondary;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+
+    .cf-auto-row {
+      @include flex(row, space-between, center);
+      background-color: $bg-default-secondary;
+      border-radius: 6px;
+      padding: 10px 12px;
+
+      .cf-auto-item {
+        @include flex(column, center, center);
+        gap: 3px;
+        flex: 1;
+
+        span {
+          font-size: 9px;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          color: $text-neutral-tertiary;
+        }
+
+        strong {
+          font-size: 12px;
+          font-weight: 700;
+          color: $text-neutral-secondary;
+        }
+      }
+    }
+
+    .cf-modal-row {
+      @include flex(row, flex-start, stretch);
+      gap: 10px;
+
+      label {
+        flex: 1;
+      }
+    }
+
+    label {
+      @include flex(column, flex-start, stretch);
+      gap: 4px;
+
+      span {
+        font-size: 10px;
+        font-weight: 600;
+        color: $text-neutral-tertiary;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      input {
+        background-color: $bg-default-secondary;
+        border: 1px solid $border-default-default;
+        border-radius: 4px;
+        color: $text-neutral-secondary;
+        font-size: 12px;
+        font-family: 'Inter Variable', sans-serif;
+        padding: 7px 10px;
+        width: 100%;
+        box-sizing: border-box;
+
+        &:focus {
+          outline: none;
+          border-color: $border-warning-secondary;
+        }
+      }
+    }
+
+    .cf-modal-save {
+      background-color: $bg-brand-default;
+      color: $text-brand-on-brand;
+      border: none;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+      margin-top: 4px;
+
+      &:hover:not(:disabled) {
+        background-color: $bg-brand-hover;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  // ── header ──
+  .cf-header {
+    @include flex(row, space-between, center);
+    padding: 16px 24px;
+    background-color: $bg-default-default;
+    border-bottom: 1px solid $border-default-default;
+    position: sticky;
+    top: 36px;
+    z-index: 100;
+
+    h1 {
+      font-size: 14px;
+      font-weight: 800;
+      color: $text-neutral-secondary;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .cf-header-actions {
+      @include flex(row, flex-end, center);
+      gap: 8px;
+    }
+
+    .cf-initial-btn {
+      @include flex(row, center, center);
+      gap: 5px;
+      background-color: $bg-default-secondary;
+      border: 1px solid $border-default-default;
+      border-radius: 5px;
+      color: $text-neutral-tertiary;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 7px 14px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+
+      &:hover {
+        border-color: $border-warning-secondary;
+        color: $text-warning-secondary;
+      }
+    }
+
+    .cf-add-btn {
+      @include flex(row, center, center);
+      gap: 5px;
+      background-color: $bg-brand-default;
+      color: $text-brand-on-brand;
+      border: none;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+
+      &:hover {
+        background-color: $bg-brand-hover;
+      }
+    }
+  }
+
+  // ── table ──
+  .cf-table-wrap {
+    overflow-x: auto;
+    padding: 20px 24px 0 24px;
+
+    .cf-empty {
+      text-align: center;
+      padding: 60px;
+      font-size: 13px;
+      color: $text-neutral-tertiary;
+    }
+  }
+
+  .cf-table {
+    width: 100%;
+    min-width: 1400px;
+    border-collapse: collapse;
+    background-color: $bg-default-default;
+    border: 1px solid $border-default-default;
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 11px;
+
+    thead tr {
+      border-bottom: 1px solid $border-default-default;
+      background-color: $bg-default-secondary;
+
+      th {
+        font-size: 9px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: $text-neutral-tertiary;
+        padding: 10px 10px;
+        text-align: right;
+        white-space: nowrap;
+
+        &:first-child {
+          text-align: left;
+        }
+      }
+    }
+
+    tbody tr {
+      border-bottom: 1px solid rgba(68, 68, 68, 0.2);
+      transition: background-color 0.1s;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      &:hover {
+        background-color: $bg-default-default-hover;
+      }
+
+      td {
+        padding: 8px 10px;
+        color: $text-neutral-tertiary;
+        text-align: right;
+        white-space: nowrap;
+
+        &:first-child {
+          text-align: left;
+        }
+
+        &.cf-date {
+          font-weight: 700;
+          color: $text-neutral-secondary;
+          text-transform: capitalize;
+        }
+
+        &.cf-highlight {
+          font-weight: 700;
+          color: $text-warning-secondary;
+        }
+
+        &.positive {
+          color: $text-positive-tertiary;
+          font-weight: 600;
+        }
+
+        &.negative {
+          color: $text-danger-tertiary;
+          font-weight: 600;
+        }
+
+        .cf-delete {
+          background: transparent;
+          border: none;
+          color: transparent;
+          cursor: pointer;
+          padding: 3px;
+          border-radius: 3px;
+
+          &:hover {
+            color: $icon-danger-tertiary;
+          }
+        }
+      }
+
+      &:hover .cf-delete {
+        color: $text-neutral-tertiary;
+      }
+    }
+  }
+
+  // ── chart ──
+  .cf-chart-card {
+    margin: 20px 24px;
+    background-color: $bg-default-default;
+    border: 1px solid $border-default-default;
+    border-radius: 10px;
+    padding: 20px;
+
+    h3 {
+      font-size: 12px;
+      font-weight: 700;
+      color: $text-neutral-tertiary;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin: 0 0 16px 0;
+    }
+  }
+}

@@ -28,6 +28,7 @@ async fn main() {
             commands::animelist::add_new_anime_scraper,
             commands::investments::brokerage_note_reader,
             commands::fetch_cdi::fetch_cdi_rate,
+            commands::fetch_market_data::fetch_monthly_market_data,
             // commands::investments::get_ifix,
         ])
         .run(tauri::generate_context!())

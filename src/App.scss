@@ -4902,3 +4902,286 @@ main {
     }
   }
 }
+
+#investments {
+  @include flex(column, flex-start, stretch);
+  width: 100%;
+  min-height: calc(100vh - 36px);
+
+  // ── nav ──
+  .inv-nav {
+    @include flex(row, center, center);
+    gap: 8px;
+    padding: 14px 24px;
+    background-color: $bg-default-default;
+    border-bottom: 1px solid $border-default-default;
+    flex-wrap: wrap;
+
+    .inv-nav-btn {
+      background-color: $bg-default-secondary;
+      border: 1px solid $border-default-default;
+      border-radius: 5px;
+      color: $text-neutral-tertiary;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 16px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+      text-decoration: none;
+      transition: all 0.15s;
+
+      &:hover {
+        background-color: $bg-default-default-hover;
+        color: $text-neutral-secondary;
+        border-color: $border-default-secondary;
+      }
+    }
+  }
+
+  // ── summary ──
+  .inv-summary {
+    @include flex(row, center, center);
+    padding: 14px 24px;
+    background-color: $bg-default-default;
+    border-bottom: 1px solid $border-default-default;
+    gap: 0;
+    flex-wrap: wrap;
+
+    .inv-summary-divider {
+      width: 1px;
+      height: 28px;
+      background: $border-default-default;
+      margin: 0 20px;
+    }
+
+    .inv-summary-item {
+      @include flex(column, center, center);
+      gap: 2px;
+
+      span {
+        font-size: 9px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: $text-neutral-tertiary;
+      }
+
+      strong {
+        font-size: 14px;
+        font-weight: 700;
+        color: $text-neutral-secondary;
+      }
+
+      &.total strong {
+        color: $text-warning-secondary;
+        font-size: 16px;
+      }
+    }
+  }
+
+  .inv-loading {
+    text-align: center;
+    padding: 60px;
+    font-size: 13px;
+    color: $text-neutral-tertiary;
+  }
+
+  // ── allocation tables ──
+  .inv-tables {
+    @include flex(column, flex-start, stretch);
+    gap: 16px;
+    padding: 20px 24px 0 24px;
+  }
+
+  .inv-alloc-card {
+    background-color: $bg-default-default;
+    border: 1px solid $border-default-default;
+    border-radius: 10px;
+    overflow: hidden;
+
+    .inv-alloc-header {
+      @include flex(row, space-between, center);
+      padding: 14px 18px;
+      border-bottom: 1px solid $border-default-default;
+      background-color: $bg-default-secondary;
+
+      h2 {
+        font-size: 13px;
+        font-weight: 700;
+        color: $text-neutral-secondary;
+        margin: 0 0 2px 0;
+      }
+
+      .inv-alloc-sub {
+        font-size: 10px;
+        color: $text-neutral-tertiary;
+      }
+
+      .inv-target-badge {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 4px;
+
+        &.ok {
+          background-color: $bg-positive-secondary;
+          color: $text-positive-default;
+        }
+
+        &.over {
+          background-color: $bg-danger-secondary;
+          color: $text-danger-default;
+        }
+
+        &.under {
+          background-color: $bg-default-secondary;
+          color: $text-neutral-tertiary;
+          border: 1px solid $border-default-default;
+        }
+      }
+    }
+  }
+
+  .inv-alloc-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    thead tr {
+      border-bottom: 1px solid $border-default-default;
+
+      th {
+        font-size: 9px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: $text-neutral-tertiary;
+        padding: 8px 16px;
+        text-align: right;
+
+        &:first-child {
+          text-align: left;
+        }
+      }
+    }
+
+    tbody tr {
+      border-bottom: 1px solid rgba(68, 68, 68, 0.2);
+      transition: background-color 0.1s;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      &:hover {
+        background-color: $bg-default-default-hover;
+      }
+
+      &.inv-total-row {
+        background-color: $bg-default-secondary;
+        font-weight: 700;
+
+        td {
+          color: $text-neutral-secondary;
+        }
+      }
+
+      td {
+        font-size: 12px;
+        color: $text-neutral-tertiary;
+        padding: 8px 16px;
+        text-align: right;
+
+        &:first-child {
+          text-align: left;
+        }
+
+        &.inv-alloc-label {
+          font-weight: 600;
+          color: $text-neutral-secondary;
+        }
+
+        &.inv-actual-pct {
+          color: $text-neutral-secondary;
+        }
+
+        &.positive {
+          color: $text-positive-tertiary;
+          font-weight: 600;
+        }
+
+        &.negative {
+          color: $text-danger-tertiary;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+
+  .inv-target-input {
+    background-color: $bg-default-secondary;
+    border: 1px solid $border-default-default;
+    border-radius: 4px;
+    color: $text-neutral-secondary;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Inter Variable', sans-serif;
+    padding: 3px 8px;
+    width: 60px;
+    text-align: center;
+
+    &:focus {
+      outline: none;
+      border-color: $border-warning-secondary;
+    }
+
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+    }
+  }
+
+  // ── pie charts ──
+  .inv-pies-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: $text-neutral-tertiary;
+    padding: 20px 24px 0 24px;
+  }
+
+  .inv-pies {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    padding: 12px 24px 24px 24px;
+
+    @media (max-width: 1100px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .inv-pie-card {
+    background-color: $bg-default-default;
+    border: 1px solid $border-default-default;
+    border-radius: 10px;
+    padding: 16px;
+
+    h3 {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: $text-neutral-tertiary;
+      margin: 0 0 8px 0;
+    }
+
+    .inv-pie-empty {
+      font-size: 12px;
+      color: $text-neutral-tertiary;
+      text-align: center;
+      padding: 40px 0;
+      margin: 0;
+    }
+  }
+}

@@ -200,3 +200,18 @@ export interface PendingTrade extends ScrapedTrade {
     ticker: string;
     matched: boolean;
 }
+
+export interface PieData {
+	name: string;
+	value: number;
+}
+
+export interface AllocRow {
+	label: string;
+	value: number;
+	targetPct: number;
+	actualPct: number;
+	idealValue: number;
+	diff: number;
+	diffPct: number;
+}

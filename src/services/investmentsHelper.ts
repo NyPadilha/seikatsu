@@ -206,3 +206,22 @@ export const formatQty = (q: number) => {
 	if (q >= 1) return q.toFixed(4);
 	return q.toFixed(8);
 };
+
+//// overview
+
+export const COLORS = [
+	"#E8B931", "#3b82f6", "#ec4899", "#a855f7", "#f97316",
+	"#008043", "#06b6d4", "#ef4444", "#84cc16", "#f59e0b",
+	"#6366f1", "#14b8a6", "#fb923c", "#e879f9", "#4ade80",
+];
+
+export const TARGET_KEY = "investments-targets";
+
+export const getTargets = (): Record<string, number> => {
+	try { return JSON.parse(localStorage.getItem(TARGET_KEY) ?? "{}"); }
+	catch { return {}; }
+};
+export const saveTargets = (t: Record<string, number>) =>
+	localStorage.setItem(TARGET_KEY, JSON.stringify(t));
+
+export const fmtPct = (v: number) => `${v.toFixed(2)}%`;

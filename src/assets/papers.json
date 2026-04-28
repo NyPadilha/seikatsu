@@ -1,0 +1,7135 @@
+[
+  {
+    "ticker": "AALR3",
+    "name": "ABCB4",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "AAPL34",
+    "name": "Apple Inc",
+    "category": "BDRs",
+    "sector": "Technology",
+    "sub_category": "Consumer Electronics"
+  },
+  {
+    "ticker": "AAZQ11",
+    "name": "AZ Quest Fiagro",
+    "category": "FIIs",
+    "sector": "Agriculture",
+    "sub_category": "Agribusiness"
+  },
+  {
+    "ticker": "ABCP11",
+    "name": "FDO INV IMOB GRAND PLAZA SHOPPING",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "ABEV3",
+    "name": "Ambev S/A",
+    "category": "BR Stocks",
+    "sector": "Food & Beverage",
+    "sub_category": "Beverages"
+  },
+  {
+    "ticker": "ADHM3",
+    "name": "Advanced Digital Health Medc Pretv SA",
+    "category": "BR Stocks",
+    "sector": "Healthcare",
+    "sub_category": "Medical Services"
+  },
+  {
+    "ticker": "AEFI11",
+    "name": "FII Aesapar",
+    "category": "FIIs",
+    "sector": "Education",
+    "sub_category": "Universities"
+  },
+  {
+    "ticker": "AELP3",
+    "name": "AES Elpa",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "AERI3",
+    "name": "AERIS",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Wind Energy"
+  },
+  {
+    "ticker": "AESB3",
+    "name": "AES BRASIL ENERGIA S.A.",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "AFHI11",
+    "name": "FII AFHI CRI",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "AFLT3",
+    "name": "Afluente T",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "AFLU3",
+    "name": "Afluente",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "AFLU5",
+    "name": "Afluente",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "AGCX11",
+    "name": "FII Agências Caixa",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Bank Branches"
+  },
+  {
+    "ticker": "AGEN33",
+    "name": "Agrenco",
+    "category": "BR Stocks",
+    "sector": "Agriculture",
+    "sub_category": "Agribusiness"
+  },
+  {
+    "ticker": "AGG",
+    "name": "iShares Core US Aggregate Bond ETF",
+    "category": "ETFs",
+    "sector": "Fixed Income",
+    "sub_category": "US Bonds"
+  },
+  {
+    "ticker": "AGRO3",
+    "name": "BRASILAGRO - CIA BRAS DE PROP AGRICOLAS",
+    "category": "BR Stocks",
+    "sector": "Agriculture",
+    "sub_category": "Agribusiness"
+  },
+  {
+    "ticker": "AHEB3",
+    "name": "SPturis",
+    "category": "BR Stocks",
+    "sector": "Tourism",
+    "sub_category": "Tourism"
+  },
+  {
+    "ticker": "AHEB5",
+    "name": "SPturis",
+    "category": "BR Stocks",
+    "sector": "Tourism",
+    "sub_category": "Tourism"
+  },
+  {
+    "ticker": "AHEB6",
+    "name": "SPturis",
+    "category": "BR Stocks",
+    "sector": "Tourism",
+    "sub_category": "Tourism"
+  },
+  {
+    "ticker": "AIEC11",
+    "name": "FII AUTONOMY",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "ALLD3",
+    "name": "ALLIED TECNOLOGIA S.A.",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "E-commerce"
+  },
+  {
+    "ticker": "ALMI11",
+    "name": "FII Torre Almirante",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "ALOS3",
+    "name": "ALLOS",
+    "category": "BR Stocks",
+    "sector": "Real Estate",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "ALPA3",
+    "name": "Alpargatas",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Footwear"
+  },
+  {
+    "ticker": "ALPA4",
+    "name": "Alpargatas",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Footwear"
+  },
+  {
+    "ticker": "ALSC3",
+    "name": "Aliansce",
+    "category": "BR Stocks",
+    "sector": "Real Estate",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "ALSO3",
+    "name": "ALIANSCE SONAE SHOPPING CENTERS S.A.",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "ALUP11",
+    "name": "ALUPAR INVESTIMENTO S/A",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "ALUP3",
+    "name": "ALUPAR INVESTIMENTO S/A",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "ALUP4",
+    "name": "Alupar",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "ALZM11",
+    "name": "FII ALIANZME",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Diversified"
+  },
+  {
+    "ticker": "ALZR11",
+    "name": "FII ALIANZA CI",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Hybrid"
+  },
+  {
+    "ticker": "AMAR3",
+    "name": "MARISA LOJAS S.A.",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Apparel"
+  },
+  {
+    "ticker": "AMBP3",
+    "name": "Ambipar Part Emp",
+    "category": "BR Stocks",
+    "sector": "Utilities",
+    "sub_category": "Waste Management"
+  },
+  {
+    "ticker": "AMCA11",
+    "name": "Américas 700",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "AMER3",
+    "name": "AMERICANAS S.A.",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "E-commerce"
+  },
+  {
+    "ticker": "AMZO34",
+    "name": "Amazon.com Inc",
+    "category": "BDRs",
+    "sector": "Technology",
+    "sub_category": "E-commerce"
+  },
+  {
+    "ticker": "ANCR11B",
+    "name": "FII Ancar Ic",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "ANDG3B",
+    "name": "AGconcessoes",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Concessions"
+  },
+  {
+    "ticker": "ANIM3",
+    "name": "ANIMA HOLDING S.A.",
+    "category": "BR Stocks",
+    "sector": "Education",
+    "sub_category": "Education"
+  },
+  {
+    "ticker": "APER3",
+    "name": "Alper S.A.",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Insurance Brokerage"
+  },
+  {
+    "ticker": "APTI3",
+    "name": "Aliperti",
+    "category": "BR Stocks",
+    "sector": "Metallurgy",
+    "sub_category": "Steel"
+  },
+  {
+    "ticker": "APTI4",
+    "name": "Aliperti",
+    "category": "BR Stocks",
+    "sector": "Metallurgy",
+    "sub_category": "Steel"
+  },
+  {
+    "ticker": "AQLL11",
+    "name": "FII Aquilla",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "FoF"
+  },
+  {
+    "ticker": "ARCT11",
+    "name": "RIZA ARCTIUM REAL ESTATE FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Hybrid"
+  },
+  {
+    "ticker": "ARFI11B",
+    "name": "FII Aquil Rd",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "ARML3",
+    "name": "ARMAC LOCAÇÃO. LOGÍSTICA E SERVIÇOS S.A.",
+    "category": "BR Stocks",
+    "sector": "Industrial",
+    "sub_category": "Equipment Rental"
+  },
+  {
+    "ticker": "ARZAG11",
+    "name": "FDO INV CADEIAS PROD AGRO RIZA AGRO",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Hybrid"
+  },
+  {
+    "ticker": "ARZZ3",
+    "name": "Arezzo Co",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Footwear"
+  },
+  {
+    "ticker": "ASAI3",
+    "name": "SENDAS DISTRIBUIDORA S.A. ASSAI",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Supermarkets"
+  },
+  {
+    "ticker": "ATCR11",
+    "name": "HAZ FII",
+    "category": "FIIs",
+    "sector": "Hospitality",
+    "sub_category": "Hotels"
+  },
+  {
+    "ticker": "ATOM3",
+    "name": "Atompar",
+    "category": "BR Stocks",
+    "sector": "Telecommunications",
+    "sub_category": "Telecom"
+  },
+  {
+    "ticker": "ATSA11B",
+    "name": "FII Cshgatsa",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "AURA33",
+    "name": "AURA MINERALS",
+    "category": "BR Stocks",
+    "sector": "Mining",
+    "sub_category": "Gold"
+  },
+  {
+    "ticker": "AURE3",
+    "name": "AUREN ENERGIA S.A.",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "AZEV3",
+    "name": "Azevedo",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Civil Construction"
+  },
+  {
+    "ticker": "AZEV4",
+    "name": "Azevedo",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Civil Construction"
+  },
+  {
+    "ticker": "AZUL4",
+    "name": "Azul",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Airlines"
+  },
+  {
+    "ticker": "B3SA3",
+    "name": "B3 S.A. - BRASIL. BOLSA. BALCÃO",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Stock Exchange"
+  },
+  {
+    "ticker": "BABA34",
+    "name": "ALIBABA GROUP HOLDING",
+    "category": "BDRs",
+    "sector": "Marketplace",
+    "sub_category": "E-commerce"
+  },
+  {
+    "ticker": "BAHI3",
+    "name": "Bahema",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "BALM3",
+    "name": "Baumer",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Healthcare Equipment"
+  },
+  {
+    "ticker": "BALM4",
+    "name": "Baumer",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Healthcare Equipment"
+  },
+  {
+    "ticker": "BARI11",
+    "name": "BARIGUI RENDIMENTOS IMOB I FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "BAUH3",
+    "name": "Excelsior",
+    "category": "BR Stocks",
+    "sector": "Food & Beverage",
+    "sub_category": "Food Processing"
+  },
+  {
+    "ticker": "BAUH4",
+    "name": "Excelsior",
+    "category": "BR Stocks",
+    "sector": "Food & Beverage",
+    "sub_category": "Food Processing"
+  },
+  {
+    "ticker": "BAZA3",
+    "name": "Amazonia",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "BBAS3",
+    "name": "BCO BRASIL S.A.",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "BBDC3",
+    "name": "BCO BRADESCO S.A.",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "BBDC4",
+    "name": "BCO BRADESCO S.A.",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "BBFI11B",
+    "name": "BB FDO INV IMOB PROGRESSIVO",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Bank Branches"
+  },
+  {
+    "ticker": "BBIM11",
+    "name": "FII BB Recim",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "BBPO11",
+    "name": "BB PROGRESSIVO II FDO INV IMOB - FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Bank Branches"
+  },
+  {
+    "ticker": "BBRC11",
+    "name": "BB RENDA CORPORATIVA FDO INV IMOB - FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Bank Branches"
+  },
+  {
+    "ticker": "BBRK3",
+    "name": "BR Brokers",
+    "category": "BR Stocks",
+    "sector": "Real Estate",
+    "sub_category": "Brokerage"
+  },
+  {
+    "ticker": "BBSE3",
+    "name": "BBSeguridade",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Insurance"
+  },
+  {
+    "ticker": "BBVJ11",
+    "name": "BB Renda Corporativa",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "BCFF11",
+    "name": "FDO INV IMOB - FII BTG PACTUAL FUNDO DE FUNDOS",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "FoF"
+  },
+  {
+    "ticker": "BCFF11B",
+    "name": "BTG Fundo de Fundos Imobiliários",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "FoF"
+  },
+  {
+    "ticker": "BCIA11",
+    "name": "FII Bcia",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "FoF"
+  },
+  {
+    "ticker": "BCRI11",
+    "name": "BANESTES RECEBÍVEIS IMOBILIÁRIOS FDO INV IMOB FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "BDIF11",
+    "name": "FIC INFR BTG",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Diversified"
+  },
+  {
+    "ticker": "BDLL3",
+    "name": "Bardella",
+    "category": "BR Stocks",
+    "sector": "Industrial Machinery",
+    "sub_category": "Equipment"
+  },
+  {
+    "ticker": "BDLL4",
+    "name": "Bardella",
+    "category": "BR Stocks",
+    "sector": "Industrial Machinery",
+    "sub_category": "Equipment"
+  },
+  {
+    "ticker": "BEEF3",
+    "name": "MINERVA S.A.",
+    "category": "BR Stocks",
+    "sector": "Food & Beverage",
+    "sub_category": "Meat Processing"
+  },
+  {
+    "ticker": "BEES3",
+    "name": "Banestes",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "BEES4",
+    "name": "Banestes",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "BERK34",
+    "name": "Berkshire Hathaway INC.",
+    "category": "BDRs",
+    "sector": "Finance",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "BHIA3",
+    "name": "CASAS BAHIA",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Department Stores"
+  },
+  {
+    "ticker": "BIDI11",
+    "name": "Banco Inter",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "BIDI4",
+    "name": "Banco Inter",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "BIOM3",
+    "name": "Biomm",
+    "category": "BR Stocks",
+    "sector": "Healthcare",
+    "sub_category": "Biotech"
+  },
+  {
+    "ticker": "BIVB39",
+    "name": "BDR do iShares Core S&P 500 ETF (IVV)",
+    "category": "BDRs",
+    "sector": "Diversified",
+    "sub_category": "US Large Cap"
+  },
+  {
+    "ticker": "BJRC11",
+    "name": "JS Real Estate Recebíveis Imobiliários",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "BKBR3",
+    "name": "BK Brasil",
+    "category": "BR Stocks",
+    "sector": "Food & Beverage",
+    "sub_category": "Restaurants"
+  },
+  {
+    "ticker": "BLAU3",
+    "name": "BLAU FARMACÊUTICA S.A.",
+    "category": "BR Stocks",
+    "sector": "Healthcare",
+    "sub_category": "Pharmaceuticals"
+  },
+  {
+    "ticker": "BLMR11",
+    "name": "FII BLUE FOF",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "FoF"
+  },
+  {
+    "ticker": "BLOK",
+    "name": "Amplify Transformational Data Sharing ETF",
+    "category": "ETFs",
+    "sector": "Technology",
+    "sub_category": "Blockchain"
+  },
+  {
+    "ticker": "BMEB3",
+    "name": "Merc Brasil",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "BMEB4",
+    "name": "Merc Brasil",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "BMGB4",
+    "name": "Banco BMG",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "BMII11",
+    "name": "Brasílio Machado",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "BMIN3",
+    "name": "Merc Invest",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Investment"
+  },
+  {
+    "ticker": "BMIN4",
+    "name": "Merc Invest",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Investment"
+  },
+  {
+    "ticker": "BMKS3",
+    "name": "Bic Monark",
+    "category": "BR Stocks",
+    "sector": "Vehicles",
+    "sub_category": "Bicycles"
+  },
+  {
+    "ticker": "BMLC11B",
+    "name": "FII BM Brascan Lajes Corporativas",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "BMOB3",
+    "name": "BEMOBI TECH",
+    "category": "BR Stocks",
+    "sector": "Technology",
+    "sub_category": "Mobile Services"
+  },
+  {
+    "ticker": "BNBR3",
+    "name": "Nord Brasil",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "BNFS11",
+    "name": "FII Banrisul",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Bank Branches"
+  },
+  {
+    "ticker": "BODB11",
+    "name": "BOCAINA INFRA - FDO INV COTAS FDO INV INFRA RF CP",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Hybrid"
+  },
+  {
+    "ticker": "BOVV11",
+    "name": "IT NOW IBOVESPA FUNDO DE ÍNDICE",
+    "category": "ETFs",
+    "sector": "Index",
+    "sub_category": "Brazil Index"
+  },
+  {
+    "ticker": "BPAC11",
+    "name": "BTG Pactual",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "BPAC3",
+    "name": "BTG Pactual",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "BPAC5",
+    "name": "BTG Pactual",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "BPAN3",
+    "name": "Banco Pan",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "BPAN4",
+    "name": "Banco Pan",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "BPAR3",
+    "name": "Banpara",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "BPFF11",
+    "name": "CAPITÂNIA REIT FOF - FDO. INVEST. IMO",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "FoF"
+  },
+  {
+    "ticker": "BPHA3",
+    "name": "BR Pharma",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Pharmacy"
+  },
+  {
+    "ticker": "BRAP3",
+    "name": "Bradespar",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "BRAP4",
+    "name": "BRADESPAR S.A.",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "BRAV3",
+    "name": "Brava Energia",
+    "category": "BR Stocks",
+    "sector": "Oil & Gas",
+    "sub_category": "Oil & Gas"
+  },
+  {
+    "ticker": "BRAX11",
+    "name": "IBrX-Índice Brasil (IBrX-100) Fundo de Índice",
+    "category": "ETFs",
+    "sector": "Index",
+    "sub_category": "Brazil Index"
+  },
+  {
+    "ticker": "BRBI11",
+    "name": "BR PARTNERS",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Investment Banking"
+  },
+  {
+    "ticker": "BRCO11",
+    "name": "BRESCO LOGÍSTICA - FDO INV IMOB",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "BRCR11",
+    "name": "FDO INV IMOB - FII BTG PACTUAL CORP. OFFICE FUND",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "BRDT3",
+    "name": "VIBRA",
+    "category": "BR Stocks",
+    "sector": "Fuel",
+    "sub_category": "Distribution"
+  },
+  {
+    "ticker": "BRFS3",
+    "name": "BRF SA",
+    "category": "BR Stocks",
+    "sector": "Food & Beverage",
+    "sub_category": "Meat Processing"
+  },
+  {
+    "ticker": "BRGE11",
+    "name": "Alfa Consorc",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Consortium"
+  },
+  {
+    "ticker": "BRGE12",
+    "name": "Alfa Consorc",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Consortium"
+  },
+  {
+    "ticker": "BRGE3",
+    "name": "Alfa Consorc",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Consortium"
+  },
+  {
+    "ticker": "BRGE5",
+    "name": "Alfa Consorc",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Consortium"
+  },
+  {
+    "ticker": "BRGE6",
+    "name": "Alfa Consorc",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Consortium"
+  },
+  {
+    "ticker": "BRGE7",
+    "name": "Alfa Consorc",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Consortium"
+  },
+  {
+    "ticker": "BRGE8",
+    "name": "Alfa Consorc",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Consortium"
+  },
+  {
+    "ticker": "BRHT11B",
+    "name": "FII Brhoteis",
+    "category": "FIIs",
+    "sector": "Hospitality",
+    "sub_category": "Hotels"
+  },
+  {
+    "ticker": "BRIN3",
+    "name": "BR Insurance",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Insurance"
+  },
+  {
+    "ticker": "BRIV3",
+    "name": "Alfa Invest",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Investment"
+  },
+  {
+    "ticker": "BRIV4",
+    "name": "Alfa Invest",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Investment"
+  },
+  {
+    "ticker": "BRKM3",
+    "name": "BRASKEM S.A.",
+    "category": "BR Stocks",
+    "sector": "Chemicals",
+    "sub_category": "Petrochemicals"
+  },
+  {
+    "ticker": "BRKM5",
+    "name": "BRASKEM S.A.",
+    "category": "BR Stocks",
+    "sector": "Chemicals",
+    "sub_category": "Petrochemicals"
+  },
+  {
+    "ticker": "BRKM6",
+    "name": "BRASKEM S.A.",
+    "category": "BR Stocks",
+    "sector": "Chemicals",
+    "sub_category": "Petrochemicals"
+  },
+  {
+    "ticker": "BRML3",
+    "name": "BR MALLS PARTICIPACOES S.A.",
+    "category": "BR Stocks",
+    "sector": "Real Estate",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "BRPR3",
+    "name": "BR Propert",
+    "category": "BR Stocks",
+    "sector": "Real Estate",
+    "sub_category": "Properties"
+  },
+  {
+    "ticker": "BRQB3",
+    "name": "Brq",
+    "category": "BR Stocks",
+    "sector": "Software",
+    "sub_category": "IT Services"
+  },
+  {
+    "ticker": "BRSR3",
+    "name": "Banrisul",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "BRSR5",
+    "name": "Banrisul",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "BRSR6",
+    "name": "Banrisul",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "BRZP11",
+    "name": "FIP BRZ IE",
+    "category": "FIIs",
+    "sector": "Infrastructure",
+    "sub_category": "Infrastructure"
+  },
+  {
+    "ticker": "BSEV3",
+    "name": "Biosev",
+    "category": "BR Stocks",
+    "sector": "Agriculture",
+    "sub_category": "Sugar & Ethanol"
+  },
+  {
+    "ticker": "BSLI3",
+    "name": "BRB Banco",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "BSLI4",
+    "name": "BRB Banco",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "BTAL11",
+    "name": "FII BTG AGRO",
+    "category": "FIIs",
+    "sector": "Agriculture",
+    "sub_category": "Agribusiness"
+  },
+  {
+    "ticker": "BTCBRL",
+    "name": "Bitcoin",
+    "category": "BR Stocks",
+    "sector": "Cryptocurrency",
+    "sub_category": "Cryptocurrency"
+  },
+  {
+    "ticker": "BTCI11",
+    "name": "FII BTG CRI",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "BTCR11",
+    "name": "FDO INV IMOB - BTG PACTUAL CREDITO IMOBILIARIO",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "BTGM11",
+    "name": "Btgmalls",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "BTHF11",
+    "name": "BTG PACTUAL REAL ESTATE HEDGE FUND",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Hybrid"
+  },
+  {
+    "ticker": "BTLG11",
+    "name": "FII BTG Pactual Logística",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "BTOW3",
+    "name": "B2W Digital",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "E-commerce"
+  },
+  {
+    "ticker": "BTTL3",
+    "name": "Battistella",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Department Stores"
+  },
+  {
+    "ticker": "BTTL4",
+    "name": "Battistella",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Department Stores"
+  },
+  {
+    "ticker": "BUET3",
+    "name": "Buettner",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "BUET4",
+    "name": "Buettner",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "BVAR11",
+    "name": "FII B Varejo",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Retail"
+  },
+  {
+    "ticker": "BZLI11",
+    "name": "BRAZIL REALTY",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "CABB3",
+    "name": "Cabambiental",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Environmental Services"
+  },
+  {
+    "ticker": "CABI3B",
+    "name": "Cabinda Part",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "CACO3B",
+    "name": "Caconde Part",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "CACR11",
+    "name": "CARTESIA FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "CAIA3B",
+    "name": "Caianda Part",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "CALA3B",
+    "name": "Dommo Empr",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "CALA4B",
+    "name": "Dommo Empr",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "CALI3",
+    "name": "Const A Lind",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Civil Construction"
+  },
+  {
+    "ticker": "CALI4",
+    "name": "Const A Lind",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Civil Construction"
+  },
+  {
+    "ticker": "CAMB3",
+    "name": "Cambuci",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Sporting Goods"
+  },
+  {
+    "ticker": "CAMB4",
+    "name": "Cambuci",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Sporting Goods"
+  },
+  {
+    "ticker": "CAML3",
+    "name": "Camil Alimentos",
+    "category": "BR Stocks",
+    "sector": "Food & Beverage",
+    "sub_category": "Food Processing"
+  },
+  {
+    "ticker": "CANT3B",
+    "name": "Agpart",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "CANT4B",
+    "name": "Agpart",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "CARD3",
+    "name": "CSU CARDSYSTEM S.A.",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Payment Services"
+  },
+  {
+    "ticker": "CARE11",
+    "name": "FII Dea Care",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "CASA11",
+    "name": "BUENA VISTA NEOS REAL ESTATE HIGH INCOME",
+    "category": "ETFs",
+    "sector": "Real Estate",
+    "sub_category": "Real Estate"
+  },
+  {
+    "ticker": "CASH3",
+    "name": "MÉLIUZ S.A.",
+    "category": "BR Stocks",
+    "sector": "E-commerce",
+    "sub_category": "Cashback"
+  },
+  {
+    "ticker": "CASN3",
+    "name": "Casan",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Utilities"
+  },
+  {
+    "ticker": "CASN4",
+    "name": "Casan",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Utilities"
+  },
+  {
+    "ticker": "CATA3",
+    "name": "Ind Cataguas",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "CATA4",
+    "name": "Ind Cataguas",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "CBAV3",
+    "name": "Companhia Brasileira de Alumínio CBA",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Aluminum"
+  },
+  {
+    "ticker": "CBEE3",
+    "name": "Ampla Energ",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "CBMA3",
+    "name": "Cobrasma",
+    "category": "BR Stocks",
+    "sector": "Vehicles",
+    "sub_category": "Parts"
+  },
+  {
+    "ticker": "CBMA4",
+    "name": "Cobrasma",
+    "category": "BR Stocks",
+    "sector": "Vehicles",
+    "sub_category": "Parts"
+  },
+  {
+    "ticker": "CBOP11",
+    "name": "CASTELLO BRANCO OFFICE PARK FDO INV IMOB - FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "CCHI3",
+    "name": "Chiarelli",
+    "category": "BR Stocks",
+    "sector": "Mining",
+    "sub_category": "Non-metallic Minerals"
+  },
+  {
+    "ticker": "CCHI4",
+    "name": "Chiarelli",
+    "category": "BR Stocks",
+    "sector": "Mining",
+    "sub_category": "Non-metallic Minerals"
+  },
+  {
+    "ticker": "CCPR3",
+    "name": "Cyre Com-Ccp",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "CCRO3",
+    "name": "CCR SA",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Concessions"
+  },
+  {
+    "ticker": "CCXC3",
+    "name": "Ccx Carvao",
+    "category": "BR Stocks",
+    "sector": "Mining",
+    "sub_category": "Coal"
+  },
+  {
+    "ticker": "CDII11",
+    "name": "SPARTA CDI",
+    "category": "FIIs",
+    "sector": "Diversified",
+    "sub_category": "Fixed Income"
+  },
+  {
+    "ticker": "CEAB3",
+    "name": "C&A Modas",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Apparel"
+  },
+  {
+    "ticker": "CEBR3",
+    "name": "Ceb",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "CEBR5",
+    "name": "Ceb",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "CEBR6",
+    "name": "Ceb",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "CEDO3",
+    "name": "Cedro",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "CEDO4",
+    "name": "Cedro",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "CEEB3",
+    "name": "Coelba",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "CEEB5",
+    "name": "Coelba",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "CEEB6",
+    "name": "Coelba",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "CEED3",
+    "name": "Ceee-D",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "CEED4",
+    "name": "Ceee-D",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "CEGR3",
+    "name": "Ceg",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "CELP3",
+    "name": "CELPA",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "CELP5",
+    "name": "CELPA",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "CELP6",
+    "name": "CELPA",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "CELP7",
+    "name": "CELPA",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "CEOC11",
+    "name": "ITEC",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "CEPE3",
+    "name": "Celpe",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "CEPE5",
+    "name": "Celpe",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "CEPE6",
+    "name": "Celpe",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "CESP3",
+    "name": "Cesp",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "CESP5",
+    "name": "Cesp",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "CESP6",
+    "name": "Cesp",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "CGAS3",
+    "name": "CIA GAS DE SAO PAULO - COMGAS",
+    "category": "BR Stocks",
+    "sector": "Oil, Gas & Biofuels",
+    "sub_category": "Gas Distribution"
+  },
+  {
+    "ticker": "CGAS5",
+    "name": "CIA GAS DE SAO PAULO - COMGAS",
+    "category": "BR Stocks",
+    "sector": "Oil, Gas & Biofuels",
+    "sub_category": "Gas Distribution"
+  },
+  {
+    "ticker": "CGRA3",
+    "name": "GRAZZIOTIN S.A.",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Department Stores"
+  },
+  {
+    "ticker": "CGRA4",
+    "name": "GRAZZIOTIN S.A.",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Department Stores"
+  },
+  {
+    "ticker": "CIEL3",
+    "name": "Cielo",
+    "category": "BR Stocks",
+    "sector": "Software",
+    "sub_category": "Payment Services"
+  },
+  {
+    "ticker": "CLIN11",
+    "name": "CLAVE ÍNDICES DE PREÇOS",
+    "category": "FIIs",
+    "sector": "Fixed Income",
+    "sub_category": "Fixed Income"
+  },
+  {
+    "ticker": "CLSC3",
+    "name": "CENTRAIS ELET DE SANTA CATARINA S.A.",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "CLSC4",
+    "name": "CENTRAIS ELET DE SANTA CATARINA S.A.",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "CMIG3",
+    "name": "CIA ENERGETICA DE MINAS GERAIS - CEMIG",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "CMIG4",
+    "name": "CIA ENERGETICA DE MINAS GERAIS - CEMIG",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "CMIN3",
+    "name": "CSNMINERACAO S.A.",
+    "category": "BR Stocks",
+    "sector": "Mining",
+    "sub_category": "Iron Ore"
+  },
+  {
+    "ticker": "CMSA3",
+    "name": "Cims",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "CMSA4",
+    "name": "Cims",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "CNES11",
+    "name": "FII Cenesp",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "COBE3B",
+    "name": "Const Beter",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Civil Construction"
+  },
+  {
+    "ticker": "COBE5B",
+    "name": "Const Beter",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Civil Construction"
+  },
+  {
+    "ticker": "COBE6B",
+    "name": "Const Beter",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Civil Construction"
+  },
+  {
+    "ticker": "COCA34",
+    "name": "The Coca-Cola Company",
+    "category": "BDRs",
+    "sector": "Food & Beverage",
+    "sub_category": "Beverages"
+  },
+  {
+    "ticker": "COCE3",
+    "name": "CIA ENERGETICA DO CEARA - COELCE",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "COCE5",
+    "name": "CIA ENERGETICA DO CEARA - COELCE",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "COCE6",
+    "name": "CIA ENERGETICA DO CEARA - COELCE",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "COGN3",
+    "name": "COGNA ON",
+    "category": "BR Stocks",
+    "sector": "Education",
+    "sub_category": "Education"
+  },
+  {
+    "ticker": "COIN11",
+    "name": "Buena Vista Neos Bitcoin High Income ETF",
+    "category": "ETFs",
+    "sector": "Diversified",
+    "sub_category": "Cryptocurrency"
+  },
+  {
+    "ticker": "CORR3",
+    "name": "Cor Ribeiro",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "CORR4",
+    "name": "Cor Ribeiro",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "CPFE3",
+    "name": "CPFL Energia",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "CPFF11",
+    "name": "CAPITÂNIA REIT FOF - FDO. INVEST. IMO",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "FoF"
+  },
+  {
+    "ticker": "CPLE3",
+    "name": "CIA PARANAENSE DE ENERGIA - COPEL",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "CPLE5",
+    "name": "CIA PARANAENSE DE ENERGIA - COPEL",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "CPLE6",
+    "name": "CIA PARANAENSE DE ENERGIA - COPEL",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "CPRE3",
+    "name": "CPFL Renovav",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Renewable Energy"
+  },
+  {
+    "ticker": "CPSH11",
+    "name": "SHOPPINGS AAA FDO DE INV IMOB",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "CPTI11",
+    "name": "Capitânia Infra FIC FI-INFRA RF CP",
+    "category": "FIIs",
+    "sector": "Infrastructure",
+    "sub_category": "Infrastructure"
+  },
+  {
+    "ticker": "CPTP3B",
+    "name": "Capitalpart",
+    "category": "BR Stocks",
+    "sector": "Telecommunications",
+    "sub_category": "Telecom"
+  },
+  {
+    "ticker": "CPTR11",
+    "name": "CAPITANIA AGRO STRATEGIES",
+    "category": "FIIs",
+    "sector": "Agriculture",
+    "sub_category": "Agribusiness"
+  },
+  {
+    "ticker": "CPTS11",
+    "name": "CAPITANIA SECURITIES II",
+    "category": "FIIs",
+    "sector": "Fixed Income",
+    "sub_category": "Fixed Income"
+  },
+  {
+    "ticker": "CRAA11",
+    "name": "Sparta Fiagro FI Nas Cad Prod Agro",
+    "category": "FIIs",
+    "sector": "Agriculture",
+    "sub_category": "Agribusiness"
+  },
+  {
+    "ticker": "CRDE3",
+    "name": "Cr2",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Civil Construction"
+  },
+  {
+    "ticker": "CREM3",
+    "name": "Cremer",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Healthcare Products"
+  },
+  {
+    "ticker": "CRFB3",
+    "name": "Carrefour Brasil",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Supermarkets"
+  },
+  {
+    "ticker": "CRIV3",
+    "name": "Alfa Financ",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Investment"
+  },
+  {
+    "ticker": "CRIV4",
+    "name": "Alfa Financ",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Investment"
+  },
+  {
+    "ticker": "CRPG3",
+    "name": "TRONOX PIGMENTOS DO BRASIL S.A.",
+    "category": "BR Stocks",
+    "sector": "Chemicals",
+    "sub_category": "Pigments"
+  },
+  {
+    "ticker": "CRPG5",
+    "name": "TRONOX PIGMENTOS DO BRASIL S.A.",
+    "category": "BR Stocks",
+    "sector": "Chemicals",
+    "sub_category": "Pigments"
+  },
+  {
+    "ticker": "CRPG6",
+    "name": "TRONOX PIGMENTOS DO BRASIL S.A.",
+    "category": "BR Stocks",
+    "sector": "Chemicals",
+    "sub_category": "Pigments"
+  },
+  {
+    "ticker": "CRTE3B",
+    "name": "Conc Rio Ter",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Concessions"
+  },
+  {
+    "ticker": "CRTE5B",
+    "name": "Conc Rio Ter",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Concessions"
+  },
+  {
+    "ticker": "CSAB3",
+    "name": "Seg Al Bahia",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Insurance"
+  },
+  {
+    "ticker": "CSAB4",
+    "name": "Seg Al Bahia",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Insurance"
+  },
+  {
+    "ticker": "CSAN3",
+    "name": "COSAN S.A.",
+    "category": "BR Stocks",
+    "sector": "Oil, Gas & Biofuels",
+    "sub_category": "Diversified"
+  },
+  {
+    "ticker": "CSAN99",
+    "name": "COSAN S.A.",
+    "category": "BR Stocks",
+    "sector": "Oil, Gas & Biofuels",
+    "sub_category": "Diversified"
+  },
+  {
+    "ticker": "CSED3",
+    "name": "CRUZEIRO EDU",
+    "category": "BR Stocks",
+    "sector": "Education",
+    "sub_category": "Education"
+  },
+  {
+    "ticker": "CSMG3",
+    "name": "CIA SANEAMENTO DE MINAS GERAIS-COPASA MG",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Sanitation"
+  },
+  {
+    "ticker": "CSNA3",
+    "name": "CIA SIDERURGICA SID NACIONAL",
+    "category": "BR Stocks",
+    "sector": "Steel",
+    "sub_category": "Steel"
+  },
+  {
+    "ticker": "CSRN3",
+    "name": "Cosern",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "CSRN5",
+    "name": "Cosern",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "CSRN6",
+    "name": "Cosern",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "CSUD3",
+    "name": "CSU DIGITAL",
+    "category": "BR Stocks",
+    "sector": "Technology",
+    "sub_category": "Software"
+  },
+  {
+    "ticker": "CTAX3",
+    "name": "Contax",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Call Center"
+  },
+  {
+    "ticker": "CTIP3",
+    "name": "Cetip",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Clearing"
+  },
+  {
+    "ticker": "CTKA3",
+    "name": "Karsten",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "CTKA4",
+    "name": "Karsten",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "CTNM3",
+    "name": "Coteminas",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "CTNM4",
+    "name": "Coteminas",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "CTSA3",
+    "name": "Santanense",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "CTSA4",
+    "name": "Santanense",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "CTSA8",
+    "name": "Santanense",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "CTXT11",
+    "name": "FII C Textil",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "CURY3",
+    "name": "CURY",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Residential"
+  },
+  {
+    "ticker": "CVCB3",
+    "name": "Cvc Brasil",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Travel"
+  },
+  {
+    "ticker": "CVCY3",
+    "name": "Cvc Brasil",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Travel"
+  },
+  {
+    "ticker": "CXCE11B",
+    "name": "FII Cx Cedae",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "CXRI11",
+    "name": "FII Cx Rbr",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "FoF"
+  },
+  {
+    "ticker": "CXSE3",
+    "name": "CAIXA SEGURIDADE PARTICIPAÇÕES S.A.",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Insurance"
+  },
+  {
+    "ticker": "CXTL11",
+    "name": "FII Cx Trx",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "CZLT33",
+    "name": "Cosan Ltd",
+    "category": "BR Stocks",
+    "sector": "Oil, Gas & Biofuels",
+    "sub_category": "Diversified"
+  },
+  {
+    "ticker": "DAGB33",
+    "name": "Dufry Ag",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Duty Free"
+  },
+  {
+    "ticker": "DASA3",
+    "name": "Dasa",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Healthcare"
+  },
+  {
+    "ticker": "DAYC4",
+    "name": "Daycoval",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "DESK3",
+    "name": "DESKTOP",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Internet Provider"
+  },
+  {
+    "ticker": "DEVA11",
+    "name": "FII DEVANT",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "DEXP3",
+    "name": "DEXXOS PARTICIPAÇÕES S.A.",
+    "category": "BR Stocks",
+    "sector": "Chemicals",
+    "sub_category": "Chemicals"
+  },
+  {
+    "ticker": "DHBI3",
+    "name": "DHB",
+    "category": "BR Stocks",
+    "sector": "Vehicles",
+    "sub_category": "Parts"
+  },
+  {
+    "ticker": "DHBI4",
+    "name": "DHB",
+    "category": "BR Stocks",
+    "sector": "Vehicles",
+    "sub_category": "Parts"
+  },
+  {
+    "ticker": "DIRR3",
+    "name": "Direcional",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Residential"
+  },
+  {
+    "ticker": "DISB34",
+    "name": "The Walt Disney Co",
+    "category": "BDRs",
+    "sector": "Entertainment",
+    "sub_category": "Media"
+  },
+  {
+    "ticker": "DIVO11",
+    "name": "IT NOW IDIV ETF",
+    "category": "ETFs",
+    "sector": "Index",
+    "sub_category": "Dividend Index"
+  },
+  {
+    "ticker": "DMMO3",
+    "name": "DOMMO ENERGIA S.A.",
+    "category": "BR Stocks",
+    "sector": "Oil & Gas",
+    "sub_category": "Oil & Gas"
+  },
+  {
+    "ticker": "DOHL3",
+    "name": "Dohler",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "DOHL4",
+    "name": "Dohler",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "DOMC11",
+    "name": "FII Domo",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "DOVL11B",
+    "name": "FII Dovel",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "DRIT11B",
+    "name": "FII Mtgestao",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "DTCY3",
+    "name": "Dtcom Direct",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "E-commerce"
+  },
+  {
+    "ticker": "DTCY4",
+    "name": "Dtcom Direct",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "E-commerce"
+  },
+  {
+    "ticker": "DTEX3",
+    "name": "Duratex",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Wood Panels"
+  },
+  {
+    "ticker": "DXCO3",
+    "name": "DEXCO",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Wood Panels"
+  },
+  {
+    "ticker": "EALT3",
+    "name": "Aco Altona",
+    "category": "BR Stocks",
+    "sector": "Steel",
+    "sub_category": "Steel"
+  },
+  {
+    "ticker": "EALT4",
+    "name": "Aco Altona",
+    "category": "BR Stocks",
+    "sector": "Steel",
+    "sub_category": "Steel"
+  },
+  {
+    "ticker": "ECOR3",
+    "name": "ECORODOVIAS INFRAESTRUTURA E LOGÍSTICA S.A.",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Concessions"
+  },
+  {
+    "ticker": "ECPR3",
+    "name": "Encorpar",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "ECPR4",
+    "name": "Encorpar",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "ED11",
+    "name": "FII RIOB ED",
+    "category": "FIIs",
+    "sector": "Education",
+    "sub_category": "Education"
+  },
+  {
+    "ticker": "EDFO11B",
+    "name": "FII Ourinves",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "EDGA11",
+    "name": "FDO INV IMOB - FII EDIFÍCIO GALERIA",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "EEEL3",
+    "name": "Ceee-Gt",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "EEEL4",
+    "name": "Ceee-Gt",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "EGIE3",
+    "name": "Engie Brasil",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "EKTR3",
+    "name": "Elektro",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "EKTR4",
+    "name": "Elektro",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "ELDO11B",
+    "name": "FII Eldorado",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "ELEK3",
+    "name": "Elekeiroz",
+    "category": "BR Stocks",
+    "sector": "Chemicals",
+    "sub_category": "Chemicals"
+  },
+  {
+    "ticker": "ELEK4",
+    "name": "Elekeiroz",
+    "category": "BR Stocks",
+    "sector": "Chemicals",
+    "sub_category": "Chemicals"
+  },
+  {
+    "ticker": "ELET3",
+    "name": "CENTRAIS ELET BRAS S.A. - ELETROBRAS",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "ELET5",
+    "name": "CENTRAIS ELET BRAS S.A. - ELETROBRAS",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "ELET6",
+    "name": "CENTRAIS ELET BRAS S.A. - ELETROBRAS",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "ELPL3",
+    "name": "Eletropaulo",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "ELPL4",
+    "name": "Eletropaulo",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "EMAE3",
+    "name": "Emae",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "EMAE4",
+    "name": "Emae",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "EMBR3",
+    "name": "EMBRAER S.A.",
+    "category": "BR Stocks",
+    "sector": "Vehicles & Parts",
+    "sub_category": "Aerospace"
+  },
+  {
+    "ticker": "ENAT3",
+    "name": "NATURA &CO HOLDING S.A.",
+    "category": "BR Stocks",
+    "sector": "Personal Products",
+    "sub_category": "Cosmetics"
+  },
+  {
+    "ticker": "ENBR3",
+    "name": "EDP - ENERGIAS DO BRASIL S.A.",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "ENEV3",
+    "name": "ENEVA S.A.",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "ENGI11",
+    "name": "Energisa",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "ENGI3",
+    "name": "Energisa",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "ENGI4",
+    "name": "Energisa",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "ENJU3",
+    "name": "ENJOEI ON MN",
+    "category": "BR Stocks",
+    "sector": "Technology",
+    "sub_category": "E-commerce"
+  },
+  {
+    "ticker": "ENMA3B",
+    "name": "Cemar",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "ENMA5",
+    "name": "Cemar",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "ENMA6",
+    "name": "Cemar",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "ENMT3",
+    "name": "Energisa Mt",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "ENMT4",
+    "name": "Energisa Mt",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "EQPA3",
+    "name": "EQUATORIAL PARA DISTRIBUIDORA DE ENERGIA S.A.",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "EQTL3",
+    "name": "Equatorial",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "ESTC3",
+    "name": "Estacio Part",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Education"
+  },
+  {
+    "ticker": "ESTR3",
+    "name": "Estrela",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Toys"
+  },
+  {
+    "ticker": "ESTR4",
+    "name": "Estrela",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Toys"
+  },
+  {
+    "ticker": "ETER3",
+    "name": "Eternit",
+    "category": "BR Stocks",
+    "sector": "Non-metallic Minerals",
+    "sub_category": "Construction Materials"
+  },
+  {
+    "ticker": "ETHE11",
+    "name": "HASHDEX NASDAQ ETHEREUM REFERENCE PRICE",
+    "category": "ETFs",
+    "sector": "Cryptocurrency",
+    "sub_category": "Ethereum"
+  },
+  {
+    "ticker": "ETRO3B",
+    "name": "Eletron",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Electronics"
+  },
+  {
+    "ticker": "EUCA3",
+    "name": "EUCATEX S.A. INDUSTRIA E COMERCIO",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Wood Panels"
+  },
+  {
+    "ticker": "EUCA4",
+    "name": "EUCATEX S.A. INDUSTRIA E COMERCIO",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Wood Panels"
+  },
+  {
+    "ticker": "EURO11",
+    "name": "FII Europar",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "EVEN3",
+    "name": "Even",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Civil Construction"
+  },
+  {
+    "ticker": "EVTC31",
+    "name": "Evertec Inc Bdr",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Payment Services"
+  },
+  {
+    "ticker": "EZTC3",
+    "name": "EZ TEC EMPREEND. E PARTICIPACOES S.A.",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Civil Construction"
+  },
+  {
+    "ticker": "FAED11",
+    "name": "FII Anh Educ",
+    "category": "FIIs",
+    "sector": "Education",
+    "sub_category": "Universities"
+  },
+  {
+    "ticker": "FAMB11B",
+    "name": "FDO INV IMOB - FII EDIFÍCIO ALMIRANTE BARROSO",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "FATN11",
+    "name": "FII ATHENA ID",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "FBMC3",
+    "name": "Fibam",
+    "category": "BR Stocks",
+    "sector": "Steel & Metallurgy",
+    "sub_category": "Steel"
+  },
+  {
+    "ticker": "FBMC4",
+    "name": "Fibam",
+    "category": "BR Stocks",
+    "sector": "Steel & Metallurgy",
+    "sub_category": "Steel"
+  },
+  {
+    "ticker": "FCAS11",
+    "name": "FII Castelo",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "FCFL11",
+    "name": "FDO INV IMOB - FII CAMPUS FARIA LIMA",
+    "category": "FIIs",
+    "sector": "Education",
+    "sub_category": "Universities"
+  },
+  {
+    "ticker": "FESA3",
+    "name": "CIA FERRO LIGAS DA BAHIA - FERBASA",
+    "category": "BR Stocks",
+    "sector": "Steel & Metallurgy",
+    "sub_category": "Ferroalloys"
+  },
+  {
+    "ticker": "FESA4",
+    "name": "CIA FERRO LIGAS DA BAHIA - FERBASA",
+    "category": "BR Stocks",
+    "sector": "Steel & Metallurgy",
+    "sub_category": "Ferroalloys"
+  },
+  {
+    "ticker": "FEXC11",
+    "name": "FII Excellen",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "FFCI11",
+    "name": "FII Riob Rc",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "FGAA11",
+    "name": "FG AGRO FDO DE INVEST",
+    "category": "FIIs",
+    "sector": "Agriculture",
+    "sub_category": "Agribusiness"
+  },
+  {
+    "ticker": "FHER3",
+    "name": "Fer Heringer",
+    "category": "BR Stocks",
+    "sector": "Chemicals",
+    "sub_category": "Fertilizers"
+  },
+  {
+    "ticker": "FIBR3",
+    "name": "Fibria",
+    "category": "BR Stocks",
+    "sector": "Paper & Pulp",
+    "sub_category": "Pulp"
+  },
+  {
+    "ticker": "FIGE3",
+    "name": "Invest Bemge",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Investment"
+  },
+  {
+    "ticker": "FIGE4",
+    "name": "Invest Bemge",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Investment"
+  },
+  {
+    "ticker": "FIGS11",
+    "name": "FDO INV IMOB OURINVEST LOGÍSTICA",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "FIIB11",
+    "name": "FII Indl BR",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "FIIP11B",
+    "name": "RB CAPITAL RENDA I FDO INV IMOB - FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "FINF11",
+    "name": "FII Infra Re",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "FIQE3",
+    "name": "Unifique",
+    "category": "BR Stocks",
+    "sector": "Telecommunications",
+    "sub_category": "Internet Provider"
+  },
+  {
+    "ticker": "FISD11",
+    "name": "FII Domingos",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "FIVN11",
+    "name": "FII Vidanova",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "FIXX11",
+    "name": "FII Fatorfix",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "FoF"
+  },
+  {
+    "ticker": "FJTA3",
+    "name": "Forja Taurus",
+    "category": "BR Stocks",
+    "sector": "Machinery & Equipment",
+    "sub_category": "Industrial Equipment"
+  },
+  {
+    "ticker": "FJTA4",
+    "name": "Forja Taurus",
+    "category": "BR Stocks",
+    "sector": "Machinery & Equipment",
+    "sub_category": "Industrial Equipment"
+  },
+  {
+    "ticker": "FLCI11",
+    "name": "FII Lci Prem",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Diversified"
+  },
+  {
+    "ticker": "FLMA11",
+    "name": "FDO INV IMOB CONTINENTAL SQUARE FARIA LIMA",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "FLRP11",
+    "name": "FII Floripa",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "FLRY3",
+    "name": "FLEURY S.A.",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Healthcare Services"
+  },
+  {
+    "ticker": "FMOF11",
+    "name": "FII Memorial",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "FNCN3",
+    "name": "Finansinos",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Insurance"
+  },
+  {
+    "ticker": "FOFT11",
+    "name": "FII Cshgfoft",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "FoF"
+  },
+  {
+    "ticker": "FOMS3",
+    "name": "Fornodeminas",
+    "category": "BR Stocks",
+    "sector": "Food & Beverage",
+    "sub_category": "Food Processing"
+  },
+  {
+    "ticker": "FPAB11",
+    "name": "FII A Branca",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "FPNG11",
+    "name": "Pedra Negra Renda Imobiliária",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "FRAS3",
+    "name": "FRAS-LE S.A.",
+    "category": "BR Stocks",
+    "sector": "Vehicles & Parts",
+    "sub_category": "Auto Parts"
+  },
+  {
+    "ticker": "FRIO3",
+    "name": "Metalfrio",
+    "category": "BR Stocks",
+    "sector": "Industrial Machinery",
+    "sub_category": "Refrigeration"
+  },
+  {
+    "ticker": "FRRN3B",
+    "name": "All Norte",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Concessions"
+  },
+  {
+    "ticker": "FRRN5B",
+    "name": "All Norte",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Concessions"
+  },
+  {
+    "ticker": "FRRN6B",
+    "name": "All Norte",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Concessions"
+  },
+  {
+    "ticker": "FRTA3",
+    "name": "Pomifrutas",
+    "category": "BR Stocks",
+    "sector": "Agriculture",
+    "sub_category": "Fruit Processing"
+  },
+  {
+    "ticker": "FTCE11B",
+    "name": "Opportunity",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "FTRT3B",
+    "name": "Futuretel",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Telecommunications"
+  },
+  {
+    "ticker": "FVBI11",
+    "name": "FDO INV IMOB VBI FL 4440 - FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "FVPQ11",
+    "name": "FII V Parque",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "GARE11",
+    "name": "FII GUARDIAN",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Hybrid"
+  },
+  {
+    "ticker": "GBIO33",
+    "name": "BIOTOSCANA INVESTMENTS S.A.",
+    "category": "BR Stocks",
+    "sector": "Steel & Metallurgy",
+    "sub_category": "Biotech"
+  },
+  {
+    "ticker": "GEPA3",
+    "name": "Ger Paranap",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "GEPA4",
+    "name": "Ger Paranap",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "GESE11",
+    "name": "General Severiano",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "GFSA3",
+    "name": "Gafisa",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Civil Construction"
+  },
+  {
+    "ticker": "GGBR3",
+    "name": "Gerdau MET",
+    "category": "BR Stocks",
+    "sector": "Steel & Metallurgy",
+    "sub_category": "Steel"
+  },
+  {
+    "ticker": "GGBR4",
+    "name": "Gerdau",
+    "category": "BR Stocks",
+    "sector": "Steel & Metallurgy",
+    "sub_category": "Steel"
+  },
+  {
+    "ticker": "GGPS3",
+    "name": "GPS",
+    "category": "BR Stocks",
+    "sector": "Services",
+    "sub_category": "Facilities"
+  },
+  {
+    "ticker": "GGRC11",
+    "name": "GGR COVEPI RENDA FDO INV IMOB",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "GMAT3",
+    "name": "Grupo Mateus",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Supermarkets"
+  },
+  {
+    "ticker": "GNAN3B",
+    "name": "Neoenergia",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "GNDI3",
+    "name": "Notre Dame Intermédica",
+    "category": "BR Stocks",
+    "sector": "Healthcare",
+    "sub_category": "Health Insurance"
+  },
+  {
+    "ticker": "GOAU3",
+    "name": "METALURGICA GERDAU S.A.",
+    "category": "BR Stocks",
+    "sector": "Steel & Metallurgy",
+    "sub_category": "Steel"
+  },
+  {
+    "ticker": "GOAU4",
+    "name": "METALURGICA GERDAU S.A.",
+    "category": "BR Stocks",
+    "sector": "Steel & Metallurgy",
+    "sub_category": "Steel"
+  },
+  {
+    "ticker": "GOLD11",
+    "name": "Trend ETF LBMA Ouro FI Indice IE",
+    "category": "ETFs",
+    "sector": "Commodities",
+    "sub_category": "Gold"
+  },
+  {
+    "ticker": "GOLL4",
+    "name": "Gol",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Airlines"
+  },
+  {
+    "ticker": "GOVT",
+    "name": "iShares US Treasury Bond ETF",
+    "category": "ETFs",
+    "sector": "Fixed Income",
+    "sub_category": "US Treasury"
+  },
+  {
+    "ticker": "GPAR3",
+    "name": "Celgpar",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "GPCP3",
+    "name": "GPC Part",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "GPIV33",
+    "name": "Gp Invest",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Investment"
+  },
+  {
+    "ticker": "GRLV11",
+    "name": "CSHG GR LOUVEIRA FDO DE INV IMOB - FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "GRND3",
+    "name": "Grendene",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Footwear"
+  },
+  {
+    "ticker": "GRUC3",
+    "name": "Grucai",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "GRUC6",
+    "name": "Grucai",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "GSFI11",
+    "name": "General Shopping e Outlets do Brasil FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "GSHP3",
+    "name": "Generalshopp",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "GTWR11",
+    "name": "FII G TOWERS",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "GUAR3",
+    "name": "GUARARAPES CONFECCOES S.A.",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Apparel"
+  },
+  {
+    "ticker": "GUAR4",
+    "name": "GUARARAPES CONFECCOES S.A.",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Apparel"
+  },
+  {
+    "ticker": "GWIC11",
+    "name": "GWI Condomínios Logísticos",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "GWIR11",
+    "name": "FII Gwi Ri",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Diversified"
+  },
+  {
+    "ticker": "HABT11",
+    "name": "HABITAT II",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "HAGA3",
+    "name": "Haga S/A",
+    "category": "BR Stocks",
+    "sector": "Steel & Metallurgy",
+    "sub_category": "Steel"
+  },
+  {
+    "ticker": "HAGA4",
+    "name": "Haga S/A",
+    "category": "BR Stocks",
+    "sector": "Steel & Metallurgy",
+    "sub_category": "Steel"
+  },
+  {
+    "ticker": "HAPV3",
+    "name": "Hapvida",
+    "category": "BR Stocks",
+    "sector": "Healthcare",
+    "sub_category": "Health Insurance"
+  },
+  {
+    "ticker": "HASH11",
+    "name": "HASHDEX NASDAQ CRYPTO INDEX FUNDO DE ÍNDICE",
+    "category": "ETFs",
+    "sector": "Index",
+    "sub_category": "Cryptocurrency"
+  },
+  {
+    "ticker": "HBOR3",
+    "name": "Helbor",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Civil Construction"
+  },
+  {
+    "ticker": "HBRE3",
+    "name": "HBR REALTY",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Real Estate Investment"
+  },
+  {
+    "ticker": "HBRH11",
+    "name": "FII MULT REN",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "HBSA3",
+    "name": "HIDROVIAS DO BRASIL S.A.",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Waterways"
+  },
+  {
+    "ticker": "HBTS3",
+    "name": "Habitasul",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Real Estate"
+  },
+  {
+    "ticker": "HBTS5",
+    "name": "Habitasul",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Real Estate"
+  },
+  {
+    "ticker": "HBTS6",
+    "name": "Habitasul",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Real Estate"
+  },
+  {
+    "ticker": "HBTT11",
+    "name": "HABITAT I",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "HCBR3",
+    "name": "BR Home",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Civil Construction"
+  },
+  {
+    "ticker": "HCRI11",
+    "name": "Hospital da Criança",
+    "category": "FIIs",
+    "sector": "Healthcare",
+    "sub_category": "Hospital"
+  },
+  {
+    "ticker": "HCTR11",
+    "name": "Hectare CE FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "HETA3",
+    "name": "Hercules",
+    "category": "BR Stocks",
+    "sector": "Steel & Metallurgy",
+    "sub_category": "Steel"
+  },
+  {
+    "ticker": "HETA4",
+    "name": "Hercules",
+    "category": "BR Stocks",
+    "sector": "Steel & Metallurgy",
+    "sub_category": "Steel"
+  },
+  {
+    "ticker": "HFOF11",
+    "name": "Hedge Top FOFII 3",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "FoF"
+  },
+  {
+    "ticker": "HGBS11",
+    "name": "HEDGE BRASIL SHOPPING FDO INV IMOB",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "HGCR11",
+    "name": "CSHG RECEBÍVEIS IMOBILIÁRIOS FDO INV IMOB - FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "HGFF11",
+    "name": "CSHG Imobiliário FOF",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "HGJH11",
+    "name": "FII Cshgjhsf",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "HGLG11",
+    "name": "CSHG LOGÍSTICA FDO INV IMOB - FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "HGPO11",
+    "name": "FII CSHGPRIM",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "HGRE11",
+    "name": "FII HG REAL CI",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "HGRU11",
+    "name": "CSHG RENDA URBANA - FDO INV IMOB - FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "HGTX3",
+    "name": "CIA HERING",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Apparel"
+  },
+  {
+    "ticker": "HMOC11",
+    "name": "ITEC",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "HOFC11",
+    "name": "FII HOFFICE",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "HOOT3",
+    "name": "Hoteis Othon",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Hotels"
+  },
+  {
+    "ticker": "HOOT4",
+    "name": "Hoteis Othon",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Hotels"
+  },
+  {
+    "ticker": "HSAF11",
+    "name": "HSI ATIVOS FINANCEIROS FUNDO DE INVESTIMENTO IMOBI",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "HSLG11",
+    "name": "FII HSI LOG",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "HSML11",
+    "name": "HSI MALL FDO INV IMOB",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "HTMX11",
+    "name": "FDO INV IMOB - FII HOTEL MAXINVEST",
+    "category": "FIIs",
+    "sector": "Hospitality",
+    "sub_category": "Hotels"
+  },
+  {
+    "ticker": "HUSC11",
+    "name": "Hospital Unimed Sul Capixaba",
+    "category": "FIIs",
+    "sector": "Healthcare",
+    "sub_category": "Hospital"
+  },
+  {
+    "ticker": "HYPE3",
+    "name": "HYPERA S.A.",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Pharmaceuticals"
+  },
+  {
+    "ticker": "IDNT3",
+    "name": "IDEIASNET S.A.",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Technology"
+  },
+  {
+    "ticker": "IDVL3",
+    "name": "Indusval",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "IDVL4",
+    "name": "Indusval",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "IFRA11",
+    "name": "Itau FICF Inc Inv Infra RF CP",
+    "category": "FIIs",
+    "sector": "Infrastructure",
+    "sub_category": "Infrastructure"
+  },
+  {
+    "ticker": "IGBR3",
+    "name": "IGB S/A",
+    "category": "BR Stocks",
+    "sector": "Electronics",
+    "sub_category": "Electronics"
+  },
+  {
+    "ticker": "IGTA3",
+    "name": "Iguatemi",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "IGTI11",
+    "name": "GRUPO JEREISSATI",
+    "category": "BR Stocks",
+    "sector": "Real Estate",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "IGTI3",
+    "name": "JEREISSATI PARTICIPACOES S.A.",
+    "category": "BR Stocks",
+    "sector": "Real Estate",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "IMBI3",
+    "name": "Doc Imbituba",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Ports"
+  },
+  {
+    "ticker": "IMBI4",
+    "name": "Doc Imbituba",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Ports"
+  },
+  {
+    "ticker": "INBR32",
+    "name": "INTER COR",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "INEP3",
+    "name": "Inepar",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Industrial"
+  },
+  {
+    "ticker": "INEP4",
+    "name": "Inepar",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Industrial"
+  },
+  {
+    "ticker": "IRBR3",
+    "name": "IR Brasil Resseguros",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Insurance"
+  },
+  {
+    "ticker": "IRDM11",
+    "name": "FII IRIDIUM RECEBÍVEIS IMOBILIÁRIOS",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "IRIM11",
+    "name": "Iridium Fundo De Investimento Imobiliario",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Hybrid"
+  },
+  {
+    "ticker": "ISAE3",
+    "name": "Isa Energia Brasil",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "ISAE4",
+    "name": "Isa Energia Brasil",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "ISPYI11",
+    "name": "BUENA VISTA US HIGH INCOME ETF",
+    "category": "ETFs",
+    "sector": "Fixed Income",
+    "sub_category": "US High Yield"
+  },
+  {
+    "ticker": "ITSA3",
+    "name": "ITAUSA INVESTIMENTOS ITAU S.A.",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "ITSA4",
+    "name": "ITAUSA INVESTIMENTOS ITAU S.A.",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "ITUB3",
+    "name": "ITAU UNIBANCO HOLDING S.A.",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "ITUB4",
+    "name": "ITAU UNIBANCO HOLDING S.A.",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "IVGHF11",
+    "name": "FII VALOR HE",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Hybrid"
+  },
+  {
+    "ticker": "IVPR3B",
+    "name": "Invepar",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Concessions"
+  },
+  {
+    "ticker": "IVPR4B",
+    "name": "Invepar",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Concessions"
+  },
+  {
+    "ticker": "IVVB11",
+    "name": "ISHARE SP500 FDO INV COTAS FDO INDICE",
+    "category": "US Stocks",
+    "sector": "Index",
+    "sub_category": "US Large Cap"
+  },
+  {
+    "ticker": "JALL3",
+    "name": "JALLESMACHADO S.A.",
+    "category": "BR Stocks",
+    "sector": "Food Processing",
+    "sub_category": "Sugar & Ethanol"
+  },
+  {
+    "ticker": "JBDU3",
+    "name": "J B Duarte",
+    "category": "BR Stocks",
+    "sector": "Food & Beverage",
+    "sub_category": "Food Processing"
+  },
+  {
+    "ticker": "JBDU4",
+    "name": "J B Duarte",
+    "category": "BR Stocks",
+    "sector": "Food & Beverage",
+    "sub_category": "Food Processing"
+  },
+  {
+    "ticker": "JBSS3",
+    "name": "JBS",
+    "category": "BR Stocks",
+    "sector": "Food Processing",
+    "sub_category": "Meat"
+  },
+  {
+    "ticker": "JBSS32",
+    "name": "JBS SA",
+    "category": "BDRs",
+    "sector": "Food Processing",
+    "sub_category": "Meat"
+  },
+  {
+    "ticker": "JFEN3",
+    "name": "Joao Fortes",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Civil Construction"
+  },
+  {
+    "ticker": "JHSF3",
+    "name": "JHSF PARTICIPACOES S.A.",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Real Estate Development"
+  },
+  {
+    "ticker": "JNJB34",
+    "name": "Johnson & Johnson",
+    "category": "BDRs",
+    "sector": "Healthcare",
+    "sub_category": "Pharmaceuticals"
+  },
+  {
+    "ticker": "JOPA3",
+    "name": "Josapar",
+    "category": "BR Stocks",
+    "sector": "Food & Beverage",
+    "sub_category": "Rice"
+  },
+  {
+    "ticker": "JOPA4",
+    "name": "Josapar",
+    "category": "BR Stocks",
+    "sector": "Food & Beverage",
+    "sub_category": "Rice"
+  },
+  {
+    "ticker": "JPPC11",
+    "name": "FII Jpp Capi",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Development"
+  },
+  {
+    "ticker": "JPSA3",
+    "name": "Jereissati",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "JPSA4",
+    "name": "Jereissati",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "JRDM11",
+    "name": "FII Shopjsul",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "JSIM11",
+    "name": "JS Real Estate Renda Imobiliária",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "JSLG3",
+    "name": "JSL",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "JSRE11",
+    "name": "JS REAL ESTATE MULTIGESTÃO - FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "JTPR11",
+    "name": "JT PREV Desenvolvimento Habitacional",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Development"
+  },
+  {
+    "ticker": "JURO11",
+    "name": "SPARTA INFRA",
+    "category": "FIIs",
+    "sector": "Diversified",
+    "sub_category": "Infrastructure"
+  },
+  {
+    "ticker": "KCRE11",
+    "name": "Kinea Rendimento Imobiliários",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "KDIF11",
+    "name": "Kinea Infra",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Infrastructure"
+  },
+  {
+    "ticker": "KEPL3",
+    "name": "KEPLER WEBER S.A.",
+    "category": "BR Stocks",
+    "sector": "Steel & Metallurgy",
+    "sub_category": "Agricultural Equipment"
+  },
+  {
+    "ticker": "KFOF11",
+    "name": "Kinea Fundo de Fundos",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "FoF"
+  },
+  {
+    "ticker": "KINP11",
+    "name": "Even Permuta Kinea",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Diversified"
+  },
+  {
+    "ticker": "KISU11",
+    "name": "FII KILIMA CI",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "FoF"
+  },
+  {
+    "ticker": "KLBN11",
+    "name": "KLABIN S.A.",
+    "category": "BR Stocks",
+    "sector": "Paper & Pulp",
+    "sub_category": "Pulp"
+  },
+  {
+    "ticker": "KLBN3",
+    "name": "KLABIN S.A.",
+    "category": "BR Stocks",
+    "sector": "Paper & Pulp",
+    "sub_category": "Pulp"
+  },
+  {
+    "ticker": "KLBN4",
+    "name": "KLABIN S.A.",
+    "category": "BR Stocks",
+    "sector": "Paper & Pulp",
+    "sub_category": "Pulp"
+  },
+  {
+    "ticker": "KNCA11",
+    "name": "KINEA CRÉDITO AGRO FIAGRO",
+    "category": "FIIs",
+    "sector": "Agriculture",
+    "sub_category": "Agribusiness"
+  },
+  {
+    "ticker": "KNCR11",
+    "name": "KINEA RENDIMENTOS IMOBILIÁRIOS FDO INV IMOB - FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "KNHF11",
+    "name": "FII KINEA HF",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Hybrid"
+  },
+  {
+    "ticker": "KNHY11",
+    "name": "Kinea High Yield CRI FI",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "KNIP11",
+    "name": "KINEA ÍNDICES DE PREÇOS FDO INV IMOB - FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "KNRE11",
+    "name": "FII Kii Real",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Development"
+  },
+  {
+    "ticker": "KNRI11",
+    "name": "KINEA RENDA IMOBILIÁRIA FDO INV IMOB - FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "KNSC11",
+    "name": "FII KINEA SC",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "KNUQ11",
+    "name": "Kinea Unique Hy Cdi Fundo De Investimento Imobiliario",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Hybrid"
+  },
+  {
+    "ticker": "KORE11",
+    "name": "KINEA OPORTUNIDADES REAL ESTATE FDO DE INV IMOB",
+    "category": "FIIs",
+    "sector": "Fixed Income",
+    "sub_category": "Fixed Income"
+  },
+  {
+    "ticker": "KROT3",
+    "name": "Kroton",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Education"
+  },
+  {
+    "ticker": "LAME3",
+    "name": "Lojas Americ",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Department Stores"
+  },
+  {
+    "ticker": "LAME4",
+    "name": "Lojas Americ",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Department Stores"
+  },
+  {
+    "ticker": "LATR11B",
+    "name": "FII Lateres",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Development"
+  },
+  {
+    "ticker": "LAVV3",
+    "name": "LAVVI EMPREENDIMENTOS IMOBILIÁRIOS S.A.",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Residential"
+  },
+  {
+    "ticker": "LCAM3",
+    "name": "Locamerica",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Car Rental"
+  },
+  {
+    "ticker": "LEVE3",
+    "name": "MAHLE-METAL LEVE S.A.",
+    "category": "BR Stocks",
+    "sector": "Vehicles & Parts",
+    "sub_category": "Auto Parts"
+  },
+  {
+    "ticker": "LFFE3",
+    "name": "La Fonte Tel",
+    "category": "BR Stocks",
+    "sector": "Telecommunications",
+    "sub_category": "Telecom"
+  },
+  {
+    "ticker": "LFFE4",
+    "name": "La Fonte Tel",
+    "category": "BR Stocks",
+    "sector": "Telecommunications",
+    "sub_category": "Telecom"
+  },
+  {
+    "ticker": "LFTS11",
+    "name": "NVESTO TEVA TESOURO SELIC ETF",
+    "category": "ETFs",
+    "sector": "Fixed Income",
+    "sub_category": "Government Bonds"
+  },
+  {
+    "ticker": "LHER3",
+    "name": "Lojas Hering",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Apparel"
+  },
+  {
+    "ticker": "LHER4",
+    "name": "Lojas Hering",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Apparel"
+  },
+  {
+    "ticker": "LIGT3",
+    "name": "LIGHT S.A.",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "LINX3",
+    "name": "Linx",
+    "category": "BR Stocks",
+    "sector": "Software",
+    "sub_category": "Software"
+  },
+  {
+    "ticker": "LIPR3",
+    "name": "Eletropar",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "LIQO3",
+    "name": "LIQ Participações",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Call Center"
+  },
+  {
+    "ticker": "LIXC3",
+    "name": "Lix da Cunha",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Civil Construction"
+  },
+  {
+    "ticker": "LIXC4",
+    "name": "Lix da Cunha",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Civil Construction"
+  },
+  {
+    "ticker": "LJQQ3",
+    "name": "LOJAS QUERO-QUERO S/A",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Department Stores"
+  },
+  {
+    "ticker": "LLIS3",
+    "name": "Le Lis Blanc",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Apparel"
+  },
+  {
+    "ticker": "LOGG3",
+    "name": "LOG Commercial Properties",
+    "category": "BR Stocks",
+    "sector": "Real Estate",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "LOGN3",
+    "name": "Log-In",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "LPSB3",
+    "name": "LPS BRASIL - CONSULTORIA DE IMOVEIS S.A.",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Real Estate Consulting"
+  },
+  {
+    "ticker": "LREN3",
+    "name": "Lojas Renner",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Apparel"
+  },
+  {
+    "ticker": "LTEL11B",
+    "name": "Litel",
+    "category": "BR Stocks",
+    "sector": "Mining",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "LTEL3B",
+    "name": "Litel",
+    "category": "BR Stocks",
+    "sector": "Mining",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "LTEL5B",
+    "name": "Litel",
+    "category": "BR Stocks",
+    "sector": "Mining",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "LUPA3",
+    "name": "Lupatech",
+    "category": "BR Stocks",
+    "sector": "Steel & Metallurgy",
+    "sub_category": "Oil & Gas Equipment"
+  },
+  {
+    "ticker": "LUXM3",
+    "name": "Trevisa",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "LUXM4",
+    "name": "Trevisa",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "LVBI11",
+    "name": "FDO INV IMOB - VBI LOGÍSTICO",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "LVTC3",
+    "name": "LIVETECH DA BAHIA INDUSTRIA E COMÉRCIO SA",
+    "category": "BR Stocks",
+    "sector": "Telecommunications",
+    "sub_category": "Telecom"
+  },
+  {
+    "ticker": "MAGG3",
+    "name": "Magnesita SA",
+    "category": "BR Stocks",
+    "sector": "Mining",
+    "sub_category": "Refractories"
+  },
+  {
+    "ticker": "MANA11",
+    "name": "MANATÍ CAPITAL HEDGE FUND",
+    "category": "FIIs",
+    "sector": "Fixed Income",
+    "sub_category": "Fixed Income"
+  },
+  {
+    "ticker": "MAOR3B",
+    "name": "Maori",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "MAOR4B",
+    "name": "Maori",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "MAPT3",
+    "name": "Cemepe",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Investment"
+  },
+  {
+    "ticker": "MAPT4",
+    "name": "Cemepe",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Investment"
+  },
+  {
+    "ticker": "MAXR11",
+    "name": "FII Max Ret",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "MBRF11",
+    "name": "FII Merc BR",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Bank Branches"
+  },
+  {
+    "ticker": "MBRF3",
+    "name": "MARFRIG GLOBAL FOODS S.A",
+    "category": "BR Stocks",
+    "sector": "Food Processing",
+    "sub_category": "Meat"
+  },
+  {
+    "ticker": "MCCI11",
+    "name": "FDO INV. MAUA CAPITAL RECEBIVEIS IMOB. - FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "MCDC34",
+    "name": "McDonald's Corporation",
+    "category": "BDRs",
+    "sector": "Services",
+    "sub_category": "Restaurants"
+  },
+  {
+    "ticker": "MCHF11",
+    "name": "FII MAUA HF",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "MCHY11",
+    "name": "FDO DE INV IMOB MAÚA CAPITAL HIGH YIELD",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "MCRE11",
+    "name": "MAUÁ CAPITAL REAL ESTATE",
+    "category": "FIIs",
+    "sector": "Fixed Income",
+    "sub_category": "Fixed Income"
+  },
+  {
+    "ticker": "MDIA3",
+    "name": "M.Diasbranco",
+    "category": "BR Stocks",
+    "sector": "Food & Beverage",
+    "sub_category": "Food Processing"
+  },
+  {
+    "ticker": "MDNE3",
+    "name": "MOURA DUBEUX ENGENHARIA S.A.",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Residential"
+  },
+  {
+    "ticker": "MEAL3",
+    "name": "Imc S/A",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Food Retail"
+  },
+  {
+    "ticker": "MELK3",
+    "name": "Melnick Desenvolvimento Imobiliario SA",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Residential"
+  },
+  {
+    "ticker": "MEND3",
+    "name": "Mendes Jr",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Civil Construction"
+  },
+  {
+    "ticker": "MEND5",
+    "name": "Mendes Jr",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Civil Construction"
+  },
+  {
+    "ticker": "MEND6",
+    "name": "Mendes Jr",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Civil Construction"
+  },
+  {
+    "ticker": "MERC3",
+    "name": "Merc Financ",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Insurance"
+  },
+  {
+    "ticker": "MERC4",
+    "name": "Merc Financ",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Insurance"
+  },
+  {
+    "ticker": "MFII11",
+    "name": "FII Merito I",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Development"
+  },
+  {
+    "ticker": "MGEL3",
+    "name": "Mangels Indl",
+    "category": "BR Stocks",
+    "sector": "Steel & Metallurgy",
+    "sub_category": "Steel"
+  },
+  {
+    "ticker": "MGEL4",
+    "name": "Mangels Indl",
+    "category": "BR Stocks",
+    "sector": "Steel & Metallurgy",
+    "sub_category": "Steel"
+  },
+  {
+    "ticker": "MGFF11",
+    "name": "FDO INV IMOB MOGNO FUNDO DE FUNDOS",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "FoF"
+  },
+  {
+    "ticker": "MGLU3",
+    "name": "Magaz Luiza",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Department Stores"
+  },
+  {
+    "ticker": "MILK33",
+    "name": "Laep",
+    "category": "BR Stocks",
+    "sector": "Food & Beverage",
+    "sub_category": "Dairy"
+  },
+  {
+    "ticker": "MILS3",
+    "name": "Mills",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Equipment Rental"
+  },
+  {
+    "ticker": "MLAS3",
+    "name": "Multilaser ON MN",
+    "category": "BR Stocks",
+    "sector": "Industrial",
+    "sub_category": "Electronics"
+  },
+  {
+    "ticker": "MMAQ3",
+    "name": "Minasmaquinas",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Equipment"
+  },
+  {
+    "ticker": "MMAQ4",
+    "name": "Minasmaquinas",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Equipment"
+  },
+  {
+    "ticker": "MMXM3",
+    "name": "MMX Miner",
+    "category": "BR Stocks",
+    "sector": "Mining",
+    "sub_category": "Iron Ore"
+  },
+  {
+    "ticker": "MNDL3",
+    "name": "Mundial",
+    "category": "BR Stocks",
+    "sector": "Steel & Metallurgy",
+    "sub_category": "Steel"
+  },
+  {
+    "ticker": "MNPR3",
+    "name": "Minupar",
+    "category": "BR Stocks",
+    "sector": "Food Processing",
+    "sub_category": "Meat"
+  },
+  {
+    "ticker": "MNZC3B",
+    "name": "Menezes Cort",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "MOAR3",
+    "name": "Mont Aranha",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "MORC11",
+    "name": "FII MORE CRI",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "MORE11",
+    "name": "MORE REAL ESTATE FOF FII FDO INV IMOB",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "FoF"
+  },
+  {
+    "ticker": "MOTV3",
+    "name": "MOTIVA SA",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Car Rental"
+  },
+  {
+    "ticker": "MOVI3",
+    "name": "MOVIDA PARTICIPACOES SA",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Car Rental"
+  },
+  {
+    "ticker": "MPLU3",
+    "name": "Multiplus",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Loyalty Program"
+  },
+  {
+    "ticker": "MRFG3",
+    "name": "Marfrig",
+    "category": "BR Stocks",
+    "sector": "Food Processing",
+    "sub_category": "Meat"
+  },
+  {
+    "ticker": "MRSA3B",
+    "name": "Mrs Logist",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "MRSA5B",
+    "name": "Mrs Logist",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "MRSA6B",
+    "name": "Mrs Logist",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "MRVE3",
+    "name": "MRV",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Residential"
+  },
+  {
+    "ticker": "MSFT34",
+    "name": "Microsoft Corporation",
+    "category": "BDRs",
+    "sector": "Technology",
+    "sub_category": "Software"
+  },
+  {
+    "ticker": "MSHP11",
+    "name": "Mais Shopping Largo 13",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "MSPA3",
+    "name": "Melhor SP",
+    "category": "BR Stocks",
+    "sector": "Paper & Pulp",
+    "sub_category": "Pulp"
+  },
+  {
+    "ticker": "MSPA4",
+    "name": "Melhor SP",
+    "category": "BR Stocks",
+    "sector": "Paper & Pulp",
+    "sub_category": "Pulp"
+  },
+  {
+    "ticker": "MSRO3",
+    "name": "Maestroloc",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Real Estate"
+  },
+  {
+    "ticker": "MTIG3",
+    "name": "Metal Iguacu",
+    "category": "BR Stocks",
+    "sector": "Steel & Metallurgy",
+    "sub_category": "Steel"
+  },
+  {
+    "ticker": "MTIG4",
+    "name": "Metal Iguacu",
+    "category": "BR Stocks",
+    "sector": "Steel & Metallurgy",
+    "sub_category": "Steel"
+  },
+  {
+    "ticker": "MTRE3",
+    "name": "MITRE REALTY EMPREENDIMENTOS E PARTICIPAÇÕES S.A.",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Residential"
+  },
+  {
+    "ticker": "MTSA3",
+    "name": "Metisa",
+    "category": "BR Stocks",
+    "sector": "Steel & Metallurgy",
+    "sub_category": "Steel"
+  },
+  {
+    "ticker": "MTSA4",
+    "name": "Metisa",
+    "category": "BR Stocks",
+    "sector": "Steel & Metallurgy",
+    "sub_category": "Steel"
+  },
+  {
+    "ticker": "MULT3",
+    "name": "Multiplan",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "MWET3",
+    "name": "Wetzel S/A",
+    "category": "BR Stocks",
+    "sector": "Vehicles & Parts",
+    "sub_category": "Auto Parts"
+  },
+  {
+    "ticker": "MWET4",
+    "name": "Wetzel S/A",
+    "category": "BR Stocks",
+    "sector": "Vehicles & Parts",
+    "sub_category": "Auto Parts"
+  },
+  {
+    "ticker": "MXRF11",
+    "name": "MAXI RENDA FDO INV IMOB - FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "MYPK3",
+    "name": "IOCHPE MAXION S.A.",
+    "category": "BR Stocks",
+    "sector": "Vehicles & Parts",
+    "sub_category": "Auto Parts"
+  },
+  {
+    "ticker": "NAFG3",
+    "name": "Nadir Figuei",
+    "category": "BR Stocks",
+    "sector": "Non-metallic Minerals",
+    "sub_category": "Minerals"
+  },
+  {
+    "ticker": "NAFG4",
+    "name": "Nadir Figuei",
+    "category": "BR Stocks",
+    "sector": "Non-metallic Minerals",
+    "sub_category": "Minerals"
+  },
+  {
+    "ticker": "NATU3",
+    "name": "Natura",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Cosmetics"
+  },
+  {
+    "ticker": "NCHB11",
+    "name": "FII Nch Bra",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "NEMO3",
+    "name": "Suzano Hold",
+    "category": "BR Stocks",
+    "sector": "Paper & Pulp",
+    "sub_category": "Pulp"
+  },
+  {
+    "ticker": "NEMO5",
+    "name": "Suzano Hold",
+    "category": "BR Stocks",
+    "sector": "Paper & Pulp",
+    "sub_category": "Pulp"
+  },
+  {
+    "ticker": "NEMO6",
+    "name": "Suzano Hold",
+    "category": "BR Stocks",
+    "sector": "Paper & Pulp",
+    "sub_category": "Pulp"
+  },
+  {
+    "ticker": "NEOE3",
+    "name": "Neoenergia",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "NEOE3B",
+    "name": "Neoenergia",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "NEWL11",
+    "name": "NEWPORT LOGÍSTICA",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "NEWT3B",
+    "name": "Newtel Part",
+    "category": "BR Stocks",
+    "sector": "Telecommunications",
+    "sub_category": "Telecom"
+  },
+  {
+    "ticker": "NFLX34",
+    "name": "Netflix INC.",
+    "category": "BDRs",
+    "sector": "Entertainment",
+    "sub_category": "Streaming"
+  },
+  {
+    "ticker": "NIKE34",
+    "name": "Nike INC.",
+    "category": "BDRs",
+    "sector": "Retail",
+    "sub_category": "Apparel"
+  },
+  {
+    "ticker": "NORD3",
+    "name": "Nordon Met",
+    "category": "BR Stocks",
+    "sector": "Industrial Machinery",
+    "sub_category": "Industrial Machinery"
+  },
+  {
+    "ticker": "NPAR11",
+    "name": "NESTPAR",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Development"
+  },
+  {
+    "ticker": "NRTQ3",
+    "name": "Nortcquimica",
+    "category": "BR Stocks",
+    "sector": "Chemicals",
+    "sub_category": "Chemicals"
+  },
+  {
+    "ticker": "NSLU11",
+    "name": "FII Lourdes",
+    "category": "FIIs",
+    "sector": "Healthcare",
+    "sub_category": "Hospital"
+  },
+  {
+    "ticker": "NTCO3",
+    "name": "NATURA &CO HOLDING S.A.",
+    "category": "BR Stocks",
+    "sector": "Personal Products",
+    "sub_category": "Cosmetics"
+  },
+  {
+    "ticker": "NUTR3",
+    "name": "Nutriplant",
+    "category": "BR Stocks",
+    "sector": "Chemicals",
+    "sub_category": "Fertilizers"
+  },
+  {
+    "ticker": "NVDC34",
+    "name": "NVIDIA CORP",
+    "category": "BDRs",
+    "sector": "Technology",
+    "sub_category": "Semiconductors"
+  },
+  {
+    "ticker": "NVHO11",
+    "name": "FII Novohori",
+    "category": "FIIs",
+    "sector": "Healthcare",
+    "sub_category": "Hospital"
+  },
+  {
+    "ticker": "ODER3",
+    "name": "Oderich",
+    "category": "BR Stocks",
+    "sector": "Food & Beverage",
+    "sub_category": "Food Processing"
+  },
+  {
+    "ticker": "ODER4",
+    "name": "Oderich",
+    "category": "BR Stocks",
+    "sector": "Food & Beverage",
+    "sub_category": "Food Processing"
+  },
+  {
+    "ticker": "ODPV3",
+    "name": "Odontoprev",
+    "category": "BR Stocks",
+    "sector": "Healthcare",
+    "sub_category": "Dental Insurance"
+  },
+  {
+    "ticker": "OFSA3",
+    "name": "Ourofino S/A",
+    "category": "BR Stocks",
+    "sector": "Chemicals",
+    "sub_category": "Veterinary Pharmaceuticals"
+  },
+  {
+    "ticker": "OGSA3",
+    "name": "Nova Oleo",
+    "category": "BR Stocks",
+    "sector": "Oil & Gas",
+    "sub_category": "Oil & Gas"
+  },
+  {
+    "ticker": "OGXP3",
+    "name": "OGX Petroleo",
+    "category": "BR Stocks",
+    "sector": "Oil & Gas",
+    "sub_category": "Oil & Gas"
+  },
+  {
+    "ticker": "OIBR3",
+    "name": "Oi",
+    "category": "BR Stocks",
+    "sector": "Telecommunications",
+    "sub_category": "Telecom"
+  },
+  {
+    "ticker": "OIBR4",
+    "name": "Oi",
+    "category": "BR Stocks",
+    "sector": "Telecommunications",
+    "sub_category": "Telecom"
+  },
+  {
+    "ticker": "OMGE3",
+    "name": "Omega Energia",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "ONEF11",
+    "name": "FII The One",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "OPGM3B",
+    "name": "Gama Part",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "OPHE3B",
+    "name": "Opport Energ",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Energy"
+  },
+  {
+    "ticker": "OPRE3B",
+    "name": "Ret Part",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "OPSE3B",
+    "name": "Sudeste",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "OPTS3B",
+    "name": "Sul 116 Part",
+    "category": "BR Stocks",
+    "sector": "Telecommunications",
+    "sub_category": "Telecom"
+  },
+  {
+    "ticker": "OPZI3B",
+    "name": "Zain Part",
+    "category": "BR Stocks",
+    "sector": "Telecommunications",
+    "sub_category": "Telecom"
+  },
+  {
+    "ticker": "ORPD11",
+    "name": "Ouro Preto Desenvolvimento Imobiliário",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "OSXB3",
+    "name": "OSX Brasil",
+    "category": "BR Stocks",
+    "sector": "Vehicles & Parts",
+    "sub_category": "Shipbuilding"
+  },
+  {
+    "ticker": "OUCY11",
+    "name": "OURINVEST CYRELA",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "OUFF11",
+    "name": "FDO INV IMOB - OURINVEST FUNDO DE FUNDOS",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "FoF"
+  },
+  {
+    "ticker": "OUJP11",
+    "name": "OURINVEST JPP FDO INV IMOB - FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "OULG11",
+    "name": "FDO INV IMOB OURINVEST LOGÍSTICA",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "PABY11",
+    "name": "FII Panamby",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Development"
+  },
+  {
+    "ticker": "PARC3",
+    "name": "Parcorretora",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Brokerage"
+  },
+  {
+    "ticker": "PARD3",
+    "name": "Hermes Pardini",
+    "category": "BR Stocks",
+    "sector": "Healthcare",
+    "sub_category": "Diagnostics"
+  },
+  {
+    "ticker": "PATC11",
+    "name": "Pátria Edifícios Corporativos",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "PATI3",
+    "name": "Panatlantica",
+    "category": "BR Stocks",
+    "sector": "Steel & Metallurgy",
+    "sub_category": "Steel"
+  },
+  {
+    "ticker": "PATI4",
+    "name": "Panatlantica",
+    "category": "BR Stocks",
+    "sector": "Steel & Metallurgy",
+    "sub_category": "Steel"
+  },
+  {
+    "ticker": "PATL11",
+    "name": "PÁTRIA LOGÍSTICA FUNDO DE INVESTIMENTO IMOBILIÁRIO",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "PBEL3B",
+    "name": "Belapart",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "PCAR3",
+    "name": "P.Acucar-Cbd",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Supermarkets"
+  },
+  {
+    "ticker": "PCAR4",
+    "name": "P.Acucar-Cbd",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Supermarkets"
+  },
+  {
+    "ticker": "PCIP11",
+    "name": "FDO INV. IMOB. VBI CRI",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "PDGR3",
+    "name": "PDG Realt",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Residential"
+  },
+  {
+    "ticker": "PEAB3",
+    "name": "Par Al Bahia",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "PEAB4",
+    "name": "Par Al Bahia",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "PETR3",
+    "name": "PETROLEO BRASILEIRO S.A. PETROBRAS",
+    "category": "BR Stocks",
+    "sector": "Oil & Gas",
+    "sub_category": "Oil & Gas"
+  },
+  {
+    "ticker": "PETR4",
+    "name": "PETROLEO BRASILEIRO S.A. PETROBRAS",
+    "category": "BR Stocks",
+    "sector": "Oil & Gas",
+    "sub_category": "Oil & Gas"
+  },
+  {
+    "ticker": "PFRM3",
+    "name": "VTLT11",
+    "category": "BR Stocks",
+    "sector": "Healthcare",
+    "sub_category": "Pharmaceutical Distribution"
+  },
+  {
+    "ticker": "PGMN3",
+    "name": "EMPREENDIMENTOS PAGUE MENOS S.A.",
+    "category": "BR Stocks",
+    "sector": "Healthcare",
+    "sub_category": "Pharmacy"
+  },
+  {
+    "ticker": "PIBB11",
+    "name": "IT NOW PIBB IBRX-50 - FUNDO DE ÍNDICE",
+    "category": "ETFs",
+    "sector": "Index",
+    "sub_category": "Brazil Index"
+  },
+  {
+    "ticker": "PINE3",
+    "name": "Pine",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "PINE4",
+    "name": "Pine",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "PLAS3",
+    "name": "Plascar Part",
+    "category": "BR Stocks",
+    "sector": "Vehicles & Parts",
+    "sub_category": "Auto Parts"
+  },
+  {
+    "ticker": "PLPL3",
+    "name": "PLANOEPLANO DESENVOLVIMENTO IMOBILIÁRIO S.A.",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Residential"
+  },
+  {
+    "ticker": "PLRI11",
+    "name": "FII Polo I",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "PMAM3",
+    "name": "PARANAPANEMA S.A.",
+    "category": "BR Stocks",
+    "sector": "Steel & Metallurgy",
+    "sub_category": "Copper"
+  },
+  {
+    "ticker": "PMLL11",
+    "name": "MALLS BRASIL PLURAL",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "PNVL3",
+    "name": "Dimed",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Pharmacy"
+  },
+  {
+    "ticker": "PNVL4",
+    "name": "Dimed",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Pharmacy"
+  },
+  {
+    "ticker": "POMO3",
+    "name": "Marcopolo",
+    "category": "BR Stocks",
+    "sector": "Vehicles & Parts",
+    "sub_category": "Buses"
+  },
+  {
+    "ticker": "POMO4",
+    "name": "Marcopolo",
+    "category": "BR Stocks",
+    "sector": "Vehicles & Parts",
+    "sub_category": "Buses"
+  },
+  {
+    "ticker": "PORD11",
+    "name": "FII Polo Cri",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "POSI3",
+    "name": "POSITIVO TECNOLOGIA S.A.",
+    "category": "BR Stocks",
+    "sector": "Electronics",
+    "sub_category": "Computers"
+  },
+  {
+    "ticker": "PPAR3",
+    "name": "Polpar",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "PQDP11",
+    "name": "FDO INV IMOB - FII PARQUE D. PEDRO SHOPPING CENTER",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "PQTM3",
+    "name": "Pq Hopi Hari",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Amusement Park"
+  },
+  {
+    "ticker": "PQTM4",
+    "name": "Pq Hopi Hari",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Amusement Park"
+  },
+  {
+    "ticker": "PRBC4",
+    "name": "Parana",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "PRCA11",
+    "name": "Pratica",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "PRCA12",
+    "name": "Pratica",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "PRCA3",
+    "name": "Pratica",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "PRIO3",
+    "name": "PETRORIO S.A.",
+    "category": "BR Stocks",
+    "sector": "Oil & Gas",
+    "sub_category": "Oil & Gas"
+  },
+  {
+    "ticker": "PRML3",
+    "name": "Prumo",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Ports"
+  },
+  {
+    "ticker": "PRNR3",
+    "name": "PRINER",
+    "category": "BR Stocks",
+    "sector": "Industrial",
+    "sub_category": "Industrial Services"
+  },
+  {
+    "ticker": "PRPT3B",
+    "name": "Prompt",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "PRSN11",
+    "name": "FII Personal",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Development"
+  },
+  {
+    "ticker": "PRSV11",
+    "name": "Presidente Vargas",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "PRTS11",
+    "name": "Multi Properties",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "PSEC11",
+    "name": "VBI REITS FOF - FUNDO DE INVESTIMENTO IMOBILIÁRIO",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "FoF"
+  },
+  {
+    "ticker": "PSEG3",
+    "name": "Sauipe",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Resorts"
+  },
+  {
+    "ticker": "PSEG4",
+    "name": "Sauipe",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Resorts"
+  },
+  {
+    "ticker": "PSSA3",
+    "name": "PORTO SEGURO S.A.",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Insurance"
+  },
+  {
+    "ticker": "PTBL3",
+    "name": "PBG S/A",
+    "category": "BR Stocks",
+    "sector": "Non-metallic Minerals",
+    "sub_category": "Construction Materials"
+  },
+  {
+    "ticker": "PTNT3",
+    "name": "Pettenati",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "PTNT4",
+    "name": "Pettenati",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "PTPA3",
+    "name": "Evora",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "PTPA4",
+    "name": "Evora",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "PVBI11",
+    "name": "FII VBI PRI",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "QAGR11",
+    "name": "QUASAR AGRO - FDO INV. IMOB.",
+    "category": "FIIs",
+    "sector": "Agriculture",
+    "sub_category": "Agribusiness"
+  },
+  {
+    "ticker": "QBTC11",
+    "name": "QR CME CF BITCOIN REFERENCE RATE",
+    "category": "ETFs",
+    "sector": "Cryptocurrency",
+    "sub_category": "Bitcoin"
+  },
+  {
+    "ticker": "QQQ",
+    "name": "Invesco QQQ Trust",
+    "category": "US Stocks",
+    "sector": "Technology",
+    "sub_category": "Tech Growth"
+  },
+  {
+    "ticker": "QQQI11",
+    "name": "ETF BV QQQI",
+    "category": "ETFs",
+    "sector": "Diversified",
+    "sub_category": "US Tech"
+  },
+  {
+    "ticker": "QUAL3",
+    "name": "QUALICORP CONSULTORIA E CORRETORA DE SEGUROS S.A.",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Health Insurance Broker"
+  },
+  {
+    "ticker": "QUSW3",
+    "name": "Quality Soft",
+    "category": "BR Stocks",
+    "sector": "Software",
+    "sub_category": "Software"
+  },
+  {
+    "ticker": "QVQP3B",
+    "name": "524 Particip",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "RADL3",
+    "name": "RaiaDrogasil",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Pharmacy"
+  },
+  {
+    "ticker": "RAIL3",
+    "name": "Rumo Log",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Railways"
+  },
+  {
+    "ticker": "RAIZ4",
+    "name": "RAIZEN PN ED N2",
+    "category": "BR Stocks",
+    "sector": "Oil & Gas",
+    "sub_category": "Biofuels"
+  },
+  {
+    "ticker": "RANI3",
+    "name": "Celul Irani",
+    "category": "BR Stocks",
+    "sector": "Paper & Pulp",
+    "sub_category": "Pulp"
+  },
+  {
+    "ticker": "RANI4",
+    "name": "Celul Irani",
+    "category": "BR Stocks",
+    "sector": "Paper & Pulp",
+    "sub_category": "Pulp"
+  },
+  {
+    "ticker": "RAPT3",
+    "name": "Randon Part",
+    "category": "BR Stocks",
+    "sector": "Vehicles & Parts",
+    "sub_category": "Trailers"
+  },
+  {
+    "ticker": "RAPT4",
+    "name": "Randon Part",
+    "category": "BR Stocks",
+    "sector": "Vehicles & Parts",
+    "sub_category": "Trailers"
+  },
+  {
+    "ticker": "RBAG11",
+    "name": "RB Capital Agre",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Diversified"
+  },
+  {
+    "ticker": "RBBV11",
+    "name": "FII JHSF Fbv",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Development"
+  },
+  {
+    "ticker": "RBCB11",
+    "name": "FII Riobrcib",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "RBCO11",
+    "name": "RB CAPITAL OFFICE INCOME FDO INV IMOB",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "RBDS11",
+    "name": "RB CAPITAL DESENV. RESID. II FDO INV IMOB - FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Development"
+  },
+  {
+    "ticker": "RBFF11",
+    "name": "RIO BRAVO IFIX FDO INV IMOB",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "FoF"
+  },
+  {
+    "ticker": "RBGS11",
+    "name": "FII Rb Gsb I",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "RBHG11",
+    "name": "FII RBCRI IV",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "RBPD11",
+    "name": "RB Capital Prime Realty II",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "RBPR11",
+    "name": "RB Capital Prime Realty I",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Development"
+  },
+  {
+    "ticker": "RBRD11",
+    "name": "FII Rb II",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "RBRF11",
+    "name": "RBR Alpha Fundo de Fundos",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "FoF"
+  },
+  {
+    "ticker": "RBRL11",
+    "name": "FII RBR LOG",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "RBRP11",
+    "name": "RBR PROPERTIES",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "RBRR11",
+    "name": "FDO INV IMOB - FII RBR RENDIMENTO HIGH GRADE",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "RBRY11",
+    "name": "FII RBR PCRI",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "RBVA11",
+    "name": "FDO INV IMOB RIO BRAVO RENDA VAREJO - FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Bank Branches"
+  },
+  {
+    "ticker": "RBVO11",
+    "name": "FII Riobcri2",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "RCCS11",
+    "name": "REP 1 CCS",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "RCRB11",
+    "name": "FII Rio Bravo Renda Corportativa",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "RCRI11",
+    "name": "RB Capital Rendimentos",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "RCSL3",
+    "name": "Recrusul",
+    "category": "BR Stocks",
+    "sector": "Vehicles & Parts",
+    "sub_category": "Auto Parts"
+  },
+  {
+    "ticker": "RCSL4",
+    "name": "Recrusul",
+    "category": "BR Stocks",
+    "sector": "Vehicles & Parts",
+    "sub_category": "Auto Parts"
+  },
+  {
+    "ticker": "RDES11",
+    "name": "FII Rd Escri",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "RDNI3",
+    "name": "Rodobensimob",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Residential"
+  },
+  {
+    "ticker": "RDOR3",
+    "name": "REDE D OR SÃO LUIZ S.A.",
+    "category": "BR Stocks",
+    "sector": "Healthcare",
+    "sub_category": "Hospitals"
+  },
+  {
+    "ticker": "RDPD11",
+    "name": "Fundo BB Renda de Papéis II",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "RECR11",
+    "name": "REC Recebíveis Imobiliários FII REC RECE",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "RECT11",
+    "name": "FDO INV IMOB - FII UBS (BR) OFFICE",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "RECV3",
+    "name": "PETRORECSA",
+    "category": "BR Stocks",
+    "sector": "Oil & Gas",
+    "sub_category": "Oil & Gas"
+  },
+  {
+    "ticker": "REDE3",
+    "name": "Rede Energia",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "REDE4",
+    "name": "Rede Energia",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "REIT11",
+    "name": "FII Reit Riv",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "RENT3",
+    "name": "Localiza",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Car Rental"
+  },
+  {
+    "ticker": "RFOF11",
+    "name": "FII RB CFOF",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "RJCP3",
+    "name": "Rjcp",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "RLOG3",
+    "name": "COSAN LOGISTICA S.A.",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "RNDP11",
+    "name": "FII BB R Pap",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "RNEW11",
+    "name": "Renova",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Renewable Energy"
+  },
+  {
+    "ticker": "RNEW3",
+    "name": "Renova",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Renewable Energy"
+  },
+  {
+    "ticker": "RNEW4",
+    "name": "Renova",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Renewable Energy"
+  },
+  {
+    "ticker": "RNGO11",
+    "name": "FDO INV IMOB RIO NEGRO - FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "ROMI3",
+    "name": "Inds Romi",
+    "category": "BR Stocks",
+    "sector": "Industrial Machinery",
+    "sub_category": "Machine Tools"
+  },
+  {
+    "ticker": "RPAD3",
+    "name": "Alfa Holding",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "RPAD5",
+    "name": "Alfa Holding",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "RPAD6",
+    "name": "Alfa Holding",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "RPMG3",
+    "name": "Pet Manguinh",
+    "category": "BR Stocks",
+    "sector": "Oil & Gas",
+    "sub_category": "Oil & Gas"
+  },
+  {
+    "ticker": "RRRP3",
+    "name": "3R PETROLEUM",
+    "category": "BR Stocks",
+    "sector": "Oil & Gas",
+    "sub_category": "Oil & Gas"
+  },
+  {
+    "ticker": "RSBU11B",
+    "name": "RSB 1",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Diversified"
+  },
+  {
+    "ticker": "RSID3",
+    "name": "Rossi Resid",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Residential"
+  },
+  {
+    "ticker": "RSUL3",
+    "name": "Riosulense",
+    "category": "BR Stocks",
+    "sector": "Vehicles & Parts",
+    "sub_category": "Auto Parts"
+  },
+  {
+    "ticker": "RSUL4",
+    "name": "Riosulense",
+    "category": "BR Stocks",
+    "sector": "Vehicles & Parts",
+    "sub_category": "Auto Parts"
+  },
+  {
+    "ticker": "RURA11",
+    "name": "FIAGRO RURA CI ER",
+    "category": "FIIs",
+    "sector": "Agriculture",
+    "sub_category": "Agribusiness"
+  },
+  {
+    "ticker": "RVBI11",
+    "name": "FII VBI REIT",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "FoF"
+  },
+  {
+    "ticker": "RZAK11",
+    "name": "FII RIZA AK",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "RZAT11",
+    "name": "FII ARCTIUM",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "RZTR11",
+    "name": "FII RIZA TX",
+    "category": "FIIs",
+    "sector": "Agriculture",
+    "sub_category": "Agribusiness"
+  },
+  {
+    "ticker": "SAAG11",
+    "name": "SANTANDER AGÊNCIAS FDO INV IMOB - FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Bank Branches"
+  },
+  {
+    "ticker": "SAIC11B",
+    "name": "FII Sia Corp",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "SANB11",
+    "name": "Santander BR",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "SANB3",
+    "name": "Santander BR",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "SANB4",
+    "name": "Santander BR",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "SAPR11",
+    "name": "CIA SANEAMENTO DO PARANA - SANEPAR",
+    "category": "BR Stocks",
+    "sector": "Utilities",
+    "sub_category": "Water & Sanitation"
+  },
+  {
+    "ticker": "SAPR3",
+    "name": "CIA SANEAMENTO DO PARANA - SANEPAR",
+    "category": "BR Stocks",
+    "sector": "Utilities",
+    "sub_category": "Water & Sanitation"
+  },
+  {
+    "ticker": "SAPR4",
+    "name": "CIA SANEAMENTO DO PARANA - SANEPAR",
+    "category": "BR Stocks",
+    "sector": "Utilities",
+    "sub_category": "Water & Sanitation"
+  },
+  {
+    "ticker": "SARE11",
+    "name": "SANTANDER RENDA DE ALUGUÉIS FDO INVEST IMOB",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Hybrid"
+  },
+  {
+    "ticker": "SBSP3",
+    "name": "CIA SANEAMENTO BASICO EST SAO PAULO - SABESP",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Water & Sanitation"
+  },
+  {
+    "ticker": "SCAR3",
+    "name": "Sao Carlos",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Real Estate"
+  },
+  {
+    "ticker": "SCLO3",
+    "name": "Schlosser",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "SCLO4",
+    "name": "Schlosser",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "SCPF11",
+    "name": "FII Scp",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "SDIL11",
+    "name": "FDO INV IMOB SDI RIO BRAVO RENDA LOGISTICA - FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "SDIP11",
+    "name": "SDI PROPERTIES - FDO INV. IMOB",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Diversified"
+  },
+  {
+    "ticker": "SEDU3",
+    "name": "Somos Educa",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Education"
+  },
+  {
+    "ticker": "SEER3",
+    "name": "Ser Educa",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Education"
+  },
+  {
+    "ticker": "SFND11",
+    "name": "FII Sao Fer",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Development"
+  },
+  {
+    "ticker": "SFSA3",
+    "name": "Sofisa",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "SFSA4",
+    "name": "Sofisa",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Banks"
+  },
+  {
+    "ticker": "SGAS3",
+    "name": "Wlm Ind Com",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Department Stores"
+  },
+  {
+    "ticker": "SGAS4",
+    "name": "Wlm Ind Com",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Department Stores"
+  },
+  {
+    "ticker": "SGOV",
+    "name": "iShares 0-3 Month Treasury Bond ETF",
+    "category": "ETFs",
+    "sector": "Fixed Income",
+    "sub_category": "US Treasury"
+  },
+  {
+    "ticker": "SGPS3",
+    "name": "SPRINGS GLOBAL PARTICIPACOES S.A.",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "SHDP11B",
+    "name": "FII Shop Pdp",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "SHOW3",
+    "name": "T4F ENTRETENIMENTO S.A.",
+    "category": "BR Stocks",
+    "sector": "Leisure",
+    "sub_category": "Entertainment"
+  },
+  {
+    "ticker": "SHPH11",
+    "name": "FII Higienop",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "SHUL3",
+    "name": "SCHULZ S.A.",
+    "category": "BR Stocks",
+    "sector": "Vehicles & Parts",
+    "sub_category": "Auto Parts"
+  },
+  {
+    "ticker": "SHUL4",
+    "name": "SCHULZ S.A.",
+    "category": "BR Stocks",
+    "sector": "Vehicles & Parts",
+    "sub_category": "Auto Parts"
+  },
+  {
+    "ticker": "SIMH3",
+    "name": "SIMPAR S.A.",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "SJOS3",
+    "name": "Tecel S Jose",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "SJOS4",
+    "name": "Tecel S Jose",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "SLCE3",
+    "name": "SLC AGRICOLA S.A.",
+    "category": "BR Stocks",
+    "sector": "Agriculture",
+    "sub_category": "Agribusiness"
+  },
+  {
+    "ticker": "SLCT3B",
+    "name": "Selectpart",
+    "category": "BR Stocks",
+    "sector": "Telecommunications",
+    "sub_category": "Telecom"
+  },
+  {
+    "ticker": "SLED3",
+    "name": "Saraiva Livr",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Bookstore"
+  },
+  {
+    "ticker": "SLED4",
+    "name": "Saraiva Livr",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Bookstore"
+  },
+  {
+    "ticker": "SMAL11",
+    "name": "Small Cap Fundo de Índice",
+    "category": "ETFs",
+    "sector": "Index",
+    "sub_category": "Small Cap Index"
+  },
+  {
+    "ticker": "SMLE3",
+    "name": "SMILES FIDELIDADE S.A.",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Loyalty Program"
+  },
+  {
+    "ticker": "SMLS3",
+    "name": "SMILES FIDELIDADE S.A.",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Loyalty Program"
+  },
+  {
+    "ticker": "SMTO3",
+    "name": "Sao Martinho",
+    "category": "BR Stocks",
+    "sector": "Food & Beverage",
+    "sub_category": "Sugar & Ethanol"
+  },
+  {
+    "ticker": "SNAG11",
+    "name": "SUNO AGRO - FIAGRO-IMOBILIÁRIO",
+    "category": "FIIs",
+    "sector": "Agriculture",
+    "sub_category": "Agribusiness"
+  },
+  {
+    "ticker": "SNCI11",
+    "name": "FII SUNO CRI",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "SNEL11",
+    "name": "FUNDO DE INVEST IMOBILIARIO SUNO ENERGIAS LIMPAS",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Development"
+  },
+  {
+    "ticker": "SNFF11",
+    "name": "SUNO FUNDO DE FUNDOS",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "FoF"
+  },
+  {
+    "ticker": "SNSY3",
+    "name": "Sansuy",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Plastics"
+  },
+  {
+    "ticker": "SNSY5",
+    "name": "Sansuy",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Plastics"
+  },
+  {
+    "ticker": "SNSY6",
+    "name": "Sansuy",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Plastics"
+  },
+  {
+    "ticker": "SOND3",
+    "name": "Sondotecnica",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Engineering"
+  },
+  {
+    "ticker": "SOND5",
+    "name": "Sondotecnica",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Engineering"
+  },
+  {
+    "ticker": "SOND6",
+    "name": "Sondotecnica",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Engineering"
+  },
+  {
+    "ticker": "SPAF11",
+    "name": "Spa",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "SPRI3",
+    "name": "Springer",
+    "category": "BR Stocks",
+    "sector": "Electronics",
+    "sub_category": "Electronics"
+  },
+  {
+    "ticker": "SPRI5",
+    "name": "Springer",
+    "category": "BR Stocks",
+    "sector": "Electronics",
+    "sub_category": "Electronics"
+  },
+  {
+    "ticker": "SPRI6",
+    "name": "Springer",
+    "category": "BR Stocks",
+    "sector": "Electronics",
+    "sub_category": "Electronics"
+  },
+  {
+    "ticker": "SPRT3B",
+    "name": "Longdis",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "SPTW11",
+    "name": "SP DOWNTOWN FDO INV IMOB - FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "SPXI11",
+    "name": "IT NOW S&P500 TRN Fundo de Índice",
+    "category": "ETFs",
+    "sector": "Index",
+    "sub_category": "US Large Cap"
+  },
+  {
+    "ticker": "SPXS11",
+    "name": "SPX SYN MULT",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Hybrid"
+  },
+  {
+    "ticker": "SQIA3",
+    "name": "SINQIA S.A.",
+    "category": "BR Stocks",
+    "sector": "Software",
+    "sub_category": "Software"
+  },
+  {
+    "ticker": "SQRM11",
+    "name": "Itaitinga",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "SQRM3",
+    "name": "Itaitinga",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Holding"
+  },
+  {
+    "ticker": "SSBR3",
+    "name": "ALIANSCE SONAE SHOPPING CENTERS S.A.",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "STBP3",
+    "name": "SANTOS BRASIL PARTICIPACOES S.A.",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Ports"
+  },
+  {
+    "ticker": "STFI11",
+    "name": "Santander Recebíveis Imobiliários",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "STKF3",
+    "name": "Statkraft",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "SULA11",
+    "name": "SUL AMERICA S.A.",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Insurance"
+  },
+  {
+    "ticker": "SULA3",
+    "name": "SUL AMERICA S.A.",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Insurance"
+  },
+  {
+    "ticker": "SULA4",
+    "name": "SUL AMERICA S.A.",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Insurance"
+  },
+  {
+    "ticker": "SULT3",
+    "name": "Sultepa",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Civil Construction"
+  },
+  {
+    "ticker": "SULT4",
+    "name": "Sultepa",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Civil Construction"
+  },
+  {
+    "ticker": "SUZB3",
+    "name": "Suzano Papel",
+    "category": "BR Stocks",
+    "sector": "Paper & Pulp",
+    "sub_category": "Pulp"
+  },
+  {
+    "ticker": "SUZB5",
+    "name": "Suzano Papel",
+    "category": "BR Stocks",
+    "sector": "Paper & Pulp",
+    "sub_category": "Pulp"
+  },
+  {
+    "ticker": "SUZB6",
+    "name": "Suzano Papel",
+    "category": "BR Stocks",
+    "sector": "Paper & Pulp",
+    "sub_category": "Pulp"
+  },
+  {
+    "ticker": "SYNE3",
+    "name": "SYN PROP TEC",
+    "category": "BR Stocks",
+    "sector": "Real Estate",
+    "sub_category": "Real Estate Development"
+  },
+  {
+    "ticker": "TAEE11",
+    "name": "TRANSMISSORA ALIANÇA DE ENERGIA ELÉTRICA S.A.",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity Transmission"
+  },
+  {
+    "ticker": "TAEE3",
+    "name": "TRANSMISSORA ALIANÇA DE ENERGIA ELÉTRICA S.A.",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity Transmission"
+  },
+  {
+    "ticker": "TAEE4",
+    "name": "TRANSMISSORA ALIANÇA DE ENERGIA ELÉTRICA S.A.",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity Transmission"
+  },
+  {
+    "ticker": "TASA4",
+    "name": "TAURUS ARMAS",
+    "category": "BR Stocks",
+    "sector": "Industrial Machinery",
+    "sub_category": "Firearms"
+  },
+  {
+    "ticker": "TBOF11",
+    "name": "FII Tboffice",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "TCNO3",
+    "name": "Tecnosolo",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Engineering"
+  },
+  {
+    "ticker": "TCNO4",
+    "name": "Tecnosolo",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Engineering"
+  },
+  {
+    "ticker": "TCSA3",
+    "name": "Tecnisa",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Residential"
+  },
+  {
+    "ticker": "TECN3",
+    "name": "Technos",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Watches"
+  },
+  {
+    "ticker": "TEKA3",
+    "name": "Teka",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "TEKA4",
+    "name": "Teka",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "TELB3",
+    "name": "Telebras",
+    "category": "BR Stocks",
+    "sector": "Telecommunications",
+    "sub_category": "Telecom"
+  },
+  {
+    "ticker": "TELB4",
+    "name": "Telebras",
+    "category": "BR Stocks",
+    "sector": "Telecommunications",
+    "sub_category": "Telecom"
+  },
+  {
+    "ticker": "TEND3",
+    "name": "CONSTRUTORA TENDA S.A.",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Construction"
+  },
+  {
+    "ticker": "TENE3",
+    "name": "Tec Blumenau",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "TENE5",
+    "name": "Tec Blumenau",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "TENE6",
+    "name": "Tec Blumenau",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "TENE7",
+    "name": "Tec Blumenau",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "TEPP11",
+    "name": "Tellus Properties",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "TERI3",
+    "name": "Tereos",
+    "category": "BR Stocks",
+    "sector": "Food & Beverage",
+    "sub_category": "Sugar"
+  },
+  {
+    "ticker": "TESA3",
+    "name": "TERRA SANTA AGRO S.A.",
+    "category": "BR Stocks",
+    "sector": "Agriculture",
+    "sub_category": "Agribusiness"
+  },
+  {
+    "ticker": "TFCO4",
+    "name": "TRACK & FIELD CO S.A.",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Apparel"
+  },
+  {
+    "ticker": "TFOF11",
+    "name": "TOP FOFII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "FoF"
+  },
+  {
+    "ticker": "TGAR11",
+    "name": "TG Ativo Real",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Development"
+  },
+  {
+    "ticker": "TGMA3",
+    "name": "Tegma",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "THRA11",
+    "name": "FII Bm Thera",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "TIET11",
+    "name": "AES Tiete E",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "TIET3",
+    "name": "AES Tiete E",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "TIET4",
+    "name": "AES Tiete E",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "TIMS3",
+    "name": "TIM PARTICIPACOES S.A.",
+    "category": "BR Stocks",
+    "sector": "Telecommunications",
+    "sub_category": "Telecom"
+  },
+  {
+    "ticker": "TKNO3",
+    "name": "Tekno",
+    "category": "BR Stocks",
+    "sector": "Steel & Metallurgy",
+    "sub_category": "Steel"
+  },
+  {
+    "ticker": "TKNO4",
+    "name": "Tekno",
+    "category": "BR Stocks",
+    "sector": "Steel & Metallurgy",
+    "sub_category": "Steel"
+  },
+  {
+    "ticker": "TLVT3B",
+    "name": "Telinvest",
+    "category": "BR Stocks",
+    "sector": "Telecommunications",
+    "sub_category": "Telecom"
+  },
+  {
+    "ticker": "TOTS3",
+    "name": "Totvs",
+    "category": "BR Stocks",
+    "sector": "Software",
+    "sub_category": "Software"
+  },
+  {
+    "ticker": "TOYB3",
+    "name": "Tectoy",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Toys"
+  },
+  {
+    "ticker": "TOYB4",
+    "name": "Tectoy",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Toys"
+  },
+  {
+    "ticker": "TPIS3",
+    "name": "Triunfo Part",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Concessions"
+  },
+  {
+    "ticker": "TRBL11",
+    "name": "FDO DE INVEST IMOB TELLUS RIO BRAVO RENDA LOGISTIC",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "TRIS3",
+    "name": "Trisul",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Residential"
+  },
+  {
+    "ticker": "TRNT11",
+    "name": "FII Torre no",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "TRPL3",
+    "name": "CTEEP - CIA TRANSMISSÃO ENERGIA ELÉTRICA PAULISTA",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity Transmission"
+  },
+  {
+    "ticker": "TRPL4",
+    "name": "CTEEP - CIA TRANSMISSÃO ENERGIA ELÉTRICA PAULISTA",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity Transmission"
+  },
+  {
+    "ticker": "TRPN3",
+    "name": "Tarpon Inv",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Investment"
+  },
+  {
+    "ticker": "TRXF11",
+    "name": "FII TRX REAL",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Hybrid"
+  },
+  {
+    "ticker": "TRXL11",
+    "name": "FII Trx Log",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "TSLA34",
+    "name": "Tesla Inc",
+    "category": "BDRs",
+    "sector": "Automotive",
+    "sub_category": "Electric Vehicles"
+  },
+  {
+    "ticker": "TSNC11",
+    "name": "FII Transinc",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "TTEN3",
+    "name": "TRÊS TENTOS AGROINDUSTRIAL SA",
+    "category": "BR Stocks",
+    "sector": "Agribusiness",
+    "sub_category": "Inputs"
+  },
+  {
+    "ticker": "TUPY3",
+    "name": "TUPY S.A.",
+    "category": "BR Stocks",
+    "sector": "Vehicles & Parts",
+    "sub_category": "Auto Parts"
+  },
+  {
+    "ticker": "TVRI11",
+    "name": "FII TIVIO RI",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Bank Branches"
+  },
+  {
+    "ticker": "TXRX3",
+    "name": "Tex Renaux",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "TXRX4",
+    "name": "Tex Renaux",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "UBSR11",
+    "name": "UBS BR Recebíveis",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "UCAS3",
+    "name": "Unicasa",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Furniture"
+  },
+  {
+    "ticker": "UGPA3",
+    "name": "Ultrapar",
+    "category": "BR Stocks",
+    "sector": "Chemicals",
+    "sub_category": "Distribution"
+  },
+  {
+    "ticker": "UNIP3",
+    "name": "UNIPAR CARBOCLORO S.A.",
+    "category": "BR Stocks",
+    "sector": "Chemicals",
+    "sub_category": "Chemicals"
+  },
+  {
+    "ticker": "UNIP5",
+    "name": "UNIPAR CARBOCLORO S.A.",
+    "category": "BR Stocks",
+    "sector": "Chemicals",
+    "sub_category": "Chemicals"
+  },
+  {
+    "ticker": "UNIP6",
+    "name": "UNIPAR CARBOCLORO S.A.",
+    "category": "BR Stocks",
+    "sector": "Chemicals",
+    "sub_category": "Chemicals"
+  },
+  {
+    "ticker": "UPKP3B",
+    "name": "Uptick",
+    "category": "BR Stocks",
+    "sector": "Energy",
+    "sub_category": "Electricity"
+  },
+  {
+    "ticker": "URBN11",
+    "name": "Urbaniza",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Diversified"
+  },
+  {
+    "ticker": "URPR11",
+    "name": "FII URCA REN",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Hybrid"
+  },
+  {
+    "ticker": "USIM3",
+    "name": "Usiminas",
+    "category": "BR Stocks",
+    "sector": "Steel & Metallurgy",
+    "sub_category": "Steel"
+  },
+  {
+    "ticker": "USIM5",
+    "name": "Usiminas",
+    "category": "BR Stocks",
+    "sector": "Steel & Metallurgy",
+    "sub_category": "Steel"
+  },
+  {
+    "ticker": "USIM6",
+    "name": "Usiminas",
+    "category": "BR Stocks",
+    "sector": "Steel & Metallurgy",
+    "sub_category": "Steel"
+  },
+  {
+    "ticker": "VAGR3",
+    "name": "V-Agro",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Agribusiness"
+  },
+  {
+    "ticker": "VALE3",
+    "name": "VALE S.A.",
+    "category": "BR Stocks",
+    "sector": "Mining",
+    "sub_category": "Iron Ore"
+  },
+  {
+    "ticker": "VALE5",
+    "name": "VALE S.A.",
+    "category": "BR Stocks",
+    "sector": "Mining",
+    "sub_category": "Iron Ore"
+  },
+  {
+    "ticker": "VAMO3",
+    "name": "VAMOS",
+    "category": "BR Stocks",
+    "sector": "Industrial",
+    "sub_category": "Truck Rental"
+  },
+  {
+    "ticker": "VBBR3",
+    "name": "VIBRA ENERGIA S.A.",
+    "category": "BR Stocks",
+    "sector": "Oil & Gas",
+    "sub_category": "Fuel Distribution"
+  },
+  {
+    "ticker": "VCJR11",
+    "name": "FII VECTIS",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "VERE11",
+    "name": "FII Vereda",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "VEU",
+    "name": "Vanguard FTSE All-World ex-US Index Fund ETF Shares",
+    "category": "ETFs",
+    "sector": "International",
+    "sub_category": "Global ex-US"
+  },
+  {
+    "ticker": "VGIA11",
+    "name": "VALORAX",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Hybrid"
+  },
+  {
+    "ticker": "VGIP11",
+    "name": "VALORA CRI ÍNDICE DE PREÇO FDO INVEST IMOB FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "VGIR11",
+    "name": "VALORA RE III",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "VGK",
+    "name": "Vanguard European Stock Index Fund ETF",
+    "category": "ETFs",
+    "sector": "International",
+    "sub_category": "Europe"
+  },
+  {
+    "ticker": "VIFI11",
+    "name": "FII VINCI IF",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "FoF"
+  },
+  {
+    "ticker": "VILG11",
+    "name": "Vinci Logística",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "VINO11",
+    "name": "Vinci Offices",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "VISA34",
+    "name": "Visa Inc",
+    "category": "BDRs",
+    "sector": "Services",
+    "sub_category": "Payments"
+  },
+  {
+    "ticker": "VISC11",
+    "name": "VINCI SHOPPING CENTERS FDO INVEST IMOB - FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "VIVA3",
+    "name": "Vivara Participacoes SA",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "Jewelry"
+  },
+  {
+    "ticker": "VIVR3",
+    "name": "Viver",
+    "category": "BR Stocks",
+    "sector": "Construction",
+    "sub_category": "Residential"
+  },
+  {
+    "ticker": "VIVT3",
+    "name": "TELEFÔNICA BRASIL S.A",
+    "category": "BR Stocks",
+    "sector": "Telecommunications",
+    "sub_category": "Telecom"
+  },
+  {
+    "ticker": "VIVT4",
+    "name": "TELEFÔNICA BRASIL S.A",
+    "category": "BR Stocks",
+    "sector": "Telecommunications",
+    "sub_category": "Telecom"
+  },
+  {
+    "ticker": "VLID3",
+    "name": "VALID",
+    "category": "BR Stocks",
+    "sector": "Telecommunications",
+    "sub_category": "Identification"
+  },
+  {
+    "ticker": "VLJS11",
+    "name": "Vector Queluz Lajes Corporativas",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "VLOL11",
+    "name": "FII Olimpia",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "VOTS11",
+    "name": "Votorantim Securities Master",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "VPPR11",
+    "name": "XP PROPERTIES FDO. INV. IMOB.",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "VPSI11",
+    "name": "FII Olimpia",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "VRTA11",
+    "name": "FATOR VERITA FDO INV IMOB - FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "VRTM11",
+    "name": "FATOR VERITÀ MULTIESTRATÉGIA FDO INV IMOB",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Hybrid"
+  },
+  {
+    "ticker": "VTLM3",
+    "name": "Vitalyze.Me",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "E-commerce"
+  },
+  {
+    "ticker": "VTLT11",
+    "name": "WMRB11B",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "VTRU3",
+    "name": "Vitru Brasil Empreendimentos Participacoes e Comercio SA",
+    "category": "BR Stocks",
+    "sector": "Education",
+    "sub_category": "Education"
+  },
+  {
+    "ticker": "VULC3",
+    "name": "Vulcabras",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Footwear"
+  },
+  {
+    "ticker": "VVAR11",
+    "name": "VIA VAREJO S.A.",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "E-commerce"
+  },
+  {
+    "ticker": "VVAR3",
+    "name": "VIA VAREJO S.A.",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "E-commerce"
+  },
+  {
+    "ticker": "VVAR4",
+    "name": "VIA VAREJO S.A.",
+    "category": "BR Stocks",
+    "sector": "Retail",
+    "sub_category": "E-commerce"
+  },
+  {
+    "ticker": "VVEO3",
+    "name": "VIVEO ON NM",
+    "category": "BR Stocks",
+    "sector": "Healthcare",
+    "sub_category": "Distribution"
+  },
+  {
+    "ticker": "VVMR11",
+    "name": "FII MULT REN CI ER",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "WALM34",
+    "name": "WALMART INC.",
+    "category": "BDRs",
+    "sector": "Retail",
+    "sub_category": "Supermarkets"
+  },
+  {
+    "ticker": "WEGE3",
+    "name": "Weg",
+    "category": "BR Stocks",
+    "sector": "Industrial Machinery",
+    "sub_category": "Electric Motors"
+  },
+  {
+    "ticker": "WHRL3",
+    "name": "Whirlpool",
+    "category": "BR Stocks",
+    "sector": "Electronics",
+    "sub_category": "Home Appliances"
+  },
+  {
+    "ticker": "WHRL4",
+    "name": "Whirlpool",
+    "category": "BR Stocks",
+    "sector": "Electronics",
+    "sub_category": "Home Appliances"
+  },
+  {
+    "ticker": "WIZC3",
+    "name": "WIZ CO",
+    "category": "BR Stocks",
+    "sector": "Insurance",
+    "sub_category": "Insurance"
+  },
+  {
+    "ticker": "WIZS3",
+    "name": "WIZ SOLUÇÕES E CORRETAGEM DE SEGUROS S.A.",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Insurance Brokerage"
+  },
+  {
+    "ticker": "WMBY3",
+    "name": "Wembley",
+    "category": "BR Stocks",
+    "sector": "Textiles",
+    "sub_category": "Textiles"
+  },
+  {
+    "ticker": "WMRB11B",
+    "name": "FII Wm Rbcap",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "WPLZ11",
+    "name": "FII W Plaza",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "WSON33",
+    "name": "Wilson Sons",
+    "category": "BR Stocks",
+    "sector": "Transportation",
+    "sub_category": "Ports & Logistics"
+  },
+  {
+    "ticker": "WTSP11B",
+    "name": "XPCM11",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "XFIX11",
+    "name": "TREND ETF IFIX-L FUNDO DE INDICE",
+    "category": "ETFs",
+    "sector": "Index",
+    "sub_category": "Real Estate Index"
+  },
+  {
+    "ticker": "XPBR31",
+    "name": "XP Inc DR",
+    "category": "BR Stocks",
+    "sector": "Finance",
+    "sub_category": "Brokerage"
+  },
+  {
+    "ticker": "XPCA11",
+    "name": "XP CRÉDITO AGRÍCOLA",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Hybrid"
+  },
+  {
+    "ticker": "XPCI11",
+    "name": "FII XP CRED",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "XPCM11",
+    "name": "FII Xp Macae",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "XPGA11",
+    "name": "XP Recebíveis",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Receivables"
+  },
+  {
+    "ticker": "XPIN11",
+    "name": "XP INDUSTRIAL FDO INV IMOB",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "XPLG11",
+    "name": "XP LOG FDO INV IMOB - FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Logistics"
+  },
+  {
+    "ticker": "XPML11",
+    "name": "XP MALLS FDO INV IMOB FII",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Shopping Centers"
+  },
+  {
+    "ticker": "XPPR11",
+    "name": "XP PROPERTIES FDO. INV. IMOB.",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "XPSF11",
+    "name": "FII XP SELEC",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "FoF"
+  },
+  {
+    "ticker": "XTED11",
+    "name": "FII Trxe Cor",
+    "category": "FIIs",
+    "sector": "Real Estate",
+    "sub_category": "Commercial Properties"
+  },
+  {
+    "ticker": "YDUQ3",
+    "name": "YDUQS",
+    "category": "BR Stocks",
+    "sector": "Diversified",
+    "sub_category": "Education"
+  }
+]

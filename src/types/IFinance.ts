@@ -67,7 +67,135 @@ export interface CreditPayment {
     from_account_id: number;
 }
 
-// Unified list item for the Daily page
 export type DailyEntry =
     | { kind: 'transaction'; data: TransactionWithDetails }
     | { kind: 'transfer';    data: TransferWithDetails };
+
+export interface BudgetGroup {
+    id: number;
+    name: string;
+    percentage: number;
+    color: string;
+}
+
+export interface BudgetGroupWithCategories extends BudgetGroup {
+    category_ids: number[];
+}
+
+export interface MonthlyChartData {
+    month: string; // "Jan", "Feb"...
+    income: number;
+    expense: number;
+}
+
+export type AssetCategory = 'BR Stocks' | 'FIIs' | 'BDRs' | 'ETFs' | 'US Stocks';
+export type EarningType = 'Dividends' | 'JSCP' | 'REIT Income' | 'Amortization';
+
+export interface Paper {
+    ticker: string;
+    name: string;
+    category: AssetCategory;
+    sector: string;
+    sub_category: string;
+}
+
+export interface Trade {
+    id: number;
+    ticker: string;
+    date: string;
+    quantity: number;
+    price_cents: number;
+    total_cents: number;
+    fees_cents: number;
+    irrf_cents: number;
+    broker: string;
+}
+ 
+export type NewTrade = Omit<Trade, 'id'>;
+ 
+export interface Asset {
+    ticker: string;
+    quantity: number;
+    avg_price_cents: number;
+    total_paid_cents: number;
+}
+ 
+export interface AssetWithPaper extends Asset {
+    name: string;
+    category: AssetCategory;
+    sector: string;
+    sub_category: string;
+}
+ 
+export interface FixedIncomeAsset {
+    id: number;
+    name: string;
+    indexer: string;
+    rate: string;
+    issuance: string;
+    maturity: string;
+    quantity: number;
+    applied_cents: number;
+    gross_cents: number;
+    net_cents: number;
+    broker: string;
+}
+ 
+export interface Earning {
+    id: number;
+    date: string;
+    ticker: string;
+    type: EarningType;
+    price_cents: number;
+    quantity: number;
+    total_cents: number;
+    broker: string;
+}
+ 
+export type NewEarning = Omit<Earning, 'id'>;
+ 
+export interface CryptoAsset {
+    id: number;
+    coin: string;
+    symbol: string;
+    quantity: number;
+    avg_price_cents: number;
+    total_paid_cents: number;
+    exchange: string;
+}
+ 
+export interface MonthlyFlow {
+    date: string;
+    received_cents: number;
+    invested_cents: number;
+    investments_cents: number;
+    ibov: number;
+    ifix: number;
+    profitability: number;
+    cdi: number;
+    ipca: number;
+}
+ 
+export interface AssetPrice {
+    ticker: string;
+    price_cents: number;
+}
+ 
+export interface ScrapedTrade {
+    date: string;
+    asset: string;
+    quantity: number;
+    price_cents: number;
+    total_cents: number;
+    fees_cents: number;
+    irrf_cents: number;
+}
+ 
+export interface ScrapedBrokerageNote {
+    trades: ScrapedTrade[];
+}
+ 
+export interface PendingTrade extends ScrapedTrade {
+    ticker: string;
+    matched: boolean;
+}

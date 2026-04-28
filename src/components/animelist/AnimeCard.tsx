@@ -71,21 +71,33 @@ const AnimeCard: React.FC<AnimeCardProps> = ({ anime, onDelete, onUpdate }) => {
 	const handleEpsToWatch = async (str: string) => {
 		if (str === "up") {
 			await updateAnime(id, { eps_to_watch: epsToWatch + 1 });
+
+			const a = {
+				id,
+				title,
+				url,
+				image,
+				eps_to_watch: epsToWatch + 1,
+				description,
+				tag: anime.tag,
+			};
 			setEpsToWatch(epsToWatch + 1);
+			onUpdate(a);
 		} else if (str === "down" && epsToWatch >= 1) {
 			await updateAnime(id, { eps_to_watch: epsToWatch - 1 });
+
+			const a = {
+				id,
+				title,
+				url,
+				image,
+				eps_to_watch: epsToWatch - 1,
+				description,
+				tag: anime.tag,
+			};
 			setEpsToWatch(epsToWatch - 1);
+			onUpdate(a);
 		}
-		const a = {
-			id,
-			title,
-			url,
-			image,
-			eps_to_watch: epsToWatch,
-			description,
-			tag: anime.tag,
-		};
-		onUpdate(a);
 	};
 
 	const handleDelete = async () => {
@@ -124,7 +136,9 @@ const AnimeCard: React.FC<AnimeCardProps> = ({ anime, onDelete, onUpdate }) => {
 						autoFocus
 					/>
 				) : (
-					<p onDoubleClick={() => handleDCDesc()}>{description}</p>
+					<p className="desc" onDoubleClick={() => handleDCDesc()}>
+						{description.length > 0 ? description : " "}
+					</p>
 				)}
 				<p className="eps-to-watch">{epsToWatch}</p>
 				<div className="arrows">

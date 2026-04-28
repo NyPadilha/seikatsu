@@ -1,5 +1,5 @@
 import Database, { type QueryResult } from "@tauri-apps/plugin-sql";
-import type { Account, Category, CreditBill, NewTransaction, NewTransfer, Transaction, TransactionWithDetails, Transfer, TransferWithDetails } from "../../types/IFinance";
+import type { Account, BudgetGroup, BudgetGroupWithCategories, Category, CreditBill, MonthlyChartData, NewTransaction, NewTransfer, Transaction, TransactionWithDetails, Transfer, TransferWithDetails } from "../../types/IFinance";
 
 let db: Database | null = null;
 const initDb = async (): Promise<Database> => {
@@ -260,4 +260,90 @@ export const payCreditBill = async (
          WHERE id = $1 AND paid_cents >= total_cents`,
         [billId]
     );
+};
+
+/* ====================== BUDGET GROUPS ====================== */
+
+export const getAllBudgetGroups = async (): Promise<BudgetGroup[]> => {
+    const db = await getDb();
+    return db.select<BudgetGroup[]>("SELECT * FROM budget_groups ORDER BY id ASC");
+};
+
+export const getBudgetGroupsWithCategories = async (): Promise<BudgetGroupWithCategories[]> => {
+    const db = await getDb();
+    const groups = await db.select<BudgetGroup[]>("SELECT * FROM budget_groups ORDER BY id ASC");
+    const links = await db.select<{ group_id: number; category_id: number }[]>(
+        "SELECT * FROM budget_group_categories"
+    );
+    return groups.map((g) => ({
+        ...g,
+        category_ids: links.filter((l) => l.group_id === g.id).map((l) => l.category_id),
+    }));
+};
+
+export const createBudgetGroup = async (
+    group: Omit<BudgetGroup, "id">
+): Promise<BudgetGroup> => {
+    const db = await getDb();
+    const res: QueryResult = await db.execute(
+        "INSERT INTO budget_groups (name, percentage, color) VALUES ($1, $2, $3) RETURNING id",
+        [group.name, group.percentage, group.color]
+    );
+    return { ...group, id: Number(res.lastInsertId) };
+};
+
+export const updateBudgetGroup = async (
+    id: number,
+    updates: Partial<Omit<BudgetGroup, "id">>
+): Promise<void> => {
+    const db = await getDb();
+    const fields: string[] = [];
+    const values: (string | number)[] = [];
+    let idx = 1;
+    if (updates.name !== undefined) { fields.push(`name = $${idx++}`); values.push(updates.name); }
+    if (updates.percentage !== undefined) { fields.push(`percentage = $${idx++}`); values.push(updates.percentage); }
+    if (updates.color !== undefined) { fields.push(`color = $${idx++}`); values.push(updates.color); }
+    if (fields.length === 0) return;
+    values.push(id);
+    await db.execute(`UPDATE budget_groups SET ${fields.join(", ")} WHERE id = $${idx}`, values);
+};
+
+export const deleteBudgetGroup = async (id: number): Promise<void> => {
+    const db = await getDb();
+    await db.execute("DELETE FROM budget_groups WHERE id = $1", [id]);
+};
+
+export const setBudgetGroupCategories = async (
+    groupId: number,
+    categoryIds: number[]
+): Promise<void> => {
+    const db = await getDb();
+    await db.execute("DELETE FROM budget_group_categories WHERE group_id = $1", [groupId]);
+    for (const catId of categoryIds) {
+        await db.execute(
+            "INSERT INTO budget_group_categories (group_id, category_id) VALUES ($1, $2)",
+            [groupId, catId]
+        );
+    }
+};
+
+/* ====================== CHART DATA ====================== */
+
+export const getYearlyChartData = async (year: number): Promise<MonthlyChartData[]> => {
+    const db = await getDb();
+    const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const rows = await db.select<{ month: string; type: string; total: number }[]>(
+        `SELECT strftime('%m', date) as month, type, SUM(value_cents) as total
+         FROM transactions
+         WHERE strftime('%Y', date) = $1
+         GROUP BY month, type
+         ORDER BY month ASC`,
+        [String(year)]
+    );
+    return months.map((label, i) => {
+        const mm = String(i + 1).padStart(2, "0");
+        const income = rows.find((r) => r.month === mm && r.type === "income")?.total ?? 0;
+        const expense = rows.find((r) => r.month === mm && r.type === "expense")?.total ?? 0;
+        return { month: label, income, expense };
+    });
 };

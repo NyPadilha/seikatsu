@@ -1,0 +1,61 @@
+import { Check, X } from "lucide-react";
+import type React from "react";
+import { useState } from "react";
+import type { BudgetGroupWithCategories, Category } from "../../types/IFinance";
+
+interface AssignModalProps {
+	group: BudgetGroupWithCategories;
+	allCategories: Category[];
+	onSave: (categoryIds: number[]) => void;
+	onClose: () => void;
+}
+
+const AssignModal: React.FC<AssignModalProps> = ({
+	group,
+	allCategories,
+	onSave,
+	onClose,
+}) => {
+	const [selected, setSelected] = useState<number[]>(group.category_ids);
+	const expense = allCategories.filter((c) => c.type === "expense");
+
+	const toggle = (id: number) =>
+		setSelected((prev) =>
+			prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
+		);
+
+	return (
+		<div className="fin-modal-backdrop" onClick={onClose}>
+			<div className="fin-modal" onClick={(e) => e.stopPropagation()}>
+				<button type="button" className="fin-modal-close" onClick={onClose}>
+					<X size={14} />
+				</button>
+				<h2>Assign Categories — {group.name}</h2>
+				<div className="assign-list">
+					{expense.map((c) => (
+						<div
+							key={c.id}
+							className={`assign-row ${selected.includes(c.id) ? "selected" : ""}`}
+							onClick={() => toggle(c.id)}
+						>
+							{selected.includes(c.id) && <Check size={12} />}
+							<span>{c.name}</span>
+						</div>
+					))}
+				</div>
+				<button
+					type="button"
+					className="fin-modal-save"
+					onClick={() => {
+						onSave(selected);
+						onClose();
+					}}
+				>
+					Save
+				</button>
+			</div>
+		</div>
+	);
+};
+
+export default AssignModal;

@@ -348,5 +348,56 @@ pub fn all_migrations() -> Vec<Migration> {
             "#,
             kind: MigrationKind::Up,
         },
+        // ---------- Home ----------
+        Migration {
+            version: 14,
+            description: "create habits and skills tables",
+            sql: r#"
+                CREATE TABLE IF NOT EXISTS habits (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    name TEXT NOT NULL,
+                    icon TEXT NOT NULL DEFAULT '✓',
+                    frequency TEXT NOT NULL CHECK(frequency IN ('daily', 'weekly')),
+                    target_count INTEGER NOT NULL DEFAULT 1,
+                    unit TEXT,
+                    sort_order INTEGER NOT NULL DEFAULT 0
+                );
+
+                CREATE TABLE IF NOT EXISTS habit_logs (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    habit_id INTEGER NOT NULL,
+                    date TEXT NOT NULL,
+                    count INTEGER NOT NULL DEFAULT 1,
+                    UNIQUE(habit_id, date),
+                    FOREIGN KEY (habit_id) REFERENCES habits(id) ON DELETE CASCADE
+                );
+
+                CREATE TABLE IF NOT EXISTS skills (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    name TEXT NOT NULL UNIQUE,
+                    level INTEGER NOT NULL DEFAULT 0,
+                    max_level INTEGER NOT NULL DEFAULT 10,
+                    sort_order INTEGER NOT NULL DEFAULT 0
+                );
+
+                -- seed default habits
+                INSERT OR IGNORE INTO habits (name, icon, frequency, target_count, unit, sort_order) VALUES
+                    ('Read',         '📚', 'daily',  30,  'pages', 0),
+                    ('Water',        '💧', 'daily',  4,   'glasses', 1),
+                    ('Healthy Meal', '🥗', 'daily',  3,   'meals', 2),
+                    ('Fasting',      '⏱', 'daily',  1,   NULL, 3),
+                    ('Workout',      '💪', 'weekly', 4,   'days', 4);
+
+                -- seed default skills
+                INSERT OR IGNORE INTO skills (name, level, max_level, sort_order) VALUES
+                    ('Soul',      0, 10, 0),
+                    ('Body',      0, 10, 1),
+                    ('Mind',      0, 10, 2),
+                    ('Intellect', 0, 10, 3),
+                    ('Logic',     0, 10, 4),
+                    ('Aim',       0, 10, 5);
+            "#,
+            kind: MigrationKind::Up,
+        },
     ]
 }

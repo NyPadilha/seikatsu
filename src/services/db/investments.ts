@@ -253,11 +253,11 @@ export const getAllCrypto = async (): Promise<CryptoAsset[]> => {
 export const createCrypto = async (asset: Omit<CryptoAsset, 'id'>): Promise<CryptoAsset> => {
     const db = await getDb();
     const res: QueryResult = await db.execute(
-        `INSERT INTO crypto_assets (coin, symbol, quantity, avg_price_cents, total_paid_cents, exchange)
-         VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`,
-        [asset.coin, asset.symbol, asset.quantity, asset.avg_price_cents,
-         asset.total_paid_cents, asset.exchange]
-    );
+    `INSERT INTO crypto_assets (coin, symbol, coingecko_id, quantity, avg_price_cents, total_paid_cents, exchange)
+     VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id`,
+    [asset.coin, asset.symbol, asset.coingecko_id, asset.quantity,
+     asset.avg_price_cents, asset.total_paid_cents, asset.exchange]
+);
     return { ...asset, id: Number(res.lastInsertId) };
 };
 

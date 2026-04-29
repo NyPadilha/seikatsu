@@ -1,46 +1,37 @@
 import { X } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
-import { payCreditBill } from "../../services/db/finance";
+import { createTransfer } from "../../services/db/finance";
 import { brlInputToCents, centsToBrl } from "../../services/formats";
-import type { Account, CreditBill } from "../../types/IFinance";
+import type { Account } from "../../types/IFinance";
 
 const today = () => new Date().toISOString().split("T")[0];
 
 interface PayBillModalProps {
-	bills: CreditBill[];
 	accounts: Account[];
 	onSave: () => void;
 	onClose: () => void;
 }
 
 const PayBillModal: React.FC<PayBillModalProps> = ({
-	bills,
 	accounts,
 	onSave,
 	onClose,
 }) => {
-	const [billId, setBillId] = useState<number>(bills[0]?.id ?? 0);
-	const [fromId, setFromId] = useState<number>(
-		accounts.find((a) => a.type !== "credit")?.id ?? accounts[0]?.id ?? 0,
+	const creditAccounts = accounts.filter(
+		(a) => a.type === "credit" && a.balance_cents < 0,
 	);
+	const bankAccounts = accounts.filter((a) => a.type !== "credit");
+
+	const [creditId, setCreditId] = useState<number>(creditAccounts[0]?.id ?? 0);
+	const [fromId, setFromId] = useState<number>(bankAccounts[0]?.id ?? 0);
 	const [valueInput, setValueInput] = useState("");
 	const [date, setDate] = useState(today());
 
-	const selectedBill = bills.find((b) => b.id === billId);
-	const remaining = selectedBill
-		? selectedBill.total_cents - selectedBill.paid_cents
-		: 0;
+	const selectedCredit = accounts.find((a) => a.id === creditId);
+	const owed = selectedCredit ? Math.abs(selectedCredit.balance_cents) : 0;
 
-	const handleSave = async () => {
-		const cents = brlInputToCents(valueInput);
-		if (!cents || !billId || !fromId) return;
-		await payCreditBill(billId, fromId, cents, date);
-		onSave();
-		onClose();
-	};
-
-	if (bills.length === 0) {
+	if (creditAccounts.length === 0) {
 		return (
 			<div className="daily-modal-backdrop" onClick={onClose}>
 				<div className="daily-modal" onClick={(e) => e.stopPropagation()}>
@@ -48,11 +39,26 @@ const PayBillModal: React.FC<PayBillModalProps> = ({
 						<X size={14} />
 					</button>
 					<h2 className="title-credit">Pay Bill</h2>
-					<p className="no-bills">No open bills found.</p>
+					<p className="no-bills">No credit accounts with balance due.</p>
 				</div>
 			</div>
 		);
 	}
+
+	const handleSave = async () => {
+		const cents = brlInputToCents(valueInput);
+		if (!cents || !fromId || !creditId) return;
+		// Transfer from bank to credit account (reduces the negative balance)
+		await createTransfer({
+			date,
+			from_account_id: fromId,
+			to_account_id: creditId,
+			value_cents: cents,
+			obs: "Credit card payment",
+		});
+		onSave();
+		onClose();
+	};
 
 	return (
 		<div className="daily-modal-backdrop" onClick={onClose}>
@@ -60,45 +66,45 @@ const PayBillModal: React.FC<PayBillModalProps> = ({
 				<button type="button" className="modal-close" onClick={onClose}>
 					<X size={14} />
 				</button>
-				<h2 className="title-credit">Pay Credit Bill</h2>
+				<h2 className="title-credit">Pay Credit Card</h2>
+
 				<label>
-					<span>Bill</span>
+					<span>Credit Card</span>
 					<select
-						value={billId}
-						onChange={(e) => setBillId(Number(e.target.value))}
+						value={creditId}
+						onChange={(e) => setCreditId(Number(e.target.value))}
 					>
-						{bills.map((b) => (
-							<option key={b.id} value={b.id}>
-								Due {b.due_date} — {centsToBrl(b.total_cents - b.paid_cents)}{" "}
-								remaining
+						{creditAccounts.map((a) => (
+							<option key={a.id} value={a.id}>
+								{a.name} — {centsToBrl(Math.abs(a.balance_cents))} due
 							</option>
 						))}
 					</select>
 				</label>
-				{selectedBill && (
+
+				{selectedCredit && (
 					<div className="bill-info">
-						<span>Total: {centsToBrl(selectedBill.total_cents)}</span>
-						<span>Paid: {centsToBrl(selectedBill.paid_cents)}</span>
-						<span className="remaining">
-							Remaining: {centsToBrl(remaining)}
+						<span>
+							Balance due:{" "}
+							<strong className="remaining">{centsToBrl(owed)}</strong>
 						</span>
 					</div>
 				)}
+
 				<label>
 					<span>Pay From</span>
 					<select
 						value={fromId}
 						onChange={(e) => setFromId(Number(e.target.value))}
 					>
-						{accounts
-							.filter((a) => a.type !== "credit")
-							.map((a) => (
-								<option key={a.id} value={a.id}>
-									{a.name}
-								</option>
-							))}
+						{bankAccounts.map((a) => (
+							<option key={a.id} value={a.id}>
+								{a.name}
+							</option>
+						))}
 					</select>
 				</label>
+
 				<label>
 					<span>Value (R$)</span>
 					<input
@@ -110,6 +116,7 @@ const PayBillModal: React.FC<PayBillModalProps> = ({
 						autoFocus
 					/>
 				</label>
+
 				<label>
 					<span>Date</span>
 					<input
@@ -118,26 +125,28 @@ const PayBillModal: React.FC<PayBillModalProps> = ({
 						onChange={(e) => setDate(e.target.value)}
 					/>
 				</label>
+
 				<div className="bill-shortcuts">
 					<button
 						type="button"
-						onClick={() => setValueInput((remaining / 100).toFixed(2))}
+						onClick={() => setValueInput((owed / 100).toFixed(2))}
 					>
 						Pay Full
 					</button>
 					<button
 						type="button"
-						onClick={() => setValueInput((remaining / 2 / 100).toFixed(2))}
+						onClick={() => setValueInput((owed / 2 / 100).toFixed(2))}
 					>
 						Pay Half
 					</button>
 				</div>
+
 				<button
 					type="button"
 					className="modal-save credit"
 					onClick={handleSave}
 				>
-					Pay Bill
+					Pay
 				</button>
 			</div>
 		</div>

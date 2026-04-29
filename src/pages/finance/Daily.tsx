@@ -17,7 +17,6 @@ import {
 	deleteTransfer,
 	getActiveAccounts,
 	getAllCategories,
-	getOpenCreditBills,
 	getTransactionsInRange,
 	getTransfersInRange,
 } from "../../services/db/finance";
@@ -25,7 +24,6 @@ import { centsToBrl } from "../../services/formats";
 import type {
 	Account,
 	Category,
-	CreditBill,
 	DailyEntry,
 	TransactionWithDetails,
 	TransferWithDetails,
@@ -70,7 +68,6 @@ const Daily: React.FC = () => {
 	const [transfers, setTransfers] = useState<TransferWithDetails[]>([]);
 	const [accounts, setAccounts] = useState<Account[]>([]);
 	const [categories, setCategories] = useState<Category[]>([]);
-	const [openBills, setOpenBills] = useState<CreditBill[]>([]);
 
 	const [filterAccount, setFilterAccount] = useState<number | null>(null);
 	const [filterCategory, setFilterCategory] = useState<number | null>(null);
@@ -84,18 +81,16 @@ const Daily: React.FC = () => {
 
 	const fetchData = async () => {
 		const [start, end] = monthRange(month);
-		const [txs, tfs, accs, cats, bills] = await Promise.all([
+		const [txs, tfs, accs, cats] = await Promise.all([
 			getTransactionsInRange(start, end),
 			getTransfersInRange(start, end),
 			getActiveAccounts(),
 			getAllCategories(),
-			getOpenCreditBills(),
 		]);
 		setTransactions(txs);
 		setTransfers(tfs);
 		setAccounts(accs);
 		setCategories(cats);
-		setOpenBills(bills);
 	};
 
 	useEffect(() => {
@@ -182,7 +177,6 @@ const Daily: React.FC = () => {
 			)}
 			{modal === "paybill" && (
 				<PayBillModal
-					bills={openBills}
 					accounts={accounts}
 					onSave={fetchData}
 					onClose={() => setModal(null)}

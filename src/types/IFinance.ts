@@ -158,6 +158,7 @@ export interface CryptoAsset {
     id: number;
     coin: string;
     symbol: string;
+    coingecko_id: string;
     quantity: number;
     avg_price_cents: number;
     total_paid_cents: number;
@@ -198,4 +199,19 @@ export interface ScrapedBrokerageNote {
 export interface PendingTrade extends ScrapedTrade {
     ticker: string;
     matched: boolean;
+}
+
+export interface PieData {
+	name: string;
+	value: number;
+}
+
+export interface AllocRow {
+	label: string;
+	value: number;
+	targetPct: number;
+	actualPct: number;
+	idealValue: number;
+	diff: number;
+	diffPct: number;
 }

@@ -258,5 +258,95 @@ pub fn all_migrations() -> Vec<Migration> {
             "#,
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 10,
+            description: "add coingecko_id to crypto_assets",
+            sql: r#"
+                ALTER TABLE crypto_assets ADD COLUMN coingecko_id TEXT NOT NULL DEFAULT '';
+            "#,
+            kind: MigrationKind::Up,
+        },
+        // ---------- Goals ----------
+        Migration {
+            version: 11,
+            description: "create goals page tables",
+            sql: r#"
+                CREATE TABLE IF NOT EXISTS setup_items (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    name TEXT NOT NULL,
+                    target_price_cents INTEGER NOT NULL DEFAULT 0,
+                    paid_cents INTEGER NOT NULL DEFAULT 0,
+                    owned INTEGER NOT NULL DEFAULT 0
+                );
+
+                CREATE TABLE IF NOT EXISTS goals (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    title TEXT NOT NULL,
+                    deadline TEXT,
+                    completed INTEGER NOT NULL DEFAULT 0,
+                    type TEXT NOT NULL CHECK(type IN ('short', 'annual'))
+                );
+
+                CREATE TABLE IF NOT EXISTS buy_list (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    item TEXT NOT NULL,
+                    description TEXT,
+                    price_cents INTEGER NOT NULL DEFAULT 0
+                );
+
+                CREATE TABLE IF NOT EXISTS sell_list (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    item TEXT NOT NULL,
+                    description TEXT,
+                    price_cents INTEGER NOT NULL DEFAULT 0
+                );
+            "#,
+            kind: MigrationKind::Up,
+        },
+        // ---------- Finance ----------
+        Migration {
+            version: 12,
+            description: "create financial assets manual values",
+            sql: r#"
+                CREATE TABLE IF NOT EXISTS financial_asset_values (
+                    key TEXT PRIMARY KEY,
+                    value_cents INTEGER NOT NULL DEFAULT 0
+                );
+            "#,
+            kind: MigrationKind::Up,
+        },
+        // ---------- Training ----------
+        Migration {
+            version: 13,
+            description: "create training tables",
+            sql: r#"
+                CREATE TABLE IF NOT EXISTS workouts (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    name TEXT NOT NULL,
+                    youtube_url TEXT,
+                    sets INTEGER NOT NULL DEFAULT 3,
+                    rest_seconds INTEGER NOT NULL DEFAULT 60
+                );
+
+                CREATE TABLE IF NOT EXISTS workout_exercises (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    workout_id INTEGER NOT NULL,
+                    name TEXT NOT NULL,
+                    type TEXT NOT NULL CHECK(type IN ('Fatigue', 'Reps', 'Reps/Side', 'Sec')),
+                    value INTEGER,
+                    sort_order INTEGER NOT NULL DEFAULT 0,
+                    FOREIGN KEY (workout_id) REFERENCES workouts(id) ON DELETE CASCADE
+                );
+
+                CREATE TABLE IF NOT EXISTS sensitivity_settings (
+                    id INTEGER PRIMARY KEY CHECK(id = 1),
+                    valorant_sens REAL NOT NULL DEFAULT 0.4,
+                    dpi INTEGER NOT NULL DEFAULT 800
+                );
+
+                INSERT OR IGNORE INTO sensitivity_settings (id, valorant_sens, dpi) VALUES (1, 0.4, 800);
+            "#,
+            kind: MigrationKind::Up,
+        },
     ]
 }

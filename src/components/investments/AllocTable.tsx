@@ -1,5 +1,5 @@
 import type React from "react";
-import { fmtPct } from "../../services/investmentsHelper";
+import { fmtPct } from "../../services/formats";
 import { fmtBrl } from "../../services/monthlyCashFlowHelper";
 import type { AllocRow } from "../../types/IFinance";
 

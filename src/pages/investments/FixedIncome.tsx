@@ -69,7 +69,6 @@ const FixedIncome: React.FC = () => {
 				(newNetPerUnit - perUnitApplied * irRateVal) / (1 - irRateVal),
 			);
 			const newGross = newGrossPerUnit * asset.quantity;
-			console.log("CDI annual rate:", cdi);
 			await updateFixedIncome(asset.id, {
 				gross_cents: newGross,
 				net_cents: newNet,

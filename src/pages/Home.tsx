@@ -16,17 +16,9 @@ import SkillRow from "../components/SkillRow";
 import SummaryStrip from "../components/SummaryStrip";
 import { getTransactionsInRange } from "../services/db/finance";
 import { getAllSkills, getHabitsWithLogs } from "../services/db/home";
+import { today as todayStr } from "../services/investmentsHelper";
+import { monthRange, toYYYYMM } from "../services/monthlyCashFlowHelper";
 import type { HabitWithLog, Skill } from "../types/IHome";
-
-const todayStr = () => new Date().toISOString().split("T")[0];
-
-const monthRange = (): [string, string] => {
-	const now = new Date();
-	const y = now.getFullYear();
-	const m = String(now.getMonth() + 1).padStart(2, "0");
-	const last = new Date(y, now.getMonth() + 1, 0).getDate();
-	return [`${y}-${m}-01`, `${y}-${m}-${last}`];
-};
 
 const NAV_CARDS = [
 	{
@@ -84,7 +76,7 @@ const Home: React.FC = () => {
 	};
 
 	const loadFinance = async () => {
-		const [start, end] = monthRange();
+		const [start, end] = monthRange(toYYYYMM(new Date()));
 		const txs = await getTransactionsInRange(start, end);
 		setIncome(
 			txs

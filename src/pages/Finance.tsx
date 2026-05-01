@@ -25,6 +25,7 @@ import {
 	getYearlyChartData,
 } from "../services/db/finance";
 import { centsToBrl } from "../services/formats";
+import { monthRange, toYYYYMM } from "../services/monthlyCashFlowHelper";
 import type {
 	Account,
 	BudgetGroupWithCategories,
@@ -33,16 +34,6 @@ import type {
 	TransactionWithDetails,
 	TransferWithDetails,
 } from "../types/IFinance";
-
-const toYYYYMM = (d: Date) =>
-	`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-
-const monthRange = (ym: string): [string, string] => {
-	const [y, m] = ym.split("-").map(Number);
-	const start = `${ym}-01`;
-	const end = `${ym}-${new Date(y, m, 0).getDate().toString().padStart(2, "0")}`;
-	return [start, end];
-};
 
 const DEFAULT_SALARY_KEY = "finance-default-salary";
 const DEFAULT_SALARY = 300000;

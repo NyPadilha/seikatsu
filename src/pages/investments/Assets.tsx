@@ -27,6 +27,7 @@ import {
 	CATEGORIES,
 	fetchPrices,
 	getBrapiToken,
+	profitPct,
 } from "../../services/investmentsHelper";
 import type {
 	Account,
@@ -218,8 +219,6 @@ const Assets: React.FC = () => {
 									const marketValue = currentPrice * asset.quantity;
 									const costBasis = asset.avg_price_cents * asset.quantity;
 									const profit = marketValue - costBasis;
-									const profitPct =
-										costBasis > 0 ? (profit / costBasis) * 100 : 0;
 									const isPositive = profit >= 0;
 
 									return (
@@ -271,7 +270,8 @@ const Assets: React.FC = () => {
 													className={`profit ${isPositive ? "positive" : "negative"}`}
 												>
 													{isPositive ? "+" : ""}
-													{centsToBrl(profit)} ({profitPct.toFixed(1)}%)
+													{centsToBrl(profit)} (
+													{profitPct(costBasis, marketValue)}%)
 												</span>
 											</div>
 										</div>

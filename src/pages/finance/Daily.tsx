@@ -21,6 +21,11 @@ import {
 	getTransfersInRange,
 } from "../../services/db/finance";
 import { centsToBrl } from "../../services/formats";
+import {
+	monthRange,
+	prevMonth,
+	toYYYYMM,
+} from "../../services/monthlyCashFlowHelper";
 import type {
 	Account,
 	Category,
@@ -28,22 +33,6 @@ import type {
 	TransactionWithDetails,
 	TransferWithDetails,
 } from "../../types/IFinance";
-
-const toYYYYMM = (d: Date) =>
-	`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-
-const monthRange = (ym: string): [string, string] => {
-	const [y, m] = ym.split("-").map(Number);
-	const start = `${ym}-01`;
-	const end = `${ym}-${new Date(y, m, 0).getDate().toString().padStart(2, "0")}`;
-	return [start, end];
-};
-
-const prevMonth = (ym: string) => {
-	const [y, m] = ym.split("-").map(Number);
-	const d = new Date(y, m - 2, 1);
-	return toYYYYMM(d);
-};
 
 const nextMonth = (ym: string) => {
 	const [y, m] = ym.split("-").map(Number);

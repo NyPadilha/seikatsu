@@ -155,7 +155,6 @@ export const irRate = (days: number): number => {
 export const fetchCdiRate = async (): Promise<number | null> => {
 	try {
 		const rate = await invoke<number>("fetch_cdi_rate");
-		console.log("Raw CDI from Rust:", rate);
 		return rate / 100;
 	} catch {
 		return null;
@@ -234,5 +233,3 @@ export const getTargets = (): Record<string, number> => {
 };
 export const saveTargets = (t: Record<string, number>) =>
 	localStorage.setItem(TARGET_KEY, JSON.stringify(t));
-
-export const fmtPct = (v: number) => `${v.toFixed(2)}%`;

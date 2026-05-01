@@ -5,18 +5,16 @@ import {
 	Map as MapIcon,
 	Settings,
 	Target,
-	Tv,
 } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import HabitCard from "../components/HabitCard";
 import HabitSettingsModal from "../components/HabitSettingsModal";
-import SkillRow from "../components/SkillRow";
 import SummaryStrip from "../components/SummaryStrip";
 import { getTransactionsInRange } from "../services/db/finance";
-import { getAllSkills, getHabitsWithLogs } from "../services/db/home";
-import type { HabitWithLog, Skill } from "../types/IHome";
+import { getHabitsWithLogs } from "../services/db/home";
+import type { HabitWithLog } from "../types/IHome";
 
 const todayStr = () => new Date().toISOString().split("T")[0];
 
@@ -29,12 +27,6 @@ const monthRange = (): [string, string] => {
 };
 
 const NAV_CARDS = [
-	{
-		to: "/animelist",
-		label: "Anime",
-		icon: <Tv size={22} />,
-		color: "#E8B931",
-	},
 	{
 		to: "/books",
 		label: "Books",
@@ -69,7 +61,6 @@ const NAV_CARDS = [
 
 const Home: React.FC = () => {
 	const [habits, setHabits] = useState<HabitWithLog[]>([]);
-	const [skills, setSkills] = useState<Skill[]>([]);
 	const [showHabitSettings, setShowHabitSettings] = useState(false);
 	const [income, setIncome] = useState(0);
 	const [expense, setExpense] = useState(0);
@@ -77,10 +68,6 @@ const Home: React.FC = () => {
 
 	const loadHabits = async () => {
 		setHabits(await getHabitsWithLogs(today));
-	};
-
-	const loadSkills = async () => {
-		setSkills(await getAllSkills());
 	};
 
 	const loadFinance = async () => {
@@ -100,7 +87,6 @@ const Home: React.FC = () => {
 
 	useEffect(() => {
 		loadHabits();
-		loadSkills();
 		loadFinance();
 	}, []);
 
@@ -150,18 +136,6 @@ const Home: React.FC = () => {
 									today={today}
 									onLog={loadHabits}
 								/>
-							))}
-						</div>
-					</div>
-
-					{/* skills */}
-					<div className="home-section">
-						<div className="home-section-header">
-							<h2>Skills</h2>
-						</div>
-						<div className="skills-list">
-							{skills.map((s) => (
-								<SkillRow key={s.id} skill={s} onUpdate={loadSkills} />
 							))}
 						</div>
 					</div>

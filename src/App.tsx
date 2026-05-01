@@ -1,7 +1,6 @@
 import type React from "react";
 import { Route, Routes } from "react-router-dom";
 import TitleBar from "./components/TitleBar";
-import Animelist from "./pages/Animelist";
 import Books from "./pages/Books";
 import Finance from "./pages/Finance";
 import Accounts from "./pages/finance/Accounts";
@@ -26,7 +25,6 @@ const App: React.FC = () => {
 			<TitleBar />
 			<Routes>
 				<Route path="/" element={<Home />} />
-				<Route path="/animelist" element={<Animelist />} />
 				<Route path="/books" element={<Books />} />
 				<Route path="/finance" element={<Finance />} />
 				<Route path="/accounts" element={<Accounts />} />

@@ -6,7 +6,7 @@ import SellCryptoModal from "../../components/investments/SellCryptoModal";
 import { getActiveAccounts } from "../../services/db/finance";
 import { getAllCrypto } from "../../services/db/investments";
 import { centsToBrl } from "../../services/formats";
-import { formatQty } from "../../services/investmentsHelper";
+import { formatQty, profitPct } from "../../services/investmentsHelper";
 import type { Account, CryptoAsset } from "../../types/IFinance";
 
 const fetchCryptoPrices = async (
@@ -173,10 +173,6 @@ const Crypto: React.FC = () => {
 					const currentPrice = prices[asset.coingecko_id] ?? 0;
 					const currentValue = Math.round(currentPrice * asset.quantity);
 					const profit = currentValue - asset.total_paid_cents;
-					const profitPct =
-						asset.total_paid_cents > 0
-							? ((profit / asset.total_paid_cents) * 100).toFixed(2)
-							: "0.00";
 					const isPositive = profit >= 0;
 					const hasPrice = currentPrice > 0;
 
@@ -244,7 +240,8 @@ const Crypto: React.FC = () => {
 									)}
 									<span>
 										{isPositive ? "+" : ""}
-										{centsToBrl(profit)} ({profitPct}%)
+										{centsToBrl(profit)} (
+										{profitPct(asset.total_paid_cents, currentValue)}%)
 									</span>
 								</div>
 							)}

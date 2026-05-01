@@ -1,5 +1,6 @@
 import Database, { type QueryResult } from "@tauri-apps/plugin-sql";
 import type { Book } from "../../types/IBooks";
+import { today } from "../investmentsHelper";
 
 let db: Database | null = null;
 
@@ -45,9 +46,8 @@ export const updateBook = async (
     values.push(updates.status);
     if (updates.status === "read") {
       fields.push(`read_times = read_times + 1`);
-      const today = new Date().toISOString().split("T")[0];
       fields.push(`read_date = $${idx++}`);
-      values.push(today);
+      values.push(today());
     }
   }
   if (updates.rating !== undefined) {

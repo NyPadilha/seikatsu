@@ -18,12 +18,11 @@ import {
 	deleteMonthlyFlow,
 	getAllMonthlyFlow,
 } from "../../services/db/investments";
+import { fmtPct, fmtPctSigned } from "../../services/formats";
 import {
 	computeRows,
 	fmtBrl,
 	fmtBrlShort,
-	fmtPct,
-	fmtPctPlain,
 	getInitial,
 	type InitialValues,
 	monthLabel,
@@ -148,11 +147,11 @@ const MonthlyCashFlow: React.FC = () => {
 											maximumFractionDigits: 0,
 										})}
 									</td>
-									<td>{fmtPctPlain(r.invested_pct)}</td>
+									<td>{fmtPct(r.invested_pct)}</td>
 									<td
 										className={r.profitability >= 0 ? "positive" : "negative"}
 									>
-										{fmtPct(r.profitability)}
+										{fmtPctSigned(r.profitability)}
 									</td>
 									<td>{fmtBrl(r.accumulated_injection)}</td>
 									<td
@@ -165,9 +164,9 @@ const MonthlyCashFlow: React.FC = () => {
 									<td>{fmtBrl(r.ibov_w_injection)}</td>
 									<td>{fmtBrl(r.ifix_w_injection)}</td>
 									<td>{fmtBrl(r.cdi_w_injection)}</td>
-									<td>{fmtPctPlain(r.flow.ipca)}</td>
+									<td>{fmtPct(r.flow.ipca)}</td>
 									<td className={r.real_profit >= 0 ? "positive" : "negative"}>
-										{fmtPct(r.real_profit)}
+										{fmtPctSigned(r.real_profit)}
 									</td>
 									<td className="cf-highlight">{fmtBrl(r.liquid_wallet)}</td>
 									<td>

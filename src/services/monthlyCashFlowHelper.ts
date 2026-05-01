@@ -33,8 +33,6 @@ export const monthRange = (ym: string): [string, string] => {
 	return [start, end];
 };
 
-export const fmtPct = (v: number) => `${v >= 0 ? "+" : ""}${v.toFixed(2)}%`;
-export const fmtPctPlain = (v: number) => `${v.toFixed(2)}%`;
 export const fmtBrl = (v: number) => centsToBrl(Math.round(v));
 export const fmtBrlShort = (v: number) => {
 	if (Math.abs(v) >= 100000) return `R$${(v / 100000).toFixed(0)}k`;

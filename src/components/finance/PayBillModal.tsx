@@ -3,9 +3,8 @@ import type React from "react";
 import { useState } from "react";
 import { createTransfer } from "../../services/db/finance";
 import { brlInputToCents, centsToBrl } from "../../services/formats";
+import { today } from "../../services/investmentsHelper";
 import type { Account } from "../../types/IFinance";
-
-const today = () => new Date().toISOString().split("T")[0];
 
 interface PayBillModalProps {
 	accounts: Account[];

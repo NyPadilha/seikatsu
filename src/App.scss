@@ -7996,3 +7996,401 @@ main {
     }
   }
 }
+
+#health {
+  @include flex(column, flex-start, stretch);
+  width: 100%;
+  min-height: calc(100vh - 36px);
+
+  // ── modals ──
+  .health-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(0, 0, 0, 0.55);
+  }
+
+  .health-modal {
+    @include flex(column, flex-start, stretch);
+    background-color: $bg-default-default;
+    border-radius: 10px;
+    border: 1px solid $border-default-secondary;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    padding: 24px;
+    gap: 12px;
+    width: 360px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+
+    &.wide {
+      width: 480px;
+    }
+
+    .health-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: transparent;
+      border: none;
+      color: $text-neutral-tertiary;
+      cursor: pointer;
+      padding: 3px;
+      border-radius: 3px;
+
+      &:hover {
+        color: $icon-danger-tertiary;
+      }
+    }
+
+    h2 {
+      font-size: 13px;
+      font-weight: 800;
+      color: $text-neutral-secondary;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .bioage-section-title {
+      font-size: 10px;
+      font-weight: 700;
+      color: $text-neutral-tertiary;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border-top: 1px solid $border-default-default;
+      padding-top: 8px;
+      margin-top: 2px;
+    }
+
+    .health-modal-row {
+      @include flex(row, flex-start, stretch);
+      gap: 10px;
+
+      label {
+        flex: 1;
+      }
+    }
+
+    .wh-result {
+      @include flex(column, center, center);
+      gap: 2px;
+      min-width: 60px;
+
+      span {
+        font-size: 9px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: $text-neutral-tertiary;
+      }
+
+      strong {
+        font-size: 14px;
+        font-weight: 700;
+        color: $text-warning-secondary;
+      }
+    }
+
+    label {
+      @include flex(column, flex-start, stretch);
+      gap: 4px;
+
+      span {
+        font-size: 10px;
+        font-weight: 600;
+        color: $text-neutral-tertiary;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      input {
+        background-color: $bg-default-secondary;
+        border: 1px solid $border-default-default;
+        border-radius: 4px;
+        color: $text-neutral-secondary;
+        font-size: 13px;
+        font-family: 'Inter Variable', sans-serif;
+        padding: 7px 10px;
+        width: 100%;
+        box-sizing: border-box;
+
+        &:focus {
+          outline: none;
+          border-color: $border-warning-secondary;
+        }
+      }
+    }
+
+    .bmi-preview {
+      font-size: 12px;
+      color: $text-neutral-tertiary;
+      background-color: $bg-default-secondary;
+      padding: 8px 12px;
+      border-radius: 5px;
+
+      strong {
+        font-weight: 700;
+      }
+    }
+
+    .bioage-preview {
+      font-size: 13px;
+      color: $text-neutral-tertiary;
+      background-color: $bg-positive-secondary;
+      padding: 10px 12px;
+      border-radius: 5px;
+      text-align: center;
+
+      strong {
+        font-size: 18px;
+        font-weight: 800;
+        color: $text-positive-tertiary;
+      }
+    }
+
+    .health-modal-save {
+      background-color: $bg-brand-default;
+      color: $text-brand-on-brand;
+      border: none;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+      margin-top: 4px;
+
+      &:hover {
+        background-color: $bg-brand-hover;
+      }
+    }
+  }
+
+  // ── header ──
+  .health-header {
+    @include flex(row, space-between, center);
+    padding: 16px 24px;
+    background-color: $bg-default-default;
+    border-bottom: 1px solid $border-default-default;
+    position: sticky;
+    top: 36px;
+    z-index: 100;
+
+    h1 {
+      font-size: 14px;
+      font-weight: 800;
+      color: $text-neutral-secondary;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .health-header-actions {
+      @include flex(row, flex-end, center);
+      gap: 8px;
+    }
+
+    .health-add-btn {
+      @include flex(row, center, center);
+      gap: 5px;
+      background-color: $bg-brand-default;
+      color: $text-brand-on-brand;
+      border: none;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+
+      &:hover {
+        background-color: $bg-brand-hover;
+      }
+
+      &.secondary {
+        background-color: $bg-default-secondary;
+        color: $text-neutral-tertiary;
+        border: 1px solid $border-default-default;
+
+        &:hover {
+          border-color: $border-warning-secondary;
+          color: $text-warning-secondary;
+          background-color: $bg-default-secondary;
+        }
+      }
+    }
+  }
+
+  // ── content ──
+  .health-content {
+    @include flex(column, flex-start, stretch);
+    gap: 20px;
+    padding: 20px 24px;
+  }
+
+  // ── stat cards row ──
+  .health-cards-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+  }
+
+  .health-stat-card {
+    @include flex(column, center, center);
+    gap: 4px;
+    background-color: $bg-default-default;
+    border: 1px solid $border-default-default;
+    border-radius: 10px;
+    padding: 16px;
+
+    span {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: $text-neutral-tertiary;
+    }
+
+    strong {
+      font-size: 22px;
+      font-weight: 800;
+      color: $text-neutral-secondary;
+    }
+
+    sub {
+      font-size: 10px;
+      color: $text-neutral-tertiary;
+      bottom: 0;
+    }
+
+    &.bioage-card strong {
+      color: $text-positive-tertiary;
+    }
+  }
+
+  // ── grid ──
+  .health-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  // ── chart cards ──
+  .health-chart-card {
+    background-color: $bg-default-default;
+    border: 1px solid $border-default-default;
+    border-radius: 10px;
+    padding: 16px;
+
+    h3 {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: $text-neutral-tertiary;
+      margin: 0 0 12px 0;
+    }
+  }
+
+  // ── table cards ──
+  .health-table-card {
+    background-color: $bg-default-default;
+    border: 1px solid $border-default-default;
+    border-radius: 10px;
+    overflow: hidden;
+
+    &.reference-card {
+      grid-column: 1 / -1;
+    }
+
+    h3 {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: $text-neutral-tertiary;
+      margin: 0;
+      padding: 14px 16px 10px 16px;
+      border-bottom: 1px solid $border-default-default;
+    }
+
+    .health-empty {
+      font-size: 12px;
+      color: $text-neutral-tertiary;
+      text-align: center;
+      padding: 24px;
+      margin: 0;
+    }
+  }
+
+  .health-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    thead tr {
+      border-bottom: 1px solid $border-default-default;
+      background-color: $bg-default-secondary;
+
+      th {
+        font-size: 9px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: $text-neutral-tertiary;
+        padding: 8px 14px;
+        text-align: left;
+        white-space: nowrap;
+      }
+    }
+
+    tbody tr {
+      border-bottom: 1px solid rgba(68, 68, 68, 0.2);
+      transition: background-color 0.1s;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      &:hover {
+        background-color: $bg-default-default-hover;
+      }
+
+      &:hover .health-delete {
+        color: $text-neutral-tertiary;
+      }
+
+      td {
+        font-size: 12px;
+        color: $text-neutral-tertiary;
+        padding: 7px 14px;
+        white-space: nowrap;
+
+        &.ref-age {
+          font-weight: 700;
+          color: $text-neutral-secondary;
+        }
+
+        &.bioage-val {
+          font-weight: 700;
+          color: $text-positive-tertiary;
+        }
+      }
+    }
+
+    .health-delete {
+      background: transparent;
+      border: none;
+      color: transparent;
+      cursor: pointer;
+      padding: 2px;
+      border-radius: 3px;
+
+      &:hover {
+        color: $icon-danger-tertiary !important;
+      }
+    }
+  }
+}

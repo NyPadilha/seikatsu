@@ -182,14 +182,14 @@ const Finance: React.FC = () => {
 	return (
 		<main id="finance">
 			<div className="fin-nav">
-				<Link to="/daily" className="btn">
-					Daily
+				<Link to="/categories" className="btn">
+					Categories
 				</Link>
 				<Link to="/accounts" className="btn">
 					Accounts
 				</Link>
-				<Link to="/categories" className="btn">
-					Categories
+				<Link to="/daily" className="btn">
+					Daily
 				</Link>
 				<Link to="/financial-assets" className="btn">
 					Financial Assets

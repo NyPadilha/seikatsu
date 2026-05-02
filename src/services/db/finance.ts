@@ -367,6 +367,25 @@ export const setManualValue = async (key: string, value_cents: number): Promise<
     );
 };
 
+/** Returns the total income (cents) for the most recent month that has income transactions, or null if none exist. */
+export const getLatestMonthIncome = async (): Promise<number | null> => {
+    const db = await getDb();
+    const rows = await db.select<{ total: number }[]>(
+        `SELECT SUM(value_cents) as total
+         FROM transactions
+         WHERE type = 'income'
+           AND SUBSTR(date, 1, 7) = (
+               SELECT SUBSTR(date, 1, 7)
+               FROM transactions
+               WHERE type = 'income'
+               ORDER BY date DESC
+               LIMIT 1
+           )`
+    );
+    const total = rows[0]?.total ?? null;
+    return total && total > 0 ? total : null;
+};
+
 export const getAllManualValues = async (): Promise<Record<string, number>> => {
     const db = await getDb();
     const rows = await db.select<{ key: string; value_cents: number }[]>(

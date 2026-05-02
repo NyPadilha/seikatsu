@@ -399,5 +399,97 @@ pub fn all_migrations() -> Vec<Migration> {
             "#,
             kind: MigrationKind::Up,
         },
+        // ---------- Debts ----------
+        Migration {
+            version: 16,
+            description: "make owed_to_me.to_account_id nullable (assigned at pay time)",
+            sql: r#"
+                CREATE TABLE IF NOT EXISTS owed_to_me_new (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    person_name TEXT NOT NULL,
+                    value_cents INTEGER NOT NULL,
+                    description TEXT,
+                    from_account_id INTEGER NOT NULL,
+                    to_account_id INTEGER,
+                    is_paid INTEGER NOT NULL DEFAULT 0,
+                    created_date TEXT NOT NULL,
+                    paid_date TEXT,
+                    FOREIGN KEY (from_account_id) REFERENCES accounts(id),
+                    FOREIGN KEY (to_account_id) REFERENCES accounts(id)
+                );
+                INSERT INTO owed_to_me_new SELECT * FROM owed_to_me;
+                DROP TABLE owed_to_me;
+                ALTER TABLE owed_to_me_new RENAME TO owed_to_me;
+            "#,
+            kind: MigrationKind::Up,
+        },
+        Migration {
+            version: 15,
+            description: "create debts tables",
+            sql: r#"
+                CREATE TABLE IF NOT EXISTS my_debts (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    origin TEXT NOT NULL,
+                    creditor_account_id INTEGER,
+                    value_cents INTEGER NOT NULL DEFAULT 0,
+                    cet REAL NOT NULL DEFAULT 0,
+                    monthly_payment_cents INTEGER NOT NULL DEFAULT 0,
+                    outstanding_payments INTEGER NOT NULL DEFAULT 0,
+                    start_date TEXT NOT NULL,
+                    notes TEXT,
+                    FOREIGN KEY (creditor_account_id) REFERENCES accounts(id)
+                );
+
+                CREATE TABLE IF NOT EXISTS owed_to_me (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    person_name TEXT NOT NULL,
+                    value_cents INTEGER NOT NULL,
+                    description TEXT,
+                    from_account_id INTEGER NOT NULL,
+                    to_account_id INTEGER NOT NULL,
+                    is_paid INTEGER NOT NULL DEFAULT 0,
+                    created_date TEXT NOT NULL,
+                    paid_date TEXT,
+                    FOREIGN KEY (from_account_id) REFERENCES accounts(id),
+                    FOREIGN KEY (to_account_id) REFERENCES accounts(id)
+                );
+            "#,
+            kind: MigrationKind::Up,
+        },
+        // ---------- Retire Planning ----------
+        Migration {
+            version: 18,
+            description: "expand planner_settings with min/max fixed costs per year",
+            sql: r#"
+                ALTER TABLE planner_settings ADD COLUMN this_year_salary_cents INTEGER NOT NULL DEFAULT 0;
+                ALTER TABLE planner_settings ADD COLUMN this_year_min_fixed_cents INTEGER NOT NULL DEFAULT 0;
+                ALTER TABLE planner_settings ADD COLUMN this_year_max_fixed_cents INTEGER NOT NULL DEFAULT 0;
+                ALTER TABLE planner_settings ADD COLUMN next_year_min_fixed_cents INTEGER NOT NULL DEFAULT 0;
+                ALTER TABLE planner_settings ADD COLUMN next_year_max_fixed_cents INTEGER NOT NULL DEFAULT 0;
+            "#,
+            kind: MigrationKind::Up,
+        },
+        Migration {
+            version: 17,
+            description: "create retire planning tables",
+            sql: r#"
+                CREATE TABLE IF NOT EXISTS retire_goals (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    name TEXT NOT NULL,
+                    monthly_cost_cents INTEGER NOT NULL DEFAULT 0
+                );
+
+                CREATE TABLE IF NOT EXISTS planner_settings (
+                    id INTEGER PRIMARY KEY CHECK(id = 1),
+                    current_monthly_cost_cents INTEGER NOT NULL DEFAULT 0,
+                    fixed_cost_cents INTEGER NOT NULL DEFAULT 0,
+                    next_year_salary_cents INTEGER NOT NULL DEFAULT 0
+                );
+
+                INSERT OR IGNORE INTO planner_settings (id, current_monthly_cost_cents, fixed_cost_cents, next_year_salary_cents)
+                VALUES (1, 0, 0, 0);
+            "#,
+            kind: MigrationKind::Up,
+        },
     ]
 }

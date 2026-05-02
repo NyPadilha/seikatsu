@@ -60,7 +60,6 @@ const Accounts: React.FC = () => {
 	};
 
 	const totalBalance = active.reduce((sum, a) => {
-		if (a.type === "credit") return sum - a.balance_cents;
 		return sum + a.balance_cents;
 	}, 0);
 

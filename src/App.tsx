@@ -17,6 +17,7 @@ import Crypto from "./pages/investments/Crypto";
 import Earnings from "./pages/investments/Earnings";
 import FixedIncome from "./pages/investments/FixedIncome";
 import MonthlyCashFlow from "./pages/investments/MonthlyCashFlow";
+import Retire from "./pages/investments/Retire";
 import Trainings from "./pages/Trainings";
 import Travels from "./pages/Travels";
 import "./App.scss";
@@ -41,6 +42,7 @@ const App: React.FC = () => {
 				<Route path="/fixed-income" element={<FixedIncome />} />
 				<Route path="/earnings" element={<Earnings />} />
 				<Route path="/crypto" element={<Crypto />} />
+				<Route path="/retire" element={<Retire />} />
 				<Route path="/goals" element={<Goals />} />
 				<Route path="/training" element={<Trainings />} />
 				<Route path="/travels" element={<Travels />} />

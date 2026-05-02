@@ -1959,7 +1959,7 @@ main {
   }
 
   .pie-card {
-    min-height: 340px;
+    min-height: 370px;
   }
 
   // ── budget editor ──
@@ -2011,7 +2011,7 @@ main {
       @include flex(column, flex-start, stretch);
       gap: 10px;
       overflow-y: auto;
-      max-height: 260px;
+      max-height: 290px;
       padding-right: 4px;
 
       &::-webkit-scrollbar {
@@ -6851,8 +6851,6 @@ main {
   }
 }
 
-// ─── Debts ────────────────────────────────────────────────────────────────────
-
 #debts {
   @include flex(column, flex-start, stretch);
   width: 100%;
@@ -7236,6 +7234,377 @@ main {
 
     strong {
       color: $text-neutral-secondary;
+    }
+  }
+}
+
+#retire {
+  @include flex(column, flex-start, stretch);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(100vh - 36px);
+  padding: 24px 40px 40px;
+
+  input[type='number'] {
+
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+    }
+  }
+
+  // ── Top 3 parts: horizontal card row ──
+  .retire-top {
+    @include flex(row, flex-start, flex-start);
+    gap: 16px;
+    margin-bottom: 24px;
+    align-items: stretch;
+    min-width: 0;
+    width: 100%;
+  }
+
+  // ── Part 1 card ──
+  .retire-card {
+    background: $bg-default-secondary;
+    border: 1px solid $border-default-default;
+    border-radius: 10px;
+    padding: 16px 18px;
+
+    .card-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: $text-neutral-tertiary;
+      margin: 0 0 12px;
+    }
+  }
+
+  // Part 1 takes remaining space
+  .retire-card-goals {
+    flex: 1;
+    min-width: 0;
+  }
+
+  // Parts 2 & 3 fixed width
+  .retire-card-calc {
+    flex-shrink: 0;
+    width: 240px;
+  }
+
+  // ── Goals table inside card ──
+  .table-header {
+    @include flex(row, space-between, center);
+    margin-bottom: 10px;
+  }
+
+  .retire-add-btn {
+    @include flex(row, center, center);
+    gap: 4px;
+    background: transparent;
+    border: 1px solid $border-default-default;
+    border-radius: 5px;
+    color: $text-neutral-tertiary;
+    cursor: pointer;
+    font-family: 'Inter Variable', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    transition: background 0.15s, color 0.15s;
+
+    &:hover {
+      background: $bg-default-default-hover;
+      color: $text-neutral-secondary;
+    }
+  }
+
+  .retire-empty {
+    color: $text-neutral-tertiary;
+    font-size: 12px;
+    padding: 16px 0;
+    text-align: center;
+  }
+
+  .retire-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+
+    th {
+      border-bottom: 1px solid $border-default-default;
+      color: $text-neutral-tertiary;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 5px 8px;
+      text-align: left;
+    }
+
+    td {
+      border-bottom: 1px solid $border-default-default;
+      color: $text-neutral-secondary;
+      padding: 7px 8px;
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: $bg-default-default;
+    }
+
+    .retire-value {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .retire-actions {
+      @include flex(row, flex-end, center);
+      gap: 2px;
+      white-space: nowrap;
+
+      button {
+        background: transparent;
+        border: none;
+        border-radius: 4px;
+        color: $text-neutral-tertiary;
+        cursor: pointer;
+        padding: 3px 4px;
+        transition: color 0.15s, background 0.15s;
+
+        &:hover {
+          color: $text-neutral-secondary;
+          background: $bg-default-default;
+        }
+
+        &.delete-btn:hover {
+          color: $icon-danger-tertiary;
+        }
+      }
+    }
+  }
+
+  // ── Summary rows at bottom of Part 1 card ──
+  .retire-summary {
+    border-top: 1px solid $border-default-default;
+    margin-top: 8px;
+    padding-top: 8px;
+
+    .summary-row {
+      @include flex(row, space-between, center);
+      padding: 5px 0;
+
+      span {
+        color: $text-neutral-tertiary;
+        font-size: 11px;
+      }
+
+      strong {
+        color: $text-neutral-secondary;
+        font-size: 11px;
+        font-weight: 700;
+
+        &.highlight {
+          color: $text-warning-secondary;
+          font-size: 13px;
+        }
+      }
+
+      .input-wrap {
+        @include flex(row, flex-end, center);
+        gap: 3px;
+
+        span {
+          color: $text-neutral-tertiary;
+          font-size: 10px;
+        }
+
+        input {
+          background: $bg-default-default;
+          border: 1px solid $border-default-default;
+          border-radius: 4px;
+          color: $text-neutral-secondary;
+          font-family: 'Inter Variable', sans-serif;
+          font-size: 12px;
+          font-weight: 700;
+          padding: 2px 6px;
+          text-align: right;
+          width: 90px;
+
+          &:focus {
+            outline: none;
+            border-color: $border-warning-secondary;
+          }
+        }
+      }
+    }
+
+    .summary-divider {
+      border-top: 1px solid $border-default-default;
+      margin: 4px 0;
+    }
+  }
+
+  // ── Parts 2 & 3: calc cards ──
+  .retirement-calc {
+    @include flex(column, flex-start, stretch);
+    gap: 10px;
+
+    .calc-row {
+      @include flex(column, flex-start, stretch);
+      gap: 4px;
+      background: $bg-default-default;
+      border: 1px solid $border-default-default;
+      border-radius: 6px;
+      padding: 10px 12px;
+
+      .calc-label {
+        font-size: 10px;
+        color: $text-neutral-tertiary;
+        font-weight: 500;
+
+        strong {
+          color: $text-neutral-secondary;
+          font-weight: 700;
+        }
+      }
+
+      .calc-value {
+        font-size: 15px;
+        font-weight: 700;
+        color: $text-positive-default;
+      }
+    }
+  }
+
+  // ── Annual Planning ──
+  .retire-planning {
+    border-top: 1px solid $border-default-default;
+    padding-top: 20px;
+  }
+
+  .planning-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: $text-neutral-default;
+    margin: 0 0 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .planning-tables {
+    @include flex(row, flex-start, flex-start);
+    gap: 20px;
+    margin-bottom: 20px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .planning-year {
+    flex: 1;
+    border: 1px solid $border-default-default;
+    border-radius: 8px;
+    padding: 16px;
+    background: $bg-default-secondary;
+    min-width: 0;
+
+    h3 {
+      font-size: 13px;
+      font-weight: 700;
+      color: $text-neutral-default;
+      margin: 0 0 12px;
+    }
+
+    .year-settings {
+      @include flex(row, flex-start, flex-end);
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+
+      label {
+        @include flex(column, flex-start, stretch);
+        gap: 4px;
+
+        span {
+          font-size: 11px;
+          font-weight: 600;
+          color: $text-neutral-secondary;
+        }
+
+        .input-wrap {
+          @include flex(row, flex-end, center);
+          gap: 4px;
+
+          span {
+            color: $text-neutral-tertiary;
+            font-size: 10px;
+          }
+
+          input {
+            background: $bg-default-default;
+            border: 1px solid $border-default-default;
+            border-radius: 4px;
+            color: $text-neutral-secondary;
+            font-family: 'Inter Variable', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 2px 6px;
+            text-align: right;
+            width: 100px;
+
+            &:focus {
+              outline: none;
+              border-color: $border-warning-secondary;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .planning-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+
+    th {
+      background: $bg-default-default;
+      border-bottom: 1px solid $border-default-default;
+      color: $text-neutral-tertiary;
+      font-weight: 600;
+      padding: 6px 8px;
+      text-align: right;
+
+      &:first-child {
+        text-align: left;
+      }
+    }
+
+    td {
+      border-bottom: 1px solid $border-default-default;
+      color: $text-neutral-secondary;
+      padding: 6px 8px;
+      text-align: right;
+
+      &:first-child {
+        text-align: left;
+      }
+    }
+
+    tr:hover td {
+      background: $bg-default-default;
+    }
+
+    .total-row td {
+      font-weight: 700;
+      background: $bg-default-default;
+      border-top: 1px solid $border-default-default;
+    }
+
+    .now-row td {
+      color: $text-warning-secondary;
+      font-weight: 600;
     }
   }
 }

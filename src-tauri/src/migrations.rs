@@ -456,5 +456,40 @@ pub fn all_migrations() -> Vec<Migration> {
             "#,
             kind: MigrationKind::Up,
         },
+        // ---------- Retire Planning ----------
+        Migration {
+            version: 18,
+            description: "expand planner_settings with min/max fixed costs per year",
+            sql: r#"
+                ALTER TABLE planner_settings ADD COLUMN this_year_salary_cents INTEGER NOT NULL DEFAULT 0;
+                ALTER TABLE planner_settings ADD COLUMN this_year_min_fixed_cents INTEGER NOT NULL DEFAULT 0;
+                ALTER TABLE planner_settings ADD COLUMN this_year_max_fixed_cents INTEGER NOT NULL DEFAULT 0;
+                ALTER TABLE planner_settings ADD COLUMN next_year_min_fixed_cents INTEGER NOT NULL DEFAULT 0;
+                ALTER TABLE planner_settings ADD COLUMN next_year_max_fixed_cents INTEGER NOT NULL DEFAULT 0;
+            "#,
+            kind: MigrationKind::Up,
+        },
+        Migration {
+            version: 17,
+            description: "create retire planning tables",
+            sql: r#"
+                CREATE TABLE IF NOT EXISTS retire_goals (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    name TEXT NOT NULL,
+                    monthly_cost_cents INTEGER NOT NULL DEFAULT 0
+                );
+
+                CREATE TABLE IF NOT EXISTS planner_settings (
+                    id INTEGER PRIMARY KEY CHECK(id = 1),
+                    current_monthly_cost_cents INTEGER NOT NULL DEFAULT 0,
+                    fixed_cost_cents INTEGER NOT NULL DEFAULT 0,
+                    next_year_salary_cents INTEGER NOT NULL DEFAULT 0
+                );
+
+                INSERT OR IGNORE INTO planner_settings (id, current_monthly_cost_cents, fixed_cost_cents, next_year_salary_cents)
+                VALUES (1, 0, 0, 0);
+            "#,
+            kind: MigrationKind::Up,
+        },
     ]
 }

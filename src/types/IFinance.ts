@@ -266,3 +266,21 @@ export interface OwedToMeWithDetails extends OwedToMe {
 	from_account_name: string;
 	to_account_name: string | null;
 }
+
+/* ====================== RETIRE PLANNING ====================== */
+
+export interface RetireGoal {
+	id: number;
+	name: string;
+	monthly_cost_cents: number;
+}
+
+export interface PlannerSettings {
+	current_monthly_cost_cents: number;
+	this_year_salary_cents: number;
+	this_year_min_fixed_cents: number;
+	this_year_max_fixed_cents: number;
+	next_year_salary_cents: number;
+	next_year_min_fixed_cents: number;
+	next_year_max_fixed_cents: number;
+}

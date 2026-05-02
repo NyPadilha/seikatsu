@@ -399,5 +399,62 @@ pub fn all_migrations() -> Vec<Migration> {
             "#,
             kind: MigrationKind::Up,
         },
+        // ---------- Debts ----------
+        Migration {
+            version: 16,
+            description: "make owed_to_me.to_account_id nullable (assigned at pay time)",
+            sql: r#"
+                CREATE TABLE IF NOT EXISTS owed_to_me_new (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    person_name TEXT NOT NULL,
+                    value_cents INTEGER NOT NULL,
+                    description TEXT,
+                    from_account_id INTEGER NOT NULL,
+                    to_account_id INTEGER,
+                    is_paid INTEGER NOT NULL DEFAULT 0,
+                    created_date TEXT NOT NULL,
+                    paid_date TEXT,
+                    FOREIGN KEY (from_account_id) REFERENCES accounts(id),
+                    FOREIGN KEY (to_account_id) REFERENCES accounts(id)
+                );
+                INSERT INTO owed_to_me_new SELECT * FROM owed_to_me;
+                DROP TABLE owed_to_me;
+                ALTER TABLE owed_to_me_new RENAME TO owed_to_me;
+            "#,
+            kind: MigrationKind::Up,
+        },
+        Migration {
+            version: 15,
+            description: "create debts tables",
+            sql: r#"
+                CREATE TABLE IF NOT EXISTS my_debts (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    origin TEXT NOT NULL,
+                    creditor_account_id INTEGER,
+                    value_cents INTEGER NOT NULL DEFAULT 0,
+                    cet REAL NOT NULL DEFAULT 0,
+                    monthly_payment_cents INTEGER NOT NULL DEFAULT 0,
+                    outstanding_payments INTEGER NOT NULL DEFAULT 0,
+                    start_date TEXT NOT NULL,
+                    notes TEXT,
+                    FOREIGN KEY (creditor_account_id) REFERENCES accounts(id)
+                );
+
+                CREATE TABLE IF NOT EXISTS owed_to_me (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    person_name TEXT NOT NULL,
+                    value_cents INTEGER NOT NULL,
+                    description TEXT,
+                    from_account_id INTEGER NOT NULL,
+                    to_account_id INTEGER NOT NULL,
+                    is_paid INTEGER NOT NULL DEFAULT 0,
+                    created_date TEXT NOT NULL,
+                    paid_date TEXT,
+                    FOREIGN KEY (from_account_id) REFERENCES accounts(id),
+                    FOREIGN KEY (to_account_id) REFERENCES accounts(id)
+                );
+            "#,
+            kind: MigrationKind::Up,
+        },
     ]
 }

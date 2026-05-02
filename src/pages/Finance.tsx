@@ -197,6 +197,9 @@ const Finance: React.FC = () => {
 				<Link to="/investments" className="btn">
 					Investments
 				</Link>
+				<Link to="/debts" className="btn">
+					Debts
+				</Link>
 				{usdBrl ? (
 					<span className="usd-rate">US$ 1 = R$ {usdBrl}</span>
 				) : (

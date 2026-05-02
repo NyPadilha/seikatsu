@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import type React from "react";
 import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import PayBillModal from "../../components/finance/PayBillModal";
 import TransactionModal from "../../components/finance/TransactionModal";
 import TransferModal from "../../components/finance/TransferModal";
@@ -184,6 +185,9 @@ const Daily: React.FC = () => {
 				</div>
 
 				<div className="daily-actions">
+					<Link to="/categories" className="btn-categories">
+						Categories
+					</Link>
 					<button
 						type="button"
 						className="btn-income"

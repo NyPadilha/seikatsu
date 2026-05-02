@@ -9,15 +9,21 @@ import {
 import type React from "react";
 import { useEffect, useMemo, useState } from "react";
 import papersData from "../../assets/papers.json";
+import AddEarningModal from "../../components/investments/AddEarningModal";
 import AddPaperModal from "../../components/investments/AddPaperModal";
 import BrokerageNoteModal from "../../components/investments/BrokerageNoteModal";
 import TokenModal from "../../components/investments/TokenModal";
-import { getActiveAccounts } from "../../services/db/finance";
+import {
+	getActiveAccounts,
+	setAccountBalance,
+} from "../../services/db/finance";
 import {
 	createPaper,
+	deleteEarning,
 	deletePaper,
 	deleteTrade,
 	getAllAssets,
+	getAllEarnings,
 	getAllPapers,
 	getAllTrades,
 	updatePaper,
@@ -26,6 +32,7 @@ import { centsToBrl } from "../../services/formats";
 import {
 	CATEGORIES,
 	fetchPrices,
+	formatDate,
 	getBrapiToken,
 	profitPct,
 } from "../../services/investmentsHelper";
@@ -33,11 +40,12 @@ import type {
 	Account,
 	AssetCategory,
 	AssetWithPaper,
+	Earning,
 	Paper,
 	Trade,
 } from "../../types/IFinance";
 
-type View = "assets" | "trades" | "papers";
+type View = "assets" | "trades" | "papers" | "earnings";
 
 const Assets: React.FC = () => {
 	const [view, setView] = useState<View>("assets");
@@ -49,17 +57,21 @@ const Assets: React.FC = () => {
 	const [showAddPaper, setShowAddPaper] = useState(false);
 	const [investmentAccounts, setInvestmentAccounts] = useState<Account[]>([]);
 	const [showTokenModal, setShowTokenModal] = useState(false);
+	const [earnings, setEarnings] = useState<Earning[]>([]);
+	const [showAddEarning, setShowAddEarning] = useState(false);
 
 	const fetchAll = async () => {
-		const [a, t, p, accs] = await Promise.all([
+		const [a, t, p, accs, e] = await Promise.all([
 			getAllAssets(),
 			getAllTrades(),
 			getAllPapers(),
 			getActiveAccounts(),
+			getAllEarnings(),
 		]);
 		setAssets(a);
 		setTrades(t);
 		setPapers(p);
+		setEarnings(e);
 		setInvestmentAccounts(accs.filter((a) => a.type === "investment"));
 		// fetch prices for current assets
 		if (a.length > 0) {
@@ -123,6 +135,18 @@ const Assets: React.FC = () => {
 		fetchAll();
 	};
 
+	const handleDeleteEarning = async (earning: Earning) => {
+		const account = investmentAccounts.find((a) => a.name === earning.broker);
+		await deleteEarning(earning.id);
+		if (account) {
+			await setAccountBalance(
+				account.id,
+				account.balance_cents - earning.total_cents,
+			);
+		}
+		fetchAll();
+	};
+
 	return (
 		<main id="assets">
 			{showBrokerageModal && (
@@ -137,6 +161,13 @@ const Assets: React.FC = () => {
 				<AddPaperModal
 					onAdd={fetchAll}
 					onClose={() => setShowAddPaper(false)}
+				/>
+			)}
+			{showAddEarning && (
+				<AddEarningModal
+					accounts={investmentAccounts}
+					onSave={fetchAll}
+					onClose={() => setShowAddEarning(false)}
 				/>
 			)}
 
@@ -156,6 +187,13 @@ const Assets: React.FC = () => {
 						onClick={() => setView("trades")}
 					>
 						<List size={13} /> Trades
+					</button>
+					<button
+						type="button"
+						className={view === "earnings" ? "active" : ""}
+						onClick={() => setView("earnings")}
+					>
+						Earnings
 					</button>
 					<button type="button" onClick={() => setShowBrokerageModal(true)}>
 						<FileUp size={13} /> Upload Note
@@ -396,6 +434,77 @@ const Assets: React.FC = () => {
 							))}
 						</tbody>
 					</table>
+				</div>
+			)}
+
+			{/* ── earnings view ── */}
+			{view === "earnings" && (
+				<div className="earnings-content">
+					<div className="papers-header">
+						<button
+							type="button"
+							className="inv-btn-primary"
+							onClick={() => setShowAddEarning(true)}
+						>
+							<Plus size={13} /> Add Earning
+						</button>
+						{earnings.length > 0 && (
+							<span className="earnings-total">
+								Total:{" "}
+								<strong>
+									{centsToBrl(earnings.reduce((s, e) => s + e.total_cents, 0))}
+								</strong>
+							</span>
+						)}
+					</div>
+					{earnings.length === 0 ? (
+						<div className="empty-state">No earnings recorded yet.</div>
+					) : (
+						<table className="inv-table">
+							<thead>
+								<tr>
+									<th>Date</th>
+									<th>Ticker</th>
+									<th>Type</th>
+									<th>Qty</th>
+									<th>Per Share</th>
+									<th>Total</th>
+									<th>Broker</th>
+									<th />
+								</tr>
+							</thead>
+							<tbody>
+								{earnings.map((e) => (
+									<tr key={e.id}>
+										<td>{formatDate(e.date)}</td>
+										<td className="ticker-cell">{e.ticker}</td>
+										<td>
+											<span
+												className={`earn-type-badge ${e.type.toLowerCase().replace(" ", "-")}`}
+											>
+												{e.type}
+											</span>
+										</td>
+										<td>{e.quantity}</td>
+										<td>{centsToBrl(e.price_cents)}</td>
+										<td className="earn-total-cell">
+											{centsToBrl(e.total_cents)}
+										</td>
+										<td className="earn-broker">{e.broker}</td>
+										<td>
+											<button
+												type="button"
+												className="delete-btn"
+												onClick={() => handleDeleteEarning(e)}
+											>
+												<X size={12} />
+											</button>
+										</td>
+									</tr>
+								))}
+							</tbody>
+						</table>
+					)}
 				</div>
 			)}
 		</main>

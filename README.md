@@ -1,12 +1,13 @@
 # Tauri + React + Typescript
 
-## Travels
+## Health
 
-## Investments Rebalancing sheets
+## Travels
 
 ## IR calculator
 
-## Health
-
 ## Earnings
 - per month and total also only the month
+
+## Assets
+- reallocation auxiliary table

@@ -1,5 +1,6 @@
 import {
 	BookOpen,
+	Cross,
 	DollarSign,
 	Dumbbell,
 	Map as MapIcon,
@@ -56,6 +57,12 @@ const NAV_CARDS = [
 		label: "Travels",
 		icon: <MapIcon size={22} />,
 		color: "#06b6d4",
+	},
+	{
+		to: "/health",
+		label: "Health",
+		icon: <Cross size={22} />,
+		color: "#EC221F",
 	},
 ];
 

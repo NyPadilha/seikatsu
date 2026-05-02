@@ -15,11 +15,14 @@ import HabitCard from "../components/HabitCard";
 import HabitSettingsModal from "../components/HabitSettingsModal";
 import SkillRow from "../components/SkillRow";
 import SummaryStrip from "../components/SummaryStrip";
+import WeekPlanner from "../components/WeekPlanner";
 import { getTransactionsInRange } from "../services/db/finance";
 import { getAllSkills, getHabitsWithLogs } from "../services/db/home";
+import { getAllWorkouts } from "../services/db/training";
 import { today as todayStr } from "../services/investmentsHelper";
 import { monthRange, toYYYYMM } from "../services/monthlyCashFlowHelper";
 import type { HabitWithLog, Skill } from "../types/IHome";
+import type { Workout } from "../types/ITraining";
 
 const NAV_CARDS = [
 	{
@@ -69,6 +72,7 @@ const NAV_CARDS = [
 const Home: React.FC = () => {
 	const [habits, setHabits] = useState<HabitWithLog[]>([]);
 	const [skills, setSkills] = useState<Skill[]>([]);
+	const [workouts, setWorkouts] = useState<Workout[]>([]);
 	const [showHabitSettings, setShowHabitSettings] = useState(false);
 	const [income, setIncome] = useState(0);
 	const [expense, setExpense] = useState(0);
@@ -97,10 +101,16 @@ const Home: React.FC = () => {
 		);
 	};
 
+	const loadWorkouts = async () => {
+		const all = await getAllWorkouts();
+		setWorkouts(all);
+	};
+
 	useEffect(() => {
 		loadHabits();
 		loadSkills();
 		loadFinance();
+		loadWorkouts();
 	}, []);
 
 	return (
@@ -182,6 +192,11 @@ const Home: React.FC = () => {
 								</Link>
 							))}
 						</div>
+					</div>
+
+					{/* ── week planner ── */}
+					<div className="home-section">
+						<WeekPlanner workouts={workouts} />
 					</div>
 				</div>
 			</div>

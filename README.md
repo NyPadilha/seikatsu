@@ -1,7 +1,5 @@
 # Tauri + React + Typescript
 
-## Health
-
 ## Travels
 
 ## IR calculator
@@ -11,3 +9,6 @@
 
 ## Assets
 - reallocation auxiliary table
+
+## WeekPlanner
+- improve the table

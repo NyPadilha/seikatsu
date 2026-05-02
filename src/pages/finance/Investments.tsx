@@ -259,11 +259,14 @@ const Investments: React.FC = () => {
 				<Link to="/fixed-income" className="inv-nav-btn">
 					Fixed Income
 				</Link>
+				<Link to="/crypto" className="inv-nav-btn">
+					Crypto
+				</Link>
 				<Link to="/earnings" className="inv-nav-btn">
 					Earnings
 				</Link>
-				<Link to="/crypto" className="inv-nav-btn">
-					Crypto
+				<Link to="/first-allocation" className="inv-nav-btn">
+					First Allocation
 				</Link>
 			</div>
 

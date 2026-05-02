@@ -877,6 +877,95 @@ main {
       letter-spacing: 0.08em;
     }
   }
+
+  // ── week planner ──
+  .week-planner {
+    background: $bg-default-secondary;
+    border: 1px solid $border-default-default;
+    border-radius: 10px;
+    padding: 16px 20px;
+
+    h2 {
+      font-size: 13px;
+      font-weight: 700;
+      color: $text-neutral-secondary;
+      margin-bottom: 14px;
+    }
+
+    .week-planner-table {
+      @include flex(row, stretch, stretch);
+      gap: 8px;
+    }
+
+    .week-day-col {
+      flex: 1;
+      @include flex(column, flex-start, stretch);
+      gap: 6px;
+      padding: 10px 8px;
+      background: $bg-default-default;
+      border: 1px solid $border-default-default;
+      border-radius: 8px;
+      transition: border-color 0.15s;
+
+      &.today {
+        border-color: $text-warning-secondary;
+      }
+    }
+
+    .week-day-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: $text-neutral-tertiary;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: center;
+
+      .week-day-col.today & {
+        color: $text-warning-secondary;
+      }
+    }
+
+    .week-day-select {
+      background: $bg-default-secondary;
+      border: 1px solid $border-default-default;
+      border-radius: 5px;
+      color: $text-neutral-tertiary;
+      font-size: 11px;
+      font-family: 'Inter Variable', sans-serif;
+      padding: 4px 6px;
+      width: 100%;
+      cursor: pointer;
+      outline: none;
+
+      &.active {
+        color: $text-neutral-secondary;
+        border-color: $text-warning-secondary;
+      }
+
+      &.rest {
+        color: $text-neutral-tertiary;
+        border-color: $border-default-default;
+      }
+
+      option {
+        background: $bg-default-secondary;
+      }
+    }
+
+    .week-day-badge {
+      font-size: 10px;
+      font-weight: 600;
+      color: $text-warning-secondary;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+
+      &.rest {
+        color: $text-neutral-tertiary;
+      }
+    }
+  }
 }
 
 #animelist {

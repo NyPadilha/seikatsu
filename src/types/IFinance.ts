@@ -215,3 +215,54 @@ export interface AllocRow {
 	diff: number;
 	diffPct: number;
 }
+
+// ─── Debts ───────────────────────────────────────────────────────────────────
+
+export const DEBT_ORIGINS = [
+	"Real Estate Debt",
+	"Vehicle Debt",
+	"CDC",
+	"Personal Loan",
+	"Overdraft",
+	"Credit Card",
+	"Family Debt",
+	"Other Debt 1",
+	"Other Debt 2",
+	"Other Debt 3",
+	"Other Debt 4",
+] as const;
+
+export type DebtOrigin = (typeof DEBT_ORIGINS)[number];
+
+export interface MyDebt {
+	id: number;
+	origin: string;
+	creditor_account_id: number | null;
+	value_cents: number;
+	cet: number;
+	monthly_payment_cents: number;
+	outstanding_payments: number;
+	start_date: string;
+	notes?: string | null;
+}
+
+export interface MyDebtWithDetails extends MyDebt {
+	creditor_name: string | null;
+}
+
+export interface OwedToMe {
+	id: number;
+	person_name: string;
+	value_cents: number;
+	description?: string | null;
+	from_account_id: number;
+	to_account_id: number | null;
+	is_paid: 0 | 1;
+	created_date: string;
+	paid_date?: string | null;
+}
+
+export interface OwedToMeWithDetails extends OwedToMe {
+	from_account_name: string;
+	to_account_name: string | null;
+}

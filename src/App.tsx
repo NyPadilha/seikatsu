@@ -7,6 +7,7 @@ import Finance from "./pages/Finance";
 import Accounts from "./pages/finance/Accounts";
 import Categories from "./pages/finance/Categories";
 import Daily from "./pages/finance/Daily";
+import Debts from "./pages/finance/Debts";
 import FinancialAssets from "./pages/finance/FinancialAssets";
 import Investments from "./pages/finance/Investments";
 import Goals from "./pages/Goals";
@@ -32,6 +33,7 @@ const App: React.FC = () => {
 				<Route path="/accounts" element={<Accounts />} />
 				<Route path="/categories" element={<Categories />} />
 				<Route path="/daily" element={<Daily />} />
+				<Route path="/debts" element={<Debts />} />
 				<Route path="/financial-assets" element={<FinancialAssets />} />
 				<Route path="/investments" element={<Investments />} />
 				<Route path="/monthly-cash-flow" element={<MonthlyCashFlow />} />

@@ -491,5 +491,32 @@ pub fn all_migrations() -> Vec<Migration> {
             "#,
             kind: MigrationKind::Up,
         },
+        // ---------- Health ----------
+        Migration {
+            version: 19,
+            description: "create health tables",
+            sql: r#"
+                CREATE TABLE IF NOT EXISTS body_metrics (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    date TEXT NOT NULL UNIQUE,
+                    weight_kg REAL,
+                    height_cm REAL,
+                    waist_cm REAL,
+                    bmi REAL
+                );
+
+                CREATE TABLE IF NOT EXISTS bioage_logs (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    date TEXT NOT NULL UNIQUE,
+                    wh_ratio REAL,
+                    sit_reach_cm REAL,
+                    reaction_ms INTEGER,
+                    one_leg_sec INTEGER,
+                    push_ups INTEGER,
+                    estimated_age INTEGER
+                );
+            "#,
+            kind: MigrationKind::Up,
+        },
     ]
 }

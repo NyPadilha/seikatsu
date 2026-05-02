@@ -200,6 +200,9 @@ const Finance: React.FC = () => {
 				<Link to="/debts" className="btn">
 					Debts
 				</Link>
+				<Link to="/retire" className="btn">
+					Retire Planner
+				</Link>
 				{usdBrl ? (
 					<span className="usd-rate">US$ 1 = R$ {usdBrl}</span>
 				) : (
@@ -228,13 +231,13 @@ const Finance: React.FC = () => {
 				{/* ideal pie */}
 				<div className="fin-card pie-card">
 					<h3>Ideal Allocation</h3>
-					<ResponsiveContainer width="100%" height={300}>
+					<ResponsiveContainer width="100%" height={330}>
 						<PieChart>
 							<Pie
 								data={idealPieData}
 								cx="50%"
 								cy="50%"
-								outerRadius={125}
+								outerRadius={130}
 								dataKey="value"
 								labelLine={false}
 								label={renderCustomLabel}
@@ -261,13 +264,13 @@ const Finance: React.FC = () => {
 				{/* actual pie */}
 				<div className="fin-card pie-card">
 					<h3>This Month</h3>
-					<ResponsiveContainer width="100%" height={300}>
+					<ResponsiveContainer width="100%" height={330}>
 						<PieChart>
 							<Pie
 								data={actualPieData}
 								cx="50%"
 								cy="50%"
-								outerRadius={125}
+								outerRadius={130}
 								dataKey="value"
 								labelLine={false}
 								label={renderCustomLabel}

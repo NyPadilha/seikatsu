@@ -2939,6 +2939,26 @@ main {
       @include flex(row, flex-end, center);
       gap: 8px;
 
+      .btn-categories {
+        @include flex(row, center, center);
+        border: 1px solid $border-default-default;
+        border-radius: 5px;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 7px 14px;
+        cursor: pointer;
+        font-family: 'Inter Variable', sans-serif;
+        letter-spacing: 0.02em;
+        color: $text-neutral-tertiary;
+        background: transparent;
+        text-decoration: none;
+
+        &:hover {
+          background: $bg-default-default-hover;
+          color: $text-neutral-secondary;
+        }
+      }
+
       button {
         @include flex(row, center, center);
         gap: 5px;
@@ -3486,6 +3506,7 @@ main {
           color: $text-warning-secondary;
         }
       }
+
     }
 
     .total-portfolio {
@@ -3678,11 +3699,23 @@ main {
 
   // ── trades & papers tables ──
   .trades-content,
-  .papers-content {
+  .papers-content,
+  .earnings-content {
     padding: 20px 24px;
 
     .papers-header {
+      @include flex(row, flex-start, center);
+      gap: 16px;
       margin-bottom: 16px;
+
+      .earnings-total {
+        font-size: 12px;
+        color: $text-neutral-tertiary;
+
+        strong {
+          color: $text-neutral-secondary;
+        }
+      }
     }
   }
 
@@ -4311,10 +4344,9 @@ main {
   }
 }
 
-#earnings {
-  @include flex(column, flex-start, stretch);
-  width: 100%;
-  min-height: calc(100vh - 36px);
+#earnings,
+#assets {
+  // earnings view shared styles
 
   // ── modal ──
   .earn-modal-backdrop {

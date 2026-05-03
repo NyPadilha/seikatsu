@@ -12,3 +12,6 @@
 
 ## WeekPlanner
 - improve the table
+
+## Daily Planner
+- add should be with a modal

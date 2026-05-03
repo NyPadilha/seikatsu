@@ -518,5 +518,28 @@ pub fn all_migrations() -> Vec<Migration> {
             "#,
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 20,
+            description: "create health tables",
+            sql: r#"
+                CREATE TABLE IF NOT EXISTS daily_planner (
+                    id              INTEGER PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+                    sleep_start     INTEGER NOT NULL DEFAULT 1380,
+                    sleep_minutes   INTEGER NOT NULL DEFAULT 480,
+                    fasting_start   INTEGER NOT NULL DEFAULT 1200,
+                    fasting_minutes INTEGER NOT NULL DEFAULT 960
+                );
+                INSERT OR IGNORE INTO daily_planner (id) VALUES (1);
+
+                CREATE TABLE IF NOT EXISTS daily_planner_blocks (
+                    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+                    label          TEXT    NOT NULL,
+                    color          TEXT    NOT NULL DEFAULT '#E8B931',
+                    start_minutes  INTEGER NOT NULL,
+                    end_minutes    INTEGER NOT NULL
+                );
+            "#,
+            kind: MigrationKind::Up,
+        },
     ]
 }

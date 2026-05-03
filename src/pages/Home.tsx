@@ -11,6 +11,7 @@ import {
 import type React from "react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import DailyPlanner from "../components/DailyPlanner";
 import HabitCard from "../components/HabitCard";
 import HabitSettingsModal from "../components/HabitSettingsModal";
 import SkillRow from "../components/SkillRow";
@@ -192,6 +193,11 @@ const Home: React.FC = () => {
 								</Link>
 							))}
 						</div>
+					</div>
+
+					{/* ── daily planner ── */}
+					<div className="home-section">
+						<DailyPlanner />
 					</div>
 
 					{/* ── week planner ── */}

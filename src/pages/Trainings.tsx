@@ -34,9 +34,6 @@ const Trainings: React.FC = () => {
 				</button>
 			</div>
 
-			{/* ── sensitivity calc ── */}
-			<SensCalc />
-
 			{/* ── workout grid ── */}
 			<div className="tr-grid">
 				{workouts.length === 0 && (
@@ -48,6 +45,9 @@ const Trainings: React.FC = () => {
 					<WorkoutCard key={w.id} workout={w} onUpdate={load} />
 				))}
 			</div>
+
+			{/* ── sensitivity calc ── */}
+			<SensCalc />
 		</main>
 	);
 };

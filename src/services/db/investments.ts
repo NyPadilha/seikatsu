@@ -228,14 +228,13 @@ export const getAllEarnings = async (): Promise<Earning[]> => {
 
 export const createEarning = async (earning: NewEarning): Promise<Earning> => {
     const db = await getDb();
-    const total = earning.price_cents * earning.quantity;
     const res: QueryResult = await db.execute(
         `INSERT INTO earnings (date, ticker, type, price_cents, quantity, total_cents, broker)
          VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id`,
         [earning.date, earning.ticker, earning.type, earning.price_cents,
-         earning.quantity, total, earning.broker]
+         earning.quantity, earning.total_cents, earning.broker]
     );
-    return { ...earning, total_cents: total, id: Number(res.lastInsertId) };
+    return { ...earning, id: Number(res.lastInsertId) };
 };
 
 export const deleteEarning = async (id: number): Promise<void> => {

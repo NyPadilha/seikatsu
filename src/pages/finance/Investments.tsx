@@ -3,12 +3,14 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import AllocTable from "../../components/investments/AllocTable";
 import PieCard from "../../components/investments/PieCard";
+import { getActiveAccounts } from "../../services/db/finance";
 import {
 	getAllAssets,
 	getAllCrypto,
 	getAllFixedIncome,
 } from "../../services/db/investments";
 import {
+	CATEGORIES,
 	fetchPrices,
 	getBrapiToken,
 	getTargets,
@@ -16,6 +18,7 @@ import {
 } from "../../services/investmentsHelper";
 import { fmtBrl } from "../../services/monthlyCashFlowHelper";
 import type {
+	Account,
 	AllocRow,
 	AssetWithPaper,
 	CryptoAsset,
@@ -24,6 +27,8 @@ import type {
 } from "../../types/IFinance";
 
 const today = new Date();
+
+const FIXED_TYPES = ["Post-Fixed", "Inflation-Linked", "Prefixed"] as const;
 
 const daysUntil = (dateStr: string) => {
 	const t = new Date(dateStr + "T00:00:00");
@@ -47,17 +52,20 @@ const Investments: React.FC = () => {
 	const [prices, setPrices] = useState<Record<string, number>>({});
 	const [targets, setTargets] = useState<Record<string, number>>(getTargets());
 	const [loading, setLoading] = useState(true);
+	const [investmentAccounts, setInvestmentAccounts] = useState<Account[]>([]);
 
 	const fetchAll = useCallback(async () => {
 		setLoading(true);
-		const [a, fi, cr] = await Promise.all([
+		const [a, fi, cr, accs] = await Promise.all([
 			getAllAssets(),
 			getAllFixedIncome(),
 			getAllCrypto(),
+			getActiveAccounts(),
 		]);
 		setAssets(a);
 		setFixedIncome(fi);
 		setCrypto(cr);
+		setInvestmentAccounts(accs.filter((acc) => acc.type === "investment"));
 
 		// fetch live prices
 		if (a.length > 0 && getBrapiToken()) {
@@ -121,32 +129,34 @@ const Investments: React.FC = () => {
 		list: FixedIncomeAsset[],
 		tableKey: string,
 	): AllocRow[] => {
-		const groups: Record<string, number> = {};
+		const groups: Record<string, number> = { "Post-Fixed": 0, "Inflation-Linked": 0, "Prefixed": 0 };
 		for (const f of list) {
 			const cls = classifyFixed(f);
 			groups[cls] = (groups[cls] ?? 0) + f.net_cents;
 		}
 		const total = Object.values(groups).reduce((s, v) => s + v, 0);
-		return Object.entries(groups).map(([label, value]) => {
+		return FIXED_TYPES.map((label) => {
+			const value = groups[label] ?? 0;
 			const tgt = getTarget(tableKey, label);
 			const idealValue = (tgt / 100) * total;
 			const actualPct = total > 0 ? (value / total) * 100 : 0;
-			const diff = value - idealValue;
+			const diff = idealValue - value;
 			const diffPct = idealValue > 0 ? (diff / idealValue) * 100 : 0;
-			return {
-				label,
-				value,
-				targetPct: tgt,
-				actualPct,
-				idealValue,
-				diff,
-				diffPct,
-			};
+			return { label, value, targetPct: tgt, actualPct, idealValue, diff, diffPct };
 		});
 	};
 
+	const cashInAccounts = useMemo(
+		() => investmentAccounts.reduce((s, a) => s + Math.max(a.balance_cents, 0), 0),
+		[investmentAccounts],
+	);
+
 	const buildLongRows = (tableKey: string): AllocRow[] => {
 		const groups: Record<string, number> = {};
+		// seed all known categories with 0
+		for (const cat of CATEGORIES) groups[cat] = 0;
+		groups["Crypto"] = 0;
+		// fill actual values
 		for (const a of assets) {
 			const v = assetValue(a);
 			groups[a.category] = (groups[a.category] ?? 0) + v;
@@ -154,22 +164,19 @@ const Investments: React.FC = () => {
 		for (const c of crypto) {
 			groups["Crypto"] = (groups["Crypto"] ?? 0) + c.total_paid_cents;
 		}
+		if (cashInAccounts > 0) {
+			groups["Cash"] = cashInAccounts;
+		}
 		const total = Object.values(groups).reduce((s, v) => s + v, 0);
-		return Object.entries(groups).map(([label, value]) => {
+		const labels = [...CATEGORIES, "Crypto", ...(cashInAccounts > 0 ? ["Cash"] : [])];
+		return labels.map((label) => {
+			const value = groups[label] ?? 0;
 			const tgt = getTarget(tableKey, label);
 			const idealValue = (tgt / 100) * total;
 			const actualPct = total > 0 ? (value / total) * 100 : 0;
-			const diff = value - idealValue;
+			const diff = idealValue - value;
 			const diffPct = idealValue > 0 ? (diff / idealValue) * 100 : 0;
-			return {
-				label,
-				value,
-				targetPct: tgt,
-				actualPct,
-				idealValue,
-				diff,
-				diffPct,
-			};
+			return { label, value, targetPct: tgt, actualPct, idealValue, diff, diffPct };
 		});
 	};
 
@@ -193,12 +200,48 @@ const Investments: React.FC = () => {
 
 	const longRows = useMemo(
 		() => buildLongRows("long"),
-		[assets, crypto, targets, prices],
+		[assets, crypto, targets, prices, cashInAccounts],
 	);
 	const longTotal = useMemo(
-		() => totalVariable + totalCrypto,
-		[totalVariable, totalCrypto],
+		() => totalVariable + totalCrypto + cashInAccounts,
+		[totalVariable, totalCrypto, cashInAccounts],
 	);
+
+	// ── global total ──
+	const globalTotal = shortTotal + medTotal + longTotal;
+
+	// ── auxiliar table ──
+	// Combined: all variable asset categories (no Cash) + all 3 fixed income types
+	const auxTotal = (longTotal - cashInAccounts) + shortTotal + medTotal;
+	const auxRows = useMemo((): AllocRow[] => {
+		// variable rows: BR Stocks, US Stocks, FIIs, Crypto
+		const varGroups: Record<string, number> = { "BR Stocks": 0, "US Stocks": 0, "FIIs": 0, "Crypto": 0 };
+		for (const a of assets) {
+			if (a.category in varGroups) {
+				varGroups[a.category] += assetValue(a);
+			}
+		}
+		for (const c of crypto) {
+			varGroups["Crypto"] += c.total_paid_cents;
+		}
+		// fixed income rows: merge short + medium by type
+		const fixedGroups: Record<string, number> = { "Post-Fixed": 0, "Inflation-Linked": 0, "Prefixed": 0 };
+		for (const f of fixedIncome) {
+			const cls = classifyFixed(f);
+			fixedGroups[cls] = (fixedGroups[cls] ?? 0) + f.net_cents;
+		}
+		const allLabels = ["BR Stocks", "US Stocks", "FIIs", "Crypto", ...FIXED_TYPES];
+		const total = auxTotal;
+		return allLabels.map((label) => {
+			const value = (varGroups[label] ?? fixedGroups[label]) ?? 0;
+			const tgt = getTarget("aux", label);
+			const idealValue = (tgt / 100) * total;
+			const actualPct = total > 0 ? (value / total) * 100 : 0;
+			const diff = idealValue - value;
+			const diffPct = idealValue > 0 ? (diff / idealValue) * 100 : 0;
+			return { label, value, targetPct: tgt, actualPct, idealValue, diff, diffPct };
+		});
+	}, [assets, crypto, fixedIncome, targets, prices, auxTotal]);
 
 	// ── pie data ──
 	const walletPie: PieData[] = [
@@ -259,11 +302,11 @@ const Investments: React.FC = () => {
 				<Link to="/fixed-income" className="inv-nav-btn">
 					Fixed Income
 				</Link>
-				<Link to="/earnings" className="inv-nav-btn">
-					Earnings
-				</Link>
 				<Link to="/crypto" className="inv-nav-btn">
 					Crypto
+				</Link>
+				<Link to="/first-allocation" className="inv-nav-btn">
+					First Allocation
 				</Link>
 			</div>
 
@@ -314,11 +357,30 @@ const Investments: React.FC = () => {
 						/>
 						<AllocTable
 							title="Long Term"
-							subtitle="Variable assets and crypto"
+							subtitle="Variable assets, crypto and cash"
 							rows={longRows}
 							total={longTotal}
 							showDiff
 							tableKey="long"
+							onTargetChange={handleTargetChange}
+						/>
+					</div>
+
+					{/* ── global total ── */}
+					<div className="inv-global-total">
+						<span>Global Total</span>
+						<strong>{fmtBrl(globalTotal)}</strong>
+					</div>
+
+					{/* ── auxiliar rebalancing table ── */}
+					<div className="inv-aux-card">
+						<AllocTable
+							title="Auxiliar — Rebalancing"
+							subtitle="All categories combined (variable assets + fixed income)"
+							rows={auxRows}
+							total={auxTotal}
+							showDiff
+							tableKey="aux"
 							onTargetChange={handleTargetChange}
 						/>
 					</div>

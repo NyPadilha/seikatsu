@@ -147,20 +147,20 @@ $border-disabled-default: #444444;
 
 // scroll bar
 ::-webkit-scrollbar {
-  width: 2px;
+  width: 0px;
 }
 
-::-webkit-scrollbar-track {
-  background: $bg-default-secondary;
-}
+// ::-webkit-scrollbar-track {
+//   background: $bg-default-secondary;
+// }
 
-::-webkit-scrollbar-thumb {
-  background: $bg-default-default;
-}
+// ::-webkit-scrollbar-thumb {
+//   background: $bg-default-default;
+// }
 
-::-webkit-scrollbar-thumb:hover {
-  background: $bg-default-default-hover;
-}
+// ::-webkit-scrollbar-thumb:hover {
+//   background: $bg-default-default-hover;
+// }
 
 // styles
 :root {
@@ -875,6 +875,345 @@ main {
       color: $text-neutral-tertiary;
       text-transform: uppercase;
       letter-spacing: 0.08em;
+    }
+  }
+
+  // ── week planner ──
+  .week-planner {
+    background: $bg-default-secondary;
+    border: 1px solid $border-default-default;
+    border-radius: 10px;
+    padding: 16px 20px;
+
+    h2 {
+      font-size: 13px;
+      font-weight: 700;
+      color: $text-neutral-secondary;
+      margin-bottom: 14px;
+    }
+
+    .week-planner-table {
+      @include flex(row, stretch, stretch);
+      gap: 8px;
+    }
+
+    .week-day-col {
+      flex: 1;
+      @include flex(column, flex-start, stretch);
+      gap: 6px;
+      padding: 10px 8px;
+      background: $bg-default-default;
+      border: 1px solid $border-default-default;
+      border-radius: 8px;
+      transition: border-color 0.15s;
+
+      &.today {
+        border-color: $text-warning-secondary;
+      }
+    }
+
+    .week-day-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: $text-neutral-tertiary;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: center;
+
+      .week-day-col.today & {
+        color: $text-warning-secondary;
+      }
+    }
+
+    .week-day-select {
+      background: $bg-default-secondary;
+      border: 1px solid $border-default-default;
+      border-radius: 5px;
+      color: $text-neutral-tertiary;
+      font-size: 11px;
+      font-family: 'Inter Variable', sans-serif;
+      padding: 4px 6px;
+      width: 100%;
+      cursor: pointer;
+      outline: none;
+
+      &.active {
+        color: $text-neutral-secondary;
+        border-color: $text-warning-secondary;
+      }
+
+      &.rest {
+        color: $text-neutral-tertiary;
+        border-color: $border-default-default;
+      }
+
+      option {
+        background: $bg-default-secondary;
+      }
+    }
+
+    .week-day-badge {
+      font-size: 10px;
+      font-weight: 600;
+      color: $text-warning-secondary;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+
+      &.rest {
+        color: $text-neutral-tertiary;
+      }
+    }
+  }
+
+  // ── daily planner ──
+  .daily-planner {
+    background: $bg-default-secondary;
+    border: 1px solid $border-default-default;
+    border-radius: 10px;
+    padding: 16px 20px;
+
+    >h2 {
+      font-size: 13px;
+      font-weight: 700;
+      color: $text-neutral-secondary;
+      margin-bottom: 16px;
+    }
+
+    .daily-planner-inner {
+      @include flex(row, flex-start, flex-start);
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    // chart
+    .dp-chart-wrap {
+      @include flex(column, flex-start, center);
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .dp-legend {
+      @include flex(row, center, center);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .dp-legend-item {
+      @include flex(row, flex-start, center);
+      gap: 5px;
+      font-size: 10px;
+      color: $text-neutral-tertiary;
+    }
+
+    .dp-legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    // settings panel
+    .dp-settings {
+      display: flex;
+      flex-direction: row;
+      gap: 24px;
+      flex: 1;
+    }
+
+    .dp-settings-left {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 180px;
+      max-width: 180px;
+    }
+
+    .dp-settings-right {
+      flex: 2;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dp-section {
+      @include flex(column, flex-start, stretch);
+      gap: 8px;
+    }
+
+    .dp-section-header {
+      @include flex(row, space-between, center);
+    }
+
+    .dp-section-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: $text-neutral-tertiary;
+    }
+
+    .dp-row {
+      @include flex(row, flex-start, flex-end);
+      gap: 12px;
+
+      label {
+        @include flex(column, flex-start, flex-start);
+        gap: 4px;
+
+        span {
+          font-size: 10px;
+          color: $text-neutral-tertiary;
+        }
+      }
+    }
+
+    .dp-select {
+      background: $bg-default-default;
+      border: 1px solid $border-default-default;
+      border-radius: 5px;
+      color: $text-neutral-secondary;
+      font-size: 12px;
+      font-family: 'Inter Variable', sans-serif;
+      padding: 5px 8px;
+      cursor: pointer;
+      outline: none;
+
+      option {
+        background: $bg-default-secondary;
+      }
+    }
+
+    .dp-time-hint {
+      font-size: 10px;
+      color: $text-neutral-tertiary;
+    }
+
+    .dp-add-btn {
+      @include flex(row, center, center);
+      background: transparent;
+      border: 1px solid $border-default-default;
+      border-radius: 4px;
+      color: $text-neutral-tertiary;
+      cursor: pointer;
+      padding: 3px 5px;
+
+      &:hover {
+        border-color: $text-neutral-tertiary;
+        color: $text-neutral-secondary;
+      }
+    }
+
+    // block list
+    .dp-block-list {
+      @include flex(column, flex-start, stretch);
+      gap: 4px;
+    }
+
+    .dp-block-item {
+      @include flex(row, flex-start, center);
+      gap: 7px;
+      padding: 5px 8px;
+      background: $bg-default-default;
+      border-radius: 6px;
+    }
+
+    .dp-block-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dp-block-label {
+      flex: 1;
+      font-size: 12px;
+      color: $text-neutral-secondary;
+      font-weight: 500;
+    }
+
+    .dp-block-time {
+      font-size: 11px;
+      color: $text-neutral-tertiary;
+    }
+
+    .dp-block-del {
+      background: transparent;
+      border: none;
+      color: $text-neutral-tertiary;
+      cursor: pointer;
+      padding: 2px;
+      @include flex(row, center, center);
+
+      &:hover {
+        color: #ef4444;
+      }
+    }
+
+    // add form
+    .dp-add-form {
+      @include flex(column, flex-start, stretch);
+      gap: 8px;
+      padding: 10px;
+      background: $bg-default-default;
+      border: 1px solid $border-default-default;
+      border-radius: 8px;
+    }
+
+    .dp-input {
+      background: $bg-default-secondary;
+      border: 1px solid $border-default-default;
+      border-radius: 5px;
+      color: $text-neutral-secondary;
+      font-size: 12px;
+      font-family: 'Inter Variable', sans-serif;
+      padding: 6px 10px;
+      outline: none;
+
+      &::placeholder {
+        color: $text-neutral-tertiary;
+      }
+
+      &:focus {
+        border-color: $text-warning-secondary;
+      }
+    }
+
+    .dp-color-swatches {
+      @include flex(row, flex-start, center);
+      gap: 6px;
+    }
+
+    .dp-swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+
+      &.selected {
+        border-color: #fff;
+      }
+    }
+
+    .dp-save-btn {
+      background: $text-warning-secondary;
+      border: none;
+      border-radius: 5px;
+      color: #000;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: 'Inter Variable', sans-serif;
+      padding: 6px 12px;
+      cursor: pointer;
+      align-self: flex-end;
+
+      &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
     }
   }
 }
@@ -2939,6 +3278,26 @@ main {
       @include flex(row, flex-end, center);
       gap: 8px;
 
+      .btn-categories {
+        @include flex(row, center, center);
+        border: 1px solid $border-default-default;
+        border-radius: 5px;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 7px 14px;
+        cursor: pointer;
+        font-family: 'Inter Variable', sans-serif;
+        letter-spacing: 0.02em;
+        color: $text-neutral-tertiary;
+        background: transparent;
+        text-decoration: none;
+
+        &:hover {
+          background: $bg-default-default-hover;
+          color: $text-neutral-secondary;
+        }
+      }
+
       button {
         @include flex(row, center, center);
         gap: 5px;
@@ -3486,6 +3845,7 @@ main {
           color: $text-warning-secondary;
         }
       }
+
     }
 
     .total-portfolio {
@@ -3678,11 +4038,23 @@ main {
 
   // ── trades & papers tables ──
   .trades-content,
-  .papers-content {
+  .papers-content,
+  .earnings-content {
     padding: 20px 24px;
 
     .papers-header {
+      @include flex(row, flex-start, center);
+      gap: 16px;
       margin-bottom: 16px;
+
+      .earnings-total {
+        font-size: 12px;
+        color: $text-neutral-tertiary;
+
+        strong {
+          color: $text-neutral-secondary;
+        }
+      }
     }
   }
 
@@ -4311,10 +4683,9 @@ main {
   }
 }
 
-#earnings {
-  @include flex(column, flex-start, stretch);
-  width: 100%;
-  min-height: calc(100vh - 36px);
+#earnings,
+#assets {
+  // earnings view shared styles
 
   // ── modal ──
   .earn-modal-backdrop {
@@ -5559,7 +5930,7 @@ main {
   .inv-tables {
     @include flex(column, flex-start, stretch);
     gap: 16px;
-    padding: 20px 24px 0 24px;
+    padding: 20px 24px 16px 24px;
   }
 
   .inv-alloc-card {
@@ -5684,6 +6055,33 @@ main {
         }
       }
     }
+  }
+
+  // ── global total bar ──
+  .inv-global-total {
+    @include flex(row, flex-start, center);
+    gap: 12px;
+    padding: 12px 20px;
+    background: $bg-default-secondary;
+    border: 1px solid $border-default-default;
+    border-radius: 8px;
+    margin: 0 24px;
+
+    span {
+      font-size: 12px;
+      color: $text-neutral-tertiary;
+    }
+
+    strong {
+      font-size: 15px;
+      font-weight: 700;
+      color: $text-warning-secondary;
+    }
+  }
+
+  // ── auxiliar card ──
+  .inv-aux-card {
+    margin: 16px 24px 8px;
   }
 
   .inv-target-input {
@@ -6172,6 +6570,9 @@ main {
   .fa-column {
     @include flex(column, flex-start, stretch);
     gap: 0;
+    border: 1px solid $border-default-default;
+    border-radius: 8px;
+    overflow: hidden;
 
     .fa-column-title {
       font-size: 16px;
@@ -6181,9 +6582,7 @@ main {
       margin: 0 0 0 0;
       padding: 14px;
       background-color: $bg-default-secondary;
-      border: 1px solid $border-default-default;
-      border-bottom: none;
-      border-radius: 8px 8px 0 0;
+      border-bottom: 1px solid $border-default-default;
       letter-spacing: 0.05em;
     }
   }
@@ -6192,8 +6591,6 @@ main {
   .fa-table {
     width: 100%;
     border-collapse: collapse;
-    border: 1px solid $border-default-default;
-    border-radius: 0 0 8px 8px;
     overflow: hidden;
 
     .fa-row {
@@ -7605,6 +8002,734 @@ main {
     .now-row td {
       color: $text-warning-secondary;
       font-weight: 600;
+    }
+  }
+}
+
+#first-allocation {
+  @include flex(column, flex-start, stretch);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(100vh - 36px);
+  padding: 24px 40px 40px;
+  gap: 20px;
+
+  input[type='number'],
+  input[type='text'] {
+    font-family: 'Inter Variable', sans-serif;
+
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+    }
+  }
+
+  // ── shared card ──
+  .fa1-card {
+    background: $bg-default-secondary;
+    border: 1px solid $border-default-default;
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+
+  .fa1-card-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $text-neutral-tertiary;
+    margin: 0 0 14px;
+  }
+
+  // ── top row: settings + tickers side by side ──
+  .fa1-top {
+    @include flex(row, flex-start, flex-start);
+    gap: 16px;
+    min-width: 0;
+    width: 100%;
+  }
+
+  // ── settings card (left, fixed width) ──
+  .fa1-settings-card {
+    @include flex(column, flex-start, stretch);
+    gap: 14px;
+    width: 240px;
+    flex-shrink: 0;
+  }
+
+  .fa1-field {
+    @include flex(column, flex-start, stretch);
+    gap: 6px;
+
+    label {
+      font-size: 11px;
+      color: $text-neutral-tertiary;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    input {
+      background: $bg-default-default;
+      border: 1px solid $border-default-default;
+      border-radius: 6px;
+      color: $text-neutral-secondary;
+      font-size: 13px;
+      padding: 7px 10px;
+      outline: none;
+      width: 100%;
+      box-sizing: border-box;
+
+      &:focus {
+        border-color: $border-default-secondary;
+      }
+    }
+  }
+
+  .fa1-input-wrap {
+    @include flex(row, flex-start, center);
+    background: $bg-default-default;
+    border: 1px solid $border-default-default;
+    border-radius: 6px;
+    overflow: hidden;
+
+    span {
+      font-size: 12px;
+      color: $text-neutral-tertiary;
+      padding: 0 8px 0 10px;
+      flex-shrink: 0;
+    }
+
+    input {
+      background: transparent;
+      border: none;
+      padding: 7px 10px 7px 0;
+      flex: 1;
+      min-width: 0;
+
+      &:focus {
+        outline: none;
+      }
+    }
+  }
+
+  .fa1-value-per {
+    @include flex(row, space-between, center);
+    padding: 10px 12px;
+    background: $bg-default-default;
+    border: 1px solid $border-default-default;
+    border-radius: 6px;
+
+    span {
+      font-size: 11px;
+      color: $text-neutral-tertiary;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    strong {
+      font-size: 14px;
+      color: $text-warning-secondary;
+      font-weight: 700;
+    }
+  }
+
+  .fa1-fetch-btn {
+    @include flex(row, center, center);
+    gap: 7px;
+    background: $bg-default-default;
+    border: 1px solid $border-default-default;
+    border-radius: 6px;
+    color: $text-neutral-secondary;
+    cursor: pointer;
+    font-family: 'Inter Variable', sans-serif;
+    font-size: 13px;
+    padding: 9px 0;
+    transition: background 0.15s;
+    width: 100%;
+
+    &:hover:not(:disabled) {
+      background: $bg-default-default-hover;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .fa1-spin {
+      animation: fa1-spin 0.9s linear infinite;
+    }
+  }
+
+  @keyframes fa1-spin {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .fa1-error {
+    font-size: 11px;
+    color: #ef4444;
+    padding: 7px 10px;
+    background: rgba(239, 68, 68, 0.07);
+    border: 1px solid rgba(239, 68, 68, 0.22);
+    border-radius: 6px;
+  }
+
+  // ── tickers card (right, grows) ──
+  .fa1-tickers-card {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .fa1-tickers {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 150px));
+    gap: 8px;
+  }
+
+  .fa1-ticker-item {
+    @include flex(row, flex-start, center);
+    gap: 6px;
+    background: $bg-default-default;
+    border: 1px solid $border-default-default;
+    border-radius: 6px;
+    padding: 6px 10px;
+
+    &:focus-within {
+      border-color: $border-default-secondary;
+    }
+
+    .fa1-ticker-num {
+      font-size: 10px;
+      color: $text-neutral-tertiary;
+      width: 14px;
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    input {
+      background: transparent;
+      border: none;
+      color: $text-neutral-secondary;
+      font-size: 13px;
+      font-weight: 600;
+      min-width: 0;
+      flex: 1;
+      outline: none;
+      letter-spacing: 0.04em;
+
+      &::placeholder {
+        color: $text-neutral-tertiary;
+        font-weight: 400;
+      }
+    }
+  }
+
+  // ── results card (full width below) ──
+  .fa1-results-card {
+    width: 100%;
+    padding: 16px 0 0;
+    overflow: hidden;
+
+    .fa1-card-title {
+      padding: 0 18px;
+    }
+  }
+
+  .fa1-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+
+    thead tr {
+      border-top: 1px solid $border-default-default;
+      border-bottom: 1px solid $border-default-default;
+
+      th {
+        padding: 9px 20px;
+        text-align: right;
+        font-size: 11px;
+        font-weight: 700;
+        color: $text-neutral-tertiary;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        background: $bg-default-default;
+
+        &:first-child {
+          text-align: center;
+          width: 36px;
+        }
+
+        &:nth-child(2) {
+          text-align: left;
+        }
+      }
+    }
+
+    tbody tr {
+      border-bottom: 1px solid rgba(68, 68, 68, 0.2);
+      transition: background 0.1s;
+
+      &:hover td {
+        background: $bg-default-default-hover;
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      &.fa1-no-price td {
+        color: $text-neutral-tertiary;
+      }
+    }
+
+    td {
+      padding: 10px 20px;
+      text-align: right;
+      color: $text-neutral-secondary;
+
+      &.fa1-idx {
+        text-align: center;
+        color: $text-neutral-tertiary;
+        font-size: 11px;
+      }
+
+      &.fa1-ticker-cell {
+        text-align: left;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+
+      &.fa1-qty {
+        font-weight: 600;
+      }
+
+      &.fa1-cost {
+        font-weight: 600;
+      }
+    }
+
+    tfoot {
+      .fa1-total-row td {
+        padding: 10px 20px;
+        text-align: right;
+        font-weight: 700;
+        color: $text-neutral-secondary;
+        background: $bg-default-default;
+        border-top: 2px solid $border-default-default;
+      }
+
+      .fa1-leftover-row td {
+        padding: 7px 20px;
+        text-align: right;
+        font-size: 12px;
+        color: $text-neutral-tertiary;
+        background: $bg-default-default;
+        border-bottom: 1px solid transparent;
+      }
+    }
+  }
+}
+
+#health {
+  @include flex(column, flex-start, stretch);
+  width: 100%;
+  min-height: calc(100vh - 36px);
+
+  // ── modals ──
+  .health-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(0, 0, 0, 0.55);
+  }
+
+  .health-modal {
+    @include flex(column, flex-start, stretch);
+    background-color: $bg-default-default;
+    border-radius: 10px;
+    border: 1px solid $border-default-secondary;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    padding: 24px;
+    gap: 12px;
+    width: 360px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+
+    &.wide {
+      width: 480px;
+    }
+
+    .health-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: transparent;
+      border: none;
+      color: $text-neutral-tertiary;
+      cursor: pointer;
+      padding: 3px;
+      border-radius: 3px;
+
+      &:hover {
+        color: $icon-danger-tertiary;
+      }
+    }
+
+    h2 {
+      font-size: 13px;
+      font-weight: 800;
+      color: $text-neutral-secondary;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .bioage-section-title {
+      font-size: 10px;
+      font-weight: 700;
+      color: $text-neutral-tertiary;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border-top: 1px solid $border-default-default;
+      padding-top: 8px;
+      margin-top: 2px;
+    }
+
+    .health-modal-row {
+      @include flex(row, flex-start, stretch);
+      gap: 10px;
+
+      label {
+        flex: 1;
+      }
+    }
+
+    .wh-result {
+      @include flex(column, center, center);
+      gap: 2px;
+      min-width: 60px;
+
+      span {
+        font-size: 9px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: $text-neutral-tertiary;
+      }
+
+      strong {
+        font-size: 14px;
+        font-weight: 700;
+        color: $text-warning-secondary;
+      }
+    }
+
+    label {
+      @include flex(column, flex-start, stretch);
+      gap: 4px;
+
+      span {
+        font-size: 10px;
+        font-weight: 600;
+        color: $text-neutral-tertiary;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      input {
+        background-color: $bg-default-secondary;
+        border: 1px solid $border-default-default;
+        border-radius: 4px;
+        color: $text-neutral-secondary;
+        font-size: 13px;
+        font-family: 'Inter Variable', sans-serif;
+        padding: 7px 10px;
+        width: 100%;
+        box-sizing: border-box;
+
+        &:focus {
+          outline: none;
+          border-color: $border-warning-secondary;
+        }
+      }
+    }
+
+    .bmi-preview {
+      font-size: 12px;
+      color: $text-neutral-tertiary;
+      background-color: $bg-default-secondary;
+      padding: 8px 12px;
+      border-radius: 5px;
+
+      strong {
+        font-weight: 700;
+      }
+    }
+
+    .bioage-preview {
+      font-size: 13px;
+      color: $text-neutral-tertiary;
+      background-color: $bg-positive-secondary;
+      padding: 10px 12px;
+      border-radius: 5px;
+      text-align: center;
+
+      strong {
+        font-size: 18px;
+        font-weight: 800;
+        color: $text-positive-tertiary;
+      }
+    }
+
+    .health-modal-save {
+      background-color: $bg-brand-default;
+      color: $text-brand-on-brand;
+      border: none;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+      margin-top: 4px;
+
+      &:hover {
+        background-color: $bg-brand-hover;
+      }
+    }
+  }
+
+  // ── header ──
+  .health-header {
+    @include flex(row, space-between, center);
+    padding: 16px 24px;
+    background-color: $bg-default-default;
+    border-bottom: 1px solid $border-default-default;
+    position: sticky;
+    top: 36px;
+    z-index: 100;
+
+    h1 {
+      font-size: 14px;
+      font-weight: 800;
+      color: $text-neutral-secondary;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .health-header-actions {
+      @include flex(row, flex-end, center);
+      gap: 8px;
+    }
+
+    .health-add-btn {
+      @include flex(row, center, center);
+      gap: 5px;
+      background-color: $bg-brand-default;
+      color: $text-brand-on-brand;
+      border: none;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+
+      &:hover {
+        background-color: $bg-brand-hover;
+      }
+
+      &.secondary {
+        background-color: $bg-default-secondary;
+        color: $text-neutral-tertiary;
+        border: 1px solid $border-default-default;
+
+        &:hover {
+          border-color: $border-warning-secondary;
+          color: $text-warning-secondary;
+          background-color: $bg-default-secondary;
+        }
+      }
+    }
+  }
+
+  // ── content ──
+  .health-content {
+    @include flex(column, flex-start, stretch);
+    gap: 20px;
+    padding: 20px 24px;
+  }
+
+  // ── stat cards row ──
+  .health-cards-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+  }
+
+  .health-stat-card {
+    @include flex(column, center, center);
+    gap: 4px;
+    background-color: $bg-default-default;
+    border: 1px solid $border-default-default;
+    border-radius: 10px;
+    padding: 16px;
+
+    span {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: $text-neutral-tertiary;
+    }
+
+    strong {
+      font-size: 22px;
+      font-weight: 800;
+      color: $text-neutral-secondary;
+    }
+
+    sub {
+      font-size: 10px;
+      color: $text-neutral-tertiary;
+      bottom: 0;
+    }
+
+    &.bioage-card strong {
+      color: $text-positive-tertiary;
+    }
+  }
+
+  // ── grid ──
+  .health-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  // ── chart cards ──
+  .health-chart-card {
+    background-color: $bg-default-default;
+    border: 1px solid $border-default-default;
+    border-radius: 10px;
+    padding: 16px;
+
+    h3 {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: $text-neutral-tertiary;
+      margin: 0 0 12px 0;
+    }
+  }
+
+  // ── table cards ──
+  .health-table-card {
+    background-color: $bg-default-default;
+    border: 1px solid $border-default-default;
+    border-radius: 10px;
+    overflow: hidden;
+
+    &.reference-card {
+      grid-column: 1 / -1;
+    }
+
+    h3 {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: $text-neutral-tertiary;
+      margin: 0;
+      padding: 14px 16px 10px 16px;
+      border-bottom: 1px solid $border-default-default;
+    }
+
+    .health-empty {
+      font-size: 12px;
+      color: $text-neutral-tertiary;
+      text-align: center;
+      padding: 24px;
+      margin: 0;
+    }
+  }
+
+  .health-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    thead tr {
+      border-bottom: 1px solid $border-default-default;
+      background-color: $bg-default-secondary;
+
+      th {
+        font-size: 9px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: $text-neutral-tertiary;
+        padding: 8px 14px;
+        text-align: left;
+        white-space: nowrap;
+      }
+    }
+
+    tbody tr {
+      border-bottom: 1px solid rgba(68, 68, 68, 0.2);
+      transition: background-color 0.1s;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      &:hover {
+        background-color: $bg-default-default-hover;
+      }
+
+      &:hover .health-delete {
+        color: $text-neutral-tertiary;
+      }
+
+      td {
+        font-size: 12px;
+        color: $text-neutral-tertiary;
+        padding: 7px 14px;
+        white-space: nowrap;
+
+        &.ref-age {
+          font-weight: 700;
+          color: $text-neutral-secondary;
+        }
+
+        &.bioage-val {
+          font-weight: 700;
+          color: $text-positive-tertiary;
+        }
+      }
+    }
+
+    .health-delete {
+      background: transparent;
+      border: none;
+      color: transparent;
+      cursor: pointer;
+      padding: 2px;
+      border-radius: 3px;
+
+      &:hover {
+        color: $icon-danger-tertiary !important;
+      }
     }
   }
 }

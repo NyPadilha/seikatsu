@@ -52,13 +52,13 @@ const PieCard: React.FC<PieCardProps> = ({ title, data }) => (
 		{data.length === 0 ? (
 			<p className="inv-pie-empty">No data</p>
 		) : (
-			<ResponsiveContainer width="100%" height={240}>
+			<ResponsiveContainer width="100%" height={300}>
 				<PieChart>
 					<Pie
 						data={data}
 						cx="50%"
 						cy="50%"
-						outerRadius={90}
+						outerRadius={125}
 						dataKey="value"
 						labelLine={false}
 						label={renderLabel}

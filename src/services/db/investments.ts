@@ -35,12 +35,13 @@ export const createPaper = async (paper: Paper): Promise<void> => {
 export const updatePaper = async (ticker: string, updates: Partial<Omit<Paper, 'ticker'>>): Promise<void> => {
     const db = await getDb();
     const fields: string[] = [];
-    const values: (string | null)[] = [];
+    const values: (string | number | null)[] = [];
     let idx = 1;
     if (updates.name !== undefined) { fields.push(`name = $${idx++}`); values.push(updates.name); }
     if (updates.category !== undefined) { fields.push(`category = $${idx++}`); values.push(updates.category); }
     if (updates.sector !== undefined) { fields.push(`sector = $${idx++}`); values.push(updates.sector ?? null); }
     if (updates.sub_category !== undefined) { fields.push(`sub_category = $${idx++}`); values.push(updates.sub_category ?? null); }
+    if (updates.target_pct !== undefined) { fields.push(`target_pct = $${idx++}`); values.push(updates.target_pct); }
     if (fields.length === 0) return;
     values.push(ticker);
     await db.execute(`UPDATE papers SET ${fields.join(", ")} WHERE ticker = $${idx}`, values);
@@ -167,7 +168,7 @@ const recalculateAsset = async (ticker: string): Promise<void> => {
 export const getAllAssets = async (): Promise<AssetWithPaper[]> => {
     const db = await getDb();
     return db.select<AssetWithPaper[]>(
-        `SELECT a.*, p.name, p.category, p.sector, p.sub_category
+        `SELECT a.*, p.name, p.category, p.sector, p.sub_category, p.target_pct
          FROM assets a
          JOIN papers p ON a.ticker = p.ticker
          ORDER BY p.category ASC, a.ticker ASC`

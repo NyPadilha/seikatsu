@@ -4028,6 +4028,108 @@ input[type="number"] {
     }
   }
 
+  // ── reallocation table ──
+  .realloc-section {
+    @include flex(column, flex-start, stretch);
+    gap: 12px;
+    padding-top: 8px;
+    border-top: 1px solid $border-default-default;
+  }
+
+  .realloc-header {
+    @include flex(row, space-between, center);
+
+    h2 {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: $text-neutral-tertiary;
+      margin: 0;
+    }
+
+    .realloc-total-pct {
+      font-size: 11px;
+      color: $text-neutral-tertiary;
+
+      strong {
+        color: $text-neutral-secondary;
+      }
+    }
+  }
+
+  .realloc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+
+    thead tr {
+      border-bottom: 1px solid $border-default-default;
+    }
+
+    th {
+      padding: 6px 10px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: $text-neutral-tertiary;
+      text-align: left;
+      white-space: nowrap;
+
+      &.num {
+        text-align: right;
+      }
+    }
+
+    td {
+      padding: 5px 10px;
+      color: $text-neutral-secondary;
+      border-bottom: 1px solid rgba(68, 68, 68, 0.25);
+      white-space: nowrap;
+
+      &.num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+
+      &.diff-cell {
+        font-weight: 600;
+
+        &.positive { color: $text-positive-tertiary; }
+        &.negative { color: $text-danger-tertiary; }
+      }
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover td {
+      background-color: $bg-default-secondary;
+    }
+
+    .target-pct-cell {
+      padding: 2px 10px;
+
+      input {
+        width: 60px;
+        text-align: right;
+        background: $bg-default-secondary;
+        border: 1px solid $border-default-default;
+        border-radius: 4px;
+        color: $text-neutral-secondary;
+        font-size: 12px;
+        padding: 2px 5px;
+
+        &:focus {
+          outline: none;
+          border-color: $border-brand-default;
+        }
+      }
+    }
+  }
+
   // ── trades & papers tables ──
   .trades-content,
   .papers-content,

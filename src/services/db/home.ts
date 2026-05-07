@@ -159,7 +159,7 @@ export const getHabitsWithLogs = async (
 export const getAllSkills = async (): Promise<Skill[]> => {
 	const db = await getDb();
 	return db.select<Skill[]>(
-		"SELECT * FROM skills ORDER BY CASE WHEN frequency = 'daily' THEN 0 ELSE 1 END, sort_order ASC, id ASC",
+		"SELECT * FROM skills ORDER BY sort_order ASC, id ASC",
 	);
 };
 

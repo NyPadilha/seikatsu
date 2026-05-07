@@ -241,7 +241,7 @@ const Finance: React.FC = () => {
 							>
 								{idealPieData.map((entry, index) => (
 									// biome-ignore lint: Cell deprecated but fill prop on data doesn't work without it
-									<Cell key={`cell-${index}`} fill={entry.color} />
+									<Cell key={entry.name} fill={entry.color} />
 								))}
 							</Pie>
 							<Tooltip formatter={(v) => centsToBrl(v as number)} />
@@ -274,7 +274,7 @@ const Finance: React.FC = () => {
 							>
 								{actualPieData.map((entry, index) => (
 									// biome-ignore lint: Cell deprecated but fill prop on data doesn't work without it
-									<Cell key={`cell-${index}`} fill={entry.color} />
+									<Cell key={entry.name} fill={entry.color} />
 								))}
 							</Pie>
 							<Tooltip formatter={(v) => centsToBrl(v as number)} />

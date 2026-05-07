@@ -85,7 +85,10 @@ export const estimateBioAge = (
 
 // ─── General helpers ──────────────────────────────────────────────────────────
 
-export const todayStr = () => new Date().toISOString().split("T")[0];
+export const todayStr = (): string => {
+	const d = new Date();
+	return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
 
 export const calcBMI = (weight: number, height: number): number =>
 	Number.parseFloat((weight / ((height / 100) ** 2)).toFixed(1));

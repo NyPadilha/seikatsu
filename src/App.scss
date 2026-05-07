@@ -8733,3 +8733,461 @@ main {
     }
   }
 }
+
+
+#travels {
+  @include flex(column, flex-start, stretch);
+  width: 100%;
+  min-height: calc(100vh - 36px);
+
+  .travels-header {
+    @include flex(row, space-between, center);
+    padding: 16px 24px;
+    background-color: $bg-default-default;
+    border-bottom: 1px solid $border-default-default;
+    position: sticky;
+    top: 36px;
+    z-index: 100;
+
+    h1 {
+      font-size: 14px;
+      font-weight: 800;
+      color: $text-neutral-secondary;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+  }
+
+  .travels-ext-btns {
+    @include flex(row, flex-end, center);
+    gap: 8px;
+  }
+
+  .travels-ext-btn {
+    @include flex(row, center, center);
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 5px;
+    border: 1px solid $border-default-default;
+    background: $bg-default-secondary;
+    color: $text-neutral-secondary;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Inter Variable', sans-serif;
+    text-decoration: none;
+    transition: background 0.15s;
+
+    &:hover {
+      background: $bg-default-tertiary;
+      color: $text-neutral-default;
+    }
+  }
+
+  .travels-map {
+    margin: 16px 24px 0;
+    height: 400px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid $border-default-default;
+    background: $bg-default-secondary;
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+  }
+
+  .travels-table-wrap {
+    @include flex(column, flex-start, stretch);
+    margin: 20px 24px 24px;
+    background-color: $bg-default-default;
+    border: 1px solid $border-default-default;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .travels-table-header {
+    @include flex(row, space-between, center);
+    padding: 14px 18px;
+    border-bottom: 1px solid $border-default-default;
+
+    h2 {
+      font-size: 13px;
+      font-weight: 800;
+      color: $text-neutral-secondary;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+  }
+
+  .travels-new-btn {
+    @include flex(row, center, center);
+    gap: 5px;
+    background-color: $bg-brand-default;
+    color: $text-brand-on-brand;
+    border: none;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-family: 'Inter Variable', sans-serif;
+
+    &:hover {
+      background-color: $bg-brand-hover;
+    }
+  }
+
+  .travels-list-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+
+    th {
+      text-align: left;
+      padding: 9px 18px;
+      color: $text-neutral-tertiary;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-bottom: 1px solid $border-default-default;
+      background: $bg-default-secondary;
+    }
+
+    td {
+      padding: 10px 18px;
+      border-bottom: 1px solid $border-default-default;
+      color: $text-neutral-secondary;
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .travels-row {
+      cursor: pointer;
+      transition: background 0.1s;
+
+      &:hover td {
+        background: $bg-default-secondary;
+      }
+    }
+
+    .travels-td-name {
+      font-weight: 600;
+      color: $text-neutral-default;
+    }
+
+    .travels-td-dates {
+      white-space: nowrap;
+      font-size: 11px;
+    }
+
+    .travels-td-people,
+    .travels-td-dests {
+      font-size: 11px;
+    }
+
+    .travels-empty {
+      text-align: center;
+      color: $text-neutral-tertiary;
+      padding: 32px;
+      font-size: 12px;
+    }
+  }
+
+  .travel-status-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  // travel modal
+  .travel-modal {
+    width: min(620px, 95vw);
+    max-height: 88vh;
+    overflow-y: auto;
+
+    .travel-modal-topbar {
+      @include flex(row, space-between, center);
+      gap: 12px;
+      margin-bottom: 4px;
+
+      .travel-modal-name {
+        flex: 1;
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid $border-default-default;
+        color: $text-neutral-default;
+        font-size: 16px;
+        font-weight: 700;
+        padding: 2px 0;
+        outline: none;
+        font-family: inherit;
+
+        &:focus {
+          border-bottom-color: $border-warning-secondary;
+        }
+
+        &::placeholder {
+          color: $text-neutral-tertiary;
+        }
+      }
+
+      .travel-modal-topbar-actions {
+        @include flex(row, flex-end, center);
+        gap: 4px;
+        flex-shrink: 0;
+      }
+    }
+
+    .travel-del-btn {
+      background: transparent;
+      border: none;
+      color: $text-neutral-tertiary;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 4px;
+      @include flex(row, center, center);
+
+      &:hover {
+        color: $icon-danger-tertiary;
+      }
+    }
+
+    .travel-modal-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px 14px;
+
+      label {
+        @include flex(column, flex-start, stretch);
+        gap: 4px;
+
+        span {
+          font-size: 10px;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+          color: $text-neutral-tertiary;
+        }
+
+        input,
+        select,
+        textarea {
+          background-color: $bg-default-secondary;
+          border: 1px solid $border-default-default;
+          border-radius: 4px;
+          color: $text-neutral-secondary;
+          font-size: 12px;
+          padding: 6px 10px;
+          font-family: 'Inter Variable', sans-serif;
+          outline: none;
+          width: 100%;
+          box-sizing: border-box;
+
+          &:focus {
+            border-color: $border-warning-secondary;
+          }
+
+          option {
+            background-color: $bg-default-secondary;
+          }
+        }
+
+        textarea {
+          resize: vertical;
+          min-height: 50px;
+        }
+      }
+
+      .travel-notes-label {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .travel-status-select {
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .travel-section {
+      @include flex(column, flex-start, stretch);
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid $border-default-default;
+    }
+
+    .travel-section-header {
+      @include flex(row, space-between, center);
+    }
+
+    .travel-section-title {
+      @include flex(row, flex-start, center);
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: $text-neutral-secondary;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .travel-section-count {
+      font-size: 11px;
+      color: $text-neutral-tertiary;
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .travel-add-form {
+      @include flex(column, flex-start, stretch);
+      gap: 8px;
+      padding: 10px;
+      background: $bg-default-secondary;
+      border-radius: 6px;
+      border: 1px solid $border-default-default;
+
+      input {
+        background: $bg-default-default;
+        border: 1px solid $border-default-default;
+        border-radius: 4px;
+        color: $text-neutral-secondary;
+        font-size: 12px;
+        padding: 6px 10px;
+        font-family: 'Inter Variable', sans-serif;
+        outline: none;
+        width: 100%;
+        box-sizing: border-box;
+
+        &:focus {
+          border-color: $border-warning-secondary;
+        }
+
+        &::placeholder {
+          color: $text-neutral-tertiary;
+        }
+      }
+    }
+
+    .travel-add-row {
+      @include flex(row, flex-start, stretch);
+      gap: 8px;
+
+      .travel-add-day {
+        width: 100px;
+        flex-shrink: 0;
+      }
+
+      .travel-add-title {
+        flex: 1;
+      }
+    }
+
+    .travel-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+
+      th {
+        text-align: left;
+        padding: 6px 8px;
+        font-size: 10px;
+        font-weight: 700;
+        color: $text-neutral-tertiary;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        border-bottom: 1px solid $border-default-default;
+      }
+
+      td {
+        padding: 7px 8px;
+        border-bottom: 1px solid $border-default-default;
+        color: $text-neutral-secondary;
+        vertical-align: middle;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      tr.done td {
+        opacity: 0.45;
+        text-decoration: line-through;
+      }
+
+      .travel-th-done,
+      .travel-td-done {
+        text-align: center;
+        width: 30px;
+      }
+
+      .travel-td-day {
+        color: $text-neutral-tertiary;
+        font-size: 11px;
+        white-space: nowrap;
+      }
+
+      .travel-td-title {
+        font-weight: 600;
+        color: $text-neutral-default;
+      }
+
+      .travel-td-desc {
+        color: $text-neutral-tertiary;
+      }
+
+      .travel-td-del {
+        width: 26px;
+        text-align: center;
+      }
+    }
+
+    .travel-checklist {
+      @include flex(column, flex-start, stretch);
+      gap: 3px;
+    }
+
+    .travel-check-item {
+      @include flex(row, flex-start, center);
+      gap: 10px;
+      padding: 6px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      color: $text-neutral-secondary;
+      transition: background 0.1s;
+
+      input[type="checkbox"] {
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      span {
+        flex: 1;
+      }
+
+      &.checked {
+        opacity: 0.45;
+
+        span {
+          text-decoration: line-through;
+        }
+      }
+
+      &:hover {
+        background: $bg-default-secondary;
+      }
+    }
+  }
+}

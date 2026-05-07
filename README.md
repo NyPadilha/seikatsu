@@ -1,7 +1,5 @@
 # Tauri + React + Typescript
 
-## Travels
-
 ## IR calculator
 
 ## Earnings
@@ -13,5 +11,5 @@
 ## WeekPlanner
 - improve the table
 
-## Daily Planner
-- add should be with a modal
+## Travels
+- fix the map

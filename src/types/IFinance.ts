@@ -97,7 +97,6 @@ export interface Paper {
     category: AssetCategory;
     sector: string;
     sub_category: string;
-    target_pct: number;
 }
 
 export interface Trade {

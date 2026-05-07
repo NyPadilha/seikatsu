@@ -580,13 +580,5 @@ pub fn all_migrations() -> Vec<Migration> {
             "#,
             kind: MigrationKind::Up,
         },
-        Migration {
-            version: 22,
-            description: "add target_pct to papers",
-            sql: r#"
-                ALTER TABLE papers ADD COLUMN target_pct REAL NOT NULL DEFAULT 0;
-            "#,
-            kind: MigrationKind::Up,
-        },
     ]
 }

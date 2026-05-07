@@ -12,7 +12,7 @@ const getDb = async (): Promise<Database> => {
 export const getAllHabits = async (): Promise<Habit[]> => {
 	const db = await getDb();
 	return db.select<Habit[]>(
-		"SELECT * FROM habits ORDER BY sort_order ASC, id ASC",
+		"SELECT * FROM habits ORDER BY CASE WHEN frequency = 'daily' THEN 0 ELSE 1 END, sort_order ASC, id ASC",
 	);
 };
 
@@ -97,7 +97,7 @@ export const getHabitsWithLogs = async (
 ): Promise<HabitWithLog[]> => {
 	const db = await getDb();
 	const habits = await db.select<Habit[]>(
-		"SELECT * FROM habits ORDER BY sort_order ASC, id ASC",
+		"SELECT * FROM habits ORDER BY CASE WHEN frequency = 'daily' THEN 0 ELSE 1 END, sort_order ASC, id ASC",
 	);
 	const logs = await db.select<HabitLog[]>(
 		"SELECT * FROM habit_logs ORDER BY date DESC",
@@ -159,7 +159,7 @@ export const getHabitsWithLogs = async (
 export const getAllSkills = async (): Promise<Skill[]> => {
 	const db = await getDb();
 	return db.select<Skill[]>(
-		"SELECT * FROM skills ORDER BY sort_order ASC, id ASC",
+		"SELECT * FROM skills ORDER BY CASE WHEN frequency = 'daily' THEN 0 ELSE 1 END, sort_order ASC, id ASC",
 	);
 };
 

@@ -449,10 +449,6 @@ main {
           border-color: $border-warning-secondary;
         }
 
-        &::-webkit-outer-spin-button,
-        &::-webkit-inner-spin-button {
-          -webkit-appearance: none;
-        }
       }
 
       .hs-unit {
@@ -831,10 +827,6 @@ main {
           border-bottom-color: $border-warning-secondary;
         }
 
-        &::-webkit-outer-spin-button,
-        &::-webkit-inner-spin-button {
-          -webkit-appearance: none;
-        }
       }
     }
   }
@@ -1754,10 +1746,6 @@ main {
               color: $text-warning-secondary;
             }
 
-            &::-webkit-outer-spin-button,
-            &::-webkit-inner-spin-button {
-              -webkit-appearance: none;
-            }
           }
         }
       }
@@ -1950,10 +1938,6 @@ main {
             }
           }
 
-          input[type="number"]::-webkit-outer-spin-button,
-          input[type="number"]::-webkit-inner-spin-button {
-            -webkit-appearance: none;
-          }
 
           .status-select {
             border: none;
@@ -2260,10 +2244,6 @@ main {
         border-color: $border-warning-secondary;
       }
 
-      &::-webkit-outer-spin-button,
-      &::-webkit-inner-spin-button {
-        -webkit-appearance: none;
-      }
     }
 
     .salary-note {
@@ -3042,6 +3022,18 @@ main {
 }
 
 // ─── Shared modal styles (used across Daily, Debts, etc.) ────────────────────
+
+
+// ── Global: hide number input spinners ───────────────────────────────────────
+input[type="number"] {
+  -moz-appearance: textfield;
+
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
 
 .daily-modal-backdrop {
   position: fixed;
@@ -6101,10 +6093,6 @@ main {
       border-color: $border-warning-secondary;
     }
 
-    &::-webkit-outer-spin-button,
-    &::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-    }
   }
 
   // ── pie charts ──
@@ -6703,10 +6691,6 @@ main {
         outline: none;
       }
 
-      &::-webkit-outer-spin-button,
-      &::-webkit-inner-spin-button {
-        -webkit-appearance: none;
-      }
     }
   }
 }
@@ -6920,10 +6904,6 @@ main {
             border-color: $border-warning-secondary;
           }
 
-          &::-webkit-outer-spin-button,
-          &::-webkit-inner-spin-button {
-            -webkit-appearance: none;
-          }
         }
       }
     }
@@ -7204,10 +7184,6 @@ main {
             border-color: $border-warning-secondary;
           }
 
-          &::-webkit-outer-spin-button,
-          &::-webkit-inner-spin-button {
-            -webkit-appearance: none;
-          }
         }
 
         .tr-ex-delete {
@@ -7604,10 +7580,6 @@ main {
             border-color: $border-warning-secondary;
           }
 
-          &::-webkit-outer-spin-button,
-          &::-webkit-inner-spin-button {
-            -webkit-appearance: none;
-          }
         }
       }
     }
@@ -7642,13 +7614,7 @@ main {
   min-height: calc(100vh - 36px);
   padding: 24px 40px 40px;
 
-  input[type='number'] {
-
-    &::-webkit-outer-spin-button,
-    &::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-    }
-  }
+  input[type='number'] {}
 
   // ── Top 3 parts: horizontal card row ──
   .retire-top {
@@ -8018,10 +7984,6 @@ main {
   input[type='text'] {
     font-family: 'Inter Variable', sans-serif;
 
-    &::-webkit-outer-spin-button,
-    &::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-    }
   }
 
   // ── shared card ──

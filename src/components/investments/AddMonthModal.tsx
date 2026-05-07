@@ -157,9 +157,19 @@ const AddMonthModal: React.FC<AddMonthModalProps> = ({ onSave, onClose }) => {
 					</div>
 				</div>
 				<p className="cf-modal-desc">
-					Portfolio is estimated from avg price × quantity. Update manually if
-					needed.
+					Values are auto-filled from your data. Override if needed.
 				</p>
+				<label>
+					<span>Invested (R$) — override if needed</span>
+					<input
+						type="number"
+						step="0.01"
+						value={(investedCents / 100).toFixed(2)}
+						onChange={(e) =>
+							setInvestedCents(brlInputToCents(e.target.value))
+						}
+					/>
+				</label>
 				<label>
 					<span>Portfolio Value (R$) — override if needed</span>
 					<input

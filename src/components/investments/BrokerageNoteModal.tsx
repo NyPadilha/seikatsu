@@ -156,7 +156,7 @@ const BrokerageNoteModal: React.FC<BrokerageNoteModalProps> = ({
 						<div className="pending-list">
 							{pending.map((t, i) => (
 								<div
-									key={i++}
+									key={`${t.date}-${t.asset}-${t.price_cents}-${t.quantity}-${i}`}
 									className={`pending-row ${t.matched ? "matched" : "unmatched"}`}
 								>
 									<span className="pending-date">{t.date}</span>

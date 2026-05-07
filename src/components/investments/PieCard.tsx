@@ -63,8 +63,8 @@ const PieCard: React.FC<PieCardProps> = ({ title, data }) => (
 						labelLine={false}
 						label={renderLabel}
 					>
-						{data.map((_, i) => (
-							<Cell key={i++} fill={COLORS[i % COLORS.length]} />
+						{data.map((entry, i) => (
+							<Cell key={entry.name} fill={COLORS[i % COLORS.length]} />
 						))}
 					</Pie>
 					<Tooltip formatter={(v) => fmtBrl(v as number)} />

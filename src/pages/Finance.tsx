@@ -239,7 +239,7 @@ const Finance: React.FC = () => {
 								labelLine={false}
 								label={renderCustomLabel}
 							>
-								{idealPieData.map((entry, index) => (
+								{idealPieData.map((entry) => (
 									// biome-ignore lint: Cell deprecated but fill prop on data doesn't work without it
 									<Cell key={entry.name} fill={entry.color} />
 								))}
@@ -272,7 +272,7 @@ const Finance: React.FC = () => {
 								labelLine={false}
 								label={renderCustomLabel}
 							>
-								{actualPieData.map((entry, index) => (
+								{actualPieData.map((entry) => (
 									// biome-ignore lint: Cell deprecated but fill prop on data doesn't work without it
 									<Cell key={entry.name} fill={entry.color} />
 								))}

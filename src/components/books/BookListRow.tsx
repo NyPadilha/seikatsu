@@ -140,14 +140,14 @@ const BookListRow: React.FC<BookListRowProps> = ({
 					/>
 				) : (
 					<div className="stars">
-						{Array.from({ length: 10 }).map((_, i) => {
-							const fill = Math.min(Math.max(rating - i, 0), 1);
+						{[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((star) => {
+							const fill = Math.min(Math.max(rating - (star - 1), 0), 1);
 							if (fill >= 1) {
-								return <Star key={i++} size={14} strokeWidth={4} />;
+								return <Star key={star} size={14} strokeWidth={4} />;
 							}
 							if (fill >= 0.5) {
 								return (
-									<span key={i++} className="star-half-wrap">
+									<span key={star} className="star-half-wrap">
 										<Star
 											size={14}
 											strokeWidth={4}
@@ -163,7 +163,7 @@ const BookListRow: React.FC<BookListRowProps> = ({
 							}
 							return (
 								<Star
-									key={i++}
+									key={star}
 									size={14}
 									strokeWidth={1}
 									absoluteStrokeWidth={false}

@@ -113,7 +113,10 @@ export const INDEXERS = [
 	"Other",
 ];
 
-export const today = () => new Date().toISOString().split("T")[0];
+export const today = (): string => {
+	const d = new Date();
+	return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
 
 export const daysUntil = (dateStr: string): number => {
 	const target = new Date(dateStr + "T00:00:00");

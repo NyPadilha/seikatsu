@@ -518,6 +518,45 @@ pub fn all_migrations() -> Vec<Migration> {
             "#,
             kind: MigrationKind::Up,
         },
+        // ---------- Travels ----------
+        Migration {
+            version: 21,
+            description: "create travels tables",
+            sql: r#"
+                CREATE TABLE IF NOT EXISTS travels (
+                    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+                    name         TEXT    NOT NULL,
+                    status       TEXT    NOT NULL DEFAULT 'planning'
+                                         CHECK(status IN ('planning','confirmed','upcoming','completed','cancelled')),
+                    start_date   TEXT,
+                    end_date     TEXT,
+                    people       TEXT    NOT NULL DEFAULT '',
+                    destinations TEXT    NOT NULL DEFAULT '',
+                    notes        TEXT    NOT NULL DEFAULT ''
+                );
+
+                CREATE TABLE IF NOT EXISTS travel_roadmap (
+                    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+                    travel_id   INTEGER NOT NULL,
+                    day         TEXT    NOT NULL DEFAULT '',
+                    title       TEXT    NOT NULL,
+                    description TEXT    NOT NULL DEFAULT '',
+                    done        INTEGER NOT NULL DEFAULT 0,
+                    sort_order  INTEGER NOT NULL DEFAULT 0,
+                    FOREIGN KEY (travel_id) REFERENCES travels(id) ON DELETE CASCADE
+                );
+
+                CREATE TABLE IF NOT EXISTS travel_checklist (
+                    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+                    travel_id  INTEGER NOT NULL,
+                    text       TEXT    NOT NULL,
+                    checked    INTEGER NOT NULL DEFAULT 0,
+                    sort_order INTEGER NOT NULL DEFAULT 0,
+                    FOREIGN KEY (travel_id) REFERENCES travels(id) ON DELETE CASCADE
+                );
+            "#,
+            kind: MigrationKind::Up,
+        },
         Migration {
             version: 20,
             description: "create health tables",

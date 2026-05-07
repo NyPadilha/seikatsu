@@ -36,6 +36,17 @@ import {
 	getBrapiToken,
 	profitPct,
 } from "../../services/investmentsHelper";
+
+const TICKER_TARGET_KEY = "assets-ticker-targets";
+const loadTickerTargets = (): Record<string, number> => {
+	try {
+		return JSON.parse(localStorage.getItem(TICKER_TARGET_KEY) ?? "{}");
+	} catch {
+		return {};
+	}
+};
+const saveTickerTargets = (t: Record<string, number>) =>
+	localStorage.setItem(TICKER_TARGET_KEY, JSON.stringify(t));
 import type {
 	Account,
 	AssetCategory,
@@ -59,6 +70,7 @@ const Assets: React.FC = () => {
 	const [showTokenModal, setShowTokenModal] = useState(false);
 	const [earnings, setEarnings] = useState<Earning[]>([]);
 	const [showAddEarning, setShowAddEarning] = useState(false);
+	const [tickerTargets, setTickerTargets] = useState<Record<string, number>>(loadTickerTargets);
 
 	const fetchAll = async () => {
 		const [a, t, p, accs, e] = await Promise.all([
@@ -327,7 +339,7 @@ const Assets: React.FC = () => {
 								<span className="realloc-total-pct">
 									Target:{" "}
 									{assets
-										.reduce((s, a) => s + (a.target_pct ?? 0), 0)
+										.reduce((s, a) => s + (tickerTargets[a.ticker] ?? 0), 0)
 										.toFixed(1)}
 									%
 								</span>
@@ -350,10 +362,10 @@ const Assets: React.FC = () => {
 									{assets.map((asset) => {
 										const currentPrice = prices[asset.ticker] ?? 0;
 										const marketValue = currentPrice * asset.quantity;
+										const targetPct = tickerTargets[asset.ticker] ?? 0;
 										const actualPct =
 											totalValue > 0 ? (marketValue / totalValue) * 100 : 0;
-										const idealValue =
-											(asset.target_pct / 100) * totalValue;
+										const idealValue = (targetPct / 100) * totalValue;
 										const diff = idealValue - marketValue;
 										const deltaPct =
 											marketValue > 0 ? (diff / marketValue) * 100 : 0;
@@ -374,17 +386,12 @@ const Assets: React.FC = () => {
 														step="0.1"
 														min="0"
 														max="100"
-														defaultValue={asset.target_pct}
+														defaultValue={targetPct}
 														onBlur={(e) => {
 															const val = Number.parseFloat(e.target.value) || 0;
-															updatePaper(asset.ticker, { target_pct: val });
-															setAssets((prev) =>
-																prev.map((a) =>
-																	a.ticker === asset.ticker
-																		? { ...a, target_pct: val }
-																		: a,
-																),
-															);
+															const next = { ...tickerTargets, [asset.ticker]: val };
+															setTickerTargets(next);
+															saveTickerTargets(next);
 														}}
 														onKeyDown={(e) => {
 															if (e.key === "Enter")

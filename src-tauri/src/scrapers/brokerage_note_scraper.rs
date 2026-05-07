@@ -69,8 +69,9 @@ pub fn scrape_brokerage_note(
     let taxes = to_f64(r"([\d.,]+)\s*Impostos");
     let irrf_total = to_f64(r"([\d.,]+)\s*I\.R\.R\.F");
     let others = to_f64(r"([\d.,]+)\s*Outros");
+    let asset_transfer_fee = to_f64(r"([\d.,]+)\s*Taxa de Transf\. de Ativos");
 
-    let total_fixed_fees = settlement_fee + fees + operating + taxes + others;
+    let total_fixed_fees = settlement_fee + fees + operating + taxes + others + asset_transfer_fee;
     let total_fixed_fees_cents = to_cents(total_fixed_fees);
     let total_irrf_cents = to_cents(irrf_total);
 

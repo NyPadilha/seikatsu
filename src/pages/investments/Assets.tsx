@@ -36,6 +36,17 @@ import {
 	getBrapiToken,
 	profitPct,
 } from "../../services/investmentsHelper";
+
+const TICKER_TARGET_KEY = "assets-ticker-targets";
+const loadTickerTargets = (): Record<string, number> => {
+	try {
+		return JSON.parse(localStorage.getItem(TICKER_TARGET_KEY) ?? "{}");
+	} catch {
+		return {};
+	}
+};
+const saveTickerTargets = (t: Record<string, number>) =>
+	localStorage.setItem(TICKER_TARGET_KEY, JSON.stringify(t));
 import type {
 	Account,
 	AssetCategory,
@@ -59,6 +70,7 @@ const Assets: React.FC = () => {
 	const [showTokenModal, setShowTokenModal] = useState(false);
 	const [earnings, setEarnings] = useState<Earning[]>([]);
 	const [showAddEarning, setShowAddEarning] = useState(false);
+	const [tickerTargets, setTickerTargets] = useState<Record<string, number>>(loadTickerTargets);
 
 	const fetchAll = async () => {
 		const [a, t, p, accs, e] = await Promise.all([
@@ -318,6 +330,96 @@ const Assets: React.FC = () => {
 							</div>
 						</div>
 					))}
+
+					{/* ── reallocation table ── */}
+					{assets.length > 0 && (
+						<div className="realloc-section">
+							<div className="realloc-header">
+								<h2>Reallocation</h2>
+								<span className="realloc-total-pct">
+									Target:{" "}
+									{assets
+										.reduce((s, a) => s + (tickerTargets[a.ticker] ?? 0), 0)
+										.toFixed(1)}
+									%
+								</span>
+							</div>
+							<table className="realloc-table">
+								<thead>
+									<tr>
+										<th>Ticker</th>
+										<th className="num">Qty</th>
+										<th className="num">Avg</th>
+										<th className="num">Price</th>
+										<th className="num">Target %</th>
+										<th className="num">Actual %</th>
+										<th className="num">Ideal Value</th>
+										<th className="num">Difference</th>
+										<th className="num">% Δ</th>
+									</tr>
+								</thead>
+								<tbody>
+									{assets.map((asset) => {
+										const currentPrice = prices[asset.ticker] ?? 0;
+										const marketValue = currentPrice * asset.quantity;
+										const targetPct = tickerTargets[asset.ticker] ?? 0;
+										const actualPct =
+											totalValue > 0 ? (marketValue / totalValue) * 100 : 0;
+										const idealValue = (targetPct / 100) * totalValue;
+										const diff = idealValue - marketValue;
+										const deltaPct =
+											marketValue > 0 ? (diff / marketValue) * 100 : 0;
+
+										return (
+											<tr key={asset.ticker}>
+												<td className="ticker-cell">{asset.ticker}</td>
+												<td className="num">{asset.quantity}</td>
+												<td className="num">
+													{centsToBrl(asset.avg_price_cents)}
+												</td>
+												<td className="num">
+													{currentPrice > 0 ? centsToBrl(currentPrice) : "—"}
+												</td>
+												<td className="num target-pct-cell">
+													<input
+														type="number"
+														step="0.1"
+														min="0"
+														max="100"
+														defaultValue={targetPct}
+														onBlur={(e) => {
+															const val = Number.parseFloat(e.target.value) || 0;
+															const next = { ...tickerTargets, [asset.ticker]: val };
+															setTickerTargets(next);
+															saveTickerTargets(next);
+														}}
+														onKeyDown={(e) => {
+															if (e.key === "Enter")
+																(e.target as HTMLInputElement).blur();
+														}}
+													/>
+												</td>
+												<td className="num">{actualPct.toFixed(1)}%</td>
+												<td className="num">{centsToBrl(idealValue)}</td>
+												<td
+													className={`num diff-cell ${diff >= 0 ? "positive" : "negative"}`}
+												>
+													{diff >= 0 ? "+" : ""}
+													{centsToBrl(diff)}
+												</td>
+												<td
+													className={`num diff-cell ${deltaPct >= 0 ? "positive" : "negative"}`}
+												>
+													{deltaPct >= 0 ? "+" : ""}
+													{deltaPct.toFixed(1)}%
+												</td>
+											</tr>
+										);
+									})}
+								</tbody>
+							</table>
+						</div>
+					)}
 				</div>
 			)}
 

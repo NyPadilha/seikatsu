@@ -21,9 +21,9 @@ import type {
 } from "../../types/ITravel";
 
 const STATUS_OPTS: { value: TravelStatus; label: string; color: string }[] = [
-	{ value: "planning",  label: "Planning",  color: "#6b7280" },
+	{ value: "planning", label: "Planning", color: "#6b7280" },
 	{ value: "confirmed", label: "Confirmed", color: "#3b82f6" },
-	{ value: "upcoming",  label: "Upcoming",  color: "#a855f7" },
+	{ value: "upcoming", label: "Upcoming", color: "#a855f7" },
 	{ value: "completed", label: "Completed", color: "#008043" },
 	{ value: "cancelled", label: "Cancelled", color: "#ef4444" },
 ];
@@ -39,28 +39,28 @@ interface Props {
 
 const TravelModal: React.FC<Props> = ({ travel, onSave, onClose }) => {
 	// ── details form state ────────────────────────────────────────────────────
-	const [name, setName]               = useState(travel.name);
-	const [status, setStatus]           = useState<TravelStatus>(travel.status);
-	const [startDate, setStartDate]     = useState(travel.start_date ?? "");
-	const [endDate, setEndDate]         = useState(travel.end_date ?? "");
-	const [people, setPeople]           = useState(travel.people);
-	const [destinations, setDests]      = useState(travel.destinations);
-	const [notes, setNotes]             = useState(travel.notes);
+	const [name, setName] = useState(travel.name);
+	const [status, setStatus] = useState<TravelStatus>(travel.status);
+	const [startDate, setStartDate] = useState(travel.start_date ?? "");
+	const [endDate, setEndDate] = useState(travel.end_date ?? "");
+	const [people, setPeople] = useState(travel.people);
+	const [destinations, setDests] = useState(travel.destinations);
+	const [notes, setNotes] = useState(travel.notes);
 
 	// ── roadmap ───────────────────────────────────────────────────────────────
-	const [roadmap, setRoadmap]         = useState<TravelRoadmapItem[]>([]);
-	const [newDay, setNewDay]           = useState("");
-	const [newTitle, setNewTitle]       = useState("");
-	const [newDesc, setNewDesc]         = useState("");
+	const [roadmap, setRoadmap] = useState<TravelRoadmapItem[]>([]);
+	const [newDay, setNewDay] = useState("");
+	const [newTitle, setNewTitle] = useState("");
+	const [newDesc, setNewDesc] = useState("");
 	const [showRoadAdd, setShowRoadAdd] = useState(false);
 
 	// ── checklist ─────────────────────────────────────────────────────────────
-	const [checklist, setChecklist]     = useState<TravelChecklistItem[]>([]);
-	const [newCheck, setNewCheck]       = useState("");
+	const [checklist, setChecklist] = useState<TravelChecklistItem[]>([]);
+	const [newCheck, setNewCheck] = useState("");
 	const [showCheckAdd, setShowCheckAdd] = useState(false);
 
 	const checkInputRef = useRef<HTMLInputElement>(null);
-	const roadInputRef  = useRef<HTMLInputElement>(null);
+	const roadInputRef = useRef<HTMLInputElement>(null);
 
 	const loadAll = async () => {
 		const [r, c] = await Promise.all([
@@ -71,10 +71,12 @@ const TravelModal: React.FC<Props> = ({ travel, onSave, onClose }) => {
 		setChecklist(c);
 	};
 
-	useEffect(() => { loadAll(); }, [travel.id]);
+	useEffect(() => {
+		loadAll();
+	}, [travel.id]);
 
 	useEffect(() => {
-		if (showRoadAdd)  setTimeout(() => roadInputRef.current?.focus(), 50);
+		if (showRoadAdd) setTimeout(() => roadInputRef.current?.focus(), 50);
 		if (showCheckAdd) setTimeout(() => checkInputRef.current?.focus(), 50);
 	}, [showRoadAdd, showCheckAdd]);
 
@@ -85,7 +87,7 @@ const TravelModal: React.FC<Props> = ({ travel, onSave, onClose }) => {
 			name: name.trim() || travel.name,
 			status,
 			start_date: startDate || null,
-			end_date:   endDate   || null,
+			end_date: endDate || null,
 			people,
 			destinations,
 			notes,
@@ -110,7 +112,9 @@ const TravelModal: React.FC<Props> = ({ travel, onSave, onClose }) => {
 			done: 0,
 			sort_order: roadmap.length,
 		});
-		setNewDay(""); setNewTitle(""); setNewDesc("");
+		setNewDay("");
+		setNewTitle("");
+		setNewDesc("");
 		setShowRoadAdd(false);
 		loadAll();
 	};
@@ -166,7 +170,11 @@ const TravelModal: React.FC<Props> = ({ travel, onSave, onClose }) => {
 						placeholder="Travel name"
 					/>
 					<div className="travel-modal-topbar-actions">
-						<button type="button" className="travel-del-btn" onClick={handleDelete}>
+						<button
+							type="button"
+							className="travel-del-btn"
+							onClick={handleDelete}
+						>
 							<Trash2 size={14} />
 						</button>
 						<button type="button" className="modal-close" onClick={onClose}>
@@ -186,7 +194,11 @@ const TravelModal: React.FC<Props> = ({ travel, onSave, onClose }) => {
 							style={{ color: statusColor(status) }}
 						>
 							{STATUS_OPTS.map((o) => (
-								<option key={o.value} value={o.value} style={{ color: o.color }}>
+								<option
+									key={o.value}
+									value={o.value}
+									style={{ color: o.color }}
+								>
 									{o.label}
 								</option>
 							))}
@@ -194,17 +206,25 @@ const TravelModal: React.FC<Props> = ({ travel, onSave, onClose }) => {
 					</label>
 					<label>
 						<span>Start</span>
-						<input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
+						<input
+							type="date"
+							value={startDate}
+							onChange={(e) => setStartDate(e.target.value)}
+						/>
 					</label>
 					<label>
 						<span>End</span>
-						<input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
+						<input
+							type="date"
+							value={endDate}
+							onChange={(e) => setEndDate(e.target.value)}
+						/>
 					</label>
 					<label>
 						<span>People</span>
 						<input
 							type="text"
-							placeholder="e.g. Gi, Malu"
+							placeholder="e.g. Nycolas"
 							value={people}
 							onChange={(e) => setPeople(e.target.value)}
 						/>

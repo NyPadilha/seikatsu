@@ -7,6 +7,3 @@
 
 ## WeekPlanner
 - improve the table
-
-## Travels
-- fix the map

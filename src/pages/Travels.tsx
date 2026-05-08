@@ -1,16 +1,10 @@
 import { ExternalLink, Globe, Plus, ShieldCheck } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
+import TravelMap from "../components/travels/TravelMap";
 import TravelModal from "../components/travels/TravelModal";
 import { createChecklistItem, createTravel, getAllTravels } from "../services/db/travels";
 import type { Travel, TravelStatus } from "../types/ITravel";
-
-// ── Map embed ─────────────────────────────────────────────────────────────────
-// Default: OpenStreetMap world view.
-// To use your Google My Maps: open the map → Share → Embed on a website
-// → copy the src URL and replace the line below.
-const MY_MAP_EMBED =
-	"https://www.openstreetmap.org/export/embed.html?bbox=-175,-75,175,75&layer=mapnik";
 
 // ── Status config ─────────────────────────────────────────────────────────────
 const STATUS_META: Record<TravelStatus, { label: string; color: string }> = {
@@ -110,12 +104,7 @@ const Travels: React.FC = () => {
 
 			{/* ── map ── */}
 			<div className="travels-map">
-				<iframe
-					title="world-map"
-					src={MY_MAP_EMBED}
-					allowFullScreen
-					loading="lazy"
-				/>
+				<TravelMap travels={travels} />
 			</div>
 
 			{/* ── travels table ── */}

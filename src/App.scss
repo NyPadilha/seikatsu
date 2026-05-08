@@ -255,6 +255,103 @@ main {
   }
 }
 
+// ── Turso setup modal ────────────────────────────────────────────────────────
+
+.turso-modal {
+  width: min(480px, 95vw);
+
+  .turso-modal-header {
+    @include flex(row, flex-start, center);
+    gap: 8px;
+    color: $text-neutral-secondary;
+
+    h2 { margin: 0; }
+  }
+
+  .turso-modal-desc {
+    font-size: 11px;
+    color: $text-neutral-tertiary;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .turso-modal-steps {
+    margin: 0;
+    padding-left: 18px;
+    @include flex(column, flex-start, stretch);
+    gap: 5px;
+
+    li {
+      font-size: 11px;
+      color: $text-neutral-tertiary;
+      line-height: 1.5;
+
+      strong { color: $text-neutral-secondary; }
+
+      code {
+        background: $bg-default-secondary;
+        border: 1px solid $border-default-default;
+        border-radius: 3px;
+        padding: 1px 5px;
+        font-size: 10px;
+        color: $text-warning-secondary;
+        font-family: 'Courier New', monospace;
+      }
+
+      em {
+        color: $text-neutral-secondary;
+        font-style: normal;
+        font-weight: 600;
+      }
+    }
+  }
+
+  .turso-modal-status {
+    font-size: 11px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    margin: 0;
+
+    &.ok    { background: $bg-positive-secondary; color: $text-positive-default; }
+    &.error { background: $bg-danger-secondary;   color: $text-danger-default; }
+  }
+
+  .turso-modal-actions {
+    @include flex(row, flex-start, center);
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  // primary save button (reuse the same style as cf-modal-save)
+  .cf-modal-save {
+    background-color: $bg-brand-default;
+    color: $text-brand-on-brand;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 16px;
+    cursor: pointer;
+
+    &:hover:not(:disabled) { background-color: $bg-brand-hover; }
+    &:disabled { opacity: 0.5; cursor: not-allowed; }
+  }
+
+  .turso-migrate-btn {
+    background: $bg-default-secondary;
+    color: $text-neutral-secondary;
+    border: 1px solid $border-default-default;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 16px;
+    cursor: pointer;
+
+    &:hover:not(:disabled) { background: $bg-default-default-hover; }
+    &:disabled { opacity: 0.5; cursor: not-allowed; }
+  }
+}
+
 #home {
   @include flex(column, flex-start, stretch);
   width: 100%;
@@ -290,7 +387,7 @@ main {
     background-color: $bg-default-default;
     border-radius: 10px;
     border: 1px solid $border-default-secondary;
-    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
     padding: 24px;
     gap: 14px;
     width: 480px;
@@ -569,6 +666,11 @@ main {
         letter-spacing: 0.1em;
       }
 
+      .home-section-actions {
+        @include flex(row, flex-end, center);
+        gap: 2px;
+      }
+
       .home-section-action {
         background: transparent;
         border: none;
@@ -581,6 +683,11 @@ main {
         &:hover {
           color: $text-neutral-secondary;
           background: $bg-default-default-hover;
+        }
+
+        &.home-turso-warn {
+          color: $text-warning-secondary;
+          animation: pulse-warn 2s ease-in-out infinite;
         }
       }
     }
@@ -1232,7 +1339,7 @@ main {
     transform: translate(-50%, -50%);
     z-index: 1000;
     border: 1px solid $border-default-secondary;
-    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
     padding: 20px;
     gap: 10px;
   }
@@ -2076,7 +2183,7 @@ main {
     background-color: $bg-default-default;
     border-radius: 10px;
     border: 1px solid $border-default-secondary;
-    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
     padding: 24px;
     gap: 14px;
     width: 300px;
@@ -2505,7 +2612,7 @@ main {
     background-color: $bg-default-default;
     border-radius: 10px;
     border: 1px solid $border-default-secondary;
-    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
     padding: 24px;
     gap: 12px;
     width: 300px;
@@ -3021,6 +3128,13 @@ main {
   }
 }
 
+// ── Global keyframes ─────────────────────────────────────────────────────────
+
+@keyframes pulse-warn {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.45; }
+}
+
 // ─── Shared modal styles (used across Daily, Debts, etc.) ────────────────────
 
 
@@ -3047,7 +3161,7 @@ input[type="number"] {
   background-color: $bg-default-default;
   border-radius: 10px;
   border: 1px solid $border-default-secondary;
-  box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
   padding: 24px;
   gap: 12px;
   width: 320px;
@@ -3223,6 +3337,182 @@ input[type="number"] {
   }
 }
 
+// ── Mobile import modal ───────────────────────────────────────────────────────
+
+.mobile-import-modal {
+  width: min(560px, 96vw);
+  max-height: 85vh;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  @include flex(column, flex-start, stretch);
+
+  .mobile-import-header {
+    @include flex(row, flex-start, center);
+    gap: 8px;
+    padding-bottom: 4px;
+    padding-right: 24px; // clear the absolute X button
+
+    h2 {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin: 0;
+    }
+
+    .mobile-import-count {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 600;
+      color: $text-neutral-tertiary;
+      background: $bg-default-secondary;
+      border-radius: 99px;
+      padding: 2px 8px;
+    }
+  }
+
+  .mobile-import-empty {
+    font-size: 12px;
+    color: $text-neutral-tertiary;
+    text-align: center;
+    padding: 24px 0;
+    margin: 0;
+  }
+
+  .mobile-import-list {
+    @include flex(column, flex-start, stretch);
+    gap: 8px;
+    overflow-y: auto;
+    max-height: calc(85vh - 160px);
+    padding-right: 4px;
+  }
+
+  .mobile-import-row {
+    border: 1px solid $border-default-default;
+    border-radius: 7px;
+    padding: 10px 12px;
+    @include flex(column, flex-start, stretch);
+    gap: 6px;
+    transition: opacity 0.15s;
+
+    &.skipped {
+      opacity: 0.4;
+    }
+
+    .mir-top {
+      @include flex(row, flex-start, center);
+      gap: 8px;
+
+      .mir-type {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        min-width: 54px;
+      }
+
+      .mir-date {
+        font-size: 11px;
+        color: $text-neutral-tertiary;
+      }
+
+      .mir-amount {
+        font-size: 13px;
+        font-weight: 700;
+        margin-left: auto;
+      }
+
+      .mir-skip {
+        @include flex(row, center, center);
+        gap: 4px;
+        font-size: 11px;
+        color: $text-neutral-tertiary;
+        cursor: pointer;
+        flex-direction: row;
+
+        input[type="checkbox"] {
+          accent-color: #a855f7;
+          width: 13px;
+          height: 13px;
+          cursor: pointer;
+        }
+      }
+    }
+
+    .mir-desc {
+      font-size: 11px;
+      color: $text-neutral-tertiary;
+      margin: 0;
+      padding: 0 0 2px 0;
+      font-style: italic;
+    }
+
+    .mir-fields {
+      @include flex(row, flex-start, center);
+      gap: 6px;
+      flex-wrap: wrap;
+
+      select {
+        flex: 1;
+        min-width: 110px;
+        font-size: 11px;
+        padding: 5px 8px;
+        border-radius: 5px;
+        border: 1px solid $border-default-default;
+        background: $bg-default-secondary;
+        color: $text-neutral-default;
+        font-family: 'Inter Variable', sans-serif;
+        cursor: pointer;
+
+        &:focus {
+          outline: none;
+          border-color: #a855f7;
+        }
+      }
+
+      .mir-arrow {
+        font-size: 13px;
+        color: $text-neutral-tertiary;
+        flex-shrink: 0;
+      }
+    }
+  }
+
+  .mobile-import-status {
+    font-size: 11px;
+    font-weight: 600;
+    color: $text-positive-tertiary;
+    background: $bg-positive-tertiary;
+    border-radius: 5px;
+    padding: 6px 10px;
+    margin: 0;
+  }
+
+  .mobile-import-btn {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: #a855f7;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Inter Variable', sans-serif;
+    letter-spacing: 0.02em;
+    transition: background-color 0.15s;
+
+    &:hover:not(:disabled) {
+      background-color: #9333ea;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+}
+
 #daily {
   @include flex(column, flex-start, stretch);
   width: 100%;
@@ -3336,6 +3626,62 @@ input[type="number"] {
           &:hover {
             background-color: #6d28d9;
           }
+        }
+      }
+
+      .btn-sync-mobile {
+        @include flex(row, center, center);
+        gap: 5px;
+        border: 1px solid $border-default-default;
+        border-radius: 5px;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 7px 12px;
+        cursor: pointer;
+        font-family: 'Inter Variable', sans-serif;
+        letter-spacing: 0.02em;
+        color: $text-neutral-tertiary;
+        background: transparent;
+
+        &:hover:not(:disabled) {
+          background: $bg-default-default-hover;
+          color: $text-neutral-secondary;
+        }
+
+        &:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+      }
+
+      .btn-mobile-import {
+        @include flex(row, center, center);
+        gap: 4px;
+        position: relative;
+        border: 1px solid $border-default-default;
+        border-radius: 5px;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 7px 12px;
+        cursor: pointer;
+        font-family: 'Inter Variable', sans-serif;
+        background: transparent;
+        color: $text-neutral-secondary;
+
+        &:hover {
+          background: $bg-default-default-hover;
+        }
+
+        .mobile-badge {
+          @include flex(row, center, center);
+          background-color: #a855f7;
+          color: #fff;
+          font-size: 10px;
+          font-weight: 700;
+          border-radius: 999px;
+          min-width: 16px;
+          height: 16px;
+          padding: 0 4px;
         }
       }
     }
@@ -3589,7 +3935,7 @@ input[type="number"] {
     background-color: $bg-default-default;
     border-radius: 10px;
     border: 1px solid $border-default-secondary;
-    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
     padding: 24px;
     gap: 12px;
     width: 340px;
@@ -4276,7 +4622,7 @@ input[type="number"] {
     background-color: $bg-default-default;
     border-radius: 10px;
     border: 1px solid $border-default-secondary;
-    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
     padding: 24px;
     gap: 12px;
     width: 440px;
@@ -4799,7 +5145,7 @@ input[type="number"] {
     background-color: $bg-default-default;
     border-radius: 10px;
     border: 1px solid $border-default-secondary;
-    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
     padding: 24px;
     gap: 12px;
     width: 380px;
@@ -5098,7 +5444,7 @@ input[type="number"] {
     background-color: $bg-default-default;
     border-radius: 10px;
     border: 1px solid $border-default-secondary;
-    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
     padding: 24px;
     gap: 12px;
     width: 400px;
@@ -5585,7 +5931,7 @@ input[type="number"] {
     background-color: $bg-default-default;
     border-radius: 10px;
     border: 1px solid $border-default-secondary;
-    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
     padding: 24px;
     gap: 12px;
     width: 360px;
@@ -6820,7 +7166,7 @@ input[type="number"] {
     background-color: $bg-default-default;
     border-radius: 10px;
     border: 1px solid $border-default-secondary;
-    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
     padding: 24px;
     gap: 12px;
     width: 360px;
@@ -8423,7 +8769,7 @@ input[type="number"] {
     background-color: $bg-default-default;
     border-radius: 10px;
     border: 1px solid $border-default-secondary;
-    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
     padding: 24px;
     gap: 12px;
     width: 360px;

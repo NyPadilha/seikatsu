@@ -5,11 +5,13 @@ import {
 	CreditCard,
 	Minus,
 	Plus,
+	Smartphone,
 	X,
 } from "lucide-react";
 import type React from "react";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import MobileImportModal from "../../components/finance/MobileImportModal";
 import PayBillModal from "../../components/finance/PayBillModal";
 import TransactionModal from "../../components/finance/TransactionModal";
 import TransferModal from "../../components/finance/TransferModal";
@@ -21,6 +23,11 @@ import {
 	getTransactionsInRange,
 	getTransfersInRange,
 } from "../../services/db/finance";
+import {
+	getMobilePendingCount,
+	syncReferenceDataToTurso,
+} from "../../services/db/mobileSync";
+import { isTursoConfigured } from "../../services/db/turso";
 import { centsToBrl } from "../../services/formats";
 import {
 	monthRange,
@@ -69,6 +76,22 @@ const Daily: React.FC = () => {
 		"income" | "expense" | "transfer" | "paybill" | null
 	>(null);
 
+	const [showMobileImport, setShowMobileImport] = useState(false);
+	const [pendingCount,     setPendingCount]     = useState(0);
+	const [syncing,          setSyncing]          = useState(false);
+
+	const tursoReady = isTursoConfigured();
+
+	const refreshPendingCount = useCallback(async () => {
+		if (!tursoReady) return;
+		try {
+			const n = await getMobilePendingCount();
+			setPendingCount(n);
+		} catch {
+			// silently ignore if Turso is down
+		}
+	}, [tursoReady]);
+
 	const fetchData = async () => {
 		const [start, end] = monthRange(month);
 		const [txs, tfs, accs, cats] = await Promise.all([
@@ -86,6 +109,20 @@ const Daily: React.FC = () => {
 	useEffect(() => {
 		fetchData();
 	}, [month]);
+
+	useEffect(() => {
+		refreshPendingCount();
+	}, [refreshPendingCount]);
+
+	const handleSyncAccounts = async () => {
+		if (!tursoReady) return;
+		setSyncing(true);
+		try {
+			await syncReferenceDataToTurso();
+		} finally {
+			setSyncing(false);
+		}
+	};
 
 	// merge and sort
 	const entries = useMemo<DailyEntry[]>(() => {
@@ -140,6 +177,18 @@ const Daily: React.FC = () => {
 
 	return (
 		<main id="daily">
+			{showMobileImport && (
+				<MobileImportModal
+					accounts={accounts}
+					categories={categories}
+					onImport={() => {
+						setShowMobileImport(false);
+						fetchData();
+						refreshPendingCount();
+					}}
+					onClose={() => setShowMobileImport(false)}
+				/>
+			)}
 			{modal === "income" && (
 				<TransactionModal
 					type="income"
@@ -185,6 +234,30 @@ const Daily: React.FC = () => {
 				</div>
 
 				<div className="daily-actions">
+					{tursoReady && (
+						<>
+							<button
+								type="button"
+								className="btn-sync-mobile"
+								onClick={handleSyncAccounts}
+								disabled={syncing}
+								title="Push accounts & categories to Turso for mobile"
+							>
+								{syncing ? "Syncing…" : "Sync Mobile"}
+							</button>
+							<button
+								type="button"
+								className="btn-mobile-import"
+								onClick={() => setShowMobileImport(true)}
+								title="Import pending mobile transactions"
+							>
+								<Smartphone size={13} />
+								{pendingCount > 0 && (
+									<span className="mobile-badge">{pendingCount}</span>
+								)}
+							</button>
+						</>
+					)}
 					<Link to="/categories" className="btn-categories">
 						Categories
 					</Link>

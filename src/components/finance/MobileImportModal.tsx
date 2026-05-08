@@ -96,7 +96,6 @@ const MobileImportModal: React.FC<MobileImportModalProps> = ({
 
 	const bankAccounts   = accounts.filter((a) => a.type !== "credit" && a.type !== "investment");
 	const allAccounts    = accounts;
-	const creditAccounts = accounts.filter((a) => a.type === "credit");
 	const incomeCategories  = categories.filter((c) => c.type === "income");
 	const expenseCategories = categories.filter((c) => c.type === "expense");
 

@@ -1,6 +1,7 @@
 import {
 	BookOpen,
 	Cross,
+	Database,
 	DollarSign,
 	Dumbbell,
 	Map as MapIcon,
@@ -18,9 +19,11 @@ import SkillRow from "../components/SkillRow";
 import SummaryStrip from "../components/SummaryStrip";
 import WeekPlanner from "../components/WeekPlanner";
 import { getTransactionsInRange } from "../services/db/finance";
+import TursoSetupModal from "../components/TursoSetupModal";
 import { getAllSkills, getHabitsWithLogs } from "../services/db/home";
 import { getAllWorkouts } from "../services/db/training";
 import { today as todayStr } from "../services/investmentsHelper";
+import { isTursoConfigured } from "../services/db/turso";
 import { monthRange, toYYYYMM } from "../services/monthlyCashFlowHelper";
 import type { HabitWithLog, Skill } from "../types/IHome";
 import type { Workout } from "../types/ITraining";
@@ -75,6 +78,8 @@ const Home: React.FC = () => {
 	const [skills, setSkills] = useState<Skill[]>([]);
 	const [workouts, setWorkouts] = useState<Workout[]>([]);
 	const [showHabitSettings, setShowHabitSettings] = useState(false);
+	const [showTursoSetup, setShowTursoSetup] = useState(false);
+	const [tursoReady, setTursoReady] = useState(isTursoConfigured());
 	const [income, setIncome] = useState(0);
 	const [expense, setExpense] = useState(0);
 	const today = todayStr();
@@ -123,6 +128,12 @@ const Home: React.FC = () => {
 					onClose={() => setShowHabitSettings(false)}
 				/>
 			)}
+			{showTursoSetup && (
+				<TursoSetupModal
+					onSave={() => { setTursoReady(true); loadHabits(); }}
+					onClose={() => setShowTursoSetup(false)}
+				/>
+			)}
 
 			{/* ── time progress ── */}
 			<div className="home-progress-wrap">
@@ -144,13 +155,24 @@ const Home: React.FC = () => {
 					<div className="home-section">
 						<div className="home-section-header">
 							<h2>Habits</h2>
-							<button
-								type="button"
-								className="home-section-action"
-								onClick={() => setShowHabitSettings(true)}
-							>
-								<Settings size={13} />
-							</button>
+							<div className="home-section-actions">
+								<button
+									type="button"
+									className={`home-section-action ${tursoReady ? "" : "home-turso-warn"}`}
+									onClick={() => setShowTursoSetup(true)}
+									title={tursoReady ? "Turso cloud settings" : "Connect Turso to sync habits"}
+								>
+									<Database size={13} />
+								</button>
+								<button
+									type="button"
+									className="home-section-action"
+									onClick={() => setShowHabitSettings(true)}
+									title="Habit settings"
+								>
+									<Settings size={13} />
+								</button>
+							</div>
 						</div>
 						<div className="habits-grid">
 							{habits.map((h) => (

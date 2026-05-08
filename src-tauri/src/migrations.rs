@@ -580,5 +580,14 @@ pub fn all_migrations() -> Vec<Migration> {
             "#,
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 22,
+            description: "drop habits and habit_logs (moved to Turso cloud)",
+            sql: r#"
+                DROP TABLE IF EXISTS habit_logs;
+                DROP TABLE IF EXISTS habits;
+            "#,
+            kind: MigrationKind::Up,
+        },
     ]
 }

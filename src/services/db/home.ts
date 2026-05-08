@@ -103,10 +103,27 @@ export const getHabitsWithLogs = async (
 		"SELECT * FROM habit_logs ORDER BY date DESC",
 	);
 
+	// Returns the Sunday (start of week) for a given YYYY-MM-DD string
+	const weekStart = (dateStr: string): string => {
+		const d = new Date(dateStr + "T12:00:00"); // noon to avoid DST edge cases
+		d.setDate(d.getDate() - d.getDay());
+		return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+	};
+	const thisWeek = weekStart(today);
+
 	return habits.map((habit) => {
 		const habitLogs = logs.filter((l) => l.habit_id === habit.id);
-		const todayLog = habitLogs.find((l) => l.date === today);
-		const today_count = todayLog?.count ?? 0;
+
+		// For weekly habits aggregate the whole current week; for daily use today only
+		let today_count: number;
+		if (habit.frequency === "weekly") {
+			today_count = habitLogs
+				.filter((l) => weekStart(l.date) === thisWeek)
+				.reduce((s, l) => s + l.count, 0);
+		} else {
+			const todayLog = habitLogs.find((l) => l.date === today);
+			today_count = todayLog?.count ?? 0;
+		}
 		const completed = today_count >= habit.target_count;
 
 		// Calculate streak
@@ -128,21 +145,15 @@ export const getHabitsWithLogs = async (
 				} else break;
 			}
 		} else {
-			// weekly: count how many consecutive weeks had target completions
-			const weekLogs = habitLogs.filter((l) => l.count >= 1);
-			const getWeekKey = (d: Date) => {
-				const tmp = new Date(d);
-				tmp.setDate(tmp.getDate() - tmp.getDay());
-				return tmp.toISOString().split("T")[0];
-			};
+			// weekly: count how many consecutive weeks met target
 			const weekCounts: Record<string, number> = {};
-			for (const log of weekLogs) {
-				const wk = getWeekKey(new Date(log.date));
-				weekCounts[wk] = (weekCounts[wk] ?? 0) + 1;
+			for (const log of habitLogs) {
+				const wk = weekStart(log.date);
+				weekCounts[wk] = (weekCounts[wk] ?? 0) + log.count;
 			}
-			const curDate = new Date(today);
+			const curDate = new Date(today + "T12:00:00");
 			while (true) {
-				const wk = getWeekKey(curDate);
+				const wk = weekStart(curDate.toISOString().split("T")[0]);
 				if ((weekCounts[wk] ?? 0) >= habit.target_count) {
 					streak++;
 					curDate.setDate(curDate.getDate() - 7);

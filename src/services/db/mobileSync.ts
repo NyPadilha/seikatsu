@@ -127,7 +127,7 @@ export const importMobileTransaction = async (
 		});
 	} else if (tx.type === "bill") {
 		if (!overrides.bill_id) throw new Error("bill_id required for bill import");
-		await payCreditBill(overrides.bill_id, tx.date, tx.value_cents, fromAccountId);
+		await payCreditBill(overrides.bill_id, fromAccountId, tx.value_cents, tx.date);
 	}
 
 	// Delete from Turso after successful import

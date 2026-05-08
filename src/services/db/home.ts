@@ -1,4 +1,4 @@
-import Database, { type QueryResult } from "@tauri-apps/plugin-sql";
+import Database from "@tauri-apps/plugin-sql";
 import type { Habit, HabitLog, HabitWithLog, Skill } from "../../types/IHome";
 import { getTursoClient, initTursoHabits, isTursoConfigured, toRows } from "./turso";
 

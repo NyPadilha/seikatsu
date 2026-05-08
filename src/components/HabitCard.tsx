@@ -14,13 +14,14 @@ const HabitCard: React.FC<HabitCardProps> = ({ habit, today, onLog }) => {
 	const pct = Math.min(100, (habit.today_count / habit.target_count) * 100);
 
 	const increment = async () => {
-		const next = Math.min(habit.today_count + 1, habit.target_count);
+		// Use today_day_count so weekly habits don't write the week total to today's log
+		const next = Math.min(habit.today_day_count + 1, habit.target_count);
 		await logHabit(habit.id, today, next);
 		onLog();
 	};
 
 	const decrement = async () => {
-		const next = Math.max(0, habit.today_count - 1);
+		const next = Math.max(0, habit.today_day_count - 1);
 		await logHabit(habit.id, today, next);
 		onLog();
 	};
@@ -66,7 +67,7 @@ const HabitCard: React.FC<HabitCardProps> = ({ habit, today, onLog }) => {
 						type="button"
 						className="habit-counter-btn"
 						onClick={decrement}
-						disabled={habit.today_count === 0}
+						disabled={habit.today_day_count === 0}
 					>
 						<Minus size={12} />
 					</button>

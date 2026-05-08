@@ -114,6 +114,10 @@ export const getHabitsWithLogs = async (
 	return habits.map((habit) => {
 		const habitLogs = logs.filter((l) => l.habit_id === habit.id);
 
+		// today's individual day log — always used as the base for +/- operations
+		const todayLog = habitLogs.find((l) => l.date === today);
+		const today_day_count = todayLog?.count ?? 0;
+
 		// For weekly habits aggregate the whole current week; for daily use today only
 		let today_count: number;
 		if (habit.frequency === "weekly") {
@@ -121,8 +125,7 @@ export const getHabitsWithLogs = async (
 				.filter((l) => weekStart(l.date) === thisWeek)
 				.reduce((s, l) => s + l.count, 0);
 		} else {
-			const todayLog = habitLogs.find((l) => l.date === today);
-			today_count = todayLog?.count ?? 0;
+			today_count = today_day_count;
 		}
 		const completed = today_count >= habit.target_count;
 
@@ -161,7 +164,7 @@ export const getHabitsWithLogs = async (
 			}
 		}
 
-		return { ...habit, today_count, streak, completed };
+		return { ...habit, today_count, today_day_count, streak, completed };
 	});
 };
 

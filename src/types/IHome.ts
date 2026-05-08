@@ -18,7 +18,8 @@ export interface HabitLog {
 }
  
 export interface HabitWithLog extends Habit {
-    today_count: number;
+    today_count: number;     // week total for weekly habits, day count for daily
+    today_day_count: number; // always today's individual log count (used for +/-)
     streak: number;
     completed: boolean;
 }

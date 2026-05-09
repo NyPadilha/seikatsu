@@ -1893,6 +1893,119 @@ main {
     min-width: 0;
     gap: 0;
 
+    // ── reading calendar ──────────────────────────────────────────────────────
+
+    .book-calendar {
+      @include flex(column, flex-start, stretch);
+      gap: 0;
+      margin-bottom: 24px;
+      border: 1px solid $border-default-default;
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: $bg-default-default;
+
+      .book-calendar-header {
+        @include flex(row, center, center);
+        gap: 12px;
+        padding: 10px 16px;
+        border-bottom: 1px solid $border-default-default;
+        background-color: $bg-default-secondary;
+
+        span {
+          font-size: 12px;
+          font-weight: 700;
+          color: $text-neutral-secondary;
+          letter-spacing: 0.06em;
+          min-width: 140px;
+          text-align: center;
+        }
+
+        button {
+          @include flex(row, center, center);
+          background: transparent;
+          border: none;
+          color: $text-neutral-tertiary;
+          cursor: pointer;
+          padding: 2px 6px;
+          border-radius: 4px;
+
+          &:hover { color: $text-neutral-secondary; }
+        }
+      }
+
+      .book-calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+
+        .book-calendar-dow {
+          font-size: 9px;
+          font-weight: 700;
+          color: $text-neutral-tertiary;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+          text-align: center;
+          padding: 6px 0;
+          border-bottom: 1px solid $border-default-default;
+          background-color: $bg-default-secondary;
+        }
+
+        .book-calendar-cell {
+          @include flex(column, flex-start, stretch);
+          gap: 4px;
+          padding: 5px 5px 6px;
+          border-right: 1px solid $border-default-default;
+          border-bottom: 1px solid $border-default-default;
+          min-height: 76px;
+
+          &:nth-child(7n) { border-right: none; }
+          &:nth-last-child(-n+7) { border-bottom: none; }
+
+          &.empty {
+            background-color: $bg-default-secondary;
+            opacity: 0.4;
+          }
+
+          &.today .book-calendar-day {
+            color: $text-warning-secondary;
+            font-weight: 800;
+          }
+
+          &.assigned {
+            background-color: rgba(168, 85, 247, 0.04);
+          }
+
+          .book-calendar-day {
+            font-size: 10px;
+            font-weight: 600;
+            color: $text-neutral-tertiary;
+            line-height: 1;
+          }
+
+          select {
+            font-size: 10px;
+            font-family: 'Inter Variable', sans-serif;
+            font-weight: 500;
+            color: $text-neutral-secondary;
+            background: transparent;
+            border: none;
+            padding: 0;
+            width: 100%;
+            cursor: pointer;
+            overflow: hidden;
+            text-overflow: ellipsis;
+
+            &:focus { outline: none; }
+
+            option {
+              background-color: $bg-default-default;
+              color: $text-neutral-default;
+              font-size: 12px;
+            }
+          }
+        }
+      }
+    }
+
     .head {
       @include flex(row, space-between, center);
       background-color: $bg-default-default;

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import AddBookModal from "../components/books/AddBookModal";
 import BookCalculator from "../components/books/BookCalculator";
 import BookListRow from "../components/books/BookListRow";
+import BookReadingCalendar from "../components/books/BookReadingCalendar";
 import { sortBooks } from "../services/bookListSorter";
 import { getAllBooks } from "../services/db/books";
 import type { Book } from "../types/IBooks";
@@ -63,6 +64,7 @@ const Books: React.FC = () => {
 				<BookCalculator />
 			</section>
 			<section className="booklist">
+				<BookReadingCalendar books={books} />
 				<div className="head">
 					<h1>Book List</h1>
 					<section className="filters">

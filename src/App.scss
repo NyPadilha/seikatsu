@@ -265,7 +265,9 @@ main {
     gap: 8px;
     color: $text-neutral-secondary;
 
-    h2 { margin: 0; }
+    h2 {
+      margin: 0;
+    }
   }
 
   .turso-modal-desc {
@@ -286,7 +288,9 @@ main {
       color: $text-neutral-tertiary;
       line-height: 1.5;
 
-      strong { color: $text-neutral-secondary; }
+      strong {
+        color: $text-neutral-secondary;
+      }
 
       code {
         background: $bg-default-secondary;
@@ -312,8 +316,15 @@ main {
     border-radius: 4px;
     margin: 0;
 
-    &.ok    { background: $bg-positive-secondary; color: $text-positive-default; }
-    &.error { background: $bg-danger-secondary;   color: $text-danger-default; }
+    &.ok {
+      background: $bg-positive-secondary;
+      color: $text-positive-default;
+    }
+
+    &.error {
+      background: $bg-danger-secondary;
+      color: $text-danger-default;
+    }
   }
 
   .turso-modal-actions {
@@ -333,8 +344,14 @@ main {
     padding: 8px 16px;
     cursor: pointer;
 
-    &:hover:not(:disabled) { background-color: $bg-brand-hover; }
-    &:disabled { opacity: 0.5; cursor: not-allowed; }
+    &:hover:not(:disabled) {
+      background-color: $bg-brand-hover;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
   }
 
   .turso-migrate-btn {
@@ -347,8 +364,14 @@ main {
     padding: 8px 16px;
     cursor: pointer;
 
-    &:hover:not(:disabled) { background: $bg-default-default-hover; }
-    &:disabled { opacity: 0.5; cursor: not-allowed; }
+    &:hover:not(:disabled) {
+      background: $bg-default-default-hover;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
   }
 }
 
@@ -1929,7 +1952,9 @@ main {
           padding: 2px 6px;
           border-radius: 4px;
 
-          &:hover { color: $text-neutral-secondary; }
+          &:hover {
+            color: $text-neutral-secondary;
+          }
         }
       }
 
@@ -1957,8 +1982,13 @@ main {
           border-bottom: 1px solid $border-default-default;
           min-height: 76px;
 
-          &:nth-child(7n) { border-right: none; }
-          &:nth-last-child(-n+7) { border-bottom: none; }
+          &:nth-child(7n) {
+            border-right: none;
+          }
+
+          &:nth-last-child(-n+7) {
+            border-bottom: none;
+          }
 
           &.empty {
             background-color: $bg-default-secondary;
@@ -1994,7 +2024,9 @@ main {
             overflow: hidden;
             text-overflow: ellipsis;
 
-            &:focus { outline: none; }
+            &:focus {
+              outline: none;
+            }
 
             option {
               background-color: $bg-default-default;
@@ -3244,8 +3276,15 @@ main {
 // ── Global keyframes ─────────────────────────────────────────────────────────
 
 @keyframes pulse-warn {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0.45; }
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
 }
 
 // ─── Shared modal styles (used across Daily, Debts, etc.) ────────────────────
@@ -4601,16 +4640,49 @@ input[type="number"] {
     padding: 20px 24px;
 
     .papers-header {
-      @include flex(row, flex-start, center);
-      gap: 16px;
+      @include flex(row, space-between, center);
+      padding: 14px 0 14px 0;
       margin-bottom: 16px;
+      border-bottom: 1px solid $border-default-default;
 
-      .earnings-total {
-        font-size: 12px;
-        color: $text-neutral-tertiary;
+      .earn-header-left {
+        min-width: 120px;
 
-        strong {
-          color: $text-neutral-secondary;
+        .earnings-total {
+          font-size: 12px;
+          color: $text-neutral-tertiary;
+
+          strong {
+            color: $text-positive-tertiary;
+          }
+        }
+      }
+
+      .earn-month-nav {
+        @include flex(row, center, center);
+        gap: 8px;
+
+        button {
+          @include flex(row, center, center);
+          background: none;
+          border: 1px solid $border-default-default;
+          border-radius: 4px;
+          color: $text-neutral-tertiary;
+          padding: 3px 5px;
+          cursor: pointer;
+
+          &:hover {
+            background-color: $bg-default-default-hover;
+            color: $text-neutral-default;
+          }
+        }
+
+        span {
+          font-size: 12px;
+          font-weight: 600;
+          color: $text-neutral-default;
+          min-width: 110px;
+          text-align: center;
         }
       }
     }
@@ -5400,6 +5472,34 @@ input[type="number"] {
         strong {
           color: $text-positive-tertiary;
         }
+      }
+    }
+
+    .earn-month-nav {
+      @include flex(row, center, center);
+      gap: 8px;
+
+      button {
+        @include flex(row, center, center);
+        background: none;
+        border: 1px solid $border-default-default;
+        border-radius: 4px;
+        color: $text-neutral-tertiary;
+        padding: 3px 5px;
+        cursor: pointer;
+
+        &:hover {
+          background-color: $bg-default-default-hover;
+          color: $text-neutral-default;
+        }
+      }
+
+      span {
+        font-size: 12px;
+        font-weight: 600;
+        color: $text-neutral-default;
+        min-width: 110px;
+        text-align: center;
       }
     }
 

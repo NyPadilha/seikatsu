@@ -1,6 +1,8 @@
 import {
 	ArrowDownLeft,
 	ArrowUpRight,
+	ChevronLeft,
+	ChevronRight,
 	FileUp,
 	List,
 	Plus,
@@ -36,6 +38,20 @@ import {
 	getBrapiToken,
 	profitPct,
 } from "../../services/investmentsHelper";
+import { prevMonth, toYYYYMM } from "../../services/monthlyCashFlowHelper";
+
+const nextEarningsMonth = (ym: string): string => {
+	const [y, m] = ym.split("-").map(Number);
+	return toYYYYMM(new Date(y, m, 1));
+};
+
+const formatEarningsMonth = (ym: string): string => {
+	const [y, m] = ym.split("-").map(Number);
+	return new Date(y, m - 1, 1).toLocaleDateString("en-US", {
+		month: "long",
+		year: "numeric",
+	});
+};
 
 const TICKER_TARGET_KEY = "assets-ticker-targets";
 const loadTickerTargets = (): Record<string, number> => {
@@ -70,6 +86,7 @@ const Assets: React.FC = () => {
 	const [showTokenModal, setShowTokenModal] = useState(false);
 	const [earnings, setEarnings] = useState<Earning[]>([]);
 	const [showAddEarning, setShowAddEarning] = useState(false);
+	const [earningsMonth, setEarningsMonth] = useState(toYYYYMM(new Date()));
 	const [tickerTargets, setTickerTargets] = useState<Record<string, number>>(loadTickerTargets);
 
 	const fetchAll = async () => {
@@ -540,75 +557,97 @@ const Assets: React.FC = () => {
 			)}
 
 			{/* ── earnings view ── */}
-			{view === "earnings" && (
-				<div className="earnings-content">
-					<div className="papers-header">
-						<button
-							type="button"
-							className="inv-btn-primary"
-							onClick={() => setShowAddEarning(true)}
-						>
-							<Plus size={13} /> Add Earning
-						</button>
-						{earnings.length > 0 && (
-							<span className="earnings-total">
-								Total:{" "}
-								<strong>
-									{centsToBrl(earnings.reduce((s, e) => s + e.total_cents, 0))}
-								</strong>
-							</span>
+			{view === "earnings" && (() => {
+				const filteredEarnings = earnings.filter(
+					(e) => e.date.slice(0, 7) === earningsMonth,
+				);
+				const earningsTotal = filteredEarnings.reduce((s, e) => s + e.total_cents, 0);
+				return (
+					<div className="earnings-content">
+						<div className="papers-header">
+							<div className="earn-header-left">
+								{filteredEarnings.length > 0 && (
+									<span className="earnings-total">
+										Total: <strong>{centsToBrl(earningsTotal)}</strong>
+									</span>
+								)}
+							</div>
+							<div className="earn-month-nav">
+								<button
+									type="button"
+									onClick={() => setEarningsMonth(prevMonth(earningsMonth))}
+								>
+									<ChevronLeft size={14} />
+								</button>
+								<span>{formatEarningsMonth(earningsMonth)}</span>
+								<button
+									type="button"
+									onClick={() => setEarningsMonth(nextEarningsMonth(earningsMonth))}
+								>
+									<ChevronRight size={14} />
+								</button>
+							</div>
+							<button
+								type="button"
+								className="inv-btn-primary"
+								onClick={() => setShowAddEarning(true)}
+							>
+								<Plus size={13} /> Add Earning
+							</button>
+						</div>
+						{filteredEarnings.length === 0 ? (
+							<div className="empty-state">
+								No earnings for {formatEarningsMonth(earningsMonth)}.
+							</div>
+						) : (
+							<table className="inv-table">
+								<thead>
+									<tr>
+										<th>Date</th>
+										<th>Ticker</th>
+										<th>Type</th>
+										<th>Qty</th>
+										<th>Per Share</th>
+										<th>Total</th>
+										<th>Broker</th>
+										<th />
+									</tr>
+								</thead>
+								<tbody>
+									{filteredEarnings.map((e) => (
+										<tr key={e.id}>
+											<td>{formatDate(e.date)}</td>
+											<td className="ticker-cell">{e.ticker}</td>
+											<td>
+												<span
+													className={`earn-type-badge ${e.type.toLowerCase().replace(" ", "-")}`}
+												>
+													{e.type}
+												</span>
+											</td>
+											<td>{e.quantity}</td>
+											<td>{centsToBrl(e.price_cents)}</td>
+											<td className="earn-total-cell">
+												{centsToBrl(e.total_cents)}
+											</td>
+											<td className="earn-broker">{e.broker}</td>
+											<td>
+												<button
+													type="button"
+													className="delete-btn"
+													onClick={() => handleDeleteEarning(e)}
+												>
+													<X size={12} />
+												</button>
+											</td>
+										</tr>
+									))}
+								</tbody>
+							</table>
 						)}
 					</div>
-					{earnings.length === 0 ? (
-						<div className="empty-state">No earnings recorded yet.</div>
-					) : (
-						<table className="inv-table">
-							<thead>
-								<tr>
-									<th>Date</th>
-									<th>Ticker</th>
-									<th>Type</th>
-									<th>Qty</th>
-									<th>Per Share</th>
-									<th>Total</th>
-									<th>Broker</th>
-									<th />
-								</tr>
-							</thead>
-							<tbody>
-								{earnings.map((e) => (
-									<tr key={e.id}>
-										<td>{formatDate(e.date)}</td>
-										<td className="ticker-cell">{e.ticker}</td>
-										<td>
-											<span
-												className={`earn-type-badge ${e.type.toLowerCase().replace(" ", "-")}`}
-											>
-												{e.type}
-											</span>
-										</td>
-										<td>{e.quantity}</td>
-										<td>{centsToBrl(e.price_cents)}</td>
-										<td className="earn-total-cell">
-											{centsToBrl(e.total_cents)}
-										</td>
-										<td className="earn-broker">{e.broker}</td>
-										<td>
-											<button
-												type="button"
-												className="delete-btn"
-												onClick={() => handleDeleteEarning(e)}
-											>
-												<X size={12} />
-											</button>
-										</td>
-									</tr>
-								))}
-							</tbody>
-						</table>
-					)}
-				</div>
-			)}
+				);
+			})()}
 		</main>
 	);
 };

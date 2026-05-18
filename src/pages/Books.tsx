@@ -31,17 +31,13 @@ const Books: React.FC = () => {
 	});
 
 	useEffect(() => {
-		const yearCount = books.filter((b) => {
-			const d = b.read_date;
-			if (!d) return false;
-			return d.slice(0, 4) === thisYear;
-		}).length;
+		const yearCount = books
+			.filter((b) => b.read_date?.slice(0, 4) === thisYear)
+			.reduce((s, b) => s + (b.type === "magazine" ? 0.5 : 1), 0);
 
-		const monthCount = books.filter((b) => {
-			const d = b.read_date;
-			if (!d) return false;
-			return d.slice(0, 7) === thisMonth;
-		}).length;
+		const monthCount = books
+			.filter((b) => b.read_date?.slice(0, 7) === thisMonth)
+			.reduce((s, b) => s + (b.type === "magazine" ? 0.5 : 1), 0);
 
 		setBooksCount(yearCount);
 		setMonthCount(monthCount);

@@ -1,4 +1,4 @@
-import { Plus, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus, X } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
 import AddEarningModal from "../../components/investments/AddEarningModal";
@@ -9,12 +9,28 @@ import {
 import { deleteEarning, getAllEarnings } from "../../services/db/investments";
 import { centsToBrl } from "../../services/formats";
 import { formatDate } from "../../services/investmentsHelper";
+import { prevMonth, toYYYYMM } from "../../services/monthlyCashFlowHelper";
 import type { Account, Earning } from "../../types/IFinance";
+
+const nextMonth = (ym: string): string => {
+	const [y, m] = ym.split("-").map(Number);
+	const d = new Date(y, m, 1);
+	return toYYYYMM(d);
+};
+
+const formatMonth = (ym: string): string => {
+	const [y, m] = ym.split("-").map(Number);
+	return new Date(y, m - 1, 1).toLocaleDateString("en-US", {
+		month: "long",
+		year: "numeric",
+	});
+};
 
 const Earnings: React.FC = () => {
 	const [earnings, setEarnings] = useState<Earning[]>([]);
 	const [accounts, setAccounts] = useState<Account[]>([]);
 	const [showAdd, setShowAdd] = useState(false);
+	const [month, setMonth] = useState(toYYYYMM(new Date()));
 
 	const fetchAll = async () => {
 		const [e, accs] = await Promise.all([
@@ -42,7 +58,8 @@ const Earnings: React.FC = () => {
 		fetchAll();
 	};
 
-	const totalEarnings = earnings.reduce((s, e) => s + e.total_cents, 0);
+	const filtered = earnings.filter((e) => e.date.slice(0, 7) === month);
+	const totalEarnings = filtered.reduce((s, e) => s + e.total_cents, 0);
 
 	return (
 		<main id="earnings">
@@ -58,11 +75,20 @@ const Earnings: React.FC = () => {
 			<div className="earn-header">
 				<div className="earn-header-left">
 					<h1>Earnings</h1>
-					{earnings.length > 0 && (
+					{filtered.length > 0 && (
 						<span className="earn-total">
 							Total: <strong>{centsToBrl(totalEarnings)}</strong>
 						</span>
 					)}
+				</div>
+				<div className="earn-month-nav">
+					<button type="button" onClick={() => setMonth(prevMonth(month))}>
+						<ChevronLeft size={14} />
+					</button>
+					<span>{formatMonth(month)}</span>
+					<button type="button" onClick={() => setMonth(nextMonth(month))}>
+						<ChevronRight size={14} />
+					</button>
 				</div>
 				<button
 					type="button"
@@ -75,8 +101,10 @@ const Earnings: React.FC = () => {
 
 			{/* ── table ── */}
 			<div className="earn-table-wrap">
-				{earnings.length === 0 ? (
-					<div className="earn-empty">No earnings recorded yet.</div>
+				{filtered.length === 0 ? (
+					<div className="earn-empty">
+						No earnings for {formatMonth(month)}.
+					</div>
 				) : (
 					<table className="earn-table">
 						<thead>
@@ -92,7 +120,7 @@ const Earnings: React.FC = () => {
 							</tr>
 						</thead>
 						<tbody>
-							{earnings.map((e) => (
+							{filtered.map((e) => (
 								<tr key={e.id}>
 									<td>{formatDate(e.date)}</td>
 									<td className="earn-ticker">{e.ticker}</td>

@@ -1,11 +1,11 @@
 import {
 	BookOpen,
 	Cross,
-	Database,
+	// Database,
 	DollarSign,
 	Dumbbell,
 	Map as MapIcon,
-	Settings,
+	// Settings,
 	Target,
 	Tv,
 } from "lucide-react";
@@ -13,17 +13,17 @@ import type React from "react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import DailyPlanner from "../components/DailyPlanner";
-import HabitCard from "../components/HabitCard";
+// import HabitCard from "../components/HabitCard";
 import HabitSettingsModal from "../components/HabitSettingsModal";
 import SkillRow from "../components/SkillRow";
 import SummaryStrip from "../components/SummaryStrip";
+// import TursoSetupModal from "../components/TursoSetupModal";
 import WeekPlanner from "../components/WeekPlanner";
 import { getTransactionsInRange } from "../services/db/finance";
-import TursoSetupModal from "../components/TursoSetupModal";
 import { getAllSkills, getHabitsWithLogs } from "../services/db/home";
 import { getAllWorkouts } from "../services/db/training";
+// import { isTursoConfigured } from "../services/db/turso";
 import { today as todayStr } from "../services/investmentsHelper";
-import { isTursoConfigured } from "../services/db/turso";
 import { monthRange, toYYYYMM } from "../services/monthlyCashFlowHelper";
 import type { HabitWithLog, Skill } from "../types/IHome";
 import type { Workout } from "../types/ITraining";
@@ -78,8 +78,8 @@ const Home: React.FC = () => {
 	const [skills, setSkills] = useState<Skill[]>([]);
 	const [workouts, setWorkouts] = useState<Workout[]>([]);
 	const [showHabitSettings, setShowHabitSettings] = useState(false);
-	const [showTursoSetup, setShowTursoSetup] = useState(false);
-	const [tursoReady, setTursoReady] = useState(isTursoConfigured());
+	// const [showTursoSetup, setShowTursoSetup] = useState(false);
+	// const [tursoReady, setTursoReady] = useState(isTursoConfigured());
 	const [income, setIncome] = useState(0);
 	const [expense, setExpense] = useState(0);
 	const today = todayStr();
@@ -128,12 +128,15 @@ const Home: React.FC = () => {
 					onClose={() => setShowHabitSettings(false)}
 				/>
 			)}
-			{showTursoSetup && (
+			{/* {showTursoSetup && (
 				<TursoSetupModal
-					onSave={() => { setTursoReady(true); loadHabits(); }}
+					onSave={() => {
+						setTursoReady(true);
+						loadHabits();
+					}}
 					onClose={() => setShowTursoSetup(false)}
 				/>
-			)}
+			)} */}
 
 			{/* ── time progress ── */}
 			<div className="home-progress-wrap">
@@ -152,7 +155,7 @@ const Home: React.FC = () => {
 				{/* left: habits + skills */}
 				<div className="home-left">
 					{/* habits */}
-					<div className="home-section">
+					{/* <div className="home-section">
 						<div className="home-section-header">
 							<h2>Habits</h2>
 							<div className="home-section-actions">
@@ -184,7 +187,7 @@ const Home: React.FC = () => {
 								/>
 							))}
 						</div>
-					</div>
+					</div> */}
 
 					{/* skills */}
 					<div className="home-section">

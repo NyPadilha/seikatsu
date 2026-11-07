@@ -39,6 +39,9 @@ import {
 	profitPct,
 } from "../../services/investmentsHelper";
 import { prevMonth, toYYYYMM } from "../../services/monthlyCashFlowHelper";
+import Crypto from "./Crypto";
+import FixedIncome from "./FixedIncome";
+import MonthlyCashFlow from "./MonthlyCashFlow";
 
 const nextEarningsMonth = (ym: string): string => {
 	const [y, m] = ym.split("-").map(Number);
@@ -54,6 +57,7 @@ const formatEarningsMonth = (ym: string): string => {
 };
 
 const TICKER_TARGET_KEY = "assets-ticker-targets";
+const CASH_KEY = "__CASH__";
 const loadTickerTargets = (): Record<string, number> => {
 	try {
 		return JSON.parse(localStorage.getItem(TICKER_TARGET_KEY) ?? "{}");
@@ -72,7 +76,25 @@ import type {
 	Trade,
 } from "../../types/IFinance";
 
-type View = "assets" | "trades" | "papers" | "earnings";
+type View =
+	| "assets"
+	| "fixed-income"
+	| "crypto"
+	| "trades"
+	| "earnings"
+	| "cashflow"
+	| "papers";
+
+// overview -> holdings -> activity -> registry
+const TABS: { key: View; label: string; icon?: React.ReactNode }[] = [
+	{ key: "cashflow", label: "Monthly Cash Flow" },
+	{ key: "assets", label: "Assets" },
+	{ key: "fixed-income", label: "Fixed Income" },
+	{ key: "crypto", label: "Crypto" },
+	{ key: "trades", label: "Trades", icon: <List size={13} /> },
+	{ key: "earnings", label: "Earnings" },
+	{ key: "papers", label: "Paper List" },
+];
 
 const Assets: React.FC = () => {
 	const [view, setView] = useState<View>("assets");
@@ -154,6 +176,14 @@ const Assets: React.FC = () => {
 		[assets, prices],
 	);
 
+	const cashInAccounts = useMemo(
+		() =>
+			investmentAccounts.reduce((s, a) => s + Math.max(a.balance_cents, 0), 0),
+		[investmentAccounts],
+	);
+	// reallocation base: assets plus the cash already sitting at the broker
+	const planTotal = totalValue + cashInAccounts;
+
 	const handleDeleteTrade = async (id: number) => {
 		await deleteTrade(id);
 		fetchAll();
@@ -203,36 +233,19 @@ const Assets: React.FC = () => {
 			{/* ── nav ── */}
 			<div className="assets-nav">
 				<div className="assets-nav-left">
-					<button
-						type="button"
-						className={view === "assets" ? "active" : ""}
-						onClick={() => setView("assets")}
-					>
-						Assets
-					</button>
-					<button
-						type="button"
-						className={view === "trades" ? "active" : ""}
-						onClick={() => setView("trades")}
-					>
-						<List size={13} /> Trades
-					</button>
-					<button
-						type="button"
-						className={view === "earnings" ? "active" : ""}
-						onClick={() => setView("earnings")}
-					>
-						Earnings
-					</button>
+					{TABS.map((tab) => (
+						<button
+							key={tab.key}
+							type="button"
+							className={view === tab.key ? "active" : ""}
+							onClick={() => setView(tab.key)}
+						>
+							{tab.icon}
+							{tab.label}
+						</button>
+					))}
 					<button type="button" onClick={() => setShowBrokerageModal(true)}>
 						<FileUp size={13} /> Upload Note
-					</button>
-					<button
-						type="button"
-						className={view === "papers" ? "active" : ""}
-						onClick={() => setView("papers")}
-					>
-						Paper List
 					</button>
 					<button
 						type="button"
@@ -355,9 +368,10 @@ const Assets: React.FC = () => {
 								<h2>Reallocation</h2>
 								<span className="realloc-total-pct">
 									Target:{" "}
-									{assets
-										.reduce((s, a) => s + (tickerTargets[a.ticker] ?? 0), 0)
-										.toFixed(1)}
+									{(
+										assets.reduce((s, a) => s + (tickerTargets[a.ticker] ?? 0), 0) +
+										(cashInAccounts > 0 ? (tickerTargets[CASH_KEY] ?? 0) : 0)
+									).toFixed(1)}
 									%
 								</span>
 							</div>
@@ -381,8 +395,8 @@ const Assets: React.FC = () => {
 										const marketValue = currentPrice * asset.quantity;
 										const targetPct = tickerTargets[asset.ticker] ?? 0;
 										const actualPct =
-											totalValue > 0 ? (marketValue / totalValue) * 100 : 0;
-										const idealValue = (targetPct / 100) * totalValue;
+											planTotal > 0 ? (marketValue / planTotal) * 100 : 0;
+										const idealValue = (targetPct / 100) * planTotal;
 										const diff = idealValue - marketValue;
 										const deltaPct =
 											marketValue > 0 ? (diff / marketValue) * 100 : 0;
@@ -433,6 +447,64 @@ const Assets: React.FC = () => {
 											</tr>
 										);
 									})}
+									{cashInAccounts > 0 &&
+										(() => {
+											const targetPct = tickerTargets[CASH_KEY] ?? 0;
+											const actualPct =
+												planTotal > 0 ? (cashInAccounts / planTotal) * 100 : 0;
+											const idealValue = (targetPct / 100) * planTotal;
+											const diff = idealValue - cashInAccounts;
+											const deltaPct = (diff / cashInAccounts) * 100;
+
+											return (
+												<tr key={CASH_KEY}>
+													<td className="ticker-cell">
+														Cash
+														<span
+															style={{ marginLeft: 8, fontWeight: 400, opacity: 0.6 }}
+														>
+															{centsToBrl(cashInAccounts)}
+														</span>
+													</td>
+													<td className="num">—</td>
+													<td className="num">—</td>
+													<td className="num">—</td>
+													<td className="num target-pct-cell">
+														<input
+															type="number"
+															step="0.1"
+															min="0"
+															max="100"
+															defaultValue={targetPct}
+															onBlur={(e) => {
+																const val = Number.parseFloat(e.target.value) || 0;
+																const next = { ...tickerTargets, [CASH_KEY]: val };
+																setTickerTargets(next);
+																saveTickerTargets(next);
+															}}
+															onKeyDown={(e) => {
+																if (e.key === "Enter")
+																	(e.target as HTMLInputElement).blur();
+															}}
+														/>
+													</td>
+													<td className="num">{actualPct.toFixed(1)}%</td>
+													<td className="num">{centsToBrl(idealValue)}</td>
+													<td
+														className={`num diff-cell ${diff >= 0 ? "positive" : "negative"}`}
+													>
+														{diff >= 0 ? "+" : ""}
+														{centsToBrl(diff)}
+													</td>
+													<td
+														className={`num diff-cell ${deltaPct >= 0 ? "positive" : "negative"}`}
+													>
+														{deltaPct >= 0 ? "+" : ""}
+														{deltaPct.toFixed(1)}%
+													</td>
+												</tr>
+											);
+										})()}
 								</tbody>
 							</table>
 						</div>
@@ -648,6 +720,10 @@ const Assets: React.FC = () => {
 					</div>
 				);
 			})()}
+
+			{view === "fixed-income" && <FixedIncome />}
+			{view === "crypto" && <Crypto />}
+			{view === "cashflow" && <MonthlyCashFlow />}
 		</main>
 	);
 };

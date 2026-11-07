@@ -1,4 +1,4 @@
-import { DiamondPlus } from "lucide-react";
+﻿import { DiamondPlus } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
 import AddBookModal from "../components/books/AddBookModal";
@@ -49,6 +49,7 @@ const Books: React.FC = () => {
 			const sortedBooks = sortBooks(books);
 
 			setBooks(sortedBooks);
+			console.log(sortedBooks);
 		}
 
 		fetchBooks();
@@ -57,7 +58,8 @@ const Books: React.FC = () => {
 	return (
 		<main id="books">
 			<section className="calculator">
-				<BookCalculator />
+				<BookCalculator id="1" />
+				<BookCalculator id="2" />
 			</section>
 			<section className="booklist">
 				<BookReadingCalendar books={books} />

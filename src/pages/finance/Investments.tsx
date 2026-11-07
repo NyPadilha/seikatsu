@@ -45,6 +45,12 @@ const classifyFixed = (
 	return "Post-Fixed"; // CDI, SELIC, etc.
 };
 
+// ETFs/papers whose sector is crypto (e.g. BTC ETFs) count as Crypto, not as their paper category
+const isCryptoAsset = (a: AssetWithPaper) =>
+	(a.sector ?? "").toLowerCase().startsWith("crypto");
+const bucketOf = (a: AssetWithPaper): string =>
+	isCryptoAsset(a) ? "Crypto" : a.category;
+
 const Investments: React.FC = () => {
 	const [assets, setAssets] = useState<AssetWithPaper[]>([]);
 	const [fixedIncome, setFixedIncome] = useState<FixedIncomeAsset[]>([]);
@@ -95,7 +101,10 @@ const Investments: React.FC = () => {
 		(prices[a.ticker] ?? a.avg_price_cents) * a.quantity;
 
 	const totalVariable = useMemo(
-		() => assets.reduce((s, a) => s + assetValue(a), 0),
+		() =>
+			assets
+				.filter((a) => !isCryptoAsset(a))
+				.reduce((s, a) => s + assetValue(a), 0),
 		[assets, prices],
 	);
 
@@ -105,8 +114,10 @@ const Investments: React.FC = () => {
 	);
 
 	const totalCrypto = useMemo(
-		() => crypto.reduce((s, c) => s + c.total_paid_cents, 0),
-		[crypto],
+		() =>
+			crypto.reduce((s, c) => s + c.total_paid_cents, 0) +
+			assets.filter(isCryptoAsset).reduce((s, a) => s + assetValue(a), 0),
+		[crypto, assets, prices],
 	);
 
 	const totalAll = totalVariable + totalFixed + totalCrypto;
@@ -159,7 +170,7 @@ const Investments: React.FC = () => {
 		// fill actual values
 		for (const a of assets) {
 			const v = assetValue(a);
-			groups[a.category] = (groups[a.category] ?? 0) + v;
+			groups[bucketOf(a)] = (groups[bucketOf(a)] ?? 0) + v;
 		}
 		for (const c of crypto) {
 			groups["Crypto"] = (groups["Crypto"] ?? 0) + c.total_paid_cents;
@@ -217,8 +228,9 @@ const Investments: React.FC = () => {
 		// variable rows: BR Stocks, US Stocks, FIIs, Crypto
 		const varGroups: Record<string, number> = { "BR Stocks": 0, "US Stocks": 0, "FIIs": 0, "Crypto": 0 };
 		for (const a of assets) {
-			if (a.category in varGroups) {
-				varGroups[a.category] += assetValue(a);
+			const bucket = bucketOf(a);
+			if (bucket in varGroups) {
+				varGroups[bucket] += assetValue(a);
 			}
 		}
 		for (const c of crypto) {
@@ -253,7 +265,7 @@ const Investments: React.FC = () => {
 	const assetAllocPie: PieData[] = useMemo(() => {
 		const groups: Record<string, number> = {};
 		for (const a of assets) {
-			groups[a.category] = (groups[a.category] ?? 0) + assetValue(a);
+			groups[bucketOf(a)] = (groups[bucketOf(a)] ?? 0) + assetValue(a);
 		}
 		return Object.entries(groups).map(([name, value]) => ({ name, value }));
 	}, [assets, prices]);
@@ -261,7 +273,7 @@ const Investments: React.FC = () => {
 	const brStocksPie: PieData[] = useMemo(
 		() =>
 			assets
-				.filter((a) => a.category === "BR Stocks")
+				.filter((a) => bucketOf(a) === "BR Stocks")
 				.map((a) => ({ name: a.ticker, value: assetValue(a) })),
 		[assets, prices],
 	);
@@ -285,25 +297,21 @@ const Investments: React.FC = () => {
 	}, [assets, prices]);
 
 	const cryptoPie: PieData[] = useMemo(
-		() => crypto.map((c) => ({ name: c.symbol, value: c.total_paid_cents })),
-		[crypto],
+		() => [
+			...crypto.map((c) => ({ name: c.symbol, value: c.total_paid_cents })),
+			...assets
+				.filter(isCryptoAsset)
+				.map((a) => ({ name: a.ticker, value: assetValue(a) })),
+		],
+		[crypto, assets, prices],
 	);
 
 	return (
 		<main id="investments">
 			{/* ── nav ── */}
 			<div className="inv-nav">
-				<Link to="/monthly-cash-flow" className="inv-nav-btn">
-					Monthly Cash Flow
-				</Link>
 				<Link to="/assets" className="inv-nav-btn">
 					Assets
-				</Link>
-				<Link to="/fixed-income" className="inv-nav-btn">
-					Fixed Income
-				</Link>
-				<Link to="/crypto" className="inv-nav-btn">
-					Crypto
 				</Link>
 				<Link to="/first-allocation" className="inv-nav-btn">
 					First Allocation

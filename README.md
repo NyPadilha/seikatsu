@@ -2,5 +2,7 @@
 
 ## IR calculator
 
-## WeekPlanner
-- improve the table
+# v2.0
+
+## Anime
+- turn into watchlist, now the add button has series/movie/anime option

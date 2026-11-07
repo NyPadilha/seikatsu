@@ -25,6 +25,14 @@ export const createBook = async (item: Omit<Book, "id">): Promise<Book> => {
   return { ...item, id: Number(res.lastInsertId) };
 };
 
+export const temporaryUpdateBook = async (): Promise<void> => {
+    const db = await getDb();
+    await db.execute(
+        "UPDATE books SET read_date = NULL, read_times = 0 WHERE id = $1",
+        [117] // hardcoded
+    );
+};
+
 export const updateBook = async (
   id: number,
   updates: Partial<Omit<Book, "id">>,

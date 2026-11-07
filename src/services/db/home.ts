@@ -1,6 +1,6 @@
 import Database from "@tauri-apps/plugin-sql";
 import type { Habit, HabitLog, HabitWithLog, Skill } from "../../types/IHome";
-import { getTursoClient, initTursoHabits, isTursoConfigured, toRows } from "./turso";
+import { getTursoClient, isTursoConfigured, toRows } from "./turso";
 
 // ─── local SQLite (skills only) ──────────────────────────────────────────────
 
@@ -145,38 +145,6 @@ export const getHabitsWithLogs = async (
 
 		return { ...habit, today_count, today_day_count, streak, completed };
 	});
-};
-
-// ─── migration: copy local SQLite habits → Turso ─────────────────────────────
-
-export const migrateLocalHabitsToTurso = async (): Promise<{ habits: number; logs: number }> => {
-	await initTursoHabits();
-	const client = getTursoClient();
-	const local  = await getDb();
-
-	const habits = await local.select<Habit[]>("SELECT * FROM habits");
-	const logs   = await local.select<HabitLog[]>("SELECT * FROM habit_logs");
-
-	// Check if Turso already has data — don't double-migrate
-	const existing = await client.execute("SELECT COUNT(*) as n FROM habits");
-	if (Number(existing.rows[0][0]) > 0) {
-		return { habits: 0, logs: 0 };
-	}
-
-	for (const h of habits) {
-		await client.execute({
-			sql: "INSERT OR IGNORE INTO habits (id,name,icon,frequency,target_count,unit,sort_order) VALUES (?,?,?,?,?,?,?)",
-			args: [h.id, h.name, h.icon, h.frequency, h.target_count, h.unit ?? null, h.sort_order],
-		});
-	}
-	for (const l of logs) {
-		await client.execute({
-			sql: "INSERT OR IGNORE INTO habit_logs (id,habit_id,date,count) VALUES (?,?,?,?)",
-			args: [l.id, l.habit_id, l.date, l.count],
-		});
-	}
-
-	return { habits: habits.length, logs: logs.length };
 };
 
 // ─── skills (local SQLite — not synced) ──────────────────────────────────────

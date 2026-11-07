@@ -119,13 +119,17 @@ const Retire: React.FC = () => {
 
 	const thisYearFutureMonths = monthNames.slice(currentMonth + 1);
 
+	// Brazil pays a 13th salary in December, so that month's income is doubled
+	const salaryIn = (month: string, salary: number) =>
+		month === "December" ? salary * 2 : salary;
+
 	// min savings = salary - max fixed (spending the max, saving minimum)
 	// max savings = salary - min fixed (spending the minimum, saving maximum)
 	const thisYearRows: { month: string; min: number; max: number }[] =
 		thisYearFutureMonths.map((month) => ({
 			month,
-			min: tysSalary - tysMaxFixed,
-			max: tysSalary - tysMinFixed,
+			min: salaryIn(month, tysSalary) - tysMaxFixed,
+			max: salaryIn(month, tysSalary) - tysMinFixed,
 		}));
 
 	const thisYearMonthsSum = thisYearRows.reduce(
@@ -140,8 +144,8 @@ const Retire: React.FC = () => {
 
 	const nextYearRows = monthNames.map((month) => ({
 		month,
-		min: nysSalary - nysMaxFixed,
-		max: nysSalary - nysMinFixed,
+		min: salaryIn(month, nysSalary) - nysMaxFixed,
+		max: salaryIn(month, nysSalary) - nysMinFixed,
 	}));
 
 	const nextYearMonthsSum = nextYearRows.reduce(

@@ -13,7 +13,6 @@ export interface BioAgeLog {
     wh_ratio: number | null;
     sit_reach_cm: number | null;
     reaction_ms: number | null;
-    one_leg_sec: number | null;
     push_ups: number | null;
     estimated_age: number | null;
 }

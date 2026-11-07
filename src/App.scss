@@ -1,4 +1,4 @@
-// background
+﻿// background
 $bg-default-default: #1E1E1E;
 $bg-default-default-hover: #383838;
 $bg-default-secondary: #2C2C2C;
@@ -184,6 +184,11 @@ main {
   margin-top: 36px
 }
 
+// the app <main> already clears the title bar; page <main>s nested in it must not add it again
+main main {
+  margin-top: 0;
+}
+
 #titlebar {
   @include flex(row, space-between, center);
   -webkit-app-region: drag;
@@ -346,26 +351,6 @@ main {
 
     &:hover:not(:disabled) {
       background-color: $bg-brand-hover;
-    }
-
-    &:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-  }
-
-  .turso-migrate-btn {
-    background: $bg-default-secondary;
-    color: $text-neutral-secondary;
-    border: 1px solid $border-default-default;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 8px 16px;
-    cursor: pointer;
-
-    &:hover:not(:disabled) {
-      background: $bg-default-default-hover;
     }
 
     &:disabled {
@@ -1569,6 +1554,36 @@ main {
     }
   }
 
+  .weekday-bar {
+    div {
+      flex: 1;
+      @include flex(row, center, center);
+      gap: 10px;
+
+      h2 {
+        font-size: 13px;
+        font-weight: 700;
+        color: $text-neutral-secondary;
+        margin: 0;
+        letter-spacing: normal;
+      }
+
+      p {
+        font-size: 12px;
+        font-weight: 600;
+        color: $text-neutral-tertiary;
+        margin: 0;
+        min-width: 20px;
+        text-align: center;
+
+        &.inv {
+          color: transparent;
+          pointer-events: none;
+        }
+      }
+    }
+  }
+
   .finished-airing-bar button,
   .weekday-bar .inv {
     color: transparent;
@@ -1604,6 +1619,7 @@ main {
     }
 
     div {
+      flex: 1;
       @include flex(row, center, center);
       gap: 10px;
 
@@ -1818,6 +1834,7 @@ main {
 
   .calculator {
     @include flex(column, flex-start, center);
+    gap: 32px;
     position: sticky;
     top: 56px;
     width: 260px;
@@ -1993,6 +2010,12 @@ main {
           &.empty {
             background-color: $bg-default-secondary;
             opacity: 0.4;
+          }
+
+          &.outside {
+            background-color: $bg-default-secondary;
+            .book-calendar-day { opacity: 0.3; }
+            select { opacity: 0.25; }
           }
 
           &.today .book-calendar-day {
@@ -2430,6 +2453,9 @@ main {
     background-color: $bg-default-default;
     border-bottom: 1px solid $border-default-default;
     flex-wrap: wrap;
+    position: sticky;
+    top: 36px;
+    z-index: 100;
 
     .btn {
       background-color: $bg-default-secondary;
@@ -2833,6 +2859,59 @@ main {
 
       &:hover {
         background-color: $bg-brand-hover;
+      }
+    }
+  }
+}
+
+#personal-finance {
+  --pf-nav-h: 54px;
+  @include flex(column, flex-start, stretch);
+  width: 100%;
+  min-height: calc(100vh - 36px);
+
+  > main {
+    flex: 1;
+    min-height: 0;
+
+    .daily-header {
+      top: calc(36px + var(--pf-nav-h));
+      z-index: 99;
+    }
+  }
+
+  .pf-nav {
+    @include flex(row, flex-start, center);
+    height: var(--pf-nav-h);
+    box-sizing: border-box;
+    gap: 6px;
+    padding: 12px 24px;
+    background-color: $bg-default-default;
+    border-bottom: 1px solid $border-default-default;
+    position: sticky;
+    top: 36px;
+    z-index: 100;
+
+    button {
+      background-color: $bg-default-secondary;
+      border: 1px solid $border-default-default;
+      border-radius: 5px;
+      color: $text-neutral-tertiary;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+
+      &:hover {
+        border-color: $border-default-secondary;
+        color: $text-neutral-secondary;
+      }
+
+      &.active {
+        background-color: $bg-default-default-hover;
+        border-color: $border-warning-secondary;
+        color: $text-warning-secondary;
       }
     }
   }
@@ -4294,6 +4373,18 @@ input[type="number"] {
         border-color: $border-default-secondary;
         color: $text-neutral-secondary;
       }
+    }
+  }
+
+  // pages embedded as tabs (fixed income, crypto, cash flow)
+  > main {
+    flex: 1;
+    min-height: 0;
+
+    .fi-header,
+    .crypto-header,
+    .cf-header {
+      position: static;
     }
   }
 
@@ -6514,6 +6605,9 @@ input[type="number"] {
     background-color: $bg-default-default;
     border-bottom: 1px solid $border-default-default;
     flex-wrap: wrap;
+    position: sticky;
+    top: 36px;
+    z-index: 100;
 
     .inv-nav-btn {
       background-color: $bg-default-secondary;
@@ -9432,6 +9526,7 @@ input[type="number"] {
       width: 100%;
       height: 100%;
       background: #1a1a2e;
+      z-index: 0;
     }
 
     .leaflet-tooltip {

@@ -1,11 +1,10 @@
-import { ChevronLeft, ChevronRight } from "lucide-react";
+﻿import { ChevronLeft, ChevronRight } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
 import type { Book } from "../../types/IBooks";
 
 const CALENDAR_KEY = "books-reading-calendar";
 
-// value: [bookId1, bookId2] — 0 means empty slot
 type DayEntry = [number, number];
 
 const loadCalendar = (): Record<string, DayEntry> => {
@@ -22,6 +21,7 @@ const toDateStr = (d: Date): string =>
 const DAYS   = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 
+interface CellInfo { date: Date; outside: boolean; }
 interface Props { books: Book[]; }
 
 const BookReadingCalendar: React.FC<Props> = ({ books }) => {
@@ -30,13 +30,24 @@ const BookReadingCalendar: React.FC<Props> = ({ books }) => {
 	const [month, setMonth] = useState(now.getMonth());
 	const [cal,   setCal]   = useState<Record<string, DayEntry>>(loadCalendar);
 
-	// build 42-cell grid (6 weeks)
 	const startDow    = new Date(year, month, 1).getDay();
 	const daysInMonth = new Date(year, month + 1, 0).getDate();
-	const cells: (Date | null)[] = [];
-	for (let i = 0; i < startDow; i++) cells.push(null);
-	for (let d = 1; d <= daysInMonth; d++) cells.push(new Date(year, month, d));
-	while (cells.length < 42) cells.push(null);
+
+	const cells: CellInfo[] = [];
+
+	// leading days from previous month
+	const prevMonthDays = new Date(year, month, 0).getDate();
+	for (let i = startDow - 1; i >= 0; i--)
+		cells.push({ date: new Date(year, month - 1, prevMonthDays - i), outside: true });
+
+	// current month days
+	for (let d = 1; d <= daysInMonth; d++)
+		cells.push({ date: new Date(year, month, d), outside: false });
+
+	// trailing days from next month
+	let nextDay = 1;
+	while (cells.length < 42)
+		cells.push({ date: new Date(year, month + 1, nextDay++), outside: true });
 
 	const activeBooks = books.filter(
 		(b) => b.status === "reading" || b.status === "on-hold",
@@ -71,17 +82,15 @@ const BookReadingCalendar: React.FC<Props> = ({ books }) => {
 					<div key={d} className="book-calendar-dow">{d}</div>
 				))}
 
-				{cells.map((date, i) => {
-					if (!date) return <div key={`e${i}`} className="book-calendar-cell empty" />;
-
+				{cells.map(({ date, outside }, i) => {
 					const ds               = toDateStr(date);
 					const [id1, id2]       = cal[ds] ?? [0, 0];
 					const assigned         = id1 !== 0 || id2 !== 0;
 
 					return (
 						<div
-							key={ds}
-							className={`book-calendar-cell ${ds === today ? "today" : ""} ${assigned ? "assigned" : ""}`}
+							key={`${ds}-${i}`}
+							className={`book-calendar-cell${outside ? " outside" : ""}${ds === today ? " today" : ""}${assigned ? " assigned" : ""}`}
 						>
 							<span className="book-calendar-day">{date.getDate()}</span>
 

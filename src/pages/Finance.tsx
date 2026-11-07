@@ -182,23 +182,11 @@ const Finance: React.FC = () => {
 	return (
 		<main id="finance">
 			<div className="fin-nav">
-				<Link to="/accounts" className="btn">
-					Accounts
-				</Link>
-				<Link to="/daily" className="btn">
-					Daily
-				</Link>
-				<Link to="/financial-assets" className="btn">
-					Financial Assets
+				<Link to="/personal-finance" className="btn">
+					Personal Finance
 				</Link>
 				<Link to="/investments" className="btn">
 					Investments
-				</Link>
-				<Link to="/debts" className="btn">
-					Debts
-				</Link>
-				<Link to="/retire" className="btn">
-					Retire Planner
 				</Link>
 				{usdBrl ? (
 					<span className="usd-rate">US$ 1 = R$ {usdBrl}</span>

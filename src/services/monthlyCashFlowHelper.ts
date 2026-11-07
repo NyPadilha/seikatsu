@@ -69,6 +69,7 @@ export const computeRows = (
 ): ComputedRow[] => {
 	const rows: ComputedRow[] = [];
 	let accInj = initial.investments_cents ?? 0;
+	let cumulativeIpca = 1;
 
 	for (let i = 0; i < flows.length; i++) {
 		const f = flows[i];
@@ -110,11 +111,11 @@ export const computeRows = (
 		const real_profit =
 			((1 + profitability / 100) / (1 + f.ipca / 100) - 1) * 100;
 
-		// Liquid wallet: (1 + real_profit/100) * (prev_liquid + invested_this - invested_prev)
-		const prevLiquid = prevRow?.liquid_wallet ?? initial.investments_cents ?? 0;
-		const prevInvested = prev?.invested_cents ?? 0;
-		const liquid_wallet =
-			(1 + real_profit / 100) * (prevLiquid + f.invested_cents - prevInvested);
+		// Liquid wallet: the portfolio deflated by accumulated IPCA, i.e. in the
+		// money of the initial month. Profitability already includes this month's
+		// deposit, so deposits must not be added again on top of real_profit.
+		cumulativeIpca *= 1 + f.ipca / 100;
+		const liquid_wallet = f.investments_cents / cumulativeIpca;
 
 		rows.push({
 			flow: f,

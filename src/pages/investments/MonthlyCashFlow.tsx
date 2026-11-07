@@ -220,7 +220,7 @@ const MonthlyCashFlow: React.FC = () => {
 								tickLine={false}
 							/>
 							<YAxis
-								tickFormatter={fmtBrlShort}
+								tickFormatter={(v: number) => fmtBrlShort(v * 100)}
 								tick={{ fill: "#B2B2B2", fontSize: 10 }}
 								axisLine={false}
 								tickLine={false}

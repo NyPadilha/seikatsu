@@ -2856,6 +2856,52 @@ main {
   }
 }
 
+#personal-finance {
+  @include flex(column, flex-start, stretch);
+  width: 100%;
+  min-height: calc(100vh - 36px);
+
+  > main {
+    flex: 1;
+    min-height: 0;
+    margin-top: 0;
+  }
+
+  .pf-nav {
+    @include flex(row, flex-start, center);
+    gap: 6px;
+    padding: 12px 24px;
+    background-color: $bg-default-default;
+    border-bottom: 1px solid $border-default-default;
+    position: sticky;
+    top: 36px;
+    z-index: 100;
+
+    button {
+      background-color: $bg-default-secondary;
+      border: 1px solid $border-default-default;
+      border-radius: 5px;
+      color: $text-neutral-tertiary;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      cursor: pointer;
+      font-family: 'Inter Variable', sans-serif;
+
+      &:hover {
+        border-color: $border-default-secondary;
+        color: $text-neutral-secondary;
+      }
+
+      &.active {
+        background-color: $bg-default-default-hover;
+        border-color: $border-warning-secondary;
+        color: $text-warning-secondary;
+      }
+    }
+  }
+}
+
 #accounts {
   @include flex(column, flex-start, center);
   width: 100%;
@@ -4312,6 +4358,19 @@ input[type="number"] {
         border-color: $border-default-secondary;
         color: $text-neutral-secondary;
       }
+    }
+  }
+
+  // pages embedded as tabs (fixed income, crypto, cash flow)
+  > main {
+    flex: 1;
+    min-height: 0;
+    margin-top: 0;
+
+    .fi-header,
+    .crypto-header,
+    .cf-header {
+      position: static;
     }
   }
 

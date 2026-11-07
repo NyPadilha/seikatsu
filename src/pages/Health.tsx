@@ -30,7 +30,6 @@ const REFERENCE_ROWS = [
 		wh: "0.40–0.50",
 		sit: "48.26–50.80",
 		react: "100–180",
-		leg: "60–70",
 		push: "35–40",
 	},
 	{
@@ -38,7 +37,6 @@ const REFERENCE_ROWS = [
 		wh: "0.50–0.51",
 		sit: "43.18–45.72",
 		react: "180–200",
-		leg: "50–60",
 		push: "30–35",
 	},
 	{
@@ -46,7 +44,6 @@ const REFERENCE_ROWS = [
 		wh: "0.51–0.52",
 		sit: "38.10–40.64",
 		react: "200–220",
-		leg: "40–50",
 		push: "25–30",
 	},
 	{
@@ -54,7 +51,6 @@ const REFERENCE_ROWS = [
 		wh: "0.52–0.53",
 		sit: "33.02–35.56",
 		react: "220–260",
-		leg: "30–40",
 		push: "20–25",
 	},
 	{
@@ -62,7 +58,6 @@ const REFERENCE_ROWS = [
 		wh: "0.53–0.54",
 		sit: "27.94–30.48",
 		react: "260–320",
-		leg: "20–30",
 		push: "15–20",
 	},
 	{
@@ -70,10 +65,9 @@ const REFERENCE_ROWS = [
 		wh: "0.54–0.55",
 		sit: "22.86–25.40",
 		react: "320–400",
-		leg: "10–20",
 		push: "10–15",
 	},
-	{ age: "70s", wh: "—", sit: "—", react: "400+", leg: "1–10", push: "—" },
+	{ age: "70s", wh: "—", sit: "—", react: "400+", push: "—" },
 ];
 
 // ─── Main Page ────────────────────────────────────────────────────────────────
@@ -196,7 +190,7 @@ const Health: React.FC = () => {
 					{chartData.length > 1 && (
 						<div className="health-chart-card">
 							<h3>Weight & BMI over time</h3>
-							<ResponsiveContainer width="100%" height={200}>
+							<ResponsiveContainer width="100%" height={340}>
 								<AreaChart
 									data={chartData}
 									margin={{ top: 5, right: 10, left: 0, bottom: 0 }}
@@ -215,10 +209,23 @@ const Health: React.FC = () => {
 										tickLine={false}
 									/>
 									<YAxis
+										yAxisId="w"
 										tick={{ fill: "#B2B2B2", fontSize: 10 }}
 										axisLine={false}
 										tickLine={false}
 										width={40}
+										domain={["dataMin - 1", "dataMax + 1"]}
+										tickFormatter={(v: number) => String(Math.round(v * 10) / 10)}
+									/>
+									<YAxis
+										yAxisId="b"
+										orientation="right"
+										tick={{ fill: "#B2B2B2", fontSize: 10 }}
+										axisLine={false}
+										tickLine={false}
+										width={40}
+										domain={["dataMin - 0.5", "dataMax + 0.5"]}
+										tickFormatter={(v: number) => String(Math.round(v * 10) / 10)}
 									/>
 									<Tooltip
 										contentStyle={{
@@ -239,6 +246,7 @@ const Health: React.FC = () => {
 									/>
 									<Area
 										type="monotone"
+										yAxisId="w"
 										dataKey="weight"
 										name="Weight (kg)"
 										stroke="#E8B931"
@@ -248,6 +256,7 @@ const Health: React.FC = () => {
 									/>
 									<Area
 										type="monotone"
+										yAxisId="b"
 										dataKey="bmi"
 										name="BMI"
 										stroke="#3b82f6"
@@ -264,7 +273,7 @@ const Health: React.FC = () => {
 					{bioChartData.length > 1 && (
 						<div className="health-chart-card">
 							<h3>BioAge over time</h3>
-							<ResponsiveContainer width="100%" height={200}>
+							<ResponsiveContainer width="100%" height={340}>
 								<AreaChart
 									data={bioChartData}
 									margin={{ top: 5, right: 10, left: 0, bottom: 0 }}
@@ -287,7 +296,8 @@ const Health: React.FC = () => {
 										axisLine={false}
 										tickLine={false}
 										width={35}
-										domain={[10, 75]}
+										domain={["dataMin - 3", "dataMax + 3"]}
+											allowDecimals={false}
 									/>
 									<Tooltip
 										contentStyle={{
@@ -377,7 +387,6 @@ const Health: React.FC = () => {
 										<th>W/H</th>
 										<th>Sit&Reach</th>
 										<th>Reaction</th>
-										<th>One Leg</th>
 										<th>Push Ups</th>
 										<th>BioAge</th>
 										<th />
@@ -390,7 +399,6 @@ const Health: React.FC = () => {
 											<td>{fmt(b.wh_ratio)}</td>
 											<td>{fmt(b.sit_reach_cm, " cm")}</td>
 											<td>{fmt(b.reaction_ms, " ms")}</td>
-											<td>{fmt(b.one_leg_sec, " s")}</td>
 											<td>{fmt(b.push_ups)}</td>
 											<td className="bioage-val">
 												{b.estimated_age ? `${b.estimated_age}y` : "—"}
@@ -424,7 +432,6 @@ const Health: React.FC = () => {
 									<th>W/H Ratio</th>
 									<th>Sit & Reach</th>
 									<th>Reaction (ms)</th>
-									<th>One Leg (s)</th>
 									<th>Push Ups</th>
 								</tr>
 							</thead>
@@ -435,7 +442,6 @@ const Health: React.FC = () => {
 										<td>{row.wh}</td>
 										<td>{row.sit}</td>
 										<td>{row.react}</td>
-										<td>{row.leg}</td>
 										<td>{row.push}</td>
 									</tr>
 								))}

@@ -56,13 +56,12 @@ export const upsertBioAgeLog = async (
 	const db = await getDb();
 	await db.execute(
 		`INSERT INTO bioage_logs
-         (date, wh_ratio, sit_reach_cm, reaction_ms, one_leg_sec, push_ups, estimated_age)
-         VALUES ($1, $2, $3, $4, $5, $6, $7)
+         (date, wh_ratio, sit_reach_cm, reaction_ms, push_ups, estimated_age)
+         VALUES ($1, $2, $3, $4, $5, $6)
          ON CONFLICT(date) DO UPDATE SET
              wh_ratio = excluded.wh_ratio,
              sit_reach_cm = excluded.sit_reach_cm,
              reaction_ms = excluded.reaction_ms,
-             one_leg_sec = excluded.one_leg_sec,
              push_ups = excluded.push_ups,
              estimated_age = excluded.estimated_age`,
 		[
@@ -70,7 +69,6 @@ export const upsertBioAgeLog = async (
 			log.wh_ratio,
 			log.sit_reach_cm,
 			log.reaction_ms,
-			log.one_leg_sec,
 			log.push_ups,
 			log.estimated_age,
 		],

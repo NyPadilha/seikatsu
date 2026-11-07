@@ -1,7 +1,6 @@
 import { Database, X } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
-import { migrateLocalHabitsToTurso } from "../services/db/home";
 import {
 	getTursoToken,
 	getTursoUrl,
@@ -31,23 +30,6 @@ const TursoSetupModal: React.FC<TursoSetupModalProps> = ({ onSave, onClose }) =>
 			onSave();
 		} catch (e) {
 			setStatus(`Error: ${e}`);
-		}
-		setLoading(false);
-	};
-
-	const handleMigrate = async () => {
-		setLoading(true);
-		setStatus(null);
-		try {
-			const { habits, logs } = await migrateLocalHabitsToTurso();
-			if (habits === 0) {
-				setStatus("Turso already has data — no migration needed.");
-			} else {
-				setStatus(`✓ Migrated ${habits} habits and ${logs} logs from local DB.`);
-			}
-			onSave();
-		} catch (e) {
-			setStatus(`Migration error: ${e}`);
 		}
 		setLoading(false);
 	};
@@ -95,7 +77,7 @@ const TursoSetupModal: React.FC<TursoSetupModalProps> = ({ onSave, onClose }) =>
 				</label>
 
 				{status && (
-					<p className={`turso-modal-status ${status.startsWith("Error") || status.startsWith("Migration error") ? "error" : "ok"}`}>
+					<p className={`turso-modal-status ${status.startsWith("Error") ? "error" : "ok"}`}>
 						{status}
 					</p>
 				)}
@@ -108,14 +90,6 @@ const TursoSetupModal: React.FC<TursoSetupModalProps> = ({ onSave, onClose }) =>
 						disabled={loading || !url.trim()}
 					>
 						{loading ? "Connecting…" : "Save & Connect"}
-					</button>
-					<button
-						type="button"
-						className="turso-migrate-btn"
-						onClick={handleMigrate}
-						disabled={loading || !url.trim()}
-					>
-						Migrate from local DB
 					</button>
 				</div>
 			</div>

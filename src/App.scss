@@ -1,4 +1,4 @@
-// background
+﻿// background
 $bg-default-default: #1E1E1E;
 $bg-default-default-hover: #383838;
 $bg-default-secondary: #2C2C2C;
@@ -346,26 +346,6 @@ main {
 
     &:hover:not(:disabled) {
       background-color: $bg-brand-hover;
-    }
-
-    &:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-  }
-
-  .turso-migrate-btn {
-    background: $bg-default-secondary;
-    color: $text-neutral-secondary;
-    border: 1px solid $border-default-default;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 8px 16px;
-    cursor: pointer;
-
-    &:hover:not(:disabled) {
-      background: $bg-default-default-hover;
     }
 
     &:disabled {
@@ -1569,6 +1549,36 @@ main {
     }
   }
 
+  .weekday-bar {
+    div {
+      flex: 1;
+      @include flex(row, center, center);
+      gap: 10px;
+
+      h2 {
+        font-size: 13px;
+        font-weight: 700;
+        color: $text-neutral-secondary;
+        margin: 0;
+        letter-spacing: normal;
+      }
+
+      p {
+        font-size: 12px;
+        font-weight: 600;
+        color: $text-neutral-tertiary;
+        margin: 0;
+        min-width: 20px;
+        text-align: center;
+
+        &.inv {
+          color: transparent;
+          pointer-events: none;
+        }
+      }
+    }
+  }
+
   .finished-airing-bar button,
   .weekday-bar .inv {
     color: transparent;
@@ -1604,6 +1614,7 @@ main {
     }
 
     div {
+      flex: 1;
       @include flex(row, center, center);
       gap: 10px;
 
@@ -1818,6 +1829,7 @@ main {
 
   .calculator {
     @include flex(column, flex-start, center);
+    gap: 32px;
     position: sticky;
     top: 56px;
     width: 260px;
@@ -1993,6 +2005,12 @@ main {
           &.empty {
             background-color: $bg-default-secondary;
             opacity: 0.4;
+          }
+
+          &.outside {
+            background-color: $bg-default-secondary;
+            .book-calendar-day { opacity: 0.3; }
+            select { opacity: 0.25; }
           }
 
           &.today .book-calendar-day {

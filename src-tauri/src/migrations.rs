@@ -1,11 +1,14 @@
 use tauri_plugin_sql::{Migration, MigrationKind};
 
+// One migration per domain, written in final form (no ALTERs / later fixes).
+// sqlx checksums every applied migration: editing or removing one that a
+// database already applied makes the app refuse to start. Add new migrations
+// with a new, higher version instead of editing existing ones.
 pub fn all_migrations() -> Vec<Migration> {
     vec![
-        // ---------- animelist ----------
         Migration {
             version: 1,
-            description: "create animelist table",
+            description: "animelist",
             sql: r#"
                 CREATE TABLE IF NOT EXISTS animelist (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -20,28 +23,26 @@ pub fn all_migrations() -> Vec<Migration> {
             "#,
             kind: MigrationKind::Up,
         },
-        // ---------- Books ----------
         Migration {
-            version: 5,
-            description: "create books table",
+            version: 2,
+            description: "books",
             sql: r#"
                 CREATE TABLE IF NOT EXISTS books (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     type TEXT NOT NULL,        -- book, magazine, bible
                     title TEXT NOT NULL,
                     author TEXT NOT NULL,
-                    status TEXT NOT NULL,     -- on-hold, reading, read, rereading, want-to-read, dropped
+                    status TEXT NOT NULL,      -- on-hold, reading, read, rereading, want-to-read, dropped
                     rating INTEGER NOT NULL DEFAULT 0,  -- 1 to 10
                     read_times INTEGER NOT NULL DEFAULT 0,
-                    read_date TEXT            -- ISO string
+                    read_date TEXT             -- ISO string
                 );
             "#,
             kind: MigrationKind::Up,
         },
-        // ---------- Finance ----------
         Migration {
-            version: 6,
-            description: "create finance tables - accounts and categories",
+            version: 3,
+            description: "finance",
             sql: r#"
                 CREATE TABLE IF NOT EXISTS categories (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -72,13 +73,7 @@ pub fn all_migrations() -> Vec<Migration> {
                     balance_cents INTEGER NOT NULL DEFAULT 0,
                     archived INTEGER NOT NULL DEFAULT 0
                 );
-            "#,
-            kind: MigrationKind::Up,
-        },
-        Migration {
-            version: 7,
-            description: "create transactions, transfers and credit tables",
-            sql: r#"
+
                 CREATE TABLE IF NOT EXISTS transfers (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     date TEXT NOT NULL,
@@ -125,13 +120,7 @@ pub fn all_migrations() -> Vec<Migration> {
                 CREATE INDEX IF NOT EXISTS idx_transactions_date ON transactions(date);
                 CREATE INDEX IF NOT EXISTS idx_transactions_account ON transactions(account_id);
                 CREATE INDEX IF NOT EXISTS idx_transfers_date ON transfers(date);
-            "#,
-            kind: MigrationKind::Up,
-        },
-        Migration {
-            version: 8,
-            description: "create budget groups tables",
-            sql: r#"
+
                 CREATE TABLE IF NOT EXISTS budget_groups (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     name TEXT NOT NULL UNIQUE,
@@ -147,21 +136,51 @@ pub fn all_migrations() -> Vec<Migration> {
                     FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE CASCADE
                 );
 
-                -- default groups
                 INSERT OR IGNORE INTO budget_groups (name, percentage, color) VALUES
                     ('Investments', 40, '#E8B931'),
                     ('Fixed Costs', 35, '#3b82f6'),
                     ('Comfort',     10, '#ec4899'),
                     ('Goals',       10, '#a855f7'),
                     ('Knowledge',    5, '#f97316');
+
+                CREATE TABLE IF NOT EXISTS financial_asset_values (
+                    key TEXT PRIMARY KEY,
+                    value_cents INTEGER NOT NULL DEFAULT 0
+                );
+
+                CREATE TABLE IF NOT EXISTS my_debts (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    origin TEXT NOT NULL,
+                    creditor_account_id INTEGER,
+                    value_cents INTEGER NOT NULL DEFAULT 0,
+                    cet REAL NOT NULL DEFAULT 0,
+                    monthly_payment_cents INTEGER NOT NULL DEFAULT 0,
+                    outstanding_payments INTEGER NOT NULL DEFAULT 0,
+                    start_date TEXT NOT NULL,
+                    notes TEXT,
+                    FOREIGN KEY (creditor_account_id) REFERENCES accounts(id)
+                );
+
+                CREATE TABLE IF NOT EXISTS owed_to_me (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    person_name TEXT NOT NULL,
+                    value_cents INTEGER NOT NULL,
+                    description TEXT,
+                    from_account_id INTEGER NOT NULL,
+                    to_account_id INTEGER,      -- assigned when paid
+                    is_paid INTEGER NOT NULL DEFAULT 0,
+                    created_date TEXT NOT NULL,
+                    paid_date TEXT,
+                    FOREIGN KEY (from_account_id) REFERENCES accounts(id),
+                    FOREIGN KEY (to_account_id) REFERENCES accounts(id)
+                );
             "#,
             kind: MigrationKind::Up,
         },
         Migration {
-            version: 9,
-            description: "create investment tables",
+            version: 4,
+            description: "investments",
             sql: r#"
-                -- Master registry of all tradeable papers
                 CREATE TABLE IF NOT EXISTS papers (
                     ticker TEXT PRIMARY KEY,
                     name TEXT NOT NULL,
@@ -172,7 +191,6 @@ pub fn all_migrations() -> Vec<Migration> {
                     sub_category TEXT
                 );
 
-                -- Full trade history (buys and sells)
                 CREATE TABLE IF NOT EXISTS trades (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     ticker TEXT NOT NULL,
@@ -185,11 +203,9 @@ pub fn all_migrations() -> Vec<Migration> {
                     broker TEXT NOT NULL,
                     FOREIGN KEY (ticker) REFERENCES papers(ticker)
                 );
-
                 CREATE INDEX IF NOT EXISTS idx_trades_ticker ON trades(ticker);
                 CREATE INDEX IF NOT EXISTS idx_trades_date ON trades(date);
 
-                -- Current portfolio positions (derived from trades, kept in sync)
                 CREATE TABLE IF NOT EXISTS assets (
                     ticker TEXT PRIMARY KEY,
                     quantity INTEGER NOT NULL DEFAULT 0,
@@ -198,7 +214,6 @@ pub fn all_migrations() -> Vec<Migration> {
                     FOREIGN KEY (ticker) REFERENCES papers(ticker)
                 );
 
-                -- Fixed income positions (imported from XP note)
                 CREATE TABLE IF NOT EXISTS fixed_income_assets (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     name TEXT NOT NULL,
@@ -212,10 +227,8 @@ pub fn all_migrations() -> Vec<Migration> {
                     net_cents INTEGER NOT NULL,       -- current net value
                     broker TEXT NOT NULL
                 );
-
                 CREATE INDEX IF NOT EXISTS idx_fixed_maturity ON fixed_income_assets(maturity);
 
-                -- Dividends, JSCP, REIT income, amortization
                 CREATE TABLE IF NOT EXISTS earnings (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     date TEXT NOT NULL,
@@ -228,22 +241,20 @@ pub fn all_migrations() -> Vec<Migration> {
                     total_cents INTEGER NOT NULL,    -- price * quantity
                     broker TEXT NOT NULL
                 );
-
                 CREATE INDEX IF NOT EXISTS idx_earnings_date ON earnings(date);
                 CREATE INDEX IF NOT EXISTS idx_earnings_ticker ON earnings(ticker);
 
-                -- Crypto holdings (manual tracking)
                 CREATE TABLE IF NOT EXISTS crypto_assets (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     coin TEXT NOT NULL,          -- BTC, ETH, SOL etc
                     symbol TEXT NOT NULL,        -- for API lookup
+                    coingecko_id TEXT NOT NULL DEFAULT '',
                     quantity REAL NOT NULL,      -- crypto uses decimals
                     avg_price_cents INTEGER NOT NULL,
                     total_paid_cents INTEGER NOT NULL,
                     exchange TEXT NOT NULL       -- Binance, Foxbit etc
                 );
 
-                -- Monthly cash flow snapshot (manually filled)
                 CREATE TABLE IF NOT EXISTS monthly_cash_flow (
                     date TEXT PRIMARY KEY,           -- YYYY-MM
                     received_cents INTEGER NOT NULL DEFAULT 0,
@@ -259,17 +270,8 @@ pub fn all_migrations() -> Vec<Migration> {
             kind: MigrationKind::Up,
         },
         Migration {
-            version: 10,
-            description: "add coingecko_id to crypto_assets",
-            sql: r#"
-                ALTER TABLE crypto_assets ADD COLUMN coingecko_id TEXT NOT NULL DEFAULT '';
-            "#,
-            kind: MigrationKind::Up,
-        },
-        // ---------- Goals ----------
-        Migration {
-            version: 11,
-            description: "create goals page tables",
+            version: 5,
+            description: "goals",
             sql: r#"
                 CREATE TABLE IF NOT EXISTS setup_items (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -303,22 +305,9 @@ pub fn all_migrations() -> Vec<Migration> {
             "#,
             kind: MigrationKind::Up,
         },
-        // ---------- Finance ----------
         Migration {
-            version: 12,
-            description: "create financial assets manual values",
-            sql: r#"
-                CREATE TABLE IF NOT EXISTS financial_asset_values (
-                    key TEXT PRIMARY KEY,
-                    value_cents INTEGER NOT NULL DEFAULT 0
-                );
-            "#,
-            kind: MigrationKind::Up,
-        },
-        // ---------- Training ----------
-        Migration {
-            version: 13,
-            description: "create training tables",
+            version: 6,
+            description: "training",
             sql: r#"
                 CREATE TABLE IF NOT EXISTS workouts (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -343,35 +332,14 @@ pub fn all_migrations() -> Vec<Migration> {
                     valorant_sens REAL NOT NULL DEFAULT 0.4,
                     dpi INTEGER NOT NULL DEFAULT 800
                 );
-
-                INSERT OR IGNORE INTO sensitivity_settings (id, valorant_sens, dpi) VALUES (1, 0.4, 800);
+                INSERT OR IGNORE INTO sensitivity_settings (id) VALUES (1);
             "#,
             kind: MigrationKind::Up,
         },
-        // ---------- Home ----------
         Migration {
-            version: 14,
-            description: "create habits and skills tables",
+            version: 7,
+            description: "home skills",
             sql: r#"
-                CREATE TABLE IF NOT EXISTS habits (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    name TEXT NOT NULL,
-                    icon TEXT NOT NULL DEFAULT '✓',
-                    frequency TEXT NOT NULL CHECK(frequency IN ('daily', 'weekly')),
-                    target_count INTEGER NOT NULL DEFAULT 1,
-                    unit TEXT,
-                    sort_order INTEGER NOT NULL DEFAULT 0
-                );
-
-                CREATE TABLE IF NOT EXISTS habit_logs (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    habit_id INTEGER NOT NULL,
-                    date TEXT NOT NULL,
-                    count INTEGER NOT NULL DEFAULT 1,
-                    UNIQUE(habit_id, date),
-                    FOREIGN KEY (habit_id) REFERENCES habits(id) ON DELETE CASCADE
-                );
-
                 CREATE TABLE IF NOT EXISTS skills (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     name TEXT NOT NULL UNIQUE,
@@ -380,98 +348,15 @@ pub fn all_migrations() -> Vec<Migration> {
                     sort_order INTEGER NOT NULL DEFAULT 0
                 );
 
-                -- seed default habits
-                INSERT OR IGNORE INTO habits (name, icon, frequency, target_count, unit, sort_order) VALUES
-                    ('Read',         '📚', 'daily',  30,  'pages', 0),
-                    ('Water',        '💧', 'daily',  4,   'glasses', 1),
-                    ('Healthy Meal', '🥗', 'daily',  3,   'meals', 2),
-                    ('Fasting',      '⏱', 'daily',  1,   NULL, 3),
-                    ('Workout',      '💪', 'weekly', 4,   'days', 4);
-
-                -- seed default skills
-                INSERT OR IGNORE INTO skills (name, level, max_level, sort_order) VALUES
-                    ('Soul',      0, 10, 0),
-                    ('Body',      0, 10, 1),
-                    ('Mind',      0, 10, 2),
-                    ('Intellect', 0, 10, 3),
-                    ('Logic',     0, 10, 4),
-                    ('Aim',       0, 10, 5);
-            "#,
-            kind: MigrationKind::Up,
-        },
-        // ---------- Debts ----------
-        Migration {
-            version: 16,
-            description: "make owed_to_me.to_account_id nullable (assigned at pay time)",
-            sql: r#"
-                CREATE TABLE IF NOT EXISTS owed_to_me_new (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    person_name TEXT NOT NULL,
-                    value_cents INTEGER NOT NULL,
-                    description TEXT,
-                    from_account_id INTEGER NOT NULL,
-                    to_account_id INTEGER,
-                    is_paid INTEGER NOT NULL DEFAULT 0,
-                    created_date TEXT NOT NULL,
-                    paid_date TEXT,
-                    FOREIGN KEY (from_account_id) REFERENCES accounts(id),
-                    FOREIGN KEY (to_account_id) REFERENCES accounts(id)
-                );
-                INSERT INTO owed_to_me_new SELECT * FROM owed_to_me;
-                DROP TABLE owed_to_me;
-                ALTER TABLE owed_to_me_new RENAME TO owed_to_me;
+                INSERT OR IGNORE INTO skills (name, sort_order) VALUES
+                    ('Soul', 0), ('Body', 1), ('Mind', 2),
+                    ('Intellect', 3), ('Logic', 4), ('Aim', 5);
             "#,
             kind: MigrationKind::Up,
         },
         Migration {
-            version: 15,
-            description: "create debts tables",
-            sql: r#"
-                CREATE TABLE IF NOT EXISTS my_debts (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    origin TEXT NOT NULL,
-                    creditor_account_id INTEGER,
-                    value_cents INTEGER NOT NULL DEFAULT 0,
-                    cet REAL NOT NULL DEFAULT 0,
-                    monthly_payment_cents INTEGER NOT NULL DEFAULT 0,
-                    outstanding_payments INTEGER NOT NULL DEFAULT 0,
-                    start_date TEXT NOT NULL,
-                    notes TEXT,
-                    FOREIGN KEY (creditor_account_id) REFERENCES accounts(id)
-                );
-
-                CREATE TABLE IF NOT EXISTS owed_to_me (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    person_name TEXT NOT NULL,
-                    value_cents INTEGER NOT NULL,
-                    description TEXT,
-                    from_account_id INTEGER NOT NULL,
-                    to_account_id INTEGER NOT NULL,
-                    is_paid INTEGER NOT NULL DEFAULT 0,
-                    created_date TEXT NOT NULL,
-                    paid_date TEXT,
-                    FOREIGN KEY (from_account_id) REFERENCES accounts(id),
-                    FOREIGN KEY (to_account_id) REFERENCES accounts(id)
-                );
-            "#,
-            kind: MigrationKind::Up,
-        },
-        // ---------- Retire Planning ----------
-        Migration {
-            version: 18,
-            description: "expand planner_settings with min/max fixed costs per year",
-            sql: r#"
-                ALTER TABLE planner_settings ADD COLUMN this_year_salary_cents INTEGER NOT NULL DEFAULT 0;
-                ALTER TABLE planner_settings ADD COLUMN this_year_min_fixed_cents INTEGER NOT NULL DEFAULT 0;
-                ALTER TABLE planner_settings ADD COLUMN this_year_max_fixed_cents INTEGER NOT NULL DEFAULT 0;
-                ALTER TABLE planner_settings ADD COLUMN next_year_min_fixed_cents INTEGER NOT NULL DEFAULT 0;
-                ALTER TABLE planner_settings ADD COLUMN next_year_max_fixed_cents INTEGER NOT NULL DEFAULT 0;
-            "#,
-            kind: MigrationKind::Up,
-        },
-        Migration {
-            version: 17,
-            description: "create retire planning tables",
+            version: 8,
+            description: "retire planning",
             sql: r#"
                 CREATE TABLE IF NOT EXISTS retire_goals (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -483,18 +368,20 @@ pub fn all_migrations() -> Vec<Migration> {
                     id INTEGER PRIMARY KEY CHECK(id = 1),
                     current_monthly_cost_cents INTEGER NOT NULL DEFAULT 0,
                     fixed_cost_cents INTEGER NOT NULL DEFAULT 0,
-                    next_year_salary_cents INTEGER NOT NULL DEFAULT 0
+                    this_year_salary_cents INTEGER NOT NULL DEFAULT 0,
+                    this_year_min_fixed_cents INTEGER NOT NULL DEFAULT 0,
+                    this_year_max_fixed_cents INTEGER NOT NULL DEFAULT 0,
+                    next_year_salary_cents INTEGER NOT NULL DEFAULT 0,
+                    next_year_min_fixed_cents INTEGER NOT NULL DEFAULT 0,
+                    next_year_max_fixed_cents INTEGER NOT NULL DEFAULT 0
                 );
-
-                INSERT OR IGNORE INTO planner_settings (id, current_monthly_cost_cents, fixed_cost_cents, next_year_salary_cents)
-                VALUES (1, 0, 0, 0);
+                INSERT OR IGNORE INTO planner_settings (id) VALUES (1);
             "#,
             kind: MigrationKind::Up,
         },
-        // ---------- Health ----------
         Migration {
-            version: 19,
-            description: "create health tables",
+            version: 9,
+            description: "health",
             sql: r#"
                 CREATE TABLE IF NOT EXISTS body_metrics (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -511,17 +398,38 @@ pub fn all_migrations() -> Vec<Migration> {
                     wh_ratio REAL,
                     sit_reach_cm REAL,
                     reaction_ms INTEGER,
-                    one_leg_sec INTEGER,
                     push_ups INTEGER,
                     estimated_age INTEGER
                 );
             "#,
             kind: MigrationKind::Up,
         },
-        // ---------- Travels ----------
         Migration {
-            version: 21,
-            description: "create travels tables",
+            version: 10,
+            description: "daily planner",
+            sql: r#"
+                CREATE TABLE IF NOT EXISTS daily_planner (
+                    id              INTEGER PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+                    sleep_start     INTEGER NOT NULL DEFAULT 1380,
+                    sleep_minutes   INTEGER NOT NULL DEFAULT 480,
+                    fasting_start   INTEGER NOT NULL DEFAULT 1200,
+                    fasting_minutes INTEGER NOT NULL DEFAULT 960
+                );
+                INSERT OR IGNORE INTO daily_planner (id) VALUES (1);
+
+                CREATE TABLE IF NOT EXISTS daily_planner_blocks (
+                    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+                    label          TEXT    NOT NULL,
+                    color          TEXT    NOT NULL DEFAULT '#E8B931',
+                    start_minutes  INTEGER NOT NULL,
+                    end_minutes    INTEGER NOT NULL
+                );
+            "#,
+            kind: MigrationKind::Up,
+        },
+        Migration {
+            version: 11,
+            description: "travels",
             sql: r#"
                 CREATE TABLE IF NOT EXISTS travels (
                     id           INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -554,38 +462,6 @@ pub fn all_migrations() -> Vec<Migration> {
                     sort_order INTEGER NOT NULL DEFAULT 0,
                     FOREIGN KEY (travel_id) REFERENCES travels(id) ON DELETE CASCADE
                 );
-            "#,
-            kind: MigrationKind::Up,
-        },
-        Migration {
-            version: 20,
-            description: "create health tables",
-            sql: r#"
-                CREATE TABLE IF NOT EXISTS daily_planner (
-                    id              INTEGER PRIMARY KEY DEFAULT 1 CHECK (id = 1),
-                    sleep_start     INTEGER NOT NULL DEFAULT 1380,
-                    sleep_minutes   INTEGER NOT NULL DEFAULT 480,
-                    fasting_start   INTEGER NOT NULL DEFAULT 1200,
-                    fasting_minutes INTEGER NOT NULL DEFAULT 960
-                );
-                INSERT OR IGNORE INTO daily_planner (id) VALUES (1);
-
-                CREATE TABLE IF NOT EXISTS daily_planner_blocks (
-                    id             INTEGER PRIMARY KEY AUTOINCREMENT,
-                    label          TEXT    NOT NULL,
-                    color          TEXT    NOT NULL DEFAULT '#E8B931',
-                    start_minutes  INTEGER NOT NULL,
-                    end_minutes    INTEGER NOT NULL
-                );
-            "#,
-            kind: MigrationKind::Up,
-        },
-        Migration {
-            version: 22,
-            description: "drop habits and habit_logs (moved to Turso cloud)",
-            sql: r#"
-                DROP TABLE IF EXISTS habit_logs;
-                DROP TABLE IF EXISTS habits;
             "#,
             kind: MigrationKind::Up,
         },

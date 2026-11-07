@@ -43,17 +43,6 @@ export const scoreReaction = (ms: number): number => {
 	return 6;
 };
 
-// One leg balance (sec) — higher is better (younger)
-export const scoreOneLeg = (sec: number): number => {
-	if (sec >= 60) return 0;
-	if (sec >= 50) return 1;
-	if (sec >= 40) return 2;
-	if (sec >= 30) return 3;
-	if (sec >= 20) return 4;
-	if (sec >= 10) return 5;
-	return 6;
-};
-
 // Push ups — higher is better (younger)
 export const scorePushUps = (count: number): number => {
 	if (count >= 35) return 0;
@@ -69,14 +58,12 @@ export const estimateBioAge = (
 	whRatio: number | null,
 	sitReach: number | null,
 	reaction: number | null,
-	oneLeg: number | null,
 	pushUps: number | null,
 ): number | null => {
 	const scores: number[] = [];
 	if (whRatio !== null)  scores.push(scoreWHRatio(whRatio));
 	if (sitReach !== null) scores.push(scoreSitReach(sitReach));
 	if (reaction !== null) scores.push(scoreReaction(reaction));
-	if (oneLeg !== null)   scores.push(scoreOneLeg(oneLeg));
 	if (pushUps !== null)  scores.push(scorePushUps(pushUps));
 	if (scores.length === 0) return null;
 	const avgIdx = Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);

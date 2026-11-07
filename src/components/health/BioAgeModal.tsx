@@ -15,7 +15,6 @@ const BioAgeModal: React.FC<BioAgeModalProps> = ({ onSave, onClose }) => {
 	const [height, setHeight] = useState("");
 	const [sitReach, setSitReach] = useState("");
 	const [reaction, setReaction] = useState("");
-	const [oneLeg, setOneLeg] = useState("");
 	const [pushUps, setPushUps] = useState("");
 
 	const waistNum = Number.parseFloat(waist) || null;
@@ -26,10 +25,9 @@ const BioAgeModal: React.FC<BioAgeModalProps> = ({ onSave, onClose }) => {
 			: null;
 	const sitNum = Number.parseFloat(sitReach) || null;
 	const reactNum = Number.parseInt(reaction) || null;
-	const legNum = Number.parseInt(oneLeg) || null;
 	const pushNum = Number.parseInt(pushUps) || null;
 
-	const estimated = estimateBioAge(whRatio, sitNum, reactNum, legNum, pushNum);
+	const estimated = estimateBioAge(whRatio, sitNum, reactNum, pushNum);
 
 	const handleSave = async () => {
 		await upsertBioAgeLog({
@@ -37,7 +35,6 @@ const BioAgeModal: React.FC<BioAgeModalProps> = ({ onSave, onClose }) => {
 			wh_ratio: whRatio,
 			sit_reach_cm: sitNum,
 			reaction_ms: reactNum,
-			one_leg_sec: legNum,
 			push_ups: pushNum,
 			estimated_age: estimated,
 		});
@@ -111,18 +108,6 @@ const BioAgeModal: React.FC<BioAgeModalProps> = ({ onSave, onClose }) => {
 							placeholder="250"
 							value={reaction}
 							onChange={(e) => setReaction(e.target.value)}
-						/>
-					</label>
-				</div>
-				<div className="health-modal-row">
-					<label>
-						<span>One Leg Balance (sec)</span>
-						<input
-							type="number"
-							step="1"
-							placeholder="45"
-							value={oneLeg}
-							onChange={(e) => setOneLeg(e.target.value)}
 						/>
 					</label>
 					<label>

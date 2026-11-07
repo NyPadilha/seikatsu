@@ -1,4 +1,4 @@
-import {
+﻿import {
 	ChevronDown,
 	ChevronLeft,
 	ChevronRight,
@@ -212,7 +212,11 @@ const Animelist: React.FC = () => {
 							<button type="button" className="inv">
 								<ChevronUp size={18} />
 							</button>
-							<h2>{label}</h2>
+							<div>
+								<p className="inv">{animes.length}</p>
+								<h2>{label}</h2>
+								<p>{animes.length}</p>
+							</div>
 							<button type="button" onClick={() => toggleDay(key)}>
 								{openDays[key] ? (
 									<ChevronUp size={18} strokeWidth={4} />

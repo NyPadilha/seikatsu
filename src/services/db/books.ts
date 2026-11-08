@@ -1,15 +1,7 @@
-import Database, { type QueryResult } from "@tauri-apps/plugin-sql";
+import type { QueryResult } from "@tauri-apps/plugin-sql";
+import { getDb } from "./connection";
 import type { Book } from "../../types/IBooks";
-import { today } from "../investmentsHelper";
-
-let db: Database | null = null;
-
-const initDb = async (): Promise<Database> => {
-	if (!db) db = await Database.load("sqlite:app.db");
-	return db;
-};
-
-const getDb = async () => (!db ? initDb() : db);
+import { toDateStr } from "../dates";
 
 export const getAllBooks = async (): Promise<Book[]> => {
 	const db = await getDb();
@@ -23,14 +15,6 @@ export const createBook = async (item: Omit<Book, "id">): Promise<Book> => {
     [item.type, item.title, item.author, item.status, item.rating, item.read_times],
   );
   return { ...item, id: Number(res.lastInsertId) };
-};
-
-export const temporaryUpdateBook = async (): Promise<void> => {
-    const db = await getDb();
-    await db.execute(
-        "UPDATE books SET read_date = NULL, read_times = 0 WHERE id = $1",
-        [117] // hardcoded
-    );
 };
 
 export const updateBook = async (
@@ -55,7 +39,7 @@ export const updateBook = async (
     if (updates.status === "read") {
       fields.push(`read_times = read_times + 1`);
       fields.push(`read_date = $${idx++}`);
-      values.push(today());
+      values.push(toDateStr());
     }
   }
   if (updates.rating !== undefined) {

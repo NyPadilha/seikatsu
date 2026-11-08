@@ -51,14 +51,6 @@ const nextEarningsMonth = (ym: string): string => {
 	return toYYYYMM(new Date(y, m, 1));
 };
 
-const formatEarningsMonth = (ym: string): string => {
-	const [y, m] = ym.split("-").map(Number);
-	return new Date(y, m - 1, 1).toLocaleDateString("en-US", {
-		month: "long",
-		year: "numeric",
-	});
-};
-
 const TICKER_TARGET_KEY = "assets-ticker-targets";
 const CASH_KEY = "__CASH__";
 const loadTickerTargets = (): Record<string, number> => {
@@ -78,6 +70,7 @@ import type {
 	Paper,
 	Trade,
 } from "../../types/IFinance";
+import { formatMonthLong } from "../../services/dates";
 
 type View =
 	| "assets"
@@ -677,7 +670,7 @@ const Assets: React.FC = () => {
 									>
 										<ChevronLeft size={14} />
 									</button>
-									<span>{formatEarningsMonth(earningsMonth)}</span>
+									<span>{formatMonthLong(earningsMonth)}</span>
 									<button
 										type="button"
 										onClick={() =>
@@ -745,7 +738,7 @@ const Assets: React.FC = () => {
 										{filteredEarnings.length === 0 && (
 											<tr>
 												<td colSpan={8} className="is-empty">
-													No earnings for {formatEarningsMonth(earningsMonth)}.
+													No earnings for {formatMonthLong(earningsMonth)}.
 												</td>
 											</tr>
 										)}

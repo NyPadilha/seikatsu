@@ -156,6 +156,7 @@ const BrokerageNoteModal: React.FC<BrokerageNoteModalProps> = ({
 						<div className="as-pending">
 							{pending.map((t, i) => (
 								<div
+									// biome-ignore lint/suspicious/noArrayIndexKey: a note can list the same trade twice
 									key={`${t.date}-${t.asset}-${t.price_cents}-${t.quantity}-${i}`}
 									className={`as-pending-row ${t.matched ? "is-ok" : "is-warn"}`}
 								>

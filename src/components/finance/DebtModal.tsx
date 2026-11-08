@@ -2,9 +2,9 @@ import { X } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
 import { brlInputToCents, centsToBrl } from "../../services/formats";
-import { today } from "../../services/investmentsHelper";
 import type { Account, MyDebt, MyDebtWithDetails } from "../../types/IFinance";
 import { DEBT_ORIGINS } from "../../types/IFinance";
+import { toDateStr } from "../../services/dates";
 
 interface DebtModalProps {
 	debt?: MyDebtWithDetails;
@@ -33,7 +33,7 @@ const DebtModal: React.FC<DebtModalProps> = ({
 	const [outstanding, setOutstanding] = useState(
 		debt?.outstanding_payments.toString() ?? "",
 	);
-	const [startDate, setStartDate] = useState(debt?.start_date ?? today());
+	const [startDate, setStartDate] = useState(debt?.start_date ?? toDateStr());
 	const [notes, setNotes] = useState(debt?.notes ?? "");
 
 	const handleSave = async () => {

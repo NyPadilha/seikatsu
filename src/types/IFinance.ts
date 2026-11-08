@@ -15,7 +15,7 @@ export interface Account {
     balance_cents: number;
     archived: 0 | 1;
 }
-export type TransactionType = 'income' | 'expense';
+type TransactionType = 'income' | 'expense';
 
 export interface Transaction {
     id: number;
@@ -49,23 +49,6 @@ export interface TransferWithDetails extends Transfer {
 }
 
 export type NewTransfer = Omit<Transfer, 'id'>;
-
-export interface CreditBill {
-    id: number;
-    account_id: number;
-    due_date: string;
-    total_cents: number;
-    paid_cents: number;
-    closed: 0 | 1;
-}
-
-export interface CreditPayment {
-    id: number;
-    bill_id: number;
-    date: string;
-    value_cents: number;
-    from_account_id: number;
-}
 
 export type DailyEntry =
     | { kind: 'transaction'; data: TransactionWithDetails }
@@ -113,7 +96,7 @@ export interface Trade {
  
 export type NewTrade = Omit<Trade, 'id'>;
  
-export interface Asset {
+interface Asset {
     ticker: string;
     quantity: number;
     avg_price_cents: number;
@@ -177,11 +160,6 @@ export interface MonthlyFlow {
     ipca: number;
 }
  
-export interface AssetPrice {
-    ticker: string;
-    price_cents: number;
-}
- 
 export interface ScrapedTrade {
     date: string;
     asset: string;
@@ -190,10 +168,6 @@ export interface ScrapedTrade {
     total_cents: number;
     fees_cents: number;
     irrf_cents: number;
-}
- 
-export interface ScrapedBrokerageNote {
-    trades: ScrapedTrade[];
 }
  
 export interface PendingTrade extends ScrapedTrade {
@@ -231,8 +205,6 @@ export const DEBT_ORIGINS = [
 	"Other Debt 3",
 	"Other Debt 4",
 ] as const;
-
-export type DebtOrigin = (typeof DEBT_ORIGINS)[number];
 
 export interface MyDebt {
 	id: number;

@@ -102,6 +102,7 @@ const TravelMap: React.FC<TravelMapProps> = ({ travels }) => {
 
 	useEffect(() => {
 		if (travels.length === 0) return;
+		let cancelled = false;
 
 		const run = async () => {
 			const next: Pin[] = [];
@@ -116,8 +117,12 @@ const TravelMap: React.FC<TravelMapProps> = ({ travels }) => {
 					.filter(Boolean);
 
 				for (const place of places) {
-					// rate-limit: 1 req / 1.1 s to respect Nominatim policy
+					const cached = place.toLowerCase() in cacheRef.current;
 					const coords = await geocode(place, cacheRef.current);
+					if (cancelled) {
+						saveCache(cacheRef.current);
+						return;
+					}
 					if (coords) {
 						next.push({
 							travelId: travel.id,
@@ -126,8 +131,8 @@ const TravelMap: React.FC<TravelMapProps> = ({ travels }) => {
 							status: travel.status,
 						});
 					}
-					// small delay between requests
-					await new Promise((r) => setTimeout(r, 1100));
+					// rate-limit: 1 request / 1.1 s to respect the Nominatim policy
+					if (!cached) await new Promise((r) => setTimeout(r, 1100));
 				}
 			}
 
@@ -136,6 +141,9 @@ const TravelMap: React.FC<TravelMapProps> = ({ travels }) => {
 		};
 
 		run();
+		return () => {
+			cancelled = true;
+		};
 	}, [travels]);
 
 	return (

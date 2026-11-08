@@ -145,7 +145,6 @@ const GoalsSection: React.FC<GoalsSectionProps> = ({ type }) => {
 								if (e.key === "Enter") handleAdd();
 								if (e.key === "Escape") resetAdd();
 							}}
-							// biome-ignore lint/a11y/noAutofocus: the row appears on explicit user action
 							autoFocus
 						/>
 						<input

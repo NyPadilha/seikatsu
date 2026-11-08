@@ -2,8 +2,8 @@ import { X } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
 import { brlInputToCents } from "../../services/formats";
-import { today } from "../../services/investmentsHelper";
 import type { Account, OwedToMe } from "../../types/IFinance";
+import { toDateStr } from "../../services/dates";
 
 interface OwedToMeModalProps {
 	accounts: Account[];
@@ -24,7 +24,7 @@ const OwedToMeModal: React.FC<OwedToMeModalProps> = ({
 	const [fromAccountId, setFromAccountId] = useState<number>(
 		accounts[0]?.id ?? 0,
 	);
-	const [createdDate, setCreatedDate] = useState(today());
+	const [createdDate, setCreatedDate] = useState(toDateStr());
 
 	const handleSave = async () => {
 		const value_cents = brlInputToCents(valueInput);

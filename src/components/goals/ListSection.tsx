@@ -131,7 +131,6 @@ const ListSection: React.FC<ListSectionProps> = ({ type }) => {
 									value={newItem}
 									onChange={(e) => setNewItem(e.target.value)}
 									onKeyDown={onKey}
-									// biome-ignore lint/a11y/noAutofocus: the row appears on explicit user action
 									autoFocus
 								/>
 							</td>

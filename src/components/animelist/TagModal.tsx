@@ -1,22 +1,15 @@
 import type React from "react";
 import { updateAnime } from "../../services/db/anime";
-import type { Tag } from "../../types/IAnime";
+import { WEEKDAYS } from "../../services/dates";
+import { ALONE_TAGS, type Tag, TOGETHER_TAGS } from "../../types/IAnime";
+
+const DAYS = WEEKDAYS.map((label, i) => [label, ALONE_TAGS[i], TOGETHER_TAGS[i]] as const);
 
 interface TagModalProps {
 	id: number;
 	close: () => void;
 	newTag: (tag: Tag) => void;
 }
-
-const DAYS: [string, Tag, Tag][] = [
-	["Sunday", "sunday", "sun"],
-	["Monday", "monday", "mon"],
-	["Tuesday", "tuesday", "tue"],
-	["Wednesday", "wednesday", "wed"],
-	["Thursday", "thursday", "thu"],
-	["Friday", "friday", "fri"],
-	["Saturday", "saturday", "sat"],
-];
 
 const TagModal: React.FC<TagModalProps> = ({ id, close, newTag }) => {
 	const handleUpdate = async (tag: Tag) => {

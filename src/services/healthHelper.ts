@@ -11,7 +11,7 @@ export const AGE_BRACKETS = [
 ];
 
 // W/H Ratio — lower is better (younger)
-export const scoreWHRatio = (ratio: number): number => {
+const scoreWHRatio = (ratio: number): number => {
 	if (ratio <= 0.50) return 0;
 	if (ratio <= 0.51) return 1;
 	if (ratio <= 0.52) return 2;
@@ -22,7 +22,7 @@ export const scoreWHRatio = (ratio: number): number => {
 };
 
 // Sit & Reach (cm) — higher is better (younger)
-export const scoreSitReach = (cm: number): number => {
+const scoreSitReach = (cm: number): number => {
 	if (cm >= 48) return 0;
 	if (cm >= 43) return 1;
 	if (cm >= 38) return 2;
@@ -33,7 +33,7 @@ export const scoreSitReach = (cm: number): number => {
 };
 
 // Reaction time (ms) — lower is better (younger)
-export const scoreReaction = (ms: number): number => {
+const scoreReaction = (ms: number): number => {
 	if (ms <= 220) return 0;
 	if (ms <= 300) return 1;
 	if (ms <= 310) return 2;
@@ -44,7 +44,7 @@ export const scoreReaction = (ms: number): number => {
 };
 
 // Push ups — higher is better (younger)
-export const scorePushUps = (count: number): number => {
+const scorePushUps = (count: number): number => {
 	if (count >= 35) return 0;
 	if (count >= 30) return 1;
 	if (count >= 25) return 2;
@@ -71,11 +71,6 @@ export const estimateBioAge = (
 };
 
 // ─── General helpers ──────────────────────────────────────────────────────────
-
-export const todayStr = (): string => {
-	const d = new Date();
-	return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-};
 
 export const calcBMI = (weight: number, height: number): number =>
 	Number.parseFloat((weight / ((height / 100) ** 2)).toFixed(1));

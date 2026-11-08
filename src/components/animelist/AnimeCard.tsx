@@ -2,23 +2,12 @@ import { Menu, Sparkles, X } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
 import { deleteAnime, updateAnime } from "../../services/db/anime";
-import type { Anime } from "../../types/IAnime";
+import { ALONE_TAGS, type Anime, TOGETHER_TAGS } from "../../types/IAnime";
 import TagModal from "./TagModal";
-
-const ALONE_DAYS = [
-	"sunday",
-	"monday",
-	"tuesday",
-	"wednesday",
-	"thursday",
-	"friday",
-	"saturday",
-];
-const TOGETHER_DAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
 
 const airsToday = (tag: string): boolean => {
 	const today = new Date().getDay();
-	return ALONE_DAYS[today] === tag || TOGETHER_DAYS[today] === tag;
+	return ALONE_TAGS[today] === tag || TOGETHER_TAGS[today] === tag;
 };
 
 interface AnimeCardProps {
@@ -100,6 +89,8 @@ const AnimeCard: React.FC<AnimeCardProps> = ({
 						<img
 							src={anime.image}
 							alt={anime.title}
+							loading="lazy"
+							decoding="async"
 							onError={() => setImageBroken(true)}
 						/>
 					) : (

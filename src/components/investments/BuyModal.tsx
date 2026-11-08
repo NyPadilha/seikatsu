@@ -4,8 +4,9 @@ import { useState } from "react";
 import { setAccountBalance } from "../../services/db/finance";
 import { createFixedIncome } from "../../services/db/investments";
 import { brlInputToCents, centsToBrl } from "../../services/formats";
-import { INDEXERS, today } from "../../services/investmentsHelper";
+import { INDEXERS } from "../../services/investmentsHelper";
 import type { Account } from "../../types/IFinance";
+import { toDateStr } from "../../services/dates";
 
 interface BuyModalProps {
 	accounts: Account[];
@@ -17,7 +18,7 @@ const BuyModal: React.FC<BuyModalProps> = ({ accounts, onSave, onClose }) => {
 	const [name, setName] = useState("");
 	const [indexer, setIndexer] = useState("CDI");
 	const [rate, setRate] = useState("");
-	const [issuance, setIssuance] = useState(today());
+	const [issuance, setIssuance] = useState(toDateStr());
 	const [maturity, setMaturity] = useState("");
 	const [quantity, setQuantity] = useState(1);
 	const [appliedInput, setAppliedInput] = useState("");
@@ -129,7 +130,7 @@ const BuyModal: React.FC<BuyModalProps> = ({ accounts, onSave, onClose }) => {
 							step={1}
 							value={quantity}
 							onChange={(e) =>
-								setQuantity(Math.max(1, Number.parseInt(e.target.value) || 1))
+								setQuantity(Math.max(1, Number.parseInt(e.target.value, 10) || 1))
 							}
 						/>
 					</label>

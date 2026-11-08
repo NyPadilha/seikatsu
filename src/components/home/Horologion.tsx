@@ -1,5 +1,6 @@
 /** biome-ignore-all lint/a11y/noStaticElementInteractions: backdrop click closes the modal */
 /** biome-ignore-all lint/a11y/useKeyWithClickEvents: backdrop click closes the modal */
+/** biome-ignore-all lint/a11y/noLabelWithoutControl: the <select> inside each label is rendered by timeSelect() */
 import type React from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNow } from "../../hooks/useNow";

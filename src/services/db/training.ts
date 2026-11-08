@@ -1,16 +1,11 @@
-import Database, { type QueryResult } from "@tauri-apps/plugin-sql";
+import type { QueryResult } from "@tauri-apps/plugin-sql";
+import { getDb } from "./connection";
 import type {
 	Exercise,
 	SensitivitySettings,
 	Workout,
 	WorkoutWithExercises,
 } from "../../types/ITraining";
-
-let db: Database | null = null;
-const getDb = async (): Promise<Database> => {
-	if (!db) db = await Database.load("sqlite:app.db");
-	return db;
-};
 
 // ─── workouts ─────────────────────────────────────────────────────────────────
 

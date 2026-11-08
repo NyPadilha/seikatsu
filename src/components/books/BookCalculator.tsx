@@ -1,10 +1,17 @@
 ﻿import type React from "react";
 import { useState } from "react";
+import type { Book } from "../../types/IBooks";
 
-interface Props { id?: string; }
+interface Props {
+	id?: string;
+	books?: Book[];
+}
 
-const BookCalculator: React.FC<Props> = ({ id = "1" }) => {
+const BookCalculator: React.FC<Props> = ({ id = "1", books = [] }) => {
 	const k = (key: string) => `calc-${id}-${key}`;
+	const [bookId, setBookId] = useState<number>(() =>
+		Number(localStorage.getItem(k("bookId")) ?? 0),
+	);
 	const [totalPages, setTotalPages] = useState<number>(() =>
 		Number(localStorage.getItem(k("totalPages")) ?? 360),
 	);
@@ -46,6 +53,24 @@ const BookCalculator: React.FC<Props> = ({ id = "1" }) => {
 		<div className="book-calculator">
 			<h2>Calculator</h2>
 			<div className="calc-inputs">
+				<label>
+					<span>Book</span>
+					<select
+						value={bookId}
+						onChange={(e) => {
+							const val = Number(e.target.value);
+							setBookId(val);
+							save("bookId", val);
+						}}
+					>
+						<option value={0}>—</option>
+						{books.map((b) => (
+							<option key={b.id} value={b.id}>
+								{b.title}
+							</option>
+						))}
+					</select>
+				</label>
 				<label>
 					<span>Total Pages</span>
 					<input

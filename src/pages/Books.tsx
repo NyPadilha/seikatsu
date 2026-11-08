@@ -21,6 +21,8 @@ const Books: React.FC = () => {
 		`${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, "0")}`,
 	);
 
+	const readingBooks = books.filter((b) => b.status === "reading");
+
 	const filteredBooks = books.filter((b) => {
 		if (statusFilter && b.status !== statusFilter) return false;
 		if (dateFilter === "year" && b.read_date?.slice(0, 4) !== thisYear)
@@ -58,8 +60,8 @@ const Books: React.FC = () => {
 	return (
 		<main id="books">
 			<section className="calculator">
-				<BookCalculator id="1" />
-				<BookCalculator id="2" />
+				<BookCalculator id="1" books={readingBooks} />
+				<BookCalculator id="2" books={readingBooks} />
 			</section>
 			<section className="booklist">
 				<BookReadingCalendar books={books} />

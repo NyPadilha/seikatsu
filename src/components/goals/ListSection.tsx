@@ -1,4 +1,3 @@
-import { Plus, X } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
 import {
@@ -10,6 +9,9 @@ import {
 	getAllSellItems,
 } from "../../services/db/goals";
 import { brlInputToCents, centsToBrl } from "../../services/formats";
+import { useTheme } from "../../services/theme";
+import { themeAsset } from "../../services/themeAssets";
+import { themeCopy } from "../../services/themeCopy";
 import type { BuyItem, ListType, SellItem } from "../../types/IGoals";
 
 interface ListSectionProps {
@@ -17,21 +19,31 @@ interface ListSectionProps {
 }
 
 const ListSection: React.FC<ListSectionProps> = ({ type }) => {
-	const [items, setItems] = useState<BuyItem[] | SellItem[]>([]);
+	const theme = useTheme();
+	const copy = themeCopy(theme).goals;
+	const isBuy = type === "buy";
+	const title = isBuy ? copy.buy : copy.sell;
+
+	const [items, setItems] = useState<(BuyItem | SellItem)[]>([]);
 	const [adding, setAdding] = useState(false);
 	const [newItem, setNewItem] = useState("");
 	const [newDesc, setNewDesc] = useState("");
 	const [newPrice, setNewPrice] = useState("");
 
-	const isBuy = type === "buy";
-
 	const load = async () => {
-		const data = isBuy ? await getAllBuyItems() : await getAllSellItems();
-		setItems(data as BuyItem[] | SellItem[]);
+		setItems(isBuy ? await getAllBuyItems() : await getAllSellItems());
 	};
+
 	useEffect(() => {
 		load();
 	}, [type]);
+
+	const resetAdd = () => {
+		setNewItem("");
+		setNewDesc("");
+		setNewPrice("");
+		setAdding(false);
+	};
 
 	const handleAdd = async () => {
 		if (!newItem.trim()) return;
@@ -42,10 +54,7 @@ const ListSection: React.FC<ListSectionProps> = ({ type }) => {
 		};
 		if (isBuy) await createBuyItem(payload);
 		else await createSellItem(payload);
-		setNewItem("");
-		setNewDesc("");
-		setNewPrice("");
-		setAdding(false);
+		resetAdd();
 		load();
 	};
 
@@ -55,110 +64,130 @@ const ListSection: React.FC<ListSectionProps> = ({ type }) => {
 		load();
 	};
 
-	const total = (items as BuyItem[]).reduce((s, i) => s + i.price_cents, 0);
+	const total = items.reduce((s, i) => s + i.price_cents, 0);
+
+	const onKey = (e: React.KeyboardEvent) => {
+		if (e.key === "Enter") handleAdd();
+		if (e.key === "Escape") resetAdd();
+	};
 
 	return (
-		<div className="goals-subsection">
-			<div className="goals-subsection-header">
-				<h3>{isBuy ? "Buy List" : "Sell List"}</h3>
+		<section className="gl-card gl-list">
+			<div className="gl-card-head">
+				<div className="gl-section-title">
+					<img src={themeAsset(theme, `goals-${type}`)} alt="" />
+					<h3>{title}</h3>
+				</div>
 				<button
 					type="button"
-					className="goals-add-btn small"
+					className="gl-plus"
 					onClick={() => setAdding(true)}
+					aria-label={`Add to ${title}`}
 				>
-					<Plus size={12} />
+					+
 				</button>
 			</div>
 
-			<table className="goals-table compact">
+			<table className="gl-table gl-list-table">
+				<colgroup>
+					<col style={{ width: "38%" }} />
+					<col style={{ width: "32%" }} />
+					<col style={{ width: "26%" }} />
+					<col style={{ width: "4%" }} />
+				</colgroup>
 				<thead>
 					<tr>
 						<th>Item</th>
 						<th>Description</th>
-						<th>Price</th>
+						<th className="num">Price</th>
 						<th />
 					</tr>
 				</thead>
 				<tbody>
-					{(items as BuyItem[]).map((item) => (
+					{items.map((item) => (
 						<tr key={item.id}>
-							<td className="list-item-name">{item.item}</td>
-							<td className="list-item-desc">{item.description || "—"}</td>
-							<td>
+							<td className="gl-name">{item.item}</td>
+							<td className="gl-desc">{item.description || "—"}</td>
+							<td className="num gl-price">
 								{item.price_cents > 0 ? centsToBrl(item.price_cents) : "—"}
 							</td>
-							<td>
+							<td className="gl-del">
 								<button
 									type="button"
-									className="goals-delete"
 									onClick={() => handleDelete(item.id)}
+									aria-label={`Delete ${item.item}`}
 								>
-									<X size={12} />
+									<img src={themeAsset(theme, "close")} alt="" />
 								</button>
 							</td>
 						</tr>
 					))}
 
 					{adding && (
-						<tr className="adding-row">
+						<tr className="gl-adding">
 							<td>
 								<input
 									type="text"
-									className="goals-inline-input"
+									className="gl-field"
 									placeholder="Item"
 									value={newItem}
 									onChange={(e) => setNewItem(e.target.value)}
+									onKeyDown={onKey}
+									// biome-ignore lint/a11y/noAutofocus: the row appears on explicit user action
 									autoFocus
-									onKeyDown={(e) => e.key === "Enter" && handleAdd()}
 								/>
 							</td>
 							<td>
 								<input
 									type="text"
-									className="goals-inline-input"
+									className="gl-field"
 									placeholder="Description"
 									value={newDesc}
 									onChange={(e) => setNewDesc(e.target.value)}
-									onKeyDown={(e) => e.key === "Enter" && handleAdd()}
+									onKeyDown={onKey}
 								/>
 							</td>
-							<td>
+							<td className="num">
 								<input
 									type="number"
-									className="goals-inline-input"
+									step="0.01"
+									className="gl-field is-num"
 									placeholder="0.00"
 									value={newPrice}
 									onChange={(e) => setNewPrice(e.target.value)}
-									onKeyDown={(e) => e.key === "Enter" && handleAdd()}
+									onKeyDown={onKey}
 								/>
 							</td>
-							<td>
-								<button
-									type="button"
-									className="goals-delete"
-									onClick={() => setAdding(false)}
-								>
-									<X size={12} />
+							<td className="gl-del is-visible">
+								<button type="button" onClick={resetAdd} aria-label="Cancel">
+									<img src={themeAsset(theme, "close")} alt="" />
 								</button>
 							</td>
 						</tr>
 					)}
-
-					{items.length > 0 && (
-						<tr className="goals-total-row">
-							<td>Total</td>
-							<td />
-							<td>{centsToBrl(total)}</td>
+				</tbody>
+				{items.length > 0 && (
+					<tfoot>
+						<tr>
+							<td colSpan={2}>Total</td>
+							<td className="num">{centsToBrl(total)}</td>
 							<td />
 						</tr>
-					)}
-				</tbody>
+					</tfoot>
+				)}
 			</table>
 
 			{items.length === 0 && !adding && (
-				<p className="goals-empty">Nothing here yet.</p>
+				<p className="gl-empty">Nothing here yet.</p>
 			)}
-		</div>
+			{adding && (
+				<div className="gl-adding-actions">
+					<button type="button" className="gl-save" onClick={handleAdd}>
+						Save
+					</button>
+				</div>
+			)}
+		</section>
 	);
 };
 

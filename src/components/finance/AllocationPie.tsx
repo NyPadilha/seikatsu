@@ -3,7 +3,6 @@ import type { LucideIcon } from "lucide-react";
 import type React from "react";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 import { centsToBrl } from "../../services/formats";
-import { useTheme } from "../../services/theme";
 
 export interface PieDatum {
 	name: string;
@@ -43,21 +42,16 @@ const renderLabel = ({
 interface AllocationPieProps {
 	icon: LucideIcon;
 	title: string;
-	tag: string;
-	sub: string;
 	data: PieDatum[];
 }
 
 const AllocationPie: React.FC<AllocationPieProps> = ({
 	icon: Icon,
 	title,
-	tag,
-	sub,
 	data,
 }) => {
-	const theme = useTheme();
 	const total = data.reduce((s, d) => s + d.value, 0);
-	const gap = theme === "orthodox" ? "#14120f" : "#0a0814";
+	const gap = "#1e1e1e";
 
 	return (
 		<section className="fn-card fn-pie">
@@ -66,9 +60,7 @@ const AllocationPie: React.FC<AllocationPieProps> = ({
 					<Icon size={14} />
 					<h2>{title}</h2>
 				</div>
-				<span className="fn-tag">{tag}</span>
 			</div>
-			<p className="fn-sub">{sub}</p>
 
 			<div className="fn-pie-chart">
 				<ResponsiveContainer width="100%" height={290}>
@@ -91,8 +83,8 @@ const AllocationPie: React.FC<AllocationPieProps> = ({
 						<Tooltip
 							formatter={(v) => centsToBrl(v as number)}
 							contentStyle={{
-								background: theme === "orthodox" ? "#1c1813" : "#130f26",
-								border: `1px solid ${theme === "orthodox" ? "#3e3427" : "#2f2757"}`,
+								background: "#1e1e1e",
+								border: `1px solid ${"#444444"}`,
 								borderRadius: 4,
 								fontSize: 12,
 							}}

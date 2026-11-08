@@ -1,7 +1,0 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Heptagram Icon">
-<path id="Heptagon" d="M14.000 1.800 L23.851 6.544 L26.284 17.204 L19.467 25.752 L8.533 25.752 L1.716 17.204 L4.149 6.544 Z" stroke-width="0.42" stroke="#A855F7" stroke-opacity="0.4" stroke-linejoin="round"/>
-<path id="Heptagram" d="M14.000 1.800 L19.467 25.752 L4.149 6.544 L26.284 17.204 L1.716 17.204 L23.851 6.544 L8.533 25.752 Z" fill="#F4C542" fill-opacity="0.1" stroke-width="0.56" stroke="#F4C542" stroke-linejoin="round"/>
-<circle id="Core" cx="14" cy="14.4" r="3.4" stroke-width="0.42" stroke="#A855F7"/>
-</g>
-</svg>

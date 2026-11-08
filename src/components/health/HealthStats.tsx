@@ -1,7 +1,6 @@
 import type React from "react";
 import { bmiCategory, formatDate } from "../../services/healthHelper";
-import { useTheme } from "../../services/theme";
-import { themeCopy } from "../../services/themeCopy";
+import { COPY } from "../../services/copy";
 import type { BioAgeLog, BodyMetric } from "../../types/IHealth";
 
 interface HealthStatsProps {
@@ -13,8 +12,7 @@ const num = (v: number | null | undefined) =>
 	v === null || v === undefined ? "—" : String(v);
 
 const HealthStats: React.FC<HealthStatsProps> = ({ latest, latestBio }) => {
-	const theme = useTheme();
-	const copy = themeCopy(theme).health;
+	const copy = COPY.health;
 	const category = latest?.bmi ? bmiCategory(latest.bmi) : null;
 	const whRatio =
 		latest?.waist_cm && latest.height_cm

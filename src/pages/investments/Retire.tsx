@@ -16,8 +16,7 @@ import {
 	updateRetireGoal,
 } from "../../services/db/retirePlanning";
 import { centsToBrl } from "../../services/formats";
-import { useTheme } from "../../services/theme";
-import { themeCopy } from "../../services/themeCopy";
+import { COPY } from "../../services/copy";
 import type { RetireGoal } from "../../types/IFinance";
 
 // Parse a "0.00" string to cents, handles comma or dot decimal
@@ -47,8 +46,7 @@ const perMonthShort = (cents: number) => {
 };
 
 const Retire: React.FC = () => {
-	const theme = useTheme();
-	const copy = themeCopy(theme).retire;
+	const copy = COPY.retire;
 	const now = new Date();
 	const currentYear = now.getFullYear();
 	const currentMonth = now.getMonth(); // 0 = January
@@ -247,7 +245,6 @@ const Retire: React.FC = () => {
 					<div className="rt-card-head">
 						<div>
 							<h2>Part 1 | Lifestyle in Retirement</h2>
-							<p>{copy.goalsSub}</p>
 						</div>
 						<button
 							type="button"
@@ -323,18 +320,15 @@ const Retire: React.FC = () => {
 				{/* ── Part 2: Simplified ── */}
 				<section className="rt-card rt-side">
 					<h2>Part 2 | Simplified Need</h2>
-					<p className="rt-sub">{copy.simpleSub}</p>
 					<div className="rt-figure">
 						<span>Monthly Expense × 4</span>
 						<strong>{centsToBrl(neededSimple)}</strong>
 					</div>
-					<p className="rt-note">{copy.simpleNote}</p>
 				</section>
 
 				{/* ── Part 3: Patrimony Goal ── */}
 				<section className="rt-card rt-side">
 					<h2>Part 3 | Patrimony Goal</h2>
-					<p className="rt-sub">{copy.patrimonySub}</p>
 					<div className="rt-figure is-conservative">
 						<span>Conservative — annual ÷ 0.04</span>
 						<strong>{centsToBrl(needed4pct)}</strong>
@@ -352,7 +346,7 @@ const Retire: React.FC = () => {
 			{/* ══ ANNUAL PLANNING ══ */}
 			<h2 className="rt-planning-title">
 				<Table2 size={16} />
-				Annual Planning & Savings Trajectory
+				Annual Planning
 			</h2>
 
 			<div className="rt-years">

@@ -1,7 +1,6 @@
 import { CloudDownload, Plus, Tv } from "lucide-react";
 import type React from "react";
-import { useTheme } from "../../services/theme";
-import { themeCopy } from "../../services/themeCopy";
+import { COPY } from "../../services/copy";
 
 interface AnimeHeaderProps {
 	fetching: boolean;
@@ -14,8 +13,7 @@ const AnimeHeader: React.FC<AnimeHeaderProps> = ({
 	onNewSeason,
 	onAdd,
 }) => {
-	const theme = useTheme();
-	const copy = themeCopy(theme).anime;
+	const copy = COPY.anime;
 
 	return (
 		<header className="an-header">
@@ -26,9 +24,7 @@ const AnimeHeader: React.FC<AnimeHeaderProps> = ({
 				<div className="an-brand-text">
 					<div className="an-brand-row">
 						<h1>{copy.title}</h1>
-						<span className="an-badge">{copy.badge}</span>
 					</div>
-					<p>{copy.tagline}</p>
 				</div>
 			</div>
 

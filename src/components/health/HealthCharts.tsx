@@ -11,8 +11,7 @@ import {
 	YAxis,
 } from "recharts";
 import { formatDate } from "../../services/healthHelper";
-import { useTheme } from "../../services/theme";
-import { themeCopy } from "../../services/themeCopy";
+import { COPY } from "../../services/copy";
 import type { BioAgeLog, BodyMetric } from "../../types/IHealth";
 
 const CHART_HEIGHT = 272;
@@ -28,28 +27,16 @@ interface Palette {
 	tooltipLine: string;
 }
 
-const palette = (theme: "orthodox" | "psychedelic"): Palette =>
-	theme === "orthodox"
-		? {
-				weight: "#f59e0b",
-				bmi: "#38bdf8",
-				bio: "#22c55e",
-				axis: "#7d7160",
-				grid: "rgba(154, 141, 121, 0.12)",
-				font: "'JetBrains Mono Variable', monospace",
-				tooltipBg: "#1c1813",
-				tooltipLine: "#3e3427",
-			}
-		: {
-				weight: "#f4c542",
-				bmi: "#38bdf8",
-				bio: "#22c55e",
-				axis: "#8279b0",
-				grid: "rgba(158, 149, 190, 0.1)",
-				font: "'Space Mono', monospace",
-				tooltipBg: "#130f26",
-				tooltipLine: "#2f2757",
-			};
+const PALETTE: Palette = {
+	weight: "#f59e0b",
+	bmi: "#38bdf8",
+	bio: "#22c55e",
+	axis: "#b2b2b2",
+	grid: "rgba(178, 178, 178, 0.12)",
+	font: "'Inter Variable', sans-serif",
+	tooltipBg: "#1e1e1e",
+	tooltipLine: "#444444",
+};
 
 interface ChartsProps {
 	metrics: BodyMetric[];
@@ -57,9 +44,8 @@ interface ChartsProps {
 }
 
 const HealthCharts: React.FC<ChartsProps> = ({ metrics, bioLogs }) => {
-	const theme = useTheme();
-	const copy = themeCopy(theme).health;
-	const p = palette(theme);
+	const copy = COPY.health;
+	const p = PALETTE;
 
 	const weightData = useMemo(
 		() =>

@@ -12,8 +12,7 @@ import {
 	YAxis,
 } from "recharts";
 import { centsToBrl } from "../../services/formats";
-import { useTheme } from "../../services/theme";
-import { themeCopy } from "../../services/themeCopy";
+import { COPY } from "../../services/copy";
 import type { MonthlyChartData } from "../../types/IFinance";
 
 const formatBrlShort = (v: number) => {
@@ -61,15 +60,12 @@ interface YearlyChartProps {
 }
 
 const YearlyChart: React.FC<YearlyChartProps> = ({ year, data }) => {
-	const theme = useTheme();
-	const copy = themeCopy(theme).finance.yearly;
-	const income = "#22c55e";
-	const expense = "#f43f5e";
-	const axis = theme === "orthodox" ? "#7d7160" : "#8279b0";
+	const copy = COPY.finance.yearly;
+	const income = "#14ae5c";
+	const expense = "#ec221f";
+	const axis = "#b2b2b2";
 	const grid =
-		theme === "orthodox"
-			? "rgba(154, 141, 121, 0.12)"
-			: "rgba(158, 149, 190, 0.1)";
+		"rgba(178, 178, 178, 0.12)";
 
 	const inflow = data.reduce((s, d) => s + d.income, 0);
 	const outflow = data.reduce((s, d) => s + d.expense, 0);
@@ -99,7 +95,6 @@ const YearlyChart: React.FC<YearlyChartProps> = ({ year, data }) => {
 					</span>
 				</div>
 			</div>
-			<p className="fn-sub">{copy.sub}</p>
 
 			<ResponsiveContainer width="100%" height={240}>
 				<AreaChart
@@ -133,8 +128,8 @@ const YearlyChart: React.FC<YearlyChartProps> = ({ year, data }) => {
 					<Tooltip
 						formatter={(v, name) => [centsToBrl(v as number), name]}
 						contentStyle={{
-							background: theme === "orthodox" ? "#1c1813" : "#130f26",
-							border: `1px solid ${theme === "orthodox" ? "#3e3427" : "#2f2757"}`,
+							background: "#1e1e1e",
+							border: `1px solid ${"#444444"}`,
 							borderRadius: 4,
 							fontSize: 12,
 						}}

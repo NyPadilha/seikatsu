@@ -4,8 +4,6 @@ import { useEffect, useState } from "react";
 import TravelMap from "../components/travels/TravelMap";
 import TravelModal from "../components/travels/TravelModal";
 import { createChecklistItem, createTravel, getAllTravels } from "../services/db/travels";
-import { useTheme } from "../services/theme";
-import { themeCopy } from "../services/themeCopy";
 import type { Travel, TravelStatus } from "../types/ITravel";
 
 // ── Status config ─────────────────────────────────────────────────────────────
@@ -29,8 +27,6 @@ const fmtDate = (d: string | null) =>
 // ─────────────────────────────────────────────────────────────────────────────
 
 const Travels: React.FC = () => {
-	const theme = useTheme();
-	const copy = themeCopy(theme).travels;
 	const [travels, setTravels]   = useState<Travel[]>([]);
 	const [selected, setSelected] = useState<Travel | null>(null);
 
@@ -83,7 +79,6 @@ const Travels: React.FC = () => {
 			<header className="tv-header">
 				<div className="tv-title">
 					<h1>Travels</h1>
-					<span>{copy.tag}</span>
 				</div>
 				<div className="tv-ext">
 					<a
@@ -117,7 +112,7 @@ const Travels: React.FC = () => {
 				<section className="tv-plans">
 					<div className="tv-plans-head">
 						<h2>
-							Plans <span>• {copy.plansTag}</span>
+							Plans
 						</h2>
 						<button type="button" className="tv-new" onClick={handleNew}>
 							<Plus size={13} />

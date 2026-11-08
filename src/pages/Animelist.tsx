@@ -9,8 +9,7 @@ import {
 	deleteNewSeason,
 	getAllAnimes,
 } from "../services/db/anime";
-import { useTheme } from "../services/theme";
-import { themeCopy } from "../services/themeCopy";
+import { COPY } from "../services/copy";
 import type { Anime } from "../types/IAnime";
 
 const ALONE_TAGS = [
@@ -60,8 +59,7 @@ const currentSeason = (): string => {
 };
 
 const Animelist: React.FC = () => {
-	const theme = useTheme();
-	const copy = themeCopy(theme).anime;
+	const copy = COPY.anime;
 	const [animes, setAnimes] = useState<Anime[]>([]);
 	const [isAddAnimeModalOpen, setIsAddAnimeModalOpen] = useState(false);
 	const [fetchingSeason, setFetchingSeason] = useState(false);

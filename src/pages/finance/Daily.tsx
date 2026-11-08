@@ -31,8 +31,7 @@ import {
 	prevMonth,
 	toYYYYMM,
 } from "../../services/monthlyCashFlowHelper";
-import { useTheme } from "../../services/theme";
-import { themeCopy } from "../../services/themeCopy";
+import { COPY } from "../../services/copy";
 import type {
 	Account,
 	Category,
@@ -76,8 +75,7 @@ const dotFor = (name: string) => {
 type Modal = "income" | "expense" | "transfer" | "paybill" | "categories" | null;
 
 const Daily: React.FC = () => {
-	const theme = useTheme();
-	const copy = themeCopy(theme).daily;
+	const copy = COPY.daily;
 	const now = new Date();
 	const [month, setMonth] = useState(toYYYYMM(now));
 	const [transactions, setTransactions] = useState<TransactionWithDetails[]>(
@@ -418,7 +416,6 @@ const Daily: React.FC = () => {
 						{entries.length} transaction{entries.length === 1 ? "" : "s"}{" "}
 						recorded for {formatMonth(month)}
 					</span>
-					<span>{copy.footer}</span>
 				</div>
 			</section>
 		</main>

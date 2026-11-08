@@ -2,8 +2,7 @@ import { BookMarked, Table2 } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
 import { type CalcState, project, readCalc, writeCalc } from "../../services/bookCalc";
-import { useTheme } from "../../services/theme";
-import { themeCopy } from "../../services/themeCopy";
+import { COPY } from "../../services/copy";
 import type { Book } from "../../types/IBooks";
 
 interface Props {
@@ -12,8 +11,7 @@ interface Props {
 }
 
 const BookCalculator: React.FC<Props> = ({ id = "1", books = [] }) => {
-	const theme = useTheme();
-	const copy = themeCopy(theme).books.calc;
+	const copy = COPY.books.calc;
 	const n = Number(id);
 	const [state, setState] = useState<CalcState>(() => readCalc(id));
 	const { daysAtPace, pagesNeeded, paceDate, targetDate } = project(state);
@@ -32,9 +30,8 @@ const BookCalculator: React.FC<Props> = ({ id = "1", books = [] }) => {
 			<div className="bk-card-head">
 				<div className="bk-card-title">
 					{n === 1 ? <Table2 size={14} /> : <BookMarked size={14} />}
-					<h2>Pacing Calculator {n === 1 ? "I" : "II"}</h2>
+					<h2>{copy.tag(n)}</h2>
 				</div>
-				<span className="bk-tag">{copy.tag(n)}</span>
 			</div>
 
 			<div className="bk-fields">

@@ -6,8 +6,7 @@ import {
 	fmt,
 	formatDate,
 } from "../../services/healthHelper";
-import { useTheme } from "../../services/theme";
-import { themeCopy } from "../../services/themeCopy";
+import { COPY } from "../../services/copy";
 import type { BioAgeLog, BodyMetric } from "../../types/IHealth";
 
 const REFERENCE_ROWS = [
@@ -45,8 +44,7 @@ export const MetricsTable: React.FC<MetricsTableProps> = ({
 	metrics,
 	onDelete,
 }) => {
-	const theme = useTheme();
-	const copy = themeCopy(theme).health;
+	const copy = COPY.health;
 
 	return (
 		<section className="hl-card hl-table-card">
@@ -101,8 +99,7 @@ interface BioAgeTableProps {
 }
 
 export const BioAgeTable: React.FC<BioAgeTableProps> = ({ logs, onDelete }) => {
-	const theme = useTheme();
-	const copy = themeCopy(theme).health;
+	const copy = COPY.health;
 
 	return (
 		<section className="hl-card hl-table-card">
@@ -158,8 +155,7 @@ interface ReferenceTableProps {
 export const ReferenceTable: React.FC<ReferenceTableProps> = ({
 	currentAge,
 }) => {
-	const theme = useTheme();
-	const copy = themeCopy(theme).health;
+	const copy = COPY.health;
 	const current = AGE_BRACKETS.find((b) => b.midpoint === currentAge)?.label;
 
 	return (
@@ -169,7 +165,6 @@ export const ReferenceTable: React.FC<ReferenceTableProps> = ({
 					<Table2 size={13} />
 					<h2>{copy.refTitle}</h2>
 				</div>
-				<span>{copy.refSub}</span>
 			</div>
 			<table className="hl-table">
 				<thead>

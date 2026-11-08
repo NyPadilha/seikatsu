@@ -19,8 +19,7 @@ import {
 } from "../../services/db/finance";
 import { brlInputToCents, centsToBrl } from "../../services/formats";
 import { today } from "../../services/investmentsHelper";
-import { useTheme } from "../../services/theme";
-import { themeCopy } from "../../services/themeCopy";
+import { COPY } from "../../services/copy";
 import type {
 	Account,
 	MyDebt,
@@ -44,8 +43,7 @@ const formatDate = (iso: string) =>
 type Tab = "my-debts" | "owed-to-me";
 
 const Debts: React.FC = () => {
-	const theme = useTheme();
-	const copy = themeCopy(theme).debts;
+	const copy = COPY.debts;
 	const [tab, setTab] = useState<Tab>("my-debts");
 	const [myDebts, setMyDebts] = useState<MyDebtWithDetails[]>([]);
 	const [owedToMe, setOwedToMe] = useState<OwedToMeWithDetails[]>([]);

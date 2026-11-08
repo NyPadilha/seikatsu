@@ -1,16 +1,14 @@
 import type React from "react";
 import { useEffect, useState } from "react";
 import { getSensitivity, saveSensitivity } from "../../services/db/training";
-import { useTheme } from "../../services/theme";
-import { themeAsset } from "../../services/themeAssets";
-import { themeCopy } from "../../services/themeCopy";
+import { icon } from "../../services/icons";
+import { COPY } from "../../services/copy";
 
 // Valorant → CS2 sensitivity: yaw 0.07 / 0.022 = 3.181818…
 const RATIO = 35 / 11;
 
 const SensCalc: React.FC = () => {
-	const theme = useTheme();
-	const copy = themeCopy(theme).training.sens;
+	const copy = COPY.training.sens;
 	const [valorantSens, setValorantSens] = useState("0.40");
 	const [dpi, setDpi] = useState("800");
 	const [saved, setSaved] = useState(false);
@@ -38,9 +36,8 @@ const SensCalc: React.FC = () => {
 		<section className="tn-sens">
 			<div className="tn-sens-head">
 				<div className="tn-sens-title">
-					<img src={themeAsset(theme, "training-sens")} alt="" />
+					<img src={icon("training-sens")} alt="" />
 					<h2>{copy.title}</h2>
-					<span>{copy.sub}</span>
 				</div>
 				<span className="tn-sens-ratio">
 					{copy.ratio}: {RATIO.toFixed(6)}

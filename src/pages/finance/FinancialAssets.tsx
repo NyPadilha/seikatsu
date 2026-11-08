@@ -16,8 +16,7 @@ import {
 	getAllFixedIncome,
 } from "../../services/db/investments";
 import { fetchPrices, getBrapiToken } from "../../services/investmentsHelper";
-import { useTheme } from "../../services/theme";
-import { themeCopy } from "../../services/themeCopy";
+import { COPY } from "../../services/copy";
 import type {
 	Account,
 	AssetWithPaper,
@@ -73,8 +72,7 @@ const classifyFixed = (f: FixedIncomeAsset): string => {
 };
 
 const FinancialAssets: React.FC = () => {
-	const theme = useTheme();
-	const copy = themeCopy(theme).assets;
+	const copy = COPY.assets;
 	const [accounts, setAccounts] = useState<Account[]>([]);
 	const [assets, setAssets] = useState<AssetWithPaper[]>([]);
 	const [fixedIncome, setFixedIncome] = useState<FixedIncomeAsset[]>([]);
@@ -283,7 +281,7 @@ const FinancialAssets: React.FC = () => {
 							{/* Personal Assets */}
 							<SectionRow label="Personal Assets" value={personalTotal} />
 							<StaticRow
-								label="Workstation Setup & Hardware"
+								label="Setup"
 								value={setupTotal}
 								indent
 							/>
@@ -377,10 +375,6 @@ const FinancialAssets: React.FC = () => {
 							</span>
 							<div>
 								<h2>{copy.solvency.title}</h2>
-								{copy.solvency.quote && <p>{copy.solvency.quote}</p>}
-								{copy.solvency.lines.map((line) => (
-									<p key={line}>{line}</p>
-								))}
 							</div>
 						</div>
 					)}

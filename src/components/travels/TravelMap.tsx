@@ -8,20 +8,19 @@ import {
 	TileLayer,
 	Tooltip,
 } from "react-leaflet";
-import { useTheme } from "../../services/theme";
 import type { Travel, TravelStatus } from "../../types/ITravel";
 
 // ── status colours ────────────────────────────────────────────────────────────
 // completed trips take the theme accent, the others keep one color per status
 const STATUS_COLOR: Record<TravelStatus, string> = {
-	completed: "#d4af37",
+	completed: "#e8b931",
 	upcoming: "#a855f7",
 	confirmed: "#3b82f6",
 	planning: "#f59e0b",
 	cancelled: "#ef4444",
 };
-const ROUTE_COLOR = { orthodox: "#d4af37", psychedelic: "#f472b6" } as const;
-const COMPLETED_COLOR = { orthodox: "#d4af37", psychedelic: "#f4c542" } as const;
+const ROUTE_COLOR = "#e8b931";
+const COMPLETED_COLOR = "#e8b931";
 
 // ── geocoding cache ───────────────────────────────────────────────────────────
 const GEO_CACHE_KEY = "travels-geo-cache";
@@ -97,7 +96,6 @@ interface TravelMapProps {
 
 // ── component ─────────────────────────────────────────────────────────────────
 const TravelMap: React.FC<TravelMapProps> = ({ travels }) => {
-	const theme = useTheme();
 	const [pins, setPins] = useState<Pin[]>([]);
 	// useRef so the geocoding loop always sees the latest cache without re-renders
 	const cacheRef = useRef<GeoCache>(loadCache());
@@ -163,7 +161,7 @@ const TravelMap: React.FC<TravelMapProps> = ({ travels }) => {
 						key={`route-${id}`}
 						positions={route.map((p) => p.latlng)}
 						pathOptions={{
-							color: ROUTE_COLOR[theme],
+							color: ROUTE_COLOR,
 							weight: 1.5,
 							opacity: 0.7,
 							dashArray: "2 6",
@@ -178,11 +176,11 @@ const TravelMap: React.FC<TravelMapProps> = ({ travels }) => {
 					center={pin.latlng}
 					radius={7}
 					pathOptions={{
-						color: theme === "orthodox" ? "#14120f" : "#0a0814",
+						color: "#1e1e1e",
 						weight: 2,
 						fillColor:
 							pin.status === "completed"
-								? COMPLETED_COLOR[theme]
+								? COMPLETED_COLOR
 								: STATUS_COLOR[pin.status],
 						fillOpacity: 0.95,
 					}}

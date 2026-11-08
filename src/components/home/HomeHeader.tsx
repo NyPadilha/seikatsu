@@ -1,9 +1,8 @@
+import { House } from "lucide-react";
 import type React from "react";
 import { useNow } from "../../hooks/useNow";
 import { centsToBrl } from "../../services/formats";
-import { useTheme } from "../../services/theme";
-import { themeAsset } from "../../services/themeAssets";
-import { themeCopy } from "../../services/themeCopy";
+import { COPY } from "../../services/copy";
 
 const dayOfYear = (d: Date) =>
 	Math.round(
@@ -21,8 +20,7 @@ interface HomeHeaderProps {
 }
 
 const HomeHeader: React.FC<HomeHeaderProps> = ({ income, expense }) => {
-	const theme = useTheme();
-	const copy = themeCopy(theme);
+	const copy = COPY;
 	const now = useNow(60_000);
 
 	const day = dayOfYear(now);
@@ -33,14 +31,12 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({ income, expense }) => {
 		<header className="hm-header">
 			<div className="hm-brand">
 				<div className="hm-logo">
-					<img src={themeAsset(theme, "logo")} alt="" />
+					<House size={20} />
 				</div>
 				<div className="hm-brand-text">
 					<div className="hm-brand-row">
 						<h1>{copy.brand}</h1>
-						<span className="hm-badge">{copy.badge(now.getFullYear())}</span>
 					</div>
-					<p className="hm-tagline">{copy.tagline}</p>
 				</div>
 			</div>
 

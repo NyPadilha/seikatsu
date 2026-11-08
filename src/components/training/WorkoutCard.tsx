@@ -6,8 +6,7 @@ import {
 	updateExercise,
 	updateWorkout,
 } from "../../services/db/training";
-import { useTheme } from "../../services/theme";
-import { themeAsset } from "../../services/themeAssets";
+import { icon } from "../../services/icons";
 import type {
 	Exercise,
 	ExerciseType,
@@ -41,7 +40,6 @@ interface WorkoutCardProps {
 }
 
 const WorkoutCard: React.FC<WorkoutCardProps> = ({ workout, onUpdate }) => {
-	const theme = useTheme();
 	const [showAddExercise, setShowAddExercise] = useState(false);
 	const [editingName, setEditingName] = useState(false);
 	const [nameDraft, setNameDraft] = useState(workout.name);
@@ -128,7 +126,7 @@ const WorkoutCard: React.FC<WorkoutCardProps> = ({ workout, onUpdate }) => {
 									className="tn-icon-btn is-play"
 									title="Watch on YouTube"
 								>
-									<img src={themeAsset(theme, "training-play")} alt="Watch" />
+									<img src={icon("training-play")} alt="Watch" />
 								</a>
 							)}
 							<button
@@ -137,7 +135,7 @@ const WorkoutCard: React.FC<WorkoutCardProps> = ({ workout, onUpdate }) => {
 								onClick={handleDeleteWorkout}
 								aria-label={`Delete ${workout.name}`}
 							>
-								<img src={themeAsset(theme, "training-trash")} alt="" />
+								<img src={icon("training-trash")} alt="" />
 							</button>
 						</div>
 					</div>
@@ -186,7 +184,7 @@ const WorkoutCard: React.FC<WorkoutCardProps> = ({ workout, onUpdate }) => {
 										onClick={() => handleDeleteExercise(ex.id)}
 										aria-label={`Delete ${ex.name}`}
 									>
-										<img src={themeAsset(theme, "close")} alt="" />
+										<img src={icon("close")} alt="" />
 									</button>
 								</div>
 							</div>
@@ -199,7 +197,7 @@ const WorkoutCard: React.FC<WorkoutCardProps> = ({ workout, onUpdate }) => {
 					className="tn-add-ex"
 					onClick={() => setShowAddExercise(true)}
 				>
-					<img src={themeAsset(theme, "goals-plus")} alt="" />
+					<img src={icon("goals-plus")} alt="" />
 					Add Exercise
 				</button>
 			</section>

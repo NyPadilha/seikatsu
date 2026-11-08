@@ -1,8 +1,7 @@
 import type React from "react";
 import { useState } from "react";
-import { useTheme } from "../../services/theme";
-import { themeAsset } from "../../services/themeAssets";
-import { themeCopy } from "../../services/themeCopy";
+import { icon } from "../../services/icons";
+import { COPY } from "../../services/copy";
 import type { Workout } from "../../types/ITraining";
 
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
@@ -24,8 +23,7 @@ interface WeekCycleProps {
 }
 
 const WeekCycle: React.FC<WeekCycleProps> = ({ workouts }) => {
-	const theme = useTheme();
-	const copy = themeCopy(theme);
+	const copy = COPY;
 	const [plan, setPlan] = useState<DayPlan>(loadPlan);
 	const todayIdx = new Date().getDay();
 
@@ -43,10 +41,9 @@ const WeekCycle: React.FC<WeekCycleProps> = ({ workouts }) => {
 		<section className="hm-card hm-cycle">
 			<div className="hm-cycle-head">
 				<div className="hm-card-title">
-					<img src={themeAsset(theme, "week")} alt="" />
+					<img src={icon("week")} alt="" />
 					<h2>{copy.cycle.title}</h2>
 				</div>
-				<p>{copy.cycle.sub}</p>
 			</div>
 			<div className="hm-days">
 				{DAYS.map((day, idx) => {
@@ -54,9 +51,9 @@ const WeekCycle: React.FC<WeekCycleProps> = ({ workouts }) => {
 					const isRest = value === "rest";
 					const workout = workouts.find((w) => String(w.id) === value);
 					const tag = isRest
-						? copy.cycle.tag("rest", idx)
+						? copy.cycle.tag("rest")
 						: workout
-							? copy.cycle.tag(workout.name, idx)
+							? copy.cycle.tag(workout.name)
 							: "—";
 
 					return (

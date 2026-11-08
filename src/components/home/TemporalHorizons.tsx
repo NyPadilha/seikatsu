@@ -1,7 +1,6 @@
 import type React from "react";
 import { useNow } from "../../hooks/useNow";
-import { useTheme } from "../../services/theme";
-import { type TimeMetrics, themeCopy } from "../../services/themeCopy";
+import { type TimeMetrics, COPY } from "../../services/copy";
 
 const metricsFor = (now: Date): TimeMetrics => {
 	const hoursFrac = now.getHours() + now.getMinutes() / 60;
@@ -24,8 +23,7 @@ const metricsFor = (now: Date): TimeMetrics => {
 };
 
 const TemporalHorizons: React.FC = () => {
-	const theme = useTheme();
-	const copy = themeCopy(theme);
+	const copy = COPY;
 	const now = useNow(60_000);
 
 	return (

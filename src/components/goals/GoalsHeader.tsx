@@ -1,8 +1,7 @@
 import type React from "react";
 import { centsToBrl } from "../../services/formats";
-import { useTheme } from "../../services/theme";
-import { themeAsset } from "../../services/themeAssets";
-import { themeCopy } from "../../services/themeCopy";
+import { icon } from "../../services/icons";
+import { COPY } from "../../services/copy";
 import type { SetupItem } from "../../types/IGoals";
 
 interface GoalsHeaderProps {
@@ -10,8 +9,7 @@ interface GoalsHeaderProps {
 }
 
 const GoalsHeader: React.FC<GoalsHeaderProps> = ({ items }) => {
-	const theme = useTheme();
-	const copy = themeCopy(theme).goals;
+	const copy = COPY.goals;
 
 	const want = items.reduce((s, i) => s + i.target_price_cents, 0);
 	const have = items.reduce((s, i) => s + i.paid_cents, 0);
@@ -25,14 +23,12 @@ const GoalsHeader: React.FC<GoalsHeaderProps> = ({ items }) => {
 		<header className="gl-header">
 			<div className="gl-brand">
 				<div className="gl-logo">
-					<img src={themeAsset(theme, "goals-header")} alt="" />
+					<img src={icon("goals-header")} alt="" />
 				</div>
 				<div className="gl-brand-text">
 					<div className="gl-brand-row">
 						<h1>{copy.title}</h1>
-						<span className="gl-badge">{copy.badge}</span>
 					</div>
-					<p>{copy.tagline}</p>
 				</div>
 			</div>
 

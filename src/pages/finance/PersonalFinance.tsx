@@ -61,7 +61,7 @@ const PersonalFinance: React.FC = () => {
 					</div>
 					<Link to="/finance" className="pf-back">
 						<ArrowLeft size={12} />
-						Return to Finance Overview
+						Finance
 					</Link>
 				</div>
 			</nav>

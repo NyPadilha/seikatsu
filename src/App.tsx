@@ -14,7 +14,6 @@ import Earnings from "./pages/investments/Earnings";
 import FirstAllocation from "./pages/investments/FirstAllocation";
 import Trainings from "./pages/Trainings";
 import Travels from "./pages/Travels";
-import "./App.scss";
 
 const App: React.FC = () => {
 	return (

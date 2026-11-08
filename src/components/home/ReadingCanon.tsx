@@ -1,6 +1,5 @@
 import type React from "react";
-import { useTheme } from "../../services/theme";
-import { themeCopy } from "../../services/themeCopy";
+import { COPY } from "../../services/copy";
 import type { Book } from "../../types/IBooks";
 
 // Pages live in the Books-page calculators; each calculator can be linked to a book.
@@ -32,8 +31,7 @@ interface ReadingCanonProps {
 }
 
 const ReadingCanon: React.FC<ReadingCanonProps> = ({ books }) => {
-	const theme = useTheme();
-	const copy = themeCopy(theme);
+	const copy = COPY;
 	const reading = books.filter((b) => b.status === "reading");
 	const lead = reading[0];
 

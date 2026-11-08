@@ -7,8 +7,6 @@ import { getActiveAccounts } from "../../services/db/finance";
 import { getAllCrypto } from "../../services/db/investments";
 import { centsToBrl } from "../../services/formats";
 import { formatQty, profitPct } from "../../services/investmentsHelper";
-import { useTheme } from "../../services/theme";
-import { themeCopy } from "../../services/themeCopy";
 import type { Account, CryptoAsset } from "../../types/IFinance";
 
 const fetchCryptoPrices = async (
@@ -34,8 +32,6 @@ const fetchCryptoPrices = async (
 };
 
 const Crypto: React.FC = () => {
-	const theme = useTheme();
-	const copy = { tag: themeCopy(theme).holdings.cryptoTag };
 	const [assets, setAssets] = useState<CryptoAsset[]>([]);
 	const [accounts, setAccounts] = useState<Account[]>([]);
 	const [prices, setPrices] = useState<Record<string, number>>({});
@@ -116,7 +112,6 @@ const Crypto: React.FC = () => {
 			<div className="hd-head">
 				<div className="hd-title">
 					<h1>Crypto</h1>
-					<span className="hd-tag">{copy.tag}</span>
 					<div className="hd-totals">
 						<div>
 							<span>Cost</span>

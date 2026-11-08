@@ -2,8 +2,7 @@ import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
 import { CALC_EVENT, project, readCalc } from "../../services/bookCalc";
-import { useTheme } from "../../services/theme";
-import { themeCopy } from "../../services/themeCopy";
+import { COPY } from "../../services/copy";
 import type { Book } from "../../types/IBooks";
 
 const CALENDAR_KEY = "books-reading-calendar";
@@ -57,8 +56,7 @@ interface Props {
 }
 
 const BookReadingCalendar: React.FC<Props> = ({ books }) => {
-	const theme = useTheme();
-	const copy = themeCopy(theme).books;
+	const copy = COPY.books;
 	const now = new Date();
 	const [year, setYear] = useState(now.getFullYear());
 	const [month, setMonth] = useState(now.getMonth());
@@ -171,7 +169,6 @@ const BookReadingCalendar: React.FC<Props> = ({ books }) => {
 				<div className="bk-cal-title">
 					<CalendarDays size={14} />
 					<h2>{copy.calendar.title}</h2>
-					<span>{copy.calendar.sub}</span>
 				</div>
 				<div className="bk-cal-nav">
 					<button type="button" onClick={prev} aria-label="Previous month">
@@ -223,18 +220,17 @@ const BookReadingCalendar: React.FC<Props> = ({ books }) => {
 							<div className="bk-day-top">
 								<span className="bk-day-num">{dayLabel}</span>
 								{isToday && <span className="bk-day-today">Today</span>}
+								{events.map((e) => (
+									<span
+										key={`${e.kind}-${e.label}`}
+										className={`bk-event is-${e.tone}`}
+										title={`${e.kind}: ${e.label}`}
+									>
+										{e.kind}
+									</span>
+								))}
 								{isToday && <i className="bk-day-dot" />}
 							</div>
-
-							{events.map((e) => (
-								<span
-									key={`${e.kind}-${e.label}`}
-									className={`bk-event is-${e.tone}`}
-									title={`${e.kind}: ${e.label}`}
-								>
-									{e.kind}: {e.label}
-								</span>
-							))}
 
 							{bookSelect(ds, 0, id1)}
 							<div className={`bk-slot-2${id1 || id2 ? " is-open" : ""}`}>

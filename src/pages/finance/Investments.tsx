@@ -18,8 +18,7 @@ import {
 	saveTargets,
 } from "../../services/investmentsHelper";
 import { fmtBrl } from "../../services/monthlyCashFlowHelper";
-import { useTheme } from "../../services/theme";
-import { themeCopy } from "../../services/themeCopy";
+import { COPY } from "../../services/copy";
 import type {
 	Account,
 	AllocRow,
@@ -55,8 +54,7 @@ const bucketOf = (a: AssetWithPaper): string =>
 	isCryptoAsset(a) ? "Crypto" : a.category;
 
 const Investments: React.FC = () => {
-	const theme = useTheme();
-	const copy = themeCopy(theme).investments;
+	const copy = COPY.investments;
 	const [assets, setAssets] = useState<AssetWithPaper[]>([]);
 	const [fixedIncome, setFixedIncome] = useState<FixedIncomeAsset[]>([]);
 	const [crypto, setCrypto] = useState<CryptoAsset[]>([]);

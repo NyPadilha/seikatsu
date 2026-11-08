@@ -1,7 +1,6 @@
-import { Activity, ClipboardList, FlaskConical, ShieldPlus } from "lucide-react";
+import { ClipboardList, FlaskConical, ShieldPlus } from "lucide-react";
 import type React from "react";
-import { useTheme } from "../../services/theme";
-import { themeCopy } from "../../services/themeCopy";
+import { COPY } from "../../services/copy";
 
 interface HealthHeaderProps {
 	onBioAge: () => void;
@@ -9,25 +8,18 @@ interface HealthHeaderProps {
 }
 
 const HealthHeader: React.FC<HealthHeaderProps> = ({ onBioAge, onMetrics }) => {
-	const theme = useTheme();
-	const copy = themeCopy(theme).health;
+	const copy = COPY.health;
 
 	return (
 		<header className="hl-header">
 			<div className="hl-brand">
 				<div className="hl-logo">
-					{theme === "orthodox" ? (
-						<ShieldPlus size={20} />
-					) : (
-						<Activity size={20} />
-					)}
+					<ShieldPlus size={20} />
 				</div>
 				<div className="hl-brand-text">
 					<div className="hl-brand-row">
 						<h1>{copy.title}</h1>
-						<span className="hl-badge">{copy.badge}</span>
 					</div>
-					<p>{copy.tagline}</p>
 				</div>
 			</div>
 

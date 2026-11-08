@@ -13,8 +13,7 @@ import { getTransactionsInRange } from "../services/db/finance";
 import { getAllSkills } from "../services/db/home";
 import { getAllWorkouts } from "../services/db/training";
 import { monthRange, toYYYYMM } from "../services/monthlyCashFlowHelper";
-import { useTheme } from "../services/theme";
-import { themeAsset } from "../services/themeAssets";
+import { icon } from "../services/icons";
 import type { Anime } from "../types/IAnime";
 import type { Book } from "../types/IBooks";
 import type { Skill } from "../types/IHome";
@@ -39,7 +38,6 @@ const AIRING_TAGS = new Set([
 ]);
 
 const Home: React.FC = () => {
-	const theme = useTheme();
 	const [skills, setSkills] = useState<Skill[]>([]);
 	const [workouts, setWorkouts] = useState<Workout[]>([]);
 	const [books, setBooks] = useState<Book[]>([]);
@@ -81,7 +79,7 @@ const Home: React.FC = () => {
 			id="home-v2"
 			style={
 				{
-					"--chevron": `url("${themeAsset(theme, "chevron")}")`,
+					"--chevron": `url("${icon("chevron")}")`,
 				} as React.CSSProperties
 			}
 		>

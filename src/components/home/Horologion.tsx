@@ -12,41 +12,20 @@ import {
 	type PlannerSettings,
 	savePlannerSettings,
 } from "../../services/db/planner";
-import { type ThemeName, useTheme } from "../../services/theme";
-import { themeAsset } from "../../services/themeAssets";
-import { themeCopy } from "../../services/themeCopy";
+import { icon } from "../../services/icons";
+import { COPY } from "../../services/copy";
 
 // ─── ring geometry (256px box, taken from the design) ────────────────────────
 
 const C = 128;
 
-const GEO: Record<
-	ThemeName,
-	{
-		trackR: number;
-		trackW: number;
-		fastR: number;
-		fastW: number;
-		thin: number[];
-		dottedR: number | null;
-	}
-> = {
-	orthodox: {
-		trackR: 117.76,
-		trackW: 15.36,
-		fastR: 87.04,
-		fastW: 11.52,
-		thin: [125.44, 110.08],
-		dottedR: null,
-	},
-	psychedelic: {
-		trackR: 120.32,
-		trackW: 17.92,
-		fastR: 89.6,
-		fastW: 12.8,
-		thin: [],
-		dottedR: 64,
-	},
+const GEO: { trackR: number; trackW: number; fastR: number; fastW: number; thin: number[]; dottedR: number | null; } = {
+	trackR: 117.76,
+	trackW: 15.36,
+	fastR: 87.04,
+	fastW: 11.52,
+	thin: [125.44, 110.08],
+	dottedR: null,
 };
 
 const polar = (r: number, angleDeg: number) => {
@@ -89,28 +68,16 @@ const FASTING_DUR_OPTS = Array.from({ length: 7 }, (_, i) => ({
 	label: `${i + 12}h`,
 }));
 
-const BLOCK_COLORS: Record<ThemeName, string[]> = {
-	orthodox: [
-		"#10b981",
-		"#d4af37",
-		"#818cf8",
-		"#fb7185",
-		"#3b82f6",
-		"#f3e5ab",
-		"#c2572b",
-		"#a855f7",
-	],
-	psychedelic: [
-		"#f4c542",
-		"#38bdf8",
-		"#a855f7",
-		"#f43f5e",
-		"#34d399",
-		"#7c3aed",
-		"#d97706",
-		"#eee6d8",
-	],
-};
+const BLOCK_COLORS: string[] = [
+	"#10b981",
+	"#e8b931",
+	"#818cf8",
+	"#fb7185",
+	"#3b82f6",
+	"#f5f5f5",
+	"#c2572b",
+	"#a855f7",
+];
 
 const DEFAULT_SETTINGS: PlannerSettings = {
 	sleep_start: 1380,
@@ -124,9 +91,8 @@ const hours = (min: number) => `${min / 60}h`;
 // ─── component ───────────────────────────────────────────────────────────────
 
 const Horologion: React.FC = () => {
-	const theme = useTheme();
-	const copy = themeCopy(theme);
-	const geo = GEO[theme];
+	const copy = COPY;
+	const geo = GEO;
 	const now = useNow(30_000);
 
 	const [settings, setSettings] = useState<PlannerSettings>(DEFAULT_SETTINGS);
@@ -136,7 +102,7 @@ const Horologion: React.FC = () => {
 	const [showAdd, setShowAdd] = useState(false);
 	const [showSettings, setShowSettings] = useState(false);
 	const [newLabel, setNewLabel] = useState("");
-	const [newColor, setNewColor] = useState(BLOCK_COLORS[theme][0]);
+	const [newColor, setNewColor] = useState(BLOCK_COLORS[0]);
 	const [newStart, setNewStart] = useState(540);
 	const [newEnd, setNewEnd] = useState(600);
 	const labelRef = useRef<HTMLInputElement>(null);
@@ -172,7 +138,7 @@ const Horologion: React.FC = () => {
 
 	const openAdd = () => {
 		setNewLabel("");
-		setNewColor(BLOCK_COLORS[theme][0]);
+		setNewColor(BLOCK_COLORS[0]);
 		setNewStart(540);
 		setNewEnd(600);
 		setShowAdd(true);
@@ -224,7 +190,6 @@ const Horologion: React.FC = () => {
 			<div className="hm-horologion-head">
 				<div>
 					<h2>{copy.horologion.title}</h2>
-					<p>{copy.horologion.sub}</p>
 				</div>
 				<div className="hm-chips">
 					<button
@@ -321,21 +286,18 @@ const Horologion: React.FC = () => {
 						<div className="hm-ring-center">
 							<span className="hm-ring-top">{copy.horologion.centerTop}</span>
 							<span className="hm-ring-time">{fmtMin(nowMin)}</span>
-							<span className="hm-ring-phase">
-								{copy.horologion.hourName(nowMin)}
-							</span>
 						</div>
 						<span className="hm-hour is-top">
-							00{copy.horologion.hourSuffix}
+							00
 						</span>
 						<span className="hm-hour is-right">
-							06{copy.horologion.hourSuffix}
+							06
 						</span>
 						<span className="hm-hour is-bottom">
-							12{copy.horologion.hourSuffix}
+							12
 						</span>
 						<span className="hm-hour is-left">
-							18{copy.horologion.hourSuffix}
+							18
 						</span>
 					</div>
 					<div className="hm-legend">
@@ -360,7 +322,7 @@ const Horologion: React.FC = () => {
 					<div className="hm-ordinal-head">
 						<span>{copy.horologion.list}</span>
 						<button type="button" onClick={openAdd}>
-							<img src={themeAsset(theme, "plus")} alt="" />
+							<img src={icon("plus")} alt="" />
 							{copy.horologion.add}
 						</button>
 					</div>
@@ -380,7 +342,7 @@ const Horologion: React.FC = () => {
 											onClick={() => removeBlock(b.id)}
 											aria-label={`Remove ${b.label}`}
 										>
-											<img src={themeAsset(theme, "close")} alt="" />
+											<img src={icon("close")} alt="" />
 										</button>
 									</span>
 								</li>
@@ -408,7 +370,7 @@ const Horologion: React.FC = () => {
 						<div className="hm-modal-field">
 							<span>Color</span>
 							<div className="hm-swatches">
-								{BLOCK_COLORS[theme].map((c) => (
+								{BLOCK_COLORS.map((c) => (
 									<button
 										key={c}
 										type="button"

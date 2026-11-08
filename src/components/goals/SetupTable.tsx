@@ -6,9 +6,8 @@ import {
 	updateSetupItem,
 } from "../../services/db/goals";
 import { brlInputToCents, centsToBrl } from "../../services/formats";
-import { useTheme } from "../../services/theme";
-import { themeAsset } from "../../services/themeAssets";
-import { themeCopy } from "../../services/themeCopy";
+import { icon } from "../../services/icons";
+import { COPY } from "../../services/copy";
 import type { SetupItem } from "../../types/IGoals";
 import EditableCell from "./EditableCell";
 
@@ -20,8 +19,7 @@ interface SetupTableProps {
 const money = (cents: number) => (cents / 100).toFixed(2);
 
 const SetupTable: React.FC<SetupTableProps> = ({ items, onChange }) => {
-	const theme = useTheme();
-	const copy = themeCopy(theme).goals;
+	const copy = COPY.goals;
 	const [adding, setAdding] = useState(false);
 	const [newName, setNewName] = useState("");
 	const [newTarget, setNewTarget] = useState("");
@@ -75,14 +73,13 @@ const SetupTable: React.FC<SetupTableProps> = ({ items, onChange }) => {
 				<div className="gl-setup-title">
 					<i className="gl-dot" />
 					<h2>{copy.setup.title}</h2>
-					<span>{copy.setup.sub}</span>
 				</div>
 				<button
 					type="button"
 					className="gl-add-btn"
 					onClick={() => setAdding(true)}
 				>
-					<img src={themeAsset(theme, "goals-plus")} alt="" />
+					<img src={icon("goals-plus")} alt="" />
 					Add Item
 				</button>
 			</div>
@@ -156,7 +153,7 @@ const SetupTable: React.FC<SetupTableProps> = ({ items, onChange }) => {
 										aria-pressed={!!item.owned}
 									>
 										{item.owned ? (
-											<img src={themeAsset(theme, "goals-owned")} alt="" />
+											<img src={icon("goals-owned")} alt="" />
 										) : null}
 									</button>
 								</td>
@@ -166,7 +163,7 @@ const SetupTable: React.FC<SetupTableProps> = ({ items, onChange }) => {
 										onClick={() => remove(item.id)}
 										aria-label={`Delete ${item.name}`}
 									>
-										<img src={themeAsset(theme, "goals-add-cancel")} alt="" />
+										<img src={icon("goals-add-cancel")} alt="" />
 									</button>
 								</td>
 							</tr>
@@ -217,7 +214,7 @@ const SetupTable: React.FC<SetupTableProps> = ({ items, onChange }) => {
 							</td>
 							<td className="gl-del is-visible">
 								<button type="button" onClick={resetAdd} aria-label="Cancel">
-									<img src={themeAsset(theme, "goals-add-cancel")} alt="" />
+									<img src={icon("goals-add-cancel")} alt="" />
 								</button>
 							</td>
 						</tr>

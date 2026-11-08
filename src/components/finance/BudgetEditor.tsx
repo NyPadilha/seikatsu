@@ -8,8 +8,7 @@ import {
 	updateBudgetGroup,
 } from "../../services/db/finance";
 import { centsToBrl } from "../../services/formats";
-import { useTheme } from "../../services/theme";
-import { themeCopy } from "../../services/themeCopy";
+import { COPY } from "../../services/copy";
 import type { BudgetGroupWithCategories, Category } from "../../types/IFinance";
 import AssignModal from "./AssignModal";
 
@@ -26,8 +25,7 @@ const BudgetEditor: React.FC<BudgetEditorProps> = ({
 	salaryBase,
 	onChange,
 }) => {
-	const theme = useTheme();
-	const copy = themeCopy(theme).finance.budget;
+	const copy = COPY.finance.budget;
 	const [assigningGroup, setAssigningGroup] =
 		useState<BudgetGroupWithCategories | null>(null);
 	const [newName, setNewName] = useState("");
@@ -90,7 +88,6 @@ const BudgetEditor: React.FC<BudgetEditorProps> = ({
 						)}
 					</span>
 				</div>
-				<p className="fn-sub">{copy.sub}</p>
 
 				<div className="fn-groups">
 					{groups.map((g) => (

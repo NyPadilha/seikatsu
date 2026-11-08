@@ -7,9 +7,8 @@ import BookReadingCalendar from "../components/books/BookReadingCalendar";
 import BooksHeader from "../components/books/BooksHeader";
 import { sortBooks } from "../services/bookListSorter";
 import { getAllBooks } from "../services/db/books";
-import { useTheme } from "../services/theme";
-import { themeAsset } from "../services/themeAssets";
-import { themeCopy } from "../services/themeCopy";
+import { icon } from "../services/icons";
+import { COPY } from "../services/copy";
 import type { Book } from "../types/IBooks";
 
 const STATUS_FILTERS: { value: string; label: string }[] = [
@@ -21,8 +20,7 @@ const STATUS_FILTERS: { value: string; label: string }[] = [
 ];
 
 const Books: React.FC = () => {
-	const theme = useTheme();
-	const copy = themeCopy(theme).books;
+	const copy = COPY.books;
 	const [books, setBooks] = useState<Book[]>([]);
 	const [thisYear] = useState<string>(new Date().getFullYear().toString());
 	const [booksCount, setBooksCount] = useState<number>(0);
@@ -75,7 +73,7 @@ const Books: React.FC = () => {
 	return (
 		<main
 			id="books-v2"
-			style={{ "--chevron": `url("${themeAsset(theme, "chevron")}")` } as React.CSSProperties}
+			style={{ "--chevron": `url("${icon("chevron")}")` } as React.CSSProperties}
 		>
 			<BooksHeader
 				yearCount={booksCount}
@@ -96,7 +94,7 @@ const Books: React.FC = () => {
 						<div className="bk-list-head">
 							<div className="bk-list-title">
 								<h2>{copy.list.title}</h2>
-								<span>{books.length} Total Works</span>
+								<span>{books.length} books</span>
 							</div>
 
 							<div className="bk-filters">

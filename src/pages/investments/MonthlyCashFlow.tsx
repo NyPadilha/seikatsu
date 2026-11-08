@@ -26,40 +26,24 @@ import {
 	type InitialValues,
 	monthLabel,
 } from "../../services/monthlyCashFlowHelper";
-import { useTheme } from "../../services/theme";
-import { themeCopy } from "../../services/themeCopy";
+import { COPY } from "../../services/copy";
 import type { MonthlyFlow } from "../../types/IFinance";
 
 const CHART_COLORS = {
-	orthodox: {
-		acc: "#8b92a8",
-		cdi: "#a855f7",
-		ibov: "#38bdf8",
-		ifix: "#ec4899",
-		liquid: "#10b981",
-		wallet: "#e0b83c",
-		axis: "#7d7160",
-		grid: "rgba(154, 141, 121, 0.12)",
-		tooltip: "#1c1813",
-		tooltipLine: "#3e3427",
-	},
-	psychedelic: {
-		acc: "#8b92a8",
-		cdi: "#c084fc",
-		ibov: "#38bdf8",
-		ifix: "#f43f5e",
-		liquid: "#10b981",
-		wallet: "#f4c542",
-		axis: "#8279b0",
-		grid: "rgba(158, 149, 190, 0.1)",
-		tooltip: "#130f26",
-		tooltipLine: "#2f2757",
-	},
+	acc: "#8b92a8",
+	cdi: "#a855f7",
+	ibov: "#38bdf8",
+	ifix: "#ec4899",
+	liquid: "#10b981",
+	wallet: "#e0b83c",
+	axis: "#b2b2b2",
+	grid: "rgba(178, 178, 178, 0.12)",
+	tooltip: "#1e1e1e",
+	tooltipLine: "#444444",
 } as const;
 
 const MonthlyCashFlow: React.FC = () => {
-	const theme = useTheme();
-	const copy = themeCopy(theme).cashFlow;
+	const copy = COPY.cashFlow;
 	const [flows, setFlows] = useState<MonthlyFlow[]>([]);
 	const [initial, setInitialState] = useState<InitialValues>(getInitial());
 	const [showAdd, setShowAdd] = useState(false);
@@ -96,7 +80,7 @@ const MonthlyCashFlow: React.FC = () => {
 		liquid: Math.round(r.liquid_wallet / 100),
 	}));
 
-	const palette = CHART_COLORS[theme];
+	const palette = CHART_COLORS;
 	const axis = {
 		fill: palette.axis,
 		fontSize: 10,
@@ -121,7 +105,6 @@ const MonthlyCashFlow: React.FC = () => {
 			<div className="cf-head">
 				<div className="cf-title">
 					<h1>Monthly Cash Flow</h1>
-					<span>{copy.tag}</span>
 				</div>
 				<div className="cf-actions">
 					<button type="button" onClick={() => setShowInitial(true)}>
@@ -220,7 +203,7 @@ const MonthlyCashFlow: React.FC = () => {
 				<section className="cf-card cf-chart-card">
 					<div className="cf-chart-head">
 						<h2>
-							Year Flow <span>• {copy.chartTag}</span>
+							Year Flow
 						</h2>
 						<em>
 							{copy.period}: {first} – {last}

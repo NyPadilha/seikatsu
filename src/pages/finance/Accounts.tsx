@@ -9,9 +9,6 @@ import {
 	unarchiveAccount,
 } from "../../services/db/finance";
 import { centsToBrl } from "../../services/formats";
-import { useTheme } from "../../services/theme";
-import { themeAsset } from "../../services/themeAssets";
-import { themeCopy } from "../../services/themeCopy";
 import type { Account, AccountType } from "../../types/IFinance";
 
 const typeLabel: Record<AccountType, string> = {
@@ -23,8 +20,6 @@ const typeLabel: Record<AccountType, string> = {
 };
 
 const Accounts: React.FC = () => {
-	const theme = useTheme();
-	const copy = themeCopy(theme).accounts;
 	const [accounts, setAccounts] = useState<Account[]>([]);
 	const [modalOpen, setModalOpen] = useState(false);
 	const [editingAccount, setEditingAccount] = useState<Account | undefined>();
@@ -114,7 +109,7 @@ const Accounts: React.FC = () => {
 			</div>
 			<h2 className="ac-name">{account.name}</h2>
 			<div className="ac-foot">
-				<span>{copy.flavor[account.type]}</span>
+				<span>Balance</span>
 				<strong className={account.balance_cents < 0 ? "is-negative" : ""}>
 					{centsToBrl(account.balance_cents)}
 				</strong>
@@ -126,7 +121,6 @@ const Accounts: React.FC = () => {
 		<main id="accounts-v2">
 			<div className="ac-head">
 				<div className="ac-title">
-					<img src={themeAsset(theme, "logo")} alt="" />
 					<h1>Accounts</h1>
 					<span className="ac-total">
 						Total Balance: <strong>{centsToBrl(totalBalance)}</strong>

@@ -57,14 +57,14 @@ const AddCryptoModal: React.FC<AddCryptoModalProps> = ({
 	};
 
 	return (
-		<div className="crypto-modal-backdrop" onClick={onClose}>
-			<div className="crypto-modal" onClick={(e) => e.stopPropagation()}>
-				<button type="button" className="crypto-modal-close" onClick={onClose}>
+		<div className="dy-modal-backdrop" onClick={onClose}>
+			<div className="dy-modal" onClick={(e) => e.stopPropagation()}>
+				<button type="button" className="dy-modal-close" onClick={onClose}>
 					<X size={14} />
 				</button>
-				<h2>Add Crypto</h2>
+				<h2 className="dy-modal-title">Add Crypto</h2>
 
-				<div className="crypto-row">
+				<div className="hd-row">
 					<label>
 						<span>Coin Name</span>
 						<input
@@ -96,7 +96,7 @@ const AddCryptoModal: React.FC<AddCryptoModalProps> = ({
 					/>
 				</label>
 
-				<div className="crypto-row">
+				<div className="hd-row">
 					<label>
 						<span>Quantity</span>
 						<input
@@ -120,7 +120,7 @@ const AddCryptoModal: React.FC<AddCryptoModalProps> = ({
 				</div>
 
 				{totalPaid > 0 && (
-					<p className="crypto-total-note">
+					<p className="hd-note">
 						Total paid: <strong>{centsToBrl(totalPaid)}</strong>
 					</p>
 				)}
@@ -141,7 +141,7 @@ const AddCryptoModal: React.FC<AddCryptoModalProps> = ({
 
 				<button
 					type="button"
-					className="crypto-modal-save buy"
+					className="dy-modal-save is-income"
 					onClick={handleSave}
 					disabled={
 						loading ||

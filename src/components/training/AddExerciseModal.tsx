@@ -29,7 +29,7 @@ const AddExerciseModal: React.FC<AddExerciseModalProps> = ({
 			workout_id: workoutId,
 			name: name.trim(),
 			type,
-			value: type === "Fatigue" ? null : Number.parseInt(value) || null,
+			value: type === "Fatigue" ? null : Number.parseInt(value, 10) || null,
 			sort_order: currentCount,
 		});
 		onSave();
@@ -37,9 +37,9 @@ const AddExerciseModal: React.FC<AddExerciseModalProps> = ({
 	};
 
 	return (
-		<div className="tr-modal-backdrop" onClick={onClose}>
-			<div className="tr-modal" onClick={(e) => e.stopPropagation()}>
-				<button type="button" className="tr-modal-close" onClick={onClose}>
+		<div className="tn-modal-backdrop" onClick={onClose}>
+			<div className="tn-modal" onClick={(e) => e.stopPropagation()}>
+				<button type="button" className="tn-modal-close" onClick={onClose}>
 					<X size={14} />
 				</button>
 				<h2>Add Exercise</h2>
@@ -56,7 +56,7 @@ const AddExerciseModal: React.FC<AddExerciseModalProps> = ({
 					/>
 				</label>
 
-				<div className="tr-modal-row">
+				<div className="tn-modal-row">
 					<label>
 						<span>Type</span>
 						<select
@@ -85,7 +85,7 @@ const AddExerciseModal: React.FC<AddExerciseModalProps> = ({
 
 				<button
 					type="button"
-					className="tr-modal-save"
+					className="tn-modal-save"
 					onClick={handleSave}
 					disabled={!name.trim()}
 				>

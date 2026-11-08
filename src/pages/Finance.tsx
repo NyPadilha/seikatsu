@@ -1,21 +1,12 @@
-/** biome-ignore-all lint/suspicious/noExplicitAny: <explanation> */
+import { CircleDot, Coins, DollarSign, Orbit, TrendingUp } from "lucide-react";
 import type React from "react";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import {
-	Area,
-	AreaChart,
-	CartesianGrid,
-	Cell,
-	Legend,
-	Pie,
-	PieChart,
-	ResponsiveContainer,
-	Tooltip,
-	XAxis,
-	YAxis,
-} from "recharts";
+import AllocationPie, {
+	type PieDatum,
+} from "../components/finance/AllocationPie";
 import BudgetEditor from "../components/finance/BudgetEditor";
+import YearlyChart from "../components/finance/YearlyChart";
 import {
 	getActiveAccounts,
 	getAllCategories,
@@ -26,6 +17,8 @@ import {
 } from "../services/db/finance";
 import { centsToBrl } from "../services/formats";
 import { monthRange, toYYYYMM } from "../services/monthlyCashFlowHelper";
+import { useTheme } from "../services/theme";
+import { themeCopy } from "../services/themeCopy";
 import type {
 	Account,
 	BudgetGroupWithCategories,
@@ -38,40 +31,9 @@ import type {
 const DEFAULT_SALARY_KEY = "finance-default-salary";
 const DEFAULT_SALARY = 300000;
 
-const RADIAN = Math.PI / 180;
-const renderCustomLabel = ({
-	cx,
-	cy,
-	midAngle,
-	innerRadius,
-	outerRadius,
-	percent,
-}: any) => {
-	if (percent < 0.04) return null;
-	const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
-	const x = cx + radius * Math.cos(-midAngle * RADIAN);
-	const y = cy + radius * Math.sin(-midAngle * RADIAN);
-	return (
-		<text
-			x={x}
-			y={y}
-			fill="white"
-			textAnchor="middle"
-			dominantBaseline="central"
-			fontSize={11}
-			fontWeight={700}
-		>
-			{`${(percent * 100).toFixed(0)}%`}
-		</text>
-	);
-};
-
-const formatBrlShort = (v: number) => {
-	if (v >= 100000) return `R$${(v / 100000).toFixed(0)}k`;
-	return `R$${(v / 100).toFixed(0)}`;
-};
-
 const Finance: React.FC = () => {
+	const theme = useTheme();
+	const copy = themeCopy(theme).finance;
 	const now = new Date();
 	const [usdBrl, setUsdBrl] = useState<string | null>(null);
 	const [groups, setGroups] = useState<BudgetGroupWithCategories[]>([]);
@@ -127,7 +89,7 @@ const Finance: React.FC = () => {
 	const salaryBase = monthIncome > 0 ? monthIncome : defaultSalary;
 
 	// ── ideal pie data ──
-	const idealPieData = useMemo(
+	const idealPieData: PieDatum[] = useMemo(
 		() =>
 			groups.map((g) => ({
 				name: g.name,
@@ -138,7 +100,7 @@ const Finance: React.FC = () => {
 	);
 
 	// ── actual pie data ──
-	const actualPieData = useMemo(() => {
+	const actualPieData: PieDatum[] = useMemo(() => {
 		const investmentAccountIds = new Set(
 			accounts.filter((a) => a.type === "investment").map((a) => a.id),
 		);
@@ -165,7 +127,7 @@ const Finance: React.FC = () => {
 		return [
 			...groupSpend.filter((g) => g.value > 0),
 			...(unspent > 0
-				? [{ name: "Unspent", value: unspent, color: "#444444" }]
+				? [{ name: "Unspent", value: unspent, color: "#6b7280" }]
 				: []),
 		];
 	}, [groups, transactions, transfers, accounts, salaryBase]);
@@ -175,189 +137,88 @@ const Finance: React.FC = () => {
 		const cents = Math.round(Number(val.replace(",", ".")) * 100);
 		if (!Number.isNaN(cents)) {
 			setDefaultSalary(cents);
-			localStorage.setItem(DEFAULT_SALARY_KEY, String(cents));
+			try {
+				localStorage.setItem(DEFAULT_SALARY_KEY, String(cents));
+			} catch {
+				// kept for this session only
+			}
 		}
 	};
 
+	const monthName = now.toLocaleString("en-US", { month: "long" });
+
 	return (
-		<main id="finance">
-			<div className="fin-nav">
-				<Link to="/personal-finance" className="btn">
-					Personal Finance
-				</Link>
-				<Link to="/investments" className="btn">
-					Investments
-				</Link>
-				{usdBrl ? (
-					<span className="usd-rate">US$ 1 = R$ {usdBrl}</span>
-				) : (
-					<span className="usd-rate unavailable">Rate unavailable</span>
-				)}
-			</div>
-			{/* ── salary base ── */}
-			<div className="salary-row">
-				<span>Base salary / income</span>
-				<input
-					type="number"
-					step="0.01"
-					defaultValue={(defaultSalary / 100).toFixed(2)}
-					onBlur={(e) => handleSalaryChange(e.target.value)}
-					placeholder="3000.00"
-				/>
-				{monthIncome > 0 && (
-					<span className="salary-note">
-						Using this month's income: {centsToBrl(monthIncome)}
-					</span>
-				)}
-			</div>
+		<main id="finance-v2">
+			<div className="fn-content">
+				{/* ── navigation + salary base ── */}
+				<section className="fn-card fn-nav">
+					<div className="fn-nav-links">
+						<Link to="/personal-finance">
+							<Coins size={12} />
+							Personal Finance
+						</Link>
+						<Link to="/investments">
+							<TrendingUp size={12} />
+							Investments
+						</Link>
+					</div>
 
-			{/* ── charts row ── */}
-			<div className="fin-charts-row">
-				{/* ideal pie */}
-				<div className="fin-card pie-card">
-					<h3>Ideal Allocation</h3>
-					<ResponsiveContainer width="100%" height={330}>
-						<PieChart>
-							<Pie
-								data={idealPieData}
-								cx="50%"
-								cy="50%"
-								outerRadius={130}
-								dataKey="value"
-								labelLine={false}
-								label={renderCustomLabel}
-							>
-								{idealPieData.map((entry) => (
-									// biome-ignore lint: Cell deprecated but fill prop on data doesn't work without it
-									<Cell key={entry.name} fill={entry.color} />
-								))}
-							</Pie>
-							<Tooltip formatter={(v) => centsToBrl(v as number)} />
-							<Legend
-								iconType="circle"
-								iconSize={8}
-								formatter={(value) => (
-									<span style={{ fontSize: 11, color: "#B2B2B2" }}>
-										{value}
-									</span>
-								)}
-							/>
-						</PieChart>
-					</ResponsiveContainer>
-				</div>
+					<div className="fn-nav-salary">
+						<label>
+							<span>Base salary / income</span>
+							<div className="fn-money">
+								<em>R$</em>
+								<input
+									type="number"
+									step="0.01"
+									defaultValue={(defaultSalary / 100).toFixed(2)}
+									onBlur={(e) => handleSalaryChange(e.target.value)}
+									placeholder="3000.00"
+								/>
+							</div>
+						</label>
+						{monthIncome > 0 && (
+							<span className="fn-note">
+								<i />
+								<em>{copy.incomeNote}</em>
+								<strong>{centsToBrl(monthIncome)}</strong>
+							</span>
+						)}
+						<span className={`fn-rate${usdBrl ? "" : " is-off"}`}>
+							<DollarSign size={12} />
+							USD / BRL:{" "}
+							<strong>{usdBrl ? `R$ ${usdBrl}` : "unavailable"}</strong>
+							{usdBrl && <em>({copy.rateNote})</em>}
+						</span>
+					</div>
+				</section>
 
-				{/* actual pie */}
-				<div className="fin-card pie-card">
-					<h3>This Month</h3>
-					<ResponsiveContainer width="100%" height={330}>
-						<PieChart>
-							<Pie
-								data={actualPieData}
-								cx="50%"
-								cy="50%"
-								outerRadius={130}
-								dataKey="value"
-								labelLine={false}
-								label={renderCustomLabel}
-							>
-								{actualPieData.map((entry) => (
-									// biome-ignore lint: Cell deprecated but fill prop on data doesn't work without it
-									<Cell key={entry.name} fill={entry.color} />
-								))}
-							</Pie>
-							<Tooltip formatter={(v) => centsToBrl(v as number)} />
-							<Legend
-								iconType="circle"
-								iconSize={8}
-								formatter={(value) => (
-									<span style={{ fontSize: 11, color: "#B2B2B2" }}>
-										{value}
-									</span>
-								)}
-							/>
-						</PieChart>
-					</ResponsiveContainer>
-				</div>
-
-				{/* budget editor */}
-				<div className="fin-card editor-card">
+				{/* ── charts row ── */}
+				<div className="fn-row">
+					<AllocationPie
+						icon={Orbit}
+						title={copy.ideal.title}
+						tag={copy.ideal.tag}
+						sub={copy.ideal.sub}
+						data={idealPieData}
+					/>
+					<AllocationPie
+						icon={CircleDot}
+						title={copy.actual.title}
+						tag={copy.actual.tag}
+						sub={copy.actual.sub(monthName)}
+						data={actualPieData}
+					/>
 					<BudgetEditor
 						groups={groups}
 						allCategories={categories}
+						salaryBase={salaryBase}
 						onChange={fetchAll}
 					/>
 				</div>
-			</div>
 
-			{/* ── yearly chart ── */}
-			<div className="fin-card yearly-card">
-				<h3>Income vs Expenses {now.getFullYear()}</h3>
-				<ResponsiveContainer width="100%" height={240}>
-					<AreaChart
-						data={yearlyData}
-						margin={{ top: 10, right: 20, left: 10, bottom: 0 }}
-					>
-						<defs>
-							<linearGradient id="incomeGrad" x1="0" y1="0" x2="0" y2="1">
-								<stop offset="5%" stopColor="#008043" stopOpacity={0.5} />
-								<stop offset="95%" stopColor="#008043" stopOpacity={0} />
-							</linearGradient>
-							<linearGradient id="expenseGrad" x1="0" y1="0" x2="0" y2="1">
-								<stop offset="5%" stopColor="#C00F0C" stopOpacity={0.5} />
-								<stop offset="95%" stopColor="#C00F0C" stopOpacity={0} />
-							</linearGradient>
-						</defs>
-						<CartesianGrid strokeDasharray="3 3" stroke="#333" />
-						<XAxis
-							dataKey="month"
-							tick={{ fill: "#B2B2B2", fontSize: 11 }}
-							axisLine={false}
-							tickLine={false}
-						/>
-						<YAxis
-							tickFormatter={formatBrlShort}
-							tick={{ fill: "#B2B2B2", fontSize: 10 }}
-							axisLine={false}
-							tickLine={false}
-							width={50}
-						/>
-						<Tooltip
-							formatter={(v, name) => [centsToBrl(v as number), name]}
-							contentStyle={{
-								background: "#1E1E1E",
-								border: "1px solid #444",
-								borderRadius: 6,
-								fontSize: 12,
-							}}
-							labelStyle={{ color: "#B2B2B2" }}
-						/>
-						<Legend
-							iconType="circle"
-							iconSize={8}
-							formatter={(value) => (
-								<span style={{ fontSize: 11, color: "#B2B2B2" }}>{value}</span>
-							)}
-						/>
-						<Area
-							type="monotone"
-							dataKey="income"
-							name="Income"
-							stroke="#008043"
-							fill="url(#incomeGrad)"
-							strokeWidth={2}
-							dot={false}
-						/>
-						<Area
-							type="monotone"
-							dataKey="expense"
-							name="Expenses"
-							stroke="#C00F0C"
-							fill="url(#expenseGrad)"
-							strokeWidth={2}
-							dot={false}
-						/>
-					</AreaChart>
-				</ResponsiveContainer>
+				{/* ── yearly chart ── */}
+				<YearlyChart year={now.getFullYear()} data={yearlyData} />
 			</div>
 		</main>
 	);

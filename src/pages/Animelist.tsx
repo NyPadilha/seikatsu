@@ -1,425 +1,253 @@
-﻿import {
-	ChevronDown,
-	ChevronLeft,
-	ChevronRight,
-	ChevronUp,
-	Plus,
-} from "lucide-react";
+import { CheckCircle2, ChevronDown, ChevronUp, Sparkles } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
 import AddAnimeModal from "../components/animelist/AddAnimeModal";
 import AnimeCard from "../components/animelist/AnimeCard";
-import animelistSwitchCase from "../services/animelistSwitchCase";
+import AnimeHeader from "../components/animelist/AnimeHeader";
 import {
 	addNewSeason,
 	deleteNewSeason,
 	getAllAnimes,
 } from "../services/db/anime";
+import { useTheme } from "../services/theme";
+import { themeCopy } from "../services/themeCopy";
 import type { Anime } from "../types/IAnime";
 
+const ALONE_TAGS = [
+	"sunday",
+	"monday",
+	"tuesday",
+	"wednesday",
+	"thursday",
+	"friday",
+	"saturday",
+];
+const TOGETHER_TAGS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+const DAY_KEYS = ALONE_TAGS; // keys of the stored "open" state
+
+const alphabetical = (a: Anime, b: Anime) => a.title.localeCompare(b.title);
+
+// new season entries keep their air date ("dd/mm") in the description
+const byAirDate = (a: Anime, b: Anime) => {
+	const [dayA, monthA] = a.description.split("/").map(Number);
+	const [dayB, monthB] = b.description.split("/").map(Number);
+	return monthA !== monthB ? monthA - monthB : dayA - dayB;
+};
+
+const allOpen = () =>
+	Object.fromEntries(DAY_KEYS.map((key) => [key, true])) as Record<
+		string,
+		boolean
+	>;
+
+const openKey = (alone: boolean) =>
+	alone ? "openDays-alone" : "openDays-together";
+
+const readOpenDays = (alone: boolean): Record<string, boolean> => {
+	try {
+		const stored = localStorage.getItem(openKey(alone));
+		return stored ? JSON.parse(stored) : allOpen();
+	} catch {
+		return allOpen();
+	}
+};
+
+// Northern-hemisphere anime seasons: Winter Jan-Mar, Spring Apr-Jun, ...
+const currentSeason = (): string => {
+	const now = new Date();
+	const names = ["Winter", "Spring", "Summer", "Autumn"];
+	return `${names[Math.floor(now.getMonth() / 3)]} ${now.getFullYear()}`;
+};
+
 const Animelist: React.FC = () => {
-	const [sunday, setSunday] = useState<Anime[]>([]);
-	const [monday, setMonday] = useState<Anime[]>([]);
-	const [tuesday, setTuesday] = useState<Anime[]>([]);
-	const [wednesday, setWednesday] = useState<Anime[]>([]);
-	const [thursday, setThursday] = useState<Anime[]>([]);
-	const [friday, setFriday] = useState<Anime[]>([]);
-	const [saturday, setSaturday] = useState<Anime[]>([]);
-	const [newSeason, setNewSeason] = useState<Anime[]>([]);
-	const [sun, setSun] = useState<Anime[]>([]);
-	const [mon, setMon] = useState<Anime[]>([]);
-	const [tue, setTue] = useState<Anime[]>([]);
-	const [wed, setWed] = useState<Anime[]>([]);
-	const [thu, setThu] = useState<Anime[]>([]);
-	const [fri, setFri] = useState<Anime[]>([]);
-	const [sat, setSat] = useState<Anime[]>([]);
-	const [finishedAiring, setFinishedAiring] = useState<Anime[]>([]);
-	const [isAddAnimeModalOpen, setIsAddAnimeModalOpen] =
-		useState<boolean>(false);
-	const [alone, setAlone] = useState<boolean>(() => {
-		return localStorage.getItem("alone") === "true";
-	});
-	const [openDays, setOpenDays] = useState<Record<string, boolean>>(() => {
-		const key =
-			localStorage.getItem("alone") === "true"
-				? "openDays-alone"
-				: "openDays-together";
-		const stored = localStorage.getItem(key);
-		return stored
-			? JSON.parse(stored)
-			: {
-					sunday: true,
-					monday: true,
-					tuesday: true,
-					wednesday: true,
-					thursday: true,
-					friday: true,
-					saturday: true,
-				};
-	});
+	const theme = useTheme();
+	const copy = themeCopy(theme).anime;
+	const [animes, setAnimes] = useState<Anime[]>([]);
+	const [isAddAnimeModalOpen, setIsAddAnimeModalOpen] = useState(false);
+	const [fetchingSeason, setFetchingSeason] = useState(false);
+	const [alone, setAlone] = useState<boolean>(
+		() => localStorage.getItem("alone") === "true",
+	);
+	const [openDays, setOpenDays] = useState<Record<string, boolean>>(() =>
+		readOpenDays(localStorage.getItem("alone") === "true"),
+	);
+
+	useEffect(() => {
+		getAllAnimes().then(setAnimes);
+	}, []);
+
+	const tagsFor = (isAlone: boolean) => (isAlone ? ALONE_TAGS : TOGETHER_TAGS);
+	const withTag = (tag: string) =>
+		animes.filter((a) => a.tag === tag).sort(alphabetical);
+	const countFor = (isAlone: boolean) =>
+		animes.filter((a) => tagsFor(isAlone).includes(a.tag)).length;
+
+	const finished = withTag("finished_airing");
+	const incoming = animes.filter((a) => a.tag === "new_season").sort(byAirDate);
+
+	const replace = (updated: Anime) =>
+		setAnimes((prev) => prev.map((a) => (a.id === updated.id ? updated : a)));
+	const remove = (id: number) =>
+		setAnimes((prev) => prev.filter((a) => a.id !== id));
 
 	const toggleDay = (day: string) => {
-		setOpenDays((prev) => {
-			const updated = { ...prev, [day]: !prev[day] };
-			const key = alone ? "openDays-alone" : "openDays-together";
-			localStorage.setItem(key, JSON.stringify(updated));
-			return updated;
-		});
+		const updated = { ...openDays, [day]: !openDays[day] };
+		setOpenDays(updated);
+		try {
+			localStorage.setItem(openKey(alone), JSON.stringify(updated));
+		} catch {
+			// kept for this session only
+		}
 	};
 
-	const handleSetAlone = (value: boolean) => {
-		localStorage.setItem("alone", String(value));
-		const key = value ? "openDays-alone" : "openDays-together";
-		const stored = localStorage.getItem(key);
-		setOpenDays(
-			stored
-				? JSON.parse(stored)
-				: {
-						sunday: true,
-						monday: true,
-						tuesday: true,
-						wednesday: true,
-						thursday: true,
-						friday: true,
-						saturday: true,
-					},
-		);
+	const chooseTab = (value: boolean) => {
+		try {
+			localStorage.setItem("alone", String(value));
+		} catch {
+			// kept for this session only
+		}
+		setOpenDays(readOpenDays(value));
 		setAlone(value);
 	};
 
-	const clearState = () => {
-		setSunday([]);
-		setMonday([]);
-		setTuesday([]);
-		setWednesday([]);
-		setThursday([]);
-		setFriday([]);
-		setSaturday([]);
-		setNewSeason([]);
-		setSun([]);
-		setMon([]);
-		setTue([]);
-		setWed([]);
-		setThu([]);
-		setFri([]);
-		setSat([]);
-		setFinishedAiring([]);
-	};
-
 	const handleAddNewSeason = async () => {
-		const season = await addNewSeason();
-		setNewSeason(season);
+		setFetchingSeason(true);
+		try {
+			const season = await addNewSeason();
+			setAnimes((prev) => [
+				...prev,
+				...season.filter((s) => !prev.some((a) => a.id === s.id)),
+			]);
+		} finally {
+			setFetchingSeason(false);
+		}
 	};
 
 	const handleDeleteNewSeason = async () => {
 		await deleteNewSeason();
-		setNewSeason([]);
+		setAnimes((prev) => prev.filter((a) => a.tag !== "new_season"));
 	};
 
-	useEffect(() => {
-		const fetchData = async () => {
-			const animelist = (await getAllAnimes()) as Anime[];
-			clearState();
-			animelist.forEach((anime: Anime) => {
-				animelistSwitchCase(
-					anime,
-					setSunday,
-					setMonday,
-					setTuesday,
-					setWednesday,
-					setThursday,
-					setFriday,
-					setSaturday,
-					setNewSeason,
-					setSun,
-					setMon,
-					setTue,
-					setWed,
-					setThu,
-					setFri,
-					setSat,
-					setFinishedAiring,
-				);
-			});
-		};
-		fetchData();
-	}, []);
+	const card = (anime: Anime, variant: "day" | "shelf") => (
+		<AnimeCard
+			key={anime.id}
+			anime={anime}
+			variant={variant}
+			onDelete={() => remove(anime.id)}
+			onUpdate={replace}
+		/>
+	);
 
 	return (
-		<main id="animelist">
+		<main id="anime-v2">
 			{isAddAnimeModalOpen && (
 				<AddAnimeModal
-					onAdd={(anime) => setFinishedAiring((prev) => [...prev, anime])}
+					onAdd={(anime) => setAnimes((prev) => [...prev, anime])}
 					close={() => setIsAddAnimeModalOpen(false)}
 				/>
 			)}
-			<section className="main-bar">
-				<button type="button" onClick={() => handleSetAlone(!alone)}>
-					<ChevronLeft size={18} strokeWidth={4} />
-				</button>
-				<div>
-					<p className="inv">99</p>
-					<h2>{alone ? "Alone" : "Together"}</h2>
-					<p>
-						{alone
-							? sunday.length +
-								monday.length +
-								tuesday.length +
-								wednesday.length +
-								thursday.length +
-								friday.length +
-								saturday.length
-							: sun.length +
-								mon.length +
-								tue.length +
-								wed.length +
-								thu.length +
-								fri.length +
-								sat.length}
+
+			<AnimeHeader
+				fetching={fetchingSeason}
+				onNewSeason={handleAddNewSeason}
+				onAdd={() => setIsAddAnimeModalOpen(true)}
+			/>
+
+			<div className="an-content">
+				<div className="an-tabs">
+					<div className="an-tab-list">
+						<button
+							type="button"
+							className={alone ? "is-active" : ""}
+							onClick={() => chooseTab(true)}
+						>
+							{copy.alone}
+							<span>{countFor(true)} Series</span>
+						</button>
+						<button
+							type="button"
+							className={alone ? "" : "is-active"}
+							onClick={() => chooseTab(false)}
+						>
+							{copy.together}
+							<span>{countFor(false)} Series</span>
+						</button>
+					</div>
+					<p className="an-season">
+						{copy.season}: <strong>{currentSeason()}</strong>
 					</p>
 				</div>
-				<button type="button" onClick={() => handleSetAlone(!alone)}>
-					<ChevronRight size={18} strokeWidth={4} />
-				</button>
-			</section>
 
-			{(() => {
-				const days: { key: string; label: string; animes: Anime[] }[] = [
-					{ key: "sunday", label: "Sunday", animes: alone ? sunday : sun },
-					{ key: "monday", label: "Monday", animes: alone ? monday : mon },
-					{ key: "tuesday", label: "Tuesday", animes: alone ? tuesday : tue },
-					{
-						key: "wednesday",
-						label: "Wednesday",
-						animes: alone ? wednesday : wed,
-					},
-					{
-						key: "thursday",
-						label: "Thursday",
-						animes: alone ? thursday : thu,
-					},
-					{ key: "friday", label: "Friday", animes: alone ? friday : fri },
-					{
-						key: "saturday",
-						label: "Saturday",
-						animes: alone ? saturday : sat,
-					},
-				];
-
-				return days.map(({ key, label, animes }) => (
-					<div key={key} className="weekday">
-						<section className="weekday-bar">
-							<button type="button" className="inv">
-								<ChevronUp size={18} />
-							</button>
-							<div>
-								<p className="inv">{animes.length}</p>
-								<h2>{label}</h2>
-								<p>{animes.length}</p>
-							</div>
-							<button type="button" onClick={() => toggleDay(key)}>
-								{openDays[key] ? (
-									<ChevronUp size={18} strokeWidth={4} />
-								) : (
-									<ChevronDown size={18} strokeWidth={4} />
+				<div className="an-days">
+					{tagsFor(alone).map((tag, idx) => {
+						const list = withTag(tag);
+						const key = DAY_KEYS[idx];
+						const open = openDays[key] !== false;
+						return (
+							<section
+								key={tag}
+								className={`an-day${open ? " is-open" : ""}${list.length === 0 ? " is-empty" : ""}`}
+							>
+								<button
+									type="button"
+									className="an-day-bar"
+									onClick={() => toggleDay(key)}
+									aria-expanded={open}
+								>
+									<span className="an-day-name">
+										{open ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
+										{copy.days[idx]}
+									</span>
+									<span className="an-day-count">{list.length} Series</span>
+								</button>
+								{open && list.length > 0 && (
+									<div className="an-day-deck">
+										{list.map((anime) => card(anime, "day"))}
+									</div>
 								)}
-							</button>
-						</section>
-						{openDays[key] && (
-							<section className="deck">
-								{animes.map((anime) => (
-									<AnimeCard
-										key={anime.id}
-										anime={anime}
-										onDelete={() => {
-											const setter = alone
-												? [
-														setSunday,
-														setMonday,
-														setTuesday,
-														setWednesday,
-														setThursday,
-														setFriday,
-														setSaturday,
-													]
-												: [
-														setSun,
-														setMon,
-														setTue,
-														setWed,
-														setThu,
-														setFri,
-														setSat,
-													];
-											const idx = [
-												"sunday",
-												"monday",
-												"tuesday",
-												"wednesday",
-												"thursday",
-												"friday",
-												"saturday",
-											].indexOf(key);
-											setter[idx]((prev) =>
-												prev.filter((a) => a.id !== anime.id),
-											);
-										}}
-										onUpdate={(updated) => {
-											const setter = alone
-												? [
-														setSunday,
-														setMonday,
-														setTuesday,
-														setWednesday,
-														setThursday,
-														setFriday,
-														setSaturday,
-													]
-												: [
-														setSun,
-														setMon,
-														setTue,
-														setWed,
-														setThu,
-														setFri,
-														setSat,
-													];
-											const idx = [
-												"sunday",
-												"monday",
-												"tuesday",
-												"wednesday",
-												"thursday",
-												"friday",
-												"saturday",
-											].indexOf(key);
-											setter[idx]((prev) =>
-												prev.filter((a) => a.id !== updated.id),
-											);
-											animelistSwitchCase(
-												updated,
-												setSunday,
-												setMonday,
-												setTuesday,
-												setWednesday,
-												setThursday,
-												setFriday,
-												setSaturday,
-												setNewSeason,
-												setSun,
-												setMon,
-												setTue,
-												setWed,
-												setThu,
-												setFri,
-												setSat,
-												setFinishedAiring,
-											);
-										}}
-									/>
-								))}
 							</section>
-						)}
-					</div>
-				));
-			})()}
-
-			<section className="finished-airing-bar">
-				<button type="button" className="inv">
-					<Plus size={20} />
-				</button>
-				<h2>Finished Airing</h2>
-				<button type="button">
-					<Plus
-						size={18}
-						strokeWidth={4}
-						onClick={() => setIsAddAnimeModalOpen(true)}
-					/>
-				</button>
-			</section>
-			<section className="deck">
-				{finishedAiring.map((anime) => (
-					<AnimeCard
-						key={anime.id}
-						anime={anime}
-						onDelete={() => {
-							setFinishedAiring(
-								finishedAiring.filter((a) => a.id !== anime.id),
-							);
-						}}
-						onUpdate={(anime) => {
-							setFinishedAiring(
-								finishedAiring.filter((a) => a.id !== anime.id),
-							);
-							animelistSwitchCase(
-								anime,
-								setSunday,
-								setMonday,
-								setTuesday,
-								setWednesday,
-								setThursday,
-								setFriday,
-								setSaturday,
-								setNewSeason,
-								setSun,
-								setMon,
-								setTue,
-								setWed,
-								setThu,
-								setFri,
-								setSat,
-								setFinishedAiring,
-							);
-						}}
-					/>
-				))}
-			</section>
-
-			<section className="new-season-bar">
-				<button type="button" onClick={() => handleAddNewSeason()}>
-					Get New Season
-				</button>
-				<div>
-					<h2>New Season</h2>
-					<p>{newSeason.length}</p>
+						);
+					})}
 				</div>
-				<button type="button" onClick={() => handleDeleteNewSeason()}>
-					Delete Season
-				</button>
-			</section>
-			<section className="deck">
-				{newSeason.map((anime) => (
-					<AnimeCard
-						key={anime.id}
-						anime={anime}
-						onDelete={() => {
-							setNewSeason(newSeason.filter((a) => a.id !== anime.id));
-						}}
-						onUpdate={(anime) => {
-							setNewSeason(newSeason.filter((a) => a.id !== anime.id));
-							animelistSwitchCase(
-								anime,
-								setSunday,
-								setMonday,
-								setTuesday,
-								setWednesday,
-								setThursday,
-								setFriday,
-								setSaturday,
-								setNewSeason,
-								setSun,
-								setMon,
-								setTue,
-								setWed,
-								setThu,
-								setFri,
-								setSat,
-								setFinishedAiring,
-							);
-						}}
-					/>
-				))}
-			</section>
+
+				<section className="an-shelf">
+					<div className="an-shelf-head">
+						<div className="an-shelf-title">
+							<CheckCircle2 size={14} />
+							<h2>{copy.finished.title}</h2>
+						</div>
+						<span>{copy.finished.count(finished.length)}</span>
+					</div>
+					<div className="an-grid">
+						{finished.map((anime) => card(anime, "shelf"))}
+					</div>
+				</section>
+
+				<section className="an-shelf">
+					<div className="an-shelf-head">
+						<div className="an-shelf-title">
+							<Sparkles size={14} />
+							<h2>{copy.incoming.title}</h2>
+						</div>
+						<div className="an-shelf-side">
+							<span>{copy.incoming.count(incoming.length)}</span>
+							{incoming.length > 0 && (
+								<button type="button" onClick={handleDeleteNewSeason}>
+									Delete Season
+								</button>
+							)}
+						</div>
+					</div>
+					<div className="an-grid">
+						{incoming.map((anime) => card(anime, "shelf"))}
+					</div>
+					{incoming.length === 0 && (
+						<p className="an-empty">
+							Nothing here yet. Use “Get New Season” to fetch it.
+						</p>
+					)}
+				</section>
+			</div>
 		</main>
 	);
 };

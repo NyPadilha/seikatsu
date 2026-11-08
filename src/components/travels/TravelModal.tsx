@@ -156,9 +156,9 @@ const TravelModal: React.FC<Props> = ({ travel, onSave, onClose }) => {
 	const roadDoneCount = roadmap.filter((r) => r.done).length;
 
 	return (
-		<div className="daily-modal-backdrop" onClick={onClose}>
+		<div className="dy-modal-backdrop" onClick={onClose}>
 			<div
-				className="daily-modal travel-modal"
+				className="dy-modal travel-modal"
 				onClick={(e) => e.stopPropagation()}
 			>
 				{/* ── header ── */}
@@ -177,7 +177,7 @@ const TravelModal: React.FC<Props> = ({ travel, onSave, onClose }) => {
 						>
 							<Trash2 size={14} />
 						</button>
-						<button type="button" className="modal-close" onClick={onClose}>
+						<button type="button" className="dy-modal-close" onClick={onClose}>
 							<X size={14} />
 						</button>
 					</div>
@@ -249,7 +249,7 @@ const TravelModal: React.FC<Props> = ({ travel, onSave, onClose }) => {
 					</label>
 				</div>
 
-				<button type="button" className="home-modal-save" onClick={handleSave}>
+				<button type="button" className="dy-modal-save" onClick={handleSave}>
 					Save Details
 				</button>
 
@@ -266,7 +266,7 @@ const TravelModal: React.FC<Props> = ({ travel, onSave, onClose }) => {
 						</div>
 						<button
 							type="button"
-							className="dp-add-btn"
+							className="tv-icon-btn"
 							onClick={() => setShowRoadAdd((v) => !v)}
 						>
 							<Plus size={12} />
@@ -303,7 +303,7 @@ const TravelModal: React.FC<Props> = ({ travel, onSave, onClose }) => {
 							/>
 							<button
 								type="button"
-								className="dp-save-btn"
+								className="tv-save"
 								onClick={handleAddRoadmap}
 								disabled={!newTitle.trim()}
 							>
@@ -339,7 +339,7 @@ const TravelModal: React.FC<Props> = ({ travel, onSave, onClose }) => {
 										<td className="travel-td-del">
 											<button
 												type="button"
-												className="dp-block-del"
+												className="tv-del"
 												onClick={() => handleDeleteRoad(item.id)}
 											>
 												<X size={11} />
@@ -365,7 +365,7 @@ const TravelModal: React.FC<Props> = ({ travel, onSave, onClose }) => {
 						</div>
 						<button
 							type="button"
-							className="dp-add-btn"
+							className="tv-icon-btn"
 							onClick={() => setShowCheckAdd((v) => !v)}
 						>
 							<Plus size={12} />
@@ -384,7 +384,7 @@ const TravelModal: React.FC<Props> = ({ travel, onSave, onClose }) => {
 							/>
 							<button
 								type="button"
-								className="dp-save-btn"
+								className="tv-save"
 								onClick={handleAddCheck}
 								disabled={!newCheck.trim()}
 							>
@@ -407,7 +407,7 @@ const TravelModal: React.FC<Props> = ({ travel, onSave, onClose }) => {
 								<span>{item.text}</span>
 								<button
 									type="button"
-									className="dp-block-del"
+									className="tv-del"
 									onClick={() => handleDeleteCheck(item.id)}
 								>
 									<X size={11} />

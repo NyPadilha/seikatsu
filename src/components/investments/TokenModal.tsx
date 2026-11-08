@@ -11,19 +11,18 @@ const TokenModal: React.FC<TokenModalProps> = ({ onSave, onClose }) => {
 	const [value, setValue] = useState(getBrapiToken());
 
 	return (
-		<div className="inv-modal-backdrop" onClick={onClose}>
-			<div className="inv-modal" onClick={(e) => e.stopPropagation()}>
-				<button type="button" className="inv-modal-close" onClick={onClose}>
+		<div className="dy-modal-backdrop" onClick={onClose}>
+			<div className="dy-modal" onClick={(e) => e.stopPropagation()}>
+				<button type="button" className="dy-modal-close" onClick={onClose}>
 					<X size={14} />
 				</button>
-				<h2>Brapi Token</h2>
-				<p style={{ fontSize: 11, color: "#B2B2B2", margin: 0 }}>
+				<h2 className="dy-modal-title">Brapi Token</h2>
+				<p className="as-note">
 					Get your free token at{" "}
 					<a
 						href="https://brapi.dev"
 						target="_blank"
 						rel="noreferrer"
-						style={{ color: "#E8B931" }}
 					>
 						brapi.dev
 					</a>
@@ -40,7 +39,7 @@ const TokenModal: React.FC<TokenModalProps> = ({ onSave, onClose }) => {
 				</label>
 				<button
 					type="button"
-					className="inv-modal-save"
+					className="dy-modal-save"
 					onClick={() => {
 						setBrapiToken(value);
 						onSave(value);

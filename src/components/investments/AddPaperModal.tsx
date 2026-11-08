@@ -31,12 +31,12 @@ const AddPaperModal: React.FC<AddPaperModalProps> = ({ onAdd, onClose }) => {
 	};
 
 	return (
-		<div className="inv-modal-backdrop" onClick={onClose}>
-			<div className="inv-modal" onClick={(e) => e.stopPropagation()}>
-				<button type="button" className="inv-modal-close" onClick={onClose}>
+		<div className="dy-modal-backdrop" onClick={onClose}>
+			<div className="dy-modal" onClick={(e) => e.stopPropagation()}>
+				<button type="button" className="dy-modal-close" onClick={onClose}>
 					<X size={14} />
 				</button>
-				<h2>Add Paper</h2>
+				<h2 className="dy-modal-title">Add Paper</h2>
 				<label>
 					<span>Ticker</span>
 					<input
@@ -86,7 +86,7 @@ const AddPaperModal: React.FC<AddPaperModalProps> = ({ onAdd, onClose }) => {
 						placeholder="Iron Ore"
 					/>
 				</label>
-				<button type="button" className="inv-modal-save" onClick={handleSave}>
+				<button type="button" className="dy-modal-save" onClick={handleSave}>
 					Add Paper
 				</button>
 			</div>

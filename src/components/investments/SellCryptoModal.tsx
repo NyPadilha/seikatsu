@@ -64,27 +64,27 @@ const SellCryptoModal: React.FC<SellCryptoModalProps> = ({
 	};
 
 	return (
-		<div className="crypto-modal-backdrop" onClick={onClose}>
-			<div className="crypto-modal" onClick={(e) => e.stopPropagation()}>
-				<button type="button" className="crypto-modal-close" onClick={onClose}>
+		<div className="dy-modal-backdrop" onClick={onClose}>
+			<div className="dy-modal" onClick={(e) => e.stopPropagation()}>
+				<button type="button" className="dy-modal-close" onClick={onClose}>
 					<X size={14} />
 				</button>
-				<h2>Sell {asset.symbol}</h2>
-				<p className="crypto-asset-subtitle">
+				<h2 className="dy-modal-title">Sell {asset.symbol}</h2>
+				<p className="hd-sub">
 					{asset.coin} · {asset.exchange}
 				</p>
 
-				<div className="crypto-sell-info">
-					<div className="crypto-sell-row">
+				<div className="hd-info">
+					<div className="hd-info-row">
 						<span>Total quantity</span>
 						<strong>{formatQty(asset.quantity)}</strong>
 					</div>
-					<div className="crypto-sell-row">
+					<div className="hd-info-row">
 						<span>Avg price paid</span>
 						<strong>{centsToBrl(asset.avg_price_cents)}</strong>
 					</div>
 					{currentPriceCents > 0 && (
-						<div className="crypto-sell-row">
+						<div className="hd-info-row">
 							<span>Current price</span>
 							<strong>{centsToBrl(currentPriceCents)}</strong>
 						</div>
@@ -128,7 +128,7 @@ const SellCryptoModal: React.FC<SellCryptoModalProps> = ({
 				</label>
 
 				{sellQty < asset.quantity && sellQty > 0 && (
-					<p className="crypto-partial-note">
+					<p className="hd-note">
 						Selling {formatQty(sellQty)} — {formatQty(asset.quantity - sellQty)}{" "}
 						will remain
 					</p>
@@ -136,7 +136,7 @@ const SellCryptoModal: React.FC<SellCryptoModalProps> = ({
 
 				<button
 					type="button"
-					className="crypto-modal-save sell"
+					className="dy-modal-save is-transfer"
 					onClick={handleSell}
 					disabled={sellQty <= 0 || !received}
 				>

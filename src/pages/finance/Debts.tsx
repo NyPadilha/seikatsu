@@ -1,4 +1,4 @@
-import { Pencil, Plus, X } from "lucide-react";
+import { ArrowDownLeft, Pencil, Plus, ReceiptText, X } from "lucide-react";
 import type React from "react";
 import { useEffect, useMemo, useState } from "react";
 import DebtModal from "../../components/finance/DebtModal";
@@ -13,9 +13,14 @@ import {
 	markOwedAsPaid,
 	updateMyDebt,
 } from "../../services/db/debts";
-import { getActiveAccounts, getLatestMonthIncome } from "../../services/db/finance";
+import {
+	getActiveAccounts,
+	getLatestMonthIncome,
+} from "../../services/db/finance";
 import { brlInputToCents, centsToBrl } from "../../services/formats";
 import { today } from "../../services/investmentsHelper";
+import { useTheme } from "../../services/theme";
+import { themeCopy } from "../../services/themeCopy";
 import type {
 	Account,
 	MyDebt,
@@ -33,9 +38,14 @@ const diagnosisLabel = (pct: number) => {
 	return { text: "Critical", cls: "negative" };
 };
 
+const formatDate = (iso: string) =>
+	`${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}`;
+
 type Tab = "my-debts" | "owed-to-me";
 
 const Debts: React.FC = () => {
+	const theme = useTheme();
+	const copy = themeCopy(theme).debts;
 	const [tab, setTab] = useState<Tab>("my-debts");
 	const [myDebts, setMyDebts] = useState<MyDebtWithDetails[]>([]);
 	const [owedToMe, setOwedToMe] = useState<OwedToMeWithDetails[]>([]);
@@ -106,13 +116,9 @@ const Debts: React.FC = () => {
 	const diagnosis = diagnosisLabel(commitmentPct);
 
 	// ── Owed to me summary ────────────────────────────────────────────────────
-	const totalOwed = useMemo(
-		() =>
-			owedToMe
-				.filter((o) => o.is_paid === 0)
-				.reduce((s, o) => s + o.value_cents, 0),
-		[owedToMe],
-	);
+	const pending = owedToMe.filter((o) => o.is_paid === 0);
+	const totalPending = pending.reduce((s, o) => s + o.value_cents, 0);
+	const totalRecorded = owedToMe.reduce((s, o) => s + o.value_cents, 0);
 
 	// ── Handlers ──────────────────────────────────────────────────────────────
 	const handleSaveDebt = async (data: Omit<MyDebt, "id">) => {
@@ -152,12 +158,26 @@ const Debts: React.FC = () => {
 
 	const handleIncomeBlur = (val: string) => {
 		const cents = brlInputToCents(val);
-		localStorage.setItem(MONTHLY_INCOME_KEY, String(isNaN(cents) ? 0 : cents));
-		setMonthlyIncomeInput(((isNaN(cents) ? 0 : cents) / 100).toFixed(2));
+		const safe = Number.isNaN(cents) ? 0 : cents;
+		try {
+			localStorage.setItem(MONTHLY_INCOME_KEY, String(safe));
+		} catch {
+			// kept for this session only
+		}
+		setMonthlyIncomeInput((safe / 100).toFixed(2));
+	};
+
+	const openAdd = () => {
+		if (tab === "my-debts") {
+			setEditingDebt(undefined);
+			setShowDebtModal(true);
+		} else {
+			setShowOwedModal(true);
+		}
 	};
 
 	return (
-		<main id="debts">
+		<main id="debts-v2">
 			{showDebtModal && (
 				<DebtModal
 					debt={editingDebt}
@@ -178,119 +198,121 @@ const Debts: React.FC = () => {
 				/>
 			)}
 
-			{/* ── tabs ── */}
-			<div className="debts-tabs">
-				<button
-					type="button"
-					className={tab === "my-debts" ? "active" : ""}
-					onClick={() => setTab("my-debts")}
-				>
-					My Debts
-				</button>
-				<button
-					type="button"
-					className={tab === "owed-to-me" ? "active" : ""}
-					onClick={() => setTab("owed-to-me")}
-				>
-					Owed to Me
+			{/* ── tabs + add ── */}
+			<div className="db-top">
+				<div className="db-tabs">
+					<button
+						type="button"
+						className={tab === "my-debts" ? "is-active" : ""}
+						onClick={() => setTab("my-debts")}
+					>
+						<ReceiptText size={14} />
+						My Debts ({myDebts.length})
+					</button>
+					<button
+						type="button"
+						className={tab === "owed-to-me" ? "is-active" : ""}
+						onClick={() => setTab("owed-to-me")}
+					>
+						<ArrowDownLeft size={14} />
+						Owed to Me ({owedToMe.length})
+					</button>
+				</div>
+				<button type="button" className="db-add" onClick={openAdd}>
+					<Plus size={13} />
+					Add Record
 				</button>
 			</div>
 
 			{/* ══ MY DEBTS TAB ══ */}
 			{tab === "my-debts" && (
-				<div className="debts-layout">
-					{/* left: table */}
-					<div className="debts-table-wrap">
-						<div className="debts-table-header">
-							<h2>My Debts</h2>
-							<button
-								type="button"
-								className="debts-add-btn"
-								onClick={() => {
-									setEditingDebt(undefined);
-									setShowDebtModal(true);
-								}}
-							>
-								<Plus size={13} /> Add Debt
-							</button>
+				<div className="db-layout">
+					<section className="db-card db-table">
+						<div className="db-row is-head is-debts">
+							<span>Origin</span>
+							<span>Creditor</span>
+							<span className="is-right">Updated Value</span>
+							<span className="is-right">CET</span>
+							<span className="is-right">Monthly Payment</span>
+							<span className="is-right">Outstanding</span>
+							<span />
 						</div>
 
-						{myDebts.length === 0 ? (
-							<div className="debts-empty">No debts recorded.</div>
-						) : (
-							<table className="debts-table">
-								<thead>
-									<tr>
-										<th>Origin</th>
-										<th>Creditor</th>
-										<th>Updated Value</th>
-										<th>CET</th>
-										<th>Monthly Payment</th>
-										<th>Outstanding</th>
-										<th />
-									</tr>
-								</thead>
-								<tbody>
-									{myDebts.map((d) => (
-										<tr key={d.id}>
-											<td>{d.origin}</td>
-											<td>{d.creditor_name ?? "—"}</td>
-											<td className="debt-value">
-												{centsToBrl(d.value_cents)}
-											</td>
-											<td>{d.cet.toFixed(2)}%</td>
-											<td>{centsToBrl(d.monthly_payment_cents)}</td>
-											<td className="debt-outstanding">
-												{d.outstanding_payments}
-											</td>
-											<td className="debt-actions">
-												<button
-													type="button"
-													onClick={() => {
-														setEditingDebt(d);
-														setShowDebtModal(true);
-													}}
-												>
-													<Pencil size={12} />
-												</button>
-												<button
-													type="button"
-													className="delete-btn"
-													onClick={() => handleDeleteDebt(d.id)}
-												>
-													<X size={12} />
-												</button>
-											</td>
-										</tr>
-									))}
-								</tbody>
-							</table>
+						{myDebts.length === 0 && (
+							<div className="db-empty">No debts recorded.</div>
 						)}
-					</div>
 
-					{/* right: summary */}
-					<div className="debts-summary-card">
-						<h3>Summary</h3>
-						<div className="summary-rows">
-							<div className="summary-row">
+						{myDebts.map((d) => (
+							<div key={d.id} className="db-row is-debts">
+								<span className="db-person">{d.origin}</span>
+								<span className="db-mono">{d.creditor_name ?? "—"}</span>
+								<span className="db-amount is-red">
+									{centsToBrl(d.value_cents)}
+								</span>
+								<span className="db-mono is-right">{d.cet.toFixed(2)}%</span>
+								<span className="db-mono is-right">
+									{centsToBrl(d.monthly_payment_cents)}
+								</span>
+								<span className="db-mono is-right">
+									{d.outstanding_payments}
+								</span>
+								<span className="db-tools">
+									<button
+										type="button"
+										onClick={() => {
+											setEditingDebt(d);
+											setShowDebtModal(true);
+										}}
+										aria-label="Edit debt"
+									>
+										<Pencil size={12} />
+									</button>
+									<button
+										type="button"
+										className="is-danger"
+										onClick={() => handleDeleteDebt(d.id)}
+										aria-label="Delete debt"
+									>
+										<X size={12} />
+									</button>
+								</span>
+							</div>
+						))}
+
+						<div className="db-foot">
+							<span>
+								Total recorded debt: <strong>{centsToBrl(totalDebt)}</strong>
+							</span>
+							<span className={`is-${diagnosis.cls}`}>
+								{myDebts.length === 0
+									? "No active debts"
+									: `${commitmentPct.toFixed(1)}% of income committed`}
+							</span>
+						</div>
+					</section>
+
+					<aside className="db-card db-summary">
+						<h2>Summary</h2>
+						<div className="db-summary-rows">
+							<div>
 								<span>Total Debt</span>
 								<strong>{centsToBrl(totalDebt)}</strong>
 							</div>
-							<div className="summary-row">
+							<div>
 								<span>Weighted CET</span>
 								<strong>{weightedCet.toFixed(2)}%</strong>
 							</div>
-							<div className="summary-row">
+							<div>
 								<span>Total Monthly Payment</span>
 								<strong>{centsToBrl(totalMonthly)}</strong>
 							</div>
 
-							<div className="summary-divider" />
+							<hr />
 
-							<div className="summary-row summary-income-row">
+							<div>
 								<span>Avg Monthly Income</span>
-								<div className="income-input-wrap">
-									<span className="income-prefix">R$</span>
+								<label className="db-income">
+									<em>R$</em>
 									<input
 										type="number"
 										step="0.01"
@@ -298,158 +320,135 @@ const Debts: React.FC = () => {
 										onChange={(e) => setMonthlyIncomeInput(e.target.value)}
 										onBlur={(e) => handleIncomeBlur(e.target.value)}
 									/>
-								</div>
+								</label>
 							</div>
-
-							<div className="summary-row">
+							<div>
 								<span>% Income Committed</span>
-								<strong
-									className={
-										commitmentPct >= 50
-											? "negative"
-											: commitmentPct >= 30
-												? "warning"
-												: "positive"
-									}
-								>
+								<strong className={`is-${diagnosis.cls}`}>
 									{commitmentPct.toFixed(1)}%
 								</strong>
 							</div>
-
-							<div className="summary-row summary-diagnosis">
+							<div>
 								<span>Diagnosis</span>
-								<strong className={diagnosis.cls}>{diagnosis.text}</strong>
+								<strong className={`is-${diagnosis.cls}`}>
+									{diagnosis.text}
+								</strong>
 							</div>
 						</div>
-					</div>
+					</aside>
 				</div>
 			)}
 
 			{/* ══ OWED TO ME TAB ══ */}
 			{tab === "owed-to-me" && (
-				<div className="debts-table-wrap owed-wrap">
-					<div className="debts-table-header">
-						<div className="owed-header-left">
-							<h2>Owed to Me</h2>
-							{totalOwed > 0 && (
-								<span className="owed-total">
-									Total outstanding: <strong>{centsToBrl(totalOwed)}</strong>
-								</span>
-							)}
-						</div>
-						<button
-							type="button"
-							className="debts-add-btn income-btn"
-							onClick={() => setShowOwedModal(true)}
-						>
-							<Plus size={13} /> Add
-						</button>
+				<section className="db-card db-table">
+					<div className="db-row is-head is-owed">
+						<span>Person</span>
+						<span className="is-right">Value</span>
+						<span>Description</span>
+						<span>From Account</span>
+						<span>Received In</span>
+						<span>Date</span>
+						<span>Status</span>
+						<span />
 					</div>
 
-					{owedToMe.length === 0 ? (
-						<div className="debts-empty">Nobody owes you anything.</div>
-					) : (
-						<table className="debts-table">
-							<thead>
-								<tr>
-									<th>Person</th>
-									<th>Value</th>
-									<th>Description</th>
-									<th>From Account</th>
-									<th>Received In</th>
-									<th>Date</th>
-									<th>Status</th>
-									<th />
-								</tr>
-							</thead>
-							<tbody>
-								{owedToMe.map((o) => (
-									<tr key={o.id} className={o.is_paid ? "owed-paid-row" : ""}>
-										<td className="owed-person">{o.person_name}</td>
-										<td className="debt-value positive">
-											{centsToBrl(o.value_cents)}
-										</td>
-										<td>{o.description ?? "—"}</td>
-										<td>{o.from_account_name}</td>
-										<td>{o.to_account_name ?? "—"}</td>
-										<td>
-											{o.created_date.slice(8)}/{o.created_date.slice(5, 7)}/
-											{o.created_date.slice(0, 4)}
-										</td>
-										<td>
-											{o.is_paid ? (
-												<span className="owed-status paid">Paid</span>
-											) : (
-												<span className="owed-status pending">Pending</span>
-											)}
-										</td>
-										<td className="debt-actions">
-											{!o.is_paid && (
-												<>
-													{payingId === o.id ? (
-														<div className="pay-confirm">
-															<select
-																className="pay-account-select"
-																value={payingAccountId}
-																onChange={(e) =>
-																	setPayingAccountId(Number(e.target.value))
-																}
-															>
-																<option value={0} disabled>
-																	Receive in…
-																</option>
-																{accounts.map((a) => (
-																	<option key={a.id} value={a.id}>
-																		{a.name}
-																	</option>
-																))}
-															</select>
-															<button
-																type="button"
-																className="pay-confirm-yes"
-																disabled={!payingAccountId}
-																onClick={() => handleMarkPaid(o.id)}
-															>
-																Confirm
-															</button>
-															<button
-																type="button"
-																onClick={() => {
-																	setPayingId(null);
-																	setPayingAccountId(0);
-																}}
-															>
-																Cancel
-															</button>
-														</div>
-													) : (
-														<button
-															type="button"
-															className="pay-btn"
-															onClick={() => {
-																setPayingId(o.id);
-																setPayingAccountId(accounts[0]?.id ?? 0);
-															}}
-														>
-															Pay
-														</button>
-													)}
-												</>
-											)}
+					{owedToMe.length === 0 && (
+						<div className="db-empty">Nobody owes you anything.</div>
+					)}
+
+					{owedToMe.map((o) => (
+						<div key={o.id} className="db-row is-owed">
+							<span className="db-person">{o.person_name}</span>
+							<span className="db-amount is-gold">
+								{centsToBrl(o.value_cents)}
+							</span>
+							<span className="db-obs">{o.description ?? "—"}</span>
+							<span className="db-mono">{o.from_account_name}</span>
+							<span className="db-mono">{o.to_account_name ?? "—"}</span>
+							<span className="db-mono is-muted">
+								{formatDate(o.created_date)}
+							</span>
+							<span>
+								<i className={`db-status ${o.is_paid ? "is-paid" : "is-pending"}`}>
+									{o.is_paid ? "Paid" : "Pending"}
+								</i>
+							</span>
+							<span className="db-tools">
+								{!o.is_paid &&
+									(payingId === o.id ? (
+										<span className="db-pay">
+											<select
+												value={payingAccountId}
+												onChange={(e) =>
+													setPayingAccountId(Number(e.target.value))
+												}
+											>
+												<option value={0} disabled>
+													Receive in…
+												</option>
+												{accounts.map((a) => (
+													<option key={a.id} value={a.id}>
+														{a.name}
+													</option>
+												))}
+											</select>
 											<button
 												type="button"
-												className="delete-btn"
-												onClick={() => handleDeleteOwed(o.id)}
+												className="is-confirm"
+												disabled={!payingAccountId}
+												onClick={() => handleMarkPaid(o.id)}
 											>
-												<X size={12} />
+												Confirm
 											</button>
-										</td>
-									</tr>
-								))}
-							</tbody>
-						</table>
-					)}
-				</div>
+											<button
+												type="button"
+												onClick={() => {
+													setPayingId(null);
+													setPayingAccountId(0);
+												}}
+											>
+												Cancel
+											</button>
+										</span>
+									) : (
+										<button
+											type="button"
+											className="db-pay-btn"
+											onClick={() => {
+												setPayingId(o.id);
+												setPayingAccountId(accounts[0]?.id ?? 0);
+											}}
+										>
+											Pay
+										</button>
+									))}
+								<button
+									type="button"
+									className="is-danger"
+									onClick={() => handleDeleteOwed(o.id)}
+									aria-label="Delete record"
+								>
+									<X size={12} />
+								</button>
+							</span>
+						</div>
+					))}
+
+					<div className="db-foot">
+						<span>
+							{copy.reimbursable} <strong>{centsToBrl(totalRecorded)}</strong>
+						</span>
+						{pending.length === 0 ? (
+							<span className="is-positive">{copy.settled}</span>
+						) : (
+							<span className="is-warning">
+								{pending.length} pending · {centsToBrl(totalPending)}{" "}
+								outstanding
+							</span>
+						)}
+					</div>
+				</section>
 			)}
 		</main>
 	);

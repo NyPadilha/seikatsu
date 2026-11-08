@@ -19,9 +19,13 @@ import {
 	today,
 	weekdaysBetween,
 } from "../../services/investmentsHelper";
+import { useTheme } from "../../services/theme";
+import { themeCopy } from "../../services/themeCopy";
 import type { Account, FixedIncomeAsset } from "../../types/IFinance";
 
 const FixedIncome: React.FC = () => {
+	const theme = useTheme();
+	const copy = { tag: themeCopy(theme).holdings.fixedTag };
 	const [assets, setAssets] = useState<FixedIncomeAsset[]>([]);
 	const [accounts, setAccounts] = useState<Account[]>([]);
 	const [showBuy, setShowBuy] = useState(false);
@@ -88,7 +92,7 @@ const FixedIncome: React.FC = () => {
 	);
 
 	return (
-		<main id="fixed-income">
+		<main id="fixed-income-v2" className="hd-page">
 			{showBuy && (
 				<BuyModal
 					accounts={accounts}
@@ -106,43 +110,41 @@ const FixedIncome: React.FC = () => {
 			)}
 
 			{/* ── header ── */}
-			<div className="fi-header">
-				<div className="fi-header-left">
+			<div className="hd-head">
+				<div className="hd-title">
 					<h1>Fixed Income</h1>
-					<div className="fi-totals">
-						<div className="fi-total-item">
+					<span className="hd-tag">{copy.tag}</span>
+					<div className="hd-totals">
+						<div>
 							<span>Applied</span>
 							<strong>{centsToBrl(totalApplied)}</strong>
 						</div>
-						<div className="fi-total-divider" />
-						<div className="fi-total-item">
+						<div>
 							<span>Net Value</span>
-							<strong className="positive">{centsToBrl(totalNet)}</strong>
+							<strong className="is-up">{centsToBrl(totalNet)}</strong>
 						</div>
-						<div className="fi-total-divider" />
-						<div className="fi-total-item">
+						<div>
 							<span>Profit</span>
-							<strong className="positive">
-								+{centsToBrl(totalNet - totalApplied)} (
-								{profitPct(totalApplied, totalNet)}%)
+							<strong className="is-up">
+								+{centsToBrl(totalNet - totalApplied)}{" "}
+								<small>({profitPct(totalApplied, totalNet)}%)</small>
 							</strong>
 						</div>
 					</div>
 				</div>
-				<div className="fi-header-actions">
+				<div className="hd-actions">
 					<button
 						type="button"
-						className="fi-refresh-btn"
 						onClick={handleRefreshAll}
 						disabled={refreshing || assets.length === 0}
 						title="Recalculate net values using CDI rate"
 					>
-						<RefreshCw size={13} className={refreshing ? "spinning" : ""} />
+						<RefreshCw size={13} className={refreshing ? "is-spinning" : ""} />
 						{refreshing ? "Updating..." : "Refresh Values"}
 					</button>
 					<button
 						type="button"
-						className="fi-buy-btn"
+						className="is-buy"
 						onClick={() => setShowBuy(true)}
 					>
 						+ Buy
@@ -151,9 +153,9 @@ const FixedIncome: React.FC = () => {
 			</div>
 
 			{/* ── cards ── */}
-			<div className="fi-grid">
+			<div className="hd-grid">
 				{assets.length === 0 && (
-					<div className="fi-empty">
+					<div className="hd-empty">
 						No fixed income assets yet. Click Buy to add one.
 					</div>
 				)}
@@ -165,23 +167,19 @@ const FixedIncome: React.FC = () => {
 					const pct = profitPct(asset.applied_cents, asset.net_cents);
 
 					return (
-						<div
+						<article
 							key={asset.id}
-							className={`fi-card ${isMatured ? "matured" : isSoon ? "soon" : ""}`}
+							className={`hd-card${isMatured ? " is-matured" : isSoon ? " is-soon" : ""}`}
 						>
-							<div className="fi-card-header">
-								<div className="fi-card-title">
-									<span className="fi-card-name">{asset.name}</span>
-									<div className="fi-card-meta">
-										<span className="fi-card-broker">{asset.broker}</span>
-										{asset.quantity > 1 && (
-											<span className="fi-card-qty">×{asset.quantity}</span>
-										)}
-									</div>
+							<div className="hd-card-top">
+								<div>
+									<h3 title={asset.name}>{asset.name}</h3>
+									<p>
+										<span>{asset.broker}</span>
+										{asset.quantity > 1 && <em>×{asset.quantity}</em>}
+									</p>
 								</div>
-								<span
-									className={`fi-maturity-badge ${isMatured ? "matured" : isSoon ? "soon" : ""}`}
-								>
+								<span className="hd-badge">
 									{isMatured
 										? "Matured"
 										: isSoon
@@ -190,51 +188,44 @@ const FixedIncome: React.FC = () => {
 								</span>
 							</div>
 
-							<div className="fi-rate-row">
-								<span className="fi-indexer">{asset.indexer}</span>
-								<span className="fi-rate">{asset.rate}</span>
+							<div className="hd-chips">
+								<span>{asset.indexer}</span>
+								<span>{asset.rate}</span>
 							</div>
 
-							<div className="fi-card-values">
-								<div className="fi-value-item">
+							<div className="hd-stats">
+								<div>
 									<span>Applied</span>
 									<strong>{centsToBrl(asset.applied_cents)}</strong>
 								</div>
-								<div className="fi-value-item">
+								<div>
 									<span>Gross</span>
 									<strong>{centsToBrl(asset.gross_cents)}</strong>
 								</div>
-								<div className="fi-value-item">
+								<div>
 									<span>Net</span>
-									<strong className="positive">
-										{centsToBrl(asset.net_cents)}
-									</strong>
+									<strong className="is-up">{centsToBrl(asset.net_cents)}</strong>
 								</div>
 							</div>
 
-							<div className="fi-card-footer">
-								<div className="fi-profit">
-									<TrendingUp size={12} />
-									<span className="positive">
-										+{centsToBrl(profit)} ({pct}%)
-									</span>
-								</div>
-								<div className="fi-card-dates">
+							<div className="hd-foot">
+								<span className="is-up">
+									<TrendingUp size={12} />+{centsToBrl(profit)} ({pct}%)
+								</span>
+								<span className="hd-dates">
 									<Calendar size={11} />
-									<span>
-										{formatDate(asset.issuance)} → {formatDate(asset.maturity)}
-									</span>
-								</div>
+									{formatDate(asset.issuance)} → {formatDate(asset.maturity)}
+								</span>
 							</div>
 
 							<button
 								type="button"
-								className={`fi-sell-btn ${isMatured ? "matured" : ""}`}
+								className="hd-sell"
 								onClick={() => setSelling(asset)}
 							>
 								{isMatured ? "Redeem" : "Sell / Redeem"}
 							</button>
-						</div>
+						</article>
 					);
 				})}
 			</div>

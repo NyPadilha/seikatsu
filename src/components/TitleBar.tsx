@@ -18,7 +18,7 @@ const TitleBar: React.FC = () => {
 	const [isMax, setIsMax] = useState(false);
 	const theme = useTheme();
 	const copy = themeCopy(theme);
-	const { pathname } = useLocation();
+	const { pathname, search } = useLocation();
 
 	const minimize = () => win.minimize();
 	const close = () => win.close();
@@ -102,7 +102,7 @@ const TitleBar: React.FC = () => {
 				</button>
 				<span className="tb-divider" />
 				<span className="tb-dot" />
-				<span className="tb-desk">{deskLabel(copy, pathname)}</span>
+				<span className="tb-desk">{deskLabel(copy, pathname, search)}</span>
 			</div>
 
 			<div className="theme-switch" role="group" aria-label="Theme">

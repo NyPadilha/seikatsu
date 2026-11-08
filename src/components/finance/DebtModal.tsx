@@ -40,7 +40,7 @@ const DebtModal: React.FC<DebtModalProps> = ({
 		const value_cents = brlInputToCents(valueInput);
 		const monthly_payment_cents = brlInputToCents(monthlyInput);
 		const cetNum = Number.parseFloat(cet.replace(",", ".")) || 0;
-		const outstandingNum = Number.parseInt(outstanding) || 0;
+		const outstandingNum = Number.parseInt(outstanding, 10) || 0;
 		if (!value_cents || !origin || !startDate) return;
 
 		await onSave({
@@ -57,15 +57,15 @@ const DebtModal: React.FC<DebtModalProps> = ({
 	};
 
 	return (
-		<div className="daily-modal-backdrop" onClick={onClose}>
+		<div className="dy-modal-backdrop" onClick={onClose}>
 			<div
-				className="daily-modal debt-modal"
+				className="dy-modal"
 				onClick={(e) => e.stopPropagation()}
 			>
-				<button type="button" className="modal-close" onClick={onClose}>
+				<button type="button" className="dy-modal-close" onClick={onClose}>
 					<X size={14} />
 				</button>
-				<h2 className="title-expense">{debt ? "Edit Debt" : "Add Debt"}</h2>
+				<h2 className="dy-modal-title is-expense">{debt ? "Edit Debt" : "Add Debt"}</h2>
 
 				<label>
 					<span>Origin</span>
@@ -162,13 +162,13 @@ const DebtModal: React.FC<DebtModalProps> = ({
 				</label>
 
 				{valueInput && monthlyInput && outstanding && (
-					<div className="debt-modal-preview">
+					<div className="dy-bill-info">
 						<span>
 							Total remaining:{" "}
 							<strong>
 								{centsToBrl(
 									brlInputToCents(monthlyInput) *
-										(Number.parseInt(outstanding) || 0),
+										(Number.parseInt(outstanding, 10) || 0),
 								)}
 							</strong>
 						</span>
@@ -177,7 +177,7 @@ const DebtModal: React.FC<DebtModalProps> = ({
 
 				<button
 					type="button"
-					className="modal-save expense"
+					className="dy-modal-save is-expense"
 					onClick={handleSave}
 				>
 					{debt ? "Save Changes" : "Add Debt"}

@@ -1,8 +1,16 @@
-import { RefreshCw } from "lucide-react";
+import {
+	RefreshCw,
+	Scale,
+	Settings,
+	ShoppingCart,
+	SlidersHorizontal,
+} from "lucide-react";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { centsToBrl } from "../../services/formats";
 import { fetchPrices, getBrapiToken } from "../../services/investmentsHelper";
+import { useTheme } from "../../services/theme";
+import { themeCopy } from "../../services/themeCopy";
 
 const LS_KEY = "first-allocation-state";
 
@@ -52,6 +60,8 @@ interface RowResult {
 }
 
 const FirstAllocation: React.FC = () => {
+	const theme = useTheme();
+	const copy = themeCopy(theme).firstAllocation;
 	const [state, setState] = useState<AllocState>(loadState);
 	const [numAssets, setNumAssets] = useState<number>(() => {
 		const s = loadState();
@@ -131,145 +141,178 @@ const FirstAllocation: React.FC = () => {
 	const hasResults = rows.some((r) => r.priceCents !== null);
 
 	return (
-		<main id="first-allocation">
-			<div className="fa1-top">
-				{/* ── Settings card ── */}
-				<div className="fa1-card fa1-settings-card">
-					<p className="fa1-card-title">Settings</p>
-
-					<div className="fa1-field">
-						<label htmlFor="fa1-total">Total to invest</label>
-						<div className="fa1-input-wrap">
-							<span>R$</span>
-							<input
-								id="fa1-total"
-								type="number"
-								step="0.01"
-								placeholder="5000.00"
-								value={state.totalAmount}
-								onChange={(e) =>
-									setState((prev) => ({
-										...prev,
-										totalAmount: e.target.value,
-									}))
-								}
-							/>
-						</div>
-					</div>
-
-					<div className="fa1-field">
-						<label htmlFor="fa1-num">Number of stocks</label>
-						<input
-							id="fa1-num"
-							type="number"
-							min={1}
-							max={100}
-							value={numAssets}
-							onChange={(e) => handleNumAssetsChange(Number(e.target.value))}
-						/>
-					</div>
-
-					{validTotal && valuePerAssetCents > 0 && (
-						<div className="fa1-value-per">
-							<span>Value / Stock</span>
-							<strong>{centsToBrl(valuePerAssetCents)}</strong>
-						</div>
-					)}
-
-					<button
-						type="button"
-						className="fa1-fetch-btn"
-						onClick={handleFetch}
-						disabled={loading || filledTickers.length === 0}
-					>
-						<RefreshCw size={13} className={loading ? "fa1-spin" : ""} />
-						{loading ? "Fetching prices…" : "Get Prices"}
-					</button>
-
-					{error && <div className="fa1-error">{error}</div>}
+		<main id="first-allocation-v2">
+			<div className="fa-content">
+				{/* ── nav ── */}
+				<div className="fa-top">
+					<span className="fa-tag">
+						<Scale size={12} />
+						{copy.tag}
+					</span>
 				</div>
 
-				{/* ── Tickers card ── */}
-				<div className="fa1-card fa1-tickers-card">
-					<p className="fa1-card-title">Stocks</p>
-					<div className="fa1-tickers">
-						{state.tickers.map((entry, i) => (
-							<div key={entry.id} className="fa1-ticker-item">
-								<span className="fa1-ticker-num">{i + 1}</span>
+				<div className="fa-row">
+					{/* ── Settings card ── */}
+					<section className="fa-card fa-settings">
+						<div className="fa-head">
+							<h2>
+								<Settings size={13} />
+								Settings
+							</h2>
+							<span>{copy.params}</span>
+						</div>
+
+						<label className="fa-field" htmlFor="fa-total">
+							<span>Total to invest</span>
+							<div className="fa-money">
+								<em>R$</em>
 								<input
-									ref={(el) => {
-										tickerRefs.current[i] = el;
-									}}
-									type="text"
-									placeholder="VALE3"
-									maxLength={8}
-									value={entry.value}
-									onChange={(e) => handleTickerChange(i, e.target.value)}
-									onKeyDown={(e) => {
-										if (e.key === "Enter" && i < state.tickers.length - 1) {
-											tickerRefs.current[i + 1]?.focus();
-										}
-									}}
+									id="fa-total"
+									type="number"
+									step="0.01"
+									placeholder="5000.00"
+									value={state.totalAmount}
+									onChange={(e) =>
+										setState((prev) => ({
+											...prev,
+											totalAmount: e.target.value,
+										}))
+									}
 								/>
 							</div>
-						))}
-					</div>
-				</div>
-			</div>
+						</label>
 
-			{/* ── Results card ── */}
-			{hasResults && (
-				<div className="fa1-card fa1-results-card">
-					<p className="fa1-card-title">Allocation</p>
-					<table className="fa1-table">
-						<thead>
-							<tr>
-								<th>#</th>
-								<th>Stock</th>
-								<th>Current Price</th>
-								<th>Qty to Buy</th>
-								<th>Cost</th>
-							</tr>
-						</thead>
-						<tbody>
-							{rows.map((row, i) => (
-								<tr
-									key={row.ticker}
-									className={row.priceCents === null ? "fa1-no-price" : ""}
-								>
-									<td className="fa1-idx">{i + 1}</td>
-									<td className="fa1-ticker-cell">{row.ticker}</td>
-									<td>
-										{row.priceCents !== null ? centsToBrl(row.priceCents) : "—"}
-									</td>
-									<td className="fa1-qty">
-										{row.priceCents !== null ? row.quantity : "—"}
-									</td>
-									<td className="fa1-cost">
-										{row.priceCents !== null ? centsToBrl(row.costCents) : "—"}
-									</td>
-								</tr>
+						<label className="fa-field" htmlFor="fa-num">
+							<span>Number of stocks</span>
+							<input
+								id="fa-num"
+								type="number"
+								min={1}
+								max={100}
+								value={numAssets}
+								onChange={(e) => handleNumAssetsChange(Number(e.target.value))}
+							/>
+						</label>
+
+						<div className="fa-per">
+							<span>Value / Stock Target:</span>
+							<strong>
+								{validTotal && valuePerAssetCents > 0
+									? centsToBrl(valuePerAssetCents)
+									: "—"}
+							</strong>
+						</div>
+
+						<button
+							type="button"
+							className="fa-fetch"
+							onClick={handleFetch}
+							disabled={loading || filledTickers.length === 0}
+						>
+							<RefreshCw size={13} className={loading ? "is-spinning" : ""} />
+							{loading ? "Fetching prices…" : "Get Prices & Optimize"}
+						</button>
+
+						{error && <div className="fa-error">{error}</div>}
+					</section>
+
+					{/* ── Tickers card ── */}
+					<section className="fa-card fa-tickers">
+						<div className="fa-head">
+							<h2>
+								<SlidersHorizontal size={13} />
+								Stocks Target Selection
+							</h2>
+							<span>Active Tickers</span>
+						</div>
+						<p className="fa-sub">{copy.tickersSub}</p>
+
+						<div className="fa-ticker-list">
+							{state.tickers.map((entry, i) => (
+								<label key={entry.id} className="fa-ticker">
+									<em>{i + 1}</em>
+									<input
+										ref={(el) => {
+											tickerRefs.current[i] = el;
+										}}
+										type="text"
+										placeholder="VALE3"
+										maxLength={8}
+										value={entry.value}
+										onChange={(e) => handleTickerChange(i, e.target.value)}
+										onKeyDown={(e) => {
+											if (e.key === "Enter" && i < state.tickers.length - 1) {
+												tickerRefs.current[i + 1]?.focus();
+											}
+										}}
+									/>
+								</label>
 							))}
-						</tbody>
-						<tfoot>
-							<tr className="fa1-total-row">
-								<td colSpan={3} />
-								<td>Total allocated</td>
-								<td className="fa1-cost">{centsToBrl(totalAllocated)}</td>
-							</tr>
-							{validTotal && (
-								<tr className="fa1-leftover-row">
-									<td colSpan={3} />
-									<td>Leftover</td>
-									<td className="fa1-cost">
-										{centsToBrl(totalAmountCents - totalAllocated)}
-									</td>
-								</tr>
-							)}
-						</tfoot>
-					</table>
+						</div>
+					</section>
 				</div>
-			)}
+
+				{/* ── Results card ── */}
+				{hasResults && (
+					<section className="fa-card fa-plan">
+						<div className="fa-plan-head">
+							<div>
+								<h2>Allocation Execution Plan</h2>
+								<p>{copy.planSub}</p>
+							</div>
+							<span className="fa-ready">
+								<ShoppingCart size={13} />
+								Order Plan Ready
+							</span>
+						</div>
+
+						<table className="fa-table">
+							<thead>
+								<tr>
+									<th>#</th>
+									<th>Stock Ticker</th>
+									<th>Current Price</th>
+									<th>Qty to Buy</th>
+									<th>Cost Outlay</th>
+								</tr>
+							</thead>
+							<tbody>
+								{rows.map((row, i) => (
+									<tr
+										key={row.ticker}
+										className={row.priceCents === null ? "is-no-price" : ""}
+									>
+										<td className="is-idx">{i + 1}</td>
+										<td className="is-ticker">{row.ticker}</td>
+										<td className="is-price">
+											{row.priceCents !== null
+												? centsToBrl(row.priceCents)
+												: "—"}
+										</td>
+										<td className="is-qty">
+											{row.priceCents !== null ? row.quantity : "—"}
+										</td>
+										<td className="is-cost">
+											{row.priceCents !== null ? centsToBrl(row.costCents) : "—"}
+										</td>
+									</tr>
+								))}
+							</tbody>
+						</table>
+
+						<div className="fa-total">
+							<span>Total Allocated:</span>
+							<strong>{centsToBrl(totalAllocated)}</strong>
+						</div>
+						{validTotal && (
+							<div className="fa-leftover">
+								<span>{copy.leftover}</span>
+								<strong>{centsToBrl(totalAmountCents - totalAllocated)}</strong>
+							</div>
+						)}
+					</section>
+				)}
+			</div>
 		</main>
 	);
 };

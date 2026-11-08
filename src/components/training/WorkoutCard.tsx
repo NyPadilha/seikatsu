@@ -1,4 +1,3 @@
-import { PlayCircle, Plus, Trash2, X } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
 import {
@@ -7,6 +6,8 @@ import {
 	updateExercise,
 	updateWorkout,
 } from "../../services/db/training";
+import { useTheme } from "../../services/theme";
+import { themeAsset } from "../../services/themeAssets";
 import type {
 	Exercise,
 	ExerciseType,
@@ -14,11 +15,11 @@ import type {
 } from "../../types/ITraining";
 import AddExerciseModal from "./AddExerciseModal";
 
-const TYPE_COLORS: Record<ExerciseType, string> = {
-	Reps: "#3b82f6",
-	"Reps/Side": "#a855f7",
-	Sec: "#f97316",
-	Fatigue: "#ef4444",
+const TYPE_CLASS: Record<ExerciseType, string> = {
+	Reps: "reps",
+	"Reps/Side": "side",
+	Sec: "sec",
+	Fatigue: "fatigue",
 };
 
 const TYPE_SUFFIX: Record<ExerciseType, string> = {
@@ -28,12 +29,19 @@ const TYPE_SUFFIX: Record<ExerciseType, string> = {
 	Fatigue: "to failure",
 };
 
+const formatRest = (secs: number) => {
+	if (secs === 0) return "No rest";
+	if (secs < 60) return `${secs}s rest`;
+	return `${Math.floor(secs / 60)}m${secs % 60 > 0 ? `${secs % 60}s` : ""} rest`;
+};
+
 interface WorkoutCardProps {
 	workout: WorkoutWithExercises;
 	onUpdate: () => void;
 }
 
 const WorkoutCard: React.FC<WorkoutCardProps> = ({ workout, onUpdate }) => {
+	const theme = useTheme();
 	const [showAddExercise, setShowAddExercise] = useState(false);
 	const [editingName, setEditingName] = useState(false);
 	const [nameDraft, setNameDraft] = useState(workout.name);
@@ -57,17 +65,11 @@ const WorkoutCard: React.FC<WorkoutCardProps> = ({ workout, onUpdate }) => {
 	};
 
 	const handleUpdateExerciseValue = async (ex: Exercise, newVal: string) => {
-		const parsed = Number.parseInt(newVal);
+		const parsed = Number.parseInt(newVal, 10);
 		await updateExercise(ex.id, {
 			value: Number.isNaN(parsed) ? null : parsed,
 		});
 		onUpdate();
-	};
-
-	const formatRest = (secs: number) => {
-		if (secs === 0) return "No rest";
-		if (secs < 60) return `${secs}s rest`;
-		return `${Math.floor(secs / 60)}m${secs % 60 > 0 ? `${secs % 60}s` : ""} rest`;
 	};
 
 	return (
@@ -81,115 +83,126 @@ const WorkoutCard: React.FC<WorkoutCardProps> = ({ workout, onUpdate }) => {
 				/>
 			)}
 
-			<div className="tr-card">
-				{/* card header */}
-				<div className="tr-card-header">
-					<div className="tr-card-title-row">
-						{editingName ? (
-							<input
-								className="tr-name-input"
-								value={nameDraft}
-								onChange={(e) => setNameDraft(e.target.value)}
-								onBlur={handleNameSave}
-								onKeyDown={(e) => {
-									if (e.key === "Enter") handleNameSave();
-								}}
-								autoFocus
-							/>
-						) : (
-							<h3 className="tr-card-name" onClick={() => setEditingName(true)}>
-								{workout.name}
-							</h3>
-						)}
-						<div className="tr-card-actions">
+			<section className="tn-card">
+				<div className="tn-card-body">
+					<div className="tn-card-head">
+						<div className="tn-card-title">
+							{editingName ? (
+								<input
+									className="tn-name-input"
+									value={nameDraft}
+									onChange={(e) => setNameDraft(e.target.value)}
+									onBlur={handleNameSave}
+									onKeyDown={(e) => {
+										if (e.key === "Enter") handleNameSave();
+										if (e.key === "Escape") {
+											setNameDraft(workout.name);
+											setEditingName(false);
+										}
+									}}
+									autoFocus
+								/>
+							) : (
+								<h2
+									title="Click to rename"
+									onClick={() => {
+										setNameDraft(workout.name);
+										setEditingName(true);
+									}}
+								>
+									{workout.name}
+								</h2>
+							)}
+							<div className="tn-meta">
+								<span>{workout.sets} sets</span>
+								<span className="is-rest">{formatRest(workout.rest_seconds)}</span>
+							</div>
+						</div>
+
+						<div className="tn-actions">
 							{workout.youtube_url && (
 								<a
 									href={workout.youtube_url}
 									target="_blank"
 									rel="noreferrer"
-									className="tr-youtube-btn"
+									className="tn-icon-btn is-play"
 									title="Watch on YouTube"
 								>
-									<PlayCircle size={14} />
+									<img src={themeAsset(theme, "training-play")} alt="Watch" />
 								</a>
 							)}
 							<button
 								type="button"
-								className="tr-delete-btn"
+								className="tn-icon-btn"
 								onClick={handleDeleteWorkout}
+								aria-label={`Delete ${workout.name}`}
 							>
-								<Trash2 size={13} />
+								<img src={themeAsset(theme, "training-trash")} alt="" />
 							</button>
 						</div>
 					</div>
 
-					<div className="tr-card-meta">
-						<span className="tr-sets-badge">{workout.sets} sets</span>
-						<span className="tr-rest-badge">
-							{formatRest(workout.rest_seconds)}
-						</span>
+					<div className="tn-exercises">
+						{workout.exercises.length === 0 && (
+							<p className="tn-no-exercises">No exercises yet.</p>
+						)}
+						{workout.exercises.map((ex) => (
+							<div key={ex.id} className="tn-exercise">
+								<div className="tn-ex-left">
+									<span className={`tn-type is-${TYPE_CLASS[ex.type]}`}>
+										{ex.type}
+									</span>
+									<span className="tn-ex-name">{ex.name}</span>
+								</div>
+								<div className="tn-ex-right">
+									{ex.type === "Fatigue" ? (
+										<span className="tn-failure">{TYPE_SUFFIX.Fatigue}</span>
+									) : (
+										<>
+											<input
+												type="number"
+												className="tn-value"
+												defaultValue={ex.value ?? ""}
+												style={{ width: `${String(ex.value ?? "").length || 1}ch` }}
+												min={1}
+												onInput={(e) => {
+													const el = e.currentTarget;
+													el.style.width = `${el.value.length || 1}ch`;
+												}}
+												onBlur={(e) =>
+													handleUpdateExerciseValue(ex, e.target.value)
+												}
+												onKeyDown={(e) => {
+													if (e.key === "Enter")
+														(e.target as HTMLInputElement).blur();
+												}}
+											/>
+											<span className="tn-suffix">{TYPE_SUFFIX[ex.type]}</span>
+										</>
+									)}
+									<button
+										type="button"
+										className="tn-ex-delete"
+										onClick={() => handleDeleteExercise(ex.id)}
+										aria-label={`Delete ${ex.name}`}
+									>
+										<img src={themeAsset(theme, "close")} alt="" />
+									</button>
+								</div>
+							</div>
+						))}
 					</div>
 				</div>
 
-				{/* exercises */}
-				<div className="tr-exercises">
-					{workout.exercises.length === 0 && (
-						<p className="tr-no-exercises">No exercises yet.</p>
-					)}
-					{workout.exercises.map((ex) => (
-						<div key={ex.id} className="tr-exercise-row">
-							<span
-								className="tr-type-badge"
-								style={{
-									backgroundColor: `${TYPE_COLORS[ex.type]}22`,
-									color: TYPE_COLORS[ex.type],
-								}}
-							>
-								{ex.type}
-							</span>
-							<span className="tr-ex-name">{ex.name}</span>
-							<span className="tr-ex-value">
-								{ex.type === "Fatigue" ? (
-									<span className="tr-fatigue">to failure</span>
-								) : (
-									<input
-										type="number"
-										className="tr-value-input"
-										defaultValue={ex.value ?? ""}
-										onBlur={(e) =>
-											handleUpdateExerciseValue(ex, e.target.value)
-										}
-										onKeyDown={(e) => {
-											if (e.key === "Enter")
-												(e.target as HTMLInputElement).blur();
-										}}
-										min={1}
-									/>
-								)}
-								{ex.type !== "Fatigue" && (
-									<span className="tr-suffix">{TYPE_SUFFIX[ex.type]}</span>
-								)}
-							</span>
-							<button
-								type="button"
-								className="tr-ex-delete"
-								onClick={() => handleDeleteExercise(ex.id)}
-							>
-								<X size={11} />
-							</button>
-						</div>
-					))}
-				</div>
-
-				{/* add exercise button */}
 				<button
 					type="button"
-					className="tr-add-exercise-btn"
+					className="tn-add-ex"
 					onClick={() => setShowAddExercise(true)}
 				>
-					<Plus size={12} /> Add Exercise
+					<img src={themeAsset(theme, "goals-plus")} alt="" />
+					Add Exercise
 				</button>
-			</div>
+			</section>
 		</>
 	);
 };

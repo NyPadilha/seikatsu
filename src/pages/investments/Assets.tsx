@@ -1,11 +1,13 @@
 import {
-	ArrowDownLeft,
+	ArrowDownRight,
 	ArrowUpRight,
 	ChevronLeft,
 	ChevronRight,
 	FileUp,
 	List,
-	Plus,
+	ListChecks,
+	Settings,
+	TrendingUp,
 	X,
 } from "lucide-react";
 import type React from "react";
@@ -39,6 +41,9 @@ import {
 	profitPct,
 } from "../../services/investmentsHelper";
 import { prevMonth, toYYYYMM } from "../../services/monthlyCashFlowHelper";
+import { useTheme } from "../../services/theme";
+import { themeAsset } from "../../services/themeAssets";
+import { themeCopy } from "../../services/themeCopy";
 import Crypto from "./Crypto";
 import FixedIncome from "./FixedIncome";
 import MonthlyCashFlow from "./MonthlyCashFlow";
@@ -97,6 +102,8 @@ const TABS: { key: View; label: string; icon?: React.ReactNode }[] = [
 ];
 
 const Assets: React.FC = () => {
+	const theme = useTheme();
+	const copy = { ...themeCopy(theme).invAssets, trades: themeCopy(theme).trades };
 	const [view, setView] = useState<View>("assets");
 	const [assets, setAssets] = useState<AssetWithPaper[]>([]);
 	const [trades, setTrades] = useState<Trade[]>([]);
@@ -231,16 +238,16 @@ const Assets: React.FC = () => {
 			)}
 
 			{/* ── nav ── */}
-			<div className="assets-nav">
-				<div className="assets-nav-left">
+			<div className="as-nav">
+				<div className="as-nav-left">
 					{TABS.map((tab) => (
 						<button
 							key={tab.key}
 							type="button"
-							className={view === tab.key ? "active" : ""}
+							className={view === tab.key ? "is-active" : ""}
 							onClick={() => setView(tab.key)}
 						>
-							{tab.icon}
+							{tab.key === "assets" ? <TrendingUp size={13} /> : tab.icon}
 							{tab.label}
 						</button>
 					))}
@@ -249,14 +256,15 @@ const Assets: React.FC = () => {
 					</button>
 					<button
 						type="button"
+						className="is-icon"
 						onClick={() => setShowTokenModal(true)}
 						title="API Token"
 					>
-						⚙
+						<Settings size={13} />
 					</button>
 				</div>
-				<span className="total-portfolio">
-					Portfolio: {centsToBrl(totalValue)}
+				<span className="as-portfolio">
+					Portfolio Value: <strong>{centsToBrl(totalValue)}</strong>
 				</span>
 			</div>
 			{showTokenModal && (
@@ -274,17 +282,20 @@ const Assets: React.FC = () => {
 
 			{/* ── assets view ── */}
 			{view === "assets" && (
-				<div className="assets-content">
+				<div className="as-content">
 					{Object.keys(grouped).length === 0 && (
-						<div className="empty-state">
+						<div className="as-empty">
 							No assets yet. Import a brokerage note to get started.
 						</div>
 					)}
 					{CATEGORIES.filter((c) => grouped[c]).map((cat) => (
-						<div key={cat} className="category-section">
-							<div className="category-header">
-								<h2>{cat}</h2>
-								<span className="category-total">
+						<section key={cat} className="as-category">
+							<div className="as-category-head">
+								<h2>
+									<img src={themeAsset(theme, "logo")} alt="" />
+									{copy.categories[cat] ?? cat}
+								</h2>
+								<span>
 									{centsToBrl(
 										grouped[cat].reduce((s, a) => {
 											const price = prices[a.ticker] ?? a.avg_price_cents;
@@ -293,7 +304,7 @@ const Assets: React.FC = () => {
 									)}
 								</span>
 							</div>
-							<div className="assets-grid">
+							<div className="as-grid">
 								{grouped[cat].map((asset) => {
 									const currentPrice = prices[asset.ticker] ?? 0;
 									const marketValue = currentPrice * asset.quantity;
@@ -302,424 +313,454 @@ const Assets: React.FC = () => {
 									const isPositive = profit >= 0;
 
 									return (
-										<div
+										<article
 											key={asset.ticker}
-											className={`asset-card ${isPositive ? "positive" : "negative"}`}
+											className={`as-card ${isPositive ? "is-up" : "is-down"}`}
 										>
-											<div className="asset-card-top">
-												<span className="asset-ticker">{asset.ticker}</span>
+											<div className="as-card-top">
+												<h3>{asset.ticker}</h3>
 												{isPositive ? (
-													<ArrowUpRight
-														size={14}
-														className="trend-icon positive"
-													/>
+													<ArrowUpRight size={15} />
 												) : (
-													<ArrowDownLeft
-														size={14}
-														className="trend-icon negative"
-													/>
+													<ArrowDownRight size={15} />
 												)}
 											</div>
-											<div className="asset-name">{asset.name}</div>
-											<div className="asset-sector">
+											<p className="as-name">{asset.name}</p>
+											<p className="as-sector">
 												{asset.sub_category || asset.sector}
-											</div>
-											<div className="asset-stats">
-												<div className="stat">
+											</p>
+											<div className="as-stats">
+												<div>
 													<span>Qty</span>
 													<strong>{asset.quantity}</strong>
 												</div>
-												<div className="stat">
+												<div>
 													<span>Avg</span>
 													<strong>{centsToBrl(asset.avg_price_cents)}</strong>
 												</div>
-												<div className="stat">
+												<div>
 													<span>Price</span>
-													<strong
-														className={currentPrice > 0 ? "" : "no-price"}
-													>
+													<strong>
 														{currentPrice > 0 ? centsToBrl(currentPrice) : "—"}
 													</strong>
 												</div>
 											</div>
-											<div className="asset-values">
-												<span className="market-value">
-													{centsToBrl(marketValue)}
-												</span>
-												<span
-													className={`profit ${isPositive ? "positive" : "negative"}`}
-												>
+											<div className="as-values">
+												<strong>{centsToBrl(marketValue)}</strong>
+												<span>
 													{isPositive ? "+" : ""}
 													{centsToBrl(profit)} (
 													{profitPct(costBasis, marketValue)}%)
 												</span>
 											</div>
-										</div>
+										</article>
 									);
 								})}
 							</div>
-						</div>
+						</section>
 					))}
 
 					{/* ── reallocation table ── */}
-					{assets.length > 0 && (
-						<div className="realloc-section">
-							<div className="realloc-header">
-								<h2>Reallocation</h2>
-								<span className="realloc-total-pct">
-									Target:{" "}
-									{(
-										assets.reduce((s, a) => s + (tickerTargets[a.ticker] ?? 0), 0) +
-										(cashInAccounts > 0 ? (tickerTargets[CASH_KEY] ?? 0) : 0)
-									).toFixed(1)}
-									%
-								</span>
-							</div>
-							<table className="realloc-table">
-								<thead>
-									<tr>
-										<th>Ticker</th>
-										<th className="num">Qty</th>
-										<th className="num">Avg</th>
-										<th className="num">Price</th>
-										<th className="num">Target %</th>
-										<th className="num">Actual %</th>
-										<th className="num">Ideal Value</th>
-										<th className="num">Difference</th>
-										<th className="num">% Δ</th>
-									</tr>
-								</thead>
-								<tbody>
-									{assets.map((asset) => {
-										const currentPrice = prices[asset.ticker] ?? 0;
-										const marketValue = currentPrice * asset.quantity;
-										const targetPct = tickerTargets[asset.ticker] ?? 0;
-										const actualPct =
-											planTotal > 0 ? (marketValue / planTotal) * 100 : 0;
-										const idealValue = (targetPct / 100) * planTotal;
-										const diff = idealValue - marketValue;
-										const deltaPct =
-											marketValue > 0 ? (diff / marketValue) * 100 : 0;
+					{assets.length > 0 &&
+						(() => {
+							const targetTotal =
+								assets.reduce((s, a) => s + (tickerTargets[a.ticker] ?? 0), 0) +
+								(cashInAccounts > 0 ? (tickerTargets[CASH_KEY] ?? 0) : 0);
+							const saveTarget = (key: string, raw: string) => {
+								const val = Number.parseFloat(raw) || 0;
+								const next = { ...tickerTargets, [key]: val };
+								setTickerTargets(next);
+								saveTickerTargets(next);
+							};
+							const tone = (v: number) => (v >= 0 ? "is-positive" : "is-negative");
+							const targetInput = (key: string, value: number) => (
+								<input
+									type="number"
+									step="0.1"
+									min="0"
+									max="100"
+									defaultValue={value}
+									onBlur={(e) => saveTarget(key, e.target.value)}
+									onKeyDown={(e) => {
+										if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+									}}
+								/>
+							);
 
-										return (
-											<tr key={asset.ticker}>
-												<td className="ticker-cell">{asset.ticker}</td>
-												<td className="num">{asset.quantity}</td>
-												<td className="num">
-													{centsToBrl(asset.avg_price_cents)}
-												</td>
-												<td className="num">
-													{currentPrice > 0 ? centsToBrl(currentPrice) : "—"}
-												</td>
-												<td className="num target-pct-cell">
-													<input
-														type="number"
-														step="0.1"
-														min="0"
-														max="100"
-														defaultValue={targetPct}
-														onBlur={(e) => {
-															const val = Number.parseFloat(e.target.value) || 0;
-															const next = { ...tickerTargets, [asset.ticker]: val };
-															setTickerTargets(next);
-															saveTickerTargets(next);
-														}}
-														onKeyDown={(e) => {
-															if (e.key === "Enter")
-																(e.target as HTMLInputElement).blur();
-														}}
-													/>
-												</td>
-												<td className="num">{actualPct.toFixed(1)}%</td>
-												<td className="num">{centsToBrl(idealValue)}</td>
-												<td
-													className={`num diff-cell ${diff >= 0 ? "positive" : "negative"}`}
-												>
-													{diff >= 0 ? "+" : ""}
-													{centsToBrl(diff)}
-												</td>
-												<td
-													className={`num diff-cell ${deltaPct >= 0 ? "positive" : "negative"}`}
-												>
-													{deltaPct >= 0 ? "+" : ""}
-													{deltaPct.toFixed(1)}%
-												</td>
+							return (
+								<section className="as-realloc">
+									<div className="as-realloc-head">
+										<div>
+											<h2>
+												<ListChecks size={15} />
+												Reallocation Table
+											</h2>
+											<p>{copy.reallocSub}</p>
+										</div>
+										<span
+											className={`as-target ${Math.abs(targetTotal - 100) < 0.05 ? "is-ok" : "is-off"}`}
+										>
+											Target: <strong>{targetTotal.toFixed(1)}%</strong>
+										</span>
+									</div>
+									<table>
+										<thead>
+											<tr>
+												<th>Ticker</th>
+												<th className="num">Qty</th>
+												<th className="num">Avg</th>
+												<th className="num">Price</th>
+												<th className="num">Target %</th>
+												<th className="num">Actual %</th>
+												<th className="num">Ideal Value</th>
+												<th className="num">Difference</th>
+												<th className="num">% Δ</th>
 											</tr>
-										);
-									})}
-									{cashInAccounts > 0 &&
-										(() => {
-											const targetPct = tickerTargets[CASH_KEY] ?? 0;
-											const actualPct =
-												planTotal > 0 ? (cashInAccounts / planTotal) * 100 : 0;
-											const idealValue = (targetPct / 100) * planTotal;
-											const diff = idealValue - cashInAccounts;
-											const deltaPct = (diff / cashInAccounts) * 100;
+										</thead>
+										<tbody>
+											{assets.map((asset) => {
+												const currentPrice = prices[asset.ticker] ?? 0;
+												const marketValue = currentPrice * asset.quantity;
+												const targetPct = tickerTargets[asset.ticker] ?? 0;
+												const actualPct =
+													planTotal > 0 ? (marketValue / planTotal) * 100 : 0;
+												const idealValue = (targetPct / 100) * planTotal;
+												const diff = idealValue - marketValue;
+												const deltaPct =
+													marketValue > 0 ? (diff / marketValue) * 100 : 0;
 
-											return (
-												<tr key={CASH_KEY}>
-													<td className="ticker-cell">
-														Cash
-														<span
-															style={{ marginLeft: 8, fontWeight: 400, opacity: 0.6 }}
-														>
-															{centsToBrl(cashInAccounts)}
-														</span>
-													</td>
-													<td className="num">—</td>
-													<td className="num">—</td>
-													<td className="num">—</td>
-													<td className="num target-pct-cell">
-														<input
-															type="number"
-															step="0.1"
-															min="0"
-															max="100"
-															defaultValue={targetPct}
-															onBlur={(e) => {
-																const val = Number.parseFloat(e.target.value) || 0;
-																const next = { ...tickerTargets, [CASH_KEY]: val };
-																setTickerTargets(next);
-																saveTickerTargets(next);
-															}}
-															onKeyDown={(e) => {
-																if (e.key === "Enter")
-																	(e.target as HTMLInputElement).blur();
-															}}
-														/>
-													</td>
-													<td className="num">{actualPct.toFixed(1)}%</td>
-													<td className="num">{centsToBrl(idealValue)}</td>
-													<td
-														className={`num diff-cell ${diff >= 0 ? "positive" : "negative"}`}
-													>
-														{diff >= 0 ? "+" : ""}
-														{centsToBrl(diff)}
-													</td>
-													<td
-														className={`num diff-cell ${deltaPct >= 0 ? "positive" : "negative"}`}
-													>
-														{deltaPct >= 0 ? "+" : ""}
-														{deltaPct.toFixed(1)}%
-													</td>
-												</tr>
-											);
-										})()}
-								</tbody>
-							</table>
-						</div>
-					)}
+												return (
+													<tr key={asset.ticker}>
+														<td className="as-ticker">{asset.ticker}</td>
+														<td className="num">{asset.quantity}</td>
+														<td className="num">
+															{centsToBrl(asset.avg_price_cents)}
+														</td>
+														<td className="num">
+															{currentPrice > 0 ? centsToBrl(currentPrice) : "—"}
+														</td>
+														<td className="num is-input">
+															{targetInput(asset.ticker, targetPct)}
+														</td>
+														<td className="num">{actualPct.toFixed(1)}%</td>
+														<td className="num is-strong">
+															{centsToBrl(idealValue)}
+														</td>
+														<td className={`num ${tone(diff)}`}>
+															{diff >= 0 ? "+" : ""}
+															{centsToBrl(diff)}
+														</td>
+														<td className={`num ${tone(deltaPct)}`}>
+															{deltaPct >= 0 ? "+" : ""}
+															{deltaPct.toFixed(1)}%
+														</td>
+													</tr>
+												);
+											})}
+											{cashInAccounts > 0 &&
+												(() => {
+													const targetPct = tickerTargets[CASH_KEY] ?? 0;
+													const actualPct =
+														planTotal > 0
+															? (cashInAccounts / planTotal) * 100
+															: 0;
+													const idealValue = (targetPct / 100) * planTotal;
+													const diff = idealValue - cashInAccounts;
+													const deltaPct = (diff / cashInAccounts) * 100;
+
+													return (
+														<tr key={CASH_KEY} className="is-cash">
+															<td className="as-ticker">
+																Cash <em>({centsToBrl(cashInAccounts)})</em>
+															</td>
+															<td className="num">—</td>
+															<td className="num">—</td>
+															<td className="num">—</td>
+															<td className="num is-input">
+																{targetInput(CASH_KEY, targetPct)}
+															</td>
+															<td className="num">{actualPct.toFixed(1)}%</td>
+															<td className="num is-strong">
+																{centsToBrl(idealValue)}
+															</td>
+															<td className={`num ${tone(diff)}`}>
+																{diff >= 0 ? "+" : ""}
+																{centsToBrl(diff)}
+															</td>
+															<td className={`num ${tone(deltaPct)}`}>
+																{deltaPct >= 0 ? "+" : ""}
+																{deltaPct.toFixed(1)}%
+															</td>
+														</tr>
+													);
+												})()}
+										</tbody>
+									</table>
+								</section>
+							);
+						})()}
 				</div>
 			)}
 
 			{/* ── trades view ── */}
 			{view === "trades" && (
-				<div className="trades-content">
-					<table className="inv-table">
-						<thead>
-							<tr>
-								<th>Date</th>
-								<th>Ticker</th>
-								<th>Qty</th>
-								<th>Price</th>
-								<th>Total</th>
-								<th>Fees</th>
-								<th>IRRF</th>
-								<th>Broker</th>
-								<th />
-							</tr>
-						</thead>
-						<tbody>
-							{trades.map((t) => (
-								<tr
-									key={t.id}
-									className={t.quantity > 0 ? "buy-row" : "sell-row"}
-								>
-									<td>
-										{t.date.slice(8)}/{t.date.slice(5, 7)}/{t.date.slice(0, 4)}
-									</td>
-									<td className="ticker-cell">{t.ticker}</td>
-									<td className={t.quantity > 0 ? "qty-buy" : "qty-sell"}>
-										{t.quantity > 0 ? `+${t.quantity}` : t.quantity}
-									</td>
-									<td>{centsToBrl(t.price_cents)}</td>
-									<td>{centsToBrl(t.total_cents)}</td>
-									<td>{t.fees_cents > 0 ? centsToBrl(t.fees_cents) : "—"}</td>
-									<td>{t.irrf_cents > 0 ? centsToBrl(t.irrf_cents) : "—"}</td>
-									<td>{t.broker}</td>
-									<td>
-										<button
-											type="button"
-											className="delete-btn"
-											onClick={() => handleDeleteTrade(t.id)}
-										>
-											<X size={12} />
-										</button>
-									</td>
+				<div className="tl-content">
+					<div className="tl-head">
+						<div className="tl-title">
+							<h1>Trades Log</h1>
+							<span>{copy.trades.tag}</span>
+						</div>
+						<div className="tl-actions">
+							<span className="tl-count">
+								{copy.trades.filtered(trades.length)}
+							</span>
+						</div>
+					</div>
+
+					<section className="tl-card">
+						<table>
+							<thead>
+								<tr>
+									<th>Date</th>
+									<th>Ticker</th>
+									<th className="is-center">Qty</th>
+									<th className="is-right">Price</th>
+									<th className="is-right">Total</th>
+									<th className="is-right">Fees</th>
+									<th className="is-right">IRRF</th>
+									<th className="is-center">Broker</th>
+									<th />
 								</tr>
-							))}
-						</tbody>
-					</table>
+							</thead>
+							<tbody>
+								{trades.map((t) => (
+									<tr key={t.id} className={t.quantity > 0 ? "" : "is-sell"}>
+										<td className="is-date">
+											{t.date.slice(8)}/{t.date.slice(5, 7)}/
+											{t.date.slice(0, 4)}
+										</td>
+										<td className="is-ticker">{t.ticker}</td>
+										<td
+											className={`is-center ${t.quantity > 0 ? "is-buy" : "is-sellqty"}`}
+										>
+											{t.quantity > 0 ? `+${t.quantity}` : t.quantity}
+										</td>
+										<td className="is-right">{centsToBrl(t.price_cents)}</td>
+										<td className="is-right is-total">
+											{centsToBrl(t.total_cents)}
+										</td>
+										<td className="is-right is-muted">
+											{t.fees_cents > 0 ? centsToBrl(t.fees_cents) : "—"}
+										</td>
+										<td className="is-right is-muted">
+											{t.irrf_cents > 0 ? centsToBrl(t.irrf_cents) : "—"}
+										</td>
+										<td className="is-center is-muted">{t.broker}</td>
+										<td className="is-del">
+											<button
+												type="button"
+												onClick={() => handleDeleteTrade(t.id)}
+												aria-label={`Delete trade ${t.ticker}`}
+											>
+												<X size={12} />
+											</button>
+										</td>
+									</tr>
+								))}
+								{trades.length === 0 && (
+									<tr>
+										<td colSpan={9} className="is-empty">
+											No trades to show.
+										</td>
+									</tr>
+								)}
+							</tbody>
+						</table>
+					</section>
 				</div>
 			)}
 
 			{/* ── papers view ── */}
 			{view === "papers" && (
-				<div className="papers-content">
-					<div className="papers-header">
+				<div className="pp-content">
+					<div className="pp-head">
 						<button
 							type="button"
-							className="inv-btn-primary"
+							className="pp-add"
 							onClick={() => setShowAddPaper(true)}
 						>
-							<Plus size={13} /> Add Paper
+							+ Add Paper
 						</button>
+						<span className="pp-count">
+							{copy.papers.count(papers.length)}
+						</span>
 					</div>
-					<table className="inv-table">
-						<thead>
-							<tr>
-								<th>Ticker</th>
-								<th>Name</th>
-								<th>Category</th>
-								<th>Sector</th>
-								<th>Sub Category</th>
-								<th />
-							</tr>
-						</thead>
-						<tbody>
-							{papers.map((p) => (
-								<tr key={p.ticker}>
-									<td className="ticker-cell">{p.ticker}</td>
-									<td>{p.name}</td>
-									<td>{p.category}</td>
-									<td>
-										<input
-											type="text"
-											defaultValue={p.sector}
-											onBlur={(e) =>
-												updatePaper(p.ticker, { sector: e.target.value })
-											}
-											className="inline-input"
-										/>
-									</td>
-									<td>
-										<input
-											type="text"
-											defaultValue={p.sub_category}
-											onBlur={(e) =>
-												updatePaper(p.ticker, { sub_category: e.target.value })
-											}
-											className="inline-input"
-										/>
-									</td>
-									<td>
-										<button
-											type="button"
-											className="delete-btn"
-											onClick={() => handleDeletePaper(p.ticker)}
-										>
-											<X size={12} />
-										</button>
-									</td>
+
+					<section className="pp-card">
+						<table>
+							<thead>
+								<tr>
+									<th>Ticker</th>
+									<th>Name</th>
+									<th>Category</th>
+									<th>Sector</th>
+									<th>Sub Category</th>
+									<th />
 								</tr>
-							))}
-						</tbody>
-					</table>
+							</thead>
+							<tbody>
+								{papers.map((p) => (
+									<tr key={p.ticker}>
+										<td className="is-ticker">{p.ticker}</td>
+										<td className="is-name">{p.name}</td>
+										<td className="is-category">{p.category}</td>
+										<td>
+											<input
+												type="text"
+												defaultValue={p.sector}
+												onBlur={(e) =>
+													updatePaper(p.ticker, { sector: e.target.value })
+												}
+											/>
+										</td>
+										<td>
+											<input
+												type="text"
+												defaultValue={p.sub_category}
+												onBlur={(e) =>
+													updatePaper(p.ticker, {
+														sub_category: e.target.value,
+													})
+												}
+											/>
+										</td>
+										<td className="is-del">
+											<button
+												type="button"
+												onClick={() => handleDeletePaper(p.ticker)}
+												aria-label={`Delete ${p.ticker}`}
+											>
+												<X size={12} />
+											</button>
+										</td>
+									</tr>
+								))}
+								{papers.length === 0 && (
+									<tr>
+										<td colSpan={6} className="is-empty">
+											No papers registered yet.
+										</td>
+									</tr>
+								)}
+							</tbody>
+						</table>
+					</section>
 				</div>
 			)}
 
 			{/* ── earnings view ── */}
-			{view === "earnings" && (() => {
-				const filteredEarnings = earnings.filter(
-					(e) => e.date.slice(0, 7) === earningsMonth,
-				);
-				const earningsTotal = filteredEarnings.reduce((s, e) => s + e.total_cents, 0);
-				return (
-					<div className="earnings-content">
-						<div className="papers-header">
-							<div className="earn-header-left">
-								{filteredEarnings.length > 0 && (
-									<span className="earnings-total">
-										Total: <strong>{centsToBrl(earningsTotal)}</strong>
-									</span>
-								)}
-							</div>
-							<div className="earn-month-nav">
+			{view === "earnings" &&
+				(() => {
+					const filteredEarnings = earnings.filter(
+						(e) => e.date.slice(0, 7) === earningsMonth,
+					);
+					const earningsTotal = filteredEarnings.reduce(
+						(s, e) => s + e.total_cents,
+						0,
+					);
+					return (
+						<div className="ea-content">
+							<div className="ea-head">
+								<span className="ea-total">
+									{copy.earningsTotal}
+									<strong>{centsToBrl(earningsTotal)}</strong>
+								</span>
+								<div className="ea-month">
+									<button
+										type="button"
+										onClick={() => setEarningsMonth(prevMonth(earningsMonth))}
+										aria-label="Previous month"
+									>
+										<ChevronLeft size={14} />
+									</button>
+									<span>{formatEarningsMonth(earningsMonth)}</span>
+									<button
+										type="button"
+										onClick={() =>
+											setEarningsMonth(nextEarningsMonth(earningsMonth))
+										}
+										aria-label="Next month"
+									>
+										<ChevronRight size={14} />
+									</button>
+								</div>
 								<button
 									type="button"
-									onClick={() => setEarningsMonth(prevMonth(earningsMonth))}
+									className="ea-add"
+									onClick={() => setShowAddEarning(true)}
 								>
-									<ChevronLeft size={14} />
-								</button>
-								<span>{formatEarningsMonth(earningsMonth)}</span>
-								<button
-									type="button"
-									onClick={() => setEarningsMonth(nextEarningsMonth(earningsMonth))}
-								>
-									<ChevronRight size={14} />
+									+ Add Earning
 								</button>
 							</div>
-							<button
-								type="button"
-								className="inv-btn-primary"
-								onClick={() => setShowAddEarning(true)}
-							>
-								<Plus size={13} /> Add Earning
-							</button>
-						</div>
-						{filteredEarnings.length === 0 ? (
-							<div className="empty-state">
-								No earnings for {formatEarningsMonth(earningsMonth)}.
-							</div>
-						) : (
-							<table className="inv-table">
-								<thead>
-									<tr>
-										<th>Date</th>
-										<th>Ticker</th>
-										<th>Type</th>
-										<th>Qty</th>
-										<th>Per Share</th>
-										<th>Total</th>
-										<th>Broker</th>
-										<th />
-									</tr>
-								</thead>
-								<tbody>
-									{filteredEarnings.map((e) => (
-										<tr key={e.id}>
-											<td>{formatDate(e.date)}</td>
-											<td className="ticker-cell">{e.ticker}</td>
-											<td>
-												<span
-													className={`earn-type-badge ${e.type.toLowerCase().replace(" ", "-")}`}
-												>
-													{e.type}
-												</span>
-											</td>
-											<td>{e.quantity}</td>
-											<td>{centsToBrl(e.price_cents)}</td>
-											<td className="earn-total-cell">
-												{centsToBrl(e.total_cents)}
-											</td>
-											<td className="earn-broker">{e.broker}</td>
-											<td>
-												<button
-													type="button"
-													className="delete-btn"
-													onClick={() => handleDeleteEarning(e)}
-												>
-													<X size={12} />
-												</button>
-											</td>
+
+							<section className="ea-card">
+								<table>
+									<thead>
+										<tr>
+											<th>Date</th>
+											<th>Ticker</th>
+											<th className="is-center">Type</th>
+											<th className="is-center">Qty</th>
+											<th className="is-right">Per Share</th>
+											<th className="is-right">Total</th>
+											<th className="is-center">Broker</th>
+											<th />
 										</tr>
-									))}
-								</tbody>
-							</table>
-						)}
-					</div>
-				);
-			})()}
+									</thead>
+									<tbody>
+										{filteredEarnings.map((e) => (
+											<tr key={e.id}>
+												<td className="is-date">{formatDate(e.date)}</td>
+												<td className="is-ticker">{e.ticker}</td>
+												<td className="is-center">
+													<i
+														className={`ea-type ${e.type.toLowerCase().replace(" ", "-")}`}
+													>
+														{e.type}
+													</i>
+												</td>
+												<td className="is-center is-qty">{e.quantity}</td>
+												<td className="is-right is-per">
+													{centsToBrl(e.price_cents)}
+												</td>
+												<td className="is-right is-total">
+													{centsToBrl(e.total_cents)}
+												</td>
+												<td className="is-center is-muted">{e.broker}</td>
+												<td className="is-del">
+													<button
+														type="button"
+														onClick={() => handleDeleteEarning(e)}
+														aria-label={`Delete earning ${e.ticker}`}
+													>
+														<X size={12} />
+													</button>
+												</td>
+											</tr>
+										))}
+										{filteredEarnings.length === 0 && (
+											<tr>
+												<td colSpan={8} className="is-empty">
+													No earnings for {formatEarningsMonth(earningsMonth)}.
+												</td>
+											</tr>
+										)}
+									</tbody>
+								</table>
+							</section>
+						</div>
+					);
+				})()}
 
 			{view === "fixed-income" && <FixedIncome />}
 			{view === "crypto" && <Crypto />}

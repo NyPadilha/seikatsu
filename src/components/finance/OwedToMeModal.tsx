@@ -40,12 +40,12 @@ const OwedToMeModal: React.FC<OwedToMeModalProps> = ({
 	};
 
 	return (
-		<div className="daily-modal-backdrop" onClick={onClose}>
-			<div className="daily-modal" onClick={(e) => e.stopPropagation()}>
-				<button type="button" className="modal-close" onClick={onClose}>
+		<div className="dy-modal-backdrop" onClick={onClose}>
+			<div className="dy-modal" onClick={(e) => e.stopPropagation()}>
+				<button type="button" className="dy-modal-close" onClick={onClose}>
 					<X size={14} />
 				</button>
-				<h2 className="title-income">Owed to Me</h2>
+				<h2 className="dy-modal-title is-income">Owed to Me</h2>
 
 				<label>
 					<span>Person Name</span>
@@ -104,7 +104,7 @@ const OwedToMeModal: React.FC<OwedToMeModalProps> = ({
 
 				<button
 					type="button"
-					className="modal-save income"
+					className="dy-modal-save is-income"
 					onClick={handleSave}
 				>
 					Add

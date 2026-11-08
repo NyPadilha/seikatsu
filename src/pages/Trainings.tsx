@@ -1,11 +1,14 @@
-import { Plus } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
 import AddWorkoutModal from "../components/training/AddWorkoutModal";
 import SensCalc from "../components/training/SensCalc";
+import TrainingHeader from "../components/training/TrainingHeader";
+import TrainingPanel from "../components/training/TrainingPanel";
 import WorkoutCard from "../components/training/WorkoutCard";
 import { getAllWorkouts } from "../services/db/training";
 import type { WorkoutWithExercises } from "../types/ITraining";
+
+const COLUMNS = 5;
 
 const Trainings: React.FC = () => {
 	const [workouts, setWorkouts] = useState<WorkoutWithExercises[]>([]);
@@ -16,38 +19,28 @@ const Trainings: React.FC = () => {
 		load();
 	}, []);
 
+	// the info panel fills whatever is left of the last row of cards
+	const left = workouts.length % COLUMNS;
+	const panelSpan = left === 0 ? COLUMNS : COLUMNS - left;
+
 	return (
-		<main id="training">
+		<main id="training-v2">
 			{showAdd && (
 				<AddWorkoutModal onSave={load} onClose={() => setShowAdd(false)} />
 			)}
 
-			{/* ── header ── */}
-			<div className="tr-header">
-				<h1>Training</h1>
-				<button
-					type="button"
-					className="tr-add-btn"
-					onClick={() => setShowAdd(true)}
-				>
-					<Plus size={13} /> New Workout
-				</button>
-			</div>
+			<TrainingHeader onNew={() => setShowAdd(true)} />
 
-			{/* ── workout grid ── */}
-			<div className="tr-grid">
-				{workouts.length === 0 && (
-					<div className="tr-empty">
-						No workouts yet. Create your first one!
-					</div>
-				)}
-				{workouts.map((w) => (
-					<WorkoutCard key={w.id} workout={w} onUpdate={load} />
-				))}
-			</div>
+			<div className="tn-content">
+				<div className="tn-grid">
+					{workouts.map((w) => (
+						<WorkoutCard key={w.id} workout={w} onUpdate={load} />
+					))}
+					<TrainingPanel span={panelSpan} />
+				</div>
 
-			{/* ── sensitivity calc ── */}
-			<SensCalc />
+				<SensCalc />
+			</div>
 		</main>
 	);
 };

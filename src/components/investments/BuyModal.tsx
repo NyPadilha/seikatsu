@@ -58,12 +58,12 @@ const BuyModal: React.FC<BuyModalProps> = ({ accounts, onSave, onClose }) => {
 	};
 
 	return (
-		<div className="fi-modal-backdrop" onClick={onClose}>
-			<div className="fi-modal" onClick={(e) => e.stopPropagation()}>
-				<button type="button" className="fi-modal-close" onClick={onClose}>
+		<div className="dy-modal-backdrop" onClick={onClose}>
+			<div className="dy-modal" onClick={(e) => e.stopPropagation()}>
+				<button type="button" className="dy-modal-close" onClick={onClose}>
 					<X size={14} />
 				</button>
-				<h2>Buy Fixed Income</h2>
+				<h2 className="dy-modal-title">Buy Fixed Income</h2>
 
 				<label>
 					<span>Name</span>
@@ -76,7 +76,7 @@ const BuyModal: React.FC<BuyModalProps> = ({ accounts, onSave, onClose }) => {
 					/>
 				</label>
 
-				<div className="fi-row">
+				<div className="hd-row">
 					<label>
 						<span>Indexer</span>
 						<select
@@ -101,7 +101,7 @@ const BuyModal: React.FC<BuyModalProps> = ({ accounts, onSave, onClose }) => {
 					</label>
 				</div>
 
-				<div className="fi-row">
+				<div className="hd-row">
 					<label>
 						<span>Issuance Date</span>
 						<input
@@ -120,7 +120,7 @@ const BuyModal: React.FC<BuyModalProps> = ({ accounts, onSave, onClose }) => {
 					</label>
 				</div>
 
-				<div className="fi-row">
+				<div className="hd-row">
 					<label>
 						<span>Quantity</span>
 						<input
@@ -145,7 +145,7 @@ const BuyModal: React.FC<BuyModalProps> = ({ accounts, onSave, onClose }) => {
 					</label>
 				</div>
 
-				<div className="fi-row">
+				<div className="hd-row">
 					<label>
 						<span>Current Gross Total (R$)</span>
 						<input
@@ -169,7 +169,7 @@ const BuyModal: React.FC<BuyModalProps> = ({ accounts, onSave, onClose }) => {
 				</div>
 
 				{quantity > 1 && appliedInput && (
-					<p className="fi-total-note">
+					<p className="hd-note">
 						Per unit:{" "}
 						<strong>
 							{centsToBrl(Math.round(brlInputToCents(appliedInput) / quantity))}
@@ -193,7 +193,7 @@ const BuyModal: React.FC<BuyModalProps> = ({ accounts, onSave, onClose }) => {
 
 				<button
 					type="button"
-					className="fi-modal-save buy"
+					className="dy-modal-save is-income"
 					onClick={handleSave}
 					disabled={loading}
 				>

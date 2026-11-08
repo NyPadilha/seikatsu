@@ -39,17 +39,26 @@ const AddAnimeModal: React.FC<AddAnimeModalProps> = ({ onAdd, close }) => {
 	};
 
 	return (
-		<div className="add-anime-modal-backdrop" onClick={() => close()}>
-			<div className="add-anime-modal" onClick={(e) => e.stopPropagation()}>
-				<h1>- URL -</h1>
-				<input
-					type="text"
-					placeholder="MAL URL..."
-					value={url}
-					onChange={({ target }) => setUrl(target.value)}
-					onKeyDown={(e) => e.key === "Enter" && handleAdd()}
-				/>
-				<button type="button" onClick={handleAdd} disabled={loading}>
+		<div className="an-modal-backdrop" onClick={close}>
+			<div className="an-modal" onClick={(e) => e.stopPropagation()}>
+				<h2>Add Anime</h2>
+				<label>
+					<span>MyAnimeList URL</span>
+					<input
+						type="text"
+						placeholder="https://myanimelist.net/anime/..."
+						value={url}
+						onChange={({ target }) => setUrl(target.value)}
+						onKeyDown={(e) => e.key === "Enter" && handleAdd()}
+						autoFocus
+					/>
+				</label>
+				<button
+					type="button"
+					className="an-modal-save"
+					onClick={handleAdd}
+					disabled={loading}
+				>
 					{loading ? "..." : "Add"}
 				</button>
 			</div>

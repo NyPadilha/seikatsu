@@ -6,7 +6,6 @@ import {
 	Area,
 	AreaChart,
 	CartesianGrid,
-	Legend,
 	ResponsiveContainer,
 	Tooltip,
 	XAxis,
@@ -27,9 +26,40 @@ import {
 	type InitialValues,
 	monthLabel,
 } from "../../services/monthlyCashFlowHelper";
+import { useTheme } from "../../services/theme";
+import { themeCopy } from "../../services/themeCopy";
 import type { MonthlyFlow } from "../../types/IFinance";
 
+const CHART_COLORS = {
+	orthodox: {
+		acc: "#8b92a8",
+		cdi: "#a855f7",
+		ibov: "#38bdf8",
+		ifix: "#ec4899",
+		liquid: "#10b981",
+		wallet: "#e0b83c",
+		axis: "#7d7160",
+		grid: "rgba(154, 141, 121, 0.12)",
+		tooltip: "#1c1813",
+		tooltipLine: "#3e3427",
+	},
+	psychedelic: {
+		acc: "#8b92a8",
+		cdi: "#c084fc",
+		ibov: "#38bdf8",
+		ifix: "#f43f5e",
+		liquid: "#10b981",
+		wallet: "#f4c542",
+		axis: "#8279b0",
+		grid: "rgba(158, 149, 190, 0.1)",
+		tooltip: "#130f26",
+		tooltipLine: "#2f2757",
+	},
+} as const;
+
 const MonthlyCashFlow: React.FC = () => {
+	const theme = useTheme();
+	const copy = themeCopy(theme).cashFlow;
 	const [flows, setFlows] = useState<MonthlyFlow[]>([]);
 	const [initial, setInitialState] = useState<InitialValues>(getInitial());
 	const [showAdd, setShowAdd] = useState(false);
@@ -66,8 +96,17 @@ const MonthlyCashFlow: React.FC = () => {
 		liquid: Math.round(r.liquid_wallet / 100),
 	}));
 
+	const palette = CHART_COLORS[theme];
+	const axis = {
+		fill: palette.axis,
+		fontSize: 10,
+		fontFamily: "var(--f-mono)",
+	};
+	const first = rows[0] ? monthLabel(rows[0].flow.date) : "";
+	const last = rows.length ? monthLabel(rows[rows.length - 1].flow.date) : "";
+
 	return (
-		<main id="monthly-cashflow">
+		<main id="monthly-cashflow-v2">
 			{showAdd && (
 				<AddMonthModal onSave={fetchAll} onClose={() => setShowAdd(false)} />
 			)}
@@ -79,19 +118,18 @@ const MonthlyCashFlow: React.FC = () => {
 			)}
 
 			{/* ── header ── */}
-			<div className="cf-header">
-				<h1>Monthly Cash Flow</h1>
-				<div className="cf-header-actions">
-					<button
-						type="button"
-						className="cf-initial-btn"
-						onClick={() => setShowInitial(true)}
-					>
+			<div className="cf-head">
+				<div className="cf-title">
+					<h1>Monthly Cash Flow</h1>
+					<span>{copy.tag}</span>
+				</div>
+				<div className="cf-actions">
+					<button type="button" onClick={() => setShowInitial(true)}>
 						<Settings size={13} /> Initial Values
 					</button>
 					<button
 						type="button"
-						className="cf-add-btn"
+						className="is-primary"
 						onClick={() => setShowAdd(true)}
 					>
 						<Plus size={13} /> Add Month
@@ -100,7 +138,7 @@ const MonthlyCashFlow: React.FC = () => {
 			</div>
 
 			{/* ── table ── */}
-			<div className="cf-table-wrap">
+			<section className="cf-card cf-table-card">
 				{rows.length === 0 ? (
 					<div className="cf-empty">
 						No data yet. Set initial values first, then add months.
@@ -112,7 +150,7 @@ const MonthlyCashFlow: React.FC = () => {
 								<th>Month</th>
 								<th>Received</th>
 								<th>Invested</th>
-								<th>Portfolio</th>
+								<th className="is-hot">Portfolio</th>
 								<th>IBOV</th>
 								<th>IFIX</th>
 								<th>% Invested</th>
@@ -123,8 +161,8 @@ const MonthlyCashFlow: React.FC = () => {
 								<th>IFIX w/ Inj.</th>
 								<th>CDI w/ Inj.</th>
 								<th>IPCA</th>
-								<th>Real Profit</th>
-								<th>Liquid Wallet</th>
+								<th className="is-real">Real Profit</th>
+								<th className="is-hot">Liquid Wallet</th>
 								<th />
 							</tr>
 						</thead>
@@ -134,9 +172,7 @@ const MonthlyCashFlow: React.FC = () => {
 									<td className="cf-date">{monthLabel(r.flow.date)}</td>
 									<td>{fmtBrl(r.flow.received_cents)}</td>
 									<td>{fmtBrl(r.flow.invested_cents)}</td>
-									<td className="cf-highlight">
-										{fmtBrl(r.flow.investments_cents)}
-									</td>
+									<td className="is-hot">{fmtBrl(r.flow.investments_cents)}</td>
 									<td>
 										{r.flow.ibov.toLocaleString("pt-BR", {
 											maximumFractionDigits: 0,
@@ -148,32 +184,26 @@ const MonthlyCashFlow: React.FC = () => {
 										})}
 									</td>
 									<td>{fmtPct(r.invested_pct)}</td>
-									<td
-										className={r.profitability >= 0 ? "positive" : "negative"}
-									>
+									<td className={r.profitability >= 0 ? "is-up" : "is-down"}>
 										{fmtPctSigned(r.profitability)}
 									</td>
 									<td>{fmtBrl(r.accumulated_injection)}</td>
-									<td
-										className={
-											r.value_generation >= 0 ? "positive" : "negative"
-										}
-									>
+									<td className={r.value_generation >= 0 ? "is-up" : "is-down"}>
 										{fmtBrl(r.value_generation)}
 									</td>
 									<td>{fmtBrl(r.ibov_w_injection)}</td>
 									<td>{fmtBrl(r.ifix_w_injection)}</td>
 									<td>{fmtBrl(r.cdi_w_injection)}</td>
 									<td>{fmtPct(r.flow.ipca)}</td>
-									<td className={r.real_profit >= 0 ? "positive" : "negative"}>
+									<td className={r.real_profit >= 0 ? "is-up" : "is-down"}>
 										{fmtPctSigned(r.real_profit)}
 									</td>
-									<td className="cf-highlight">{fmtBrl(r.liquid_wallet)}</td>
-									<td>
+									<td className="is-hot">{fmtBrl(r.liquid_wallet)}</td>
+									<td className="cf-del">
 										<button
 											type="button"
-											className="cf-delete"
 											onClick={() => handleDelete(r.flow.date)}
+											aria-label={`Delete ${monthLabel(r.flow.date)}`}
 										>
 											<X size={12} />
 										</button>
@@ -183,45 +213,48 @@ const MonthlyCashFlow: React.FC = () => {
 						</tbody>
 					</table>
 				)}
-			</div>
+			</section>
 
 			{/* ── chart ── */}
 			{rows.length > 0 && (
-				<div className="cf-chart-card">
-					<h3>Year Flow</h3>
+				<section className="cf-card cf-chart-card">
+					<div className="cf-chart-head">
+						<h2>
+							Year Flow <span>• {copy.chartTag}</span>
+						</h2>
+						<em>
+							{copy.period}: {first} – {last}
+						</em>
+					</div>
 					<ResponsiveContainer width="100%" height={300}>
 						<AreaChart
 							data={chartData}
 							margin={{ top: 10, right: 20, left: 20, bottom: 0 }}
 						>
 							<defs>
-								<linearGradient id="walletGrad" x1="0" y1="0" x2="0" y2="1">
-									<stop offset="5%" stopColor="#E8B931" stopOpacity={0.4} />
-									<stop offset="95%" stopColor="#E8B931" stopOpacity={0} />
-								</linearGradient>
-								<linearGradient id="ibovGrad" x1="0" y1="0" x2="0" y2="1">
-									<stop offset="5%" stopColor="#3b82f6" stopOpacity={0.3} />
-									<stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
-								</linearGradient>
-								<linearGradient id="ifixGrad" x1="0" y1="0" x2="0" y2="1">
-									<stop offset="5%" stopColor="#ec4899" stopOpacity={0.3} />
-									<stop offset="95%" stopColor="#ec4899" stopOpacity={0} />
-								</linearGradient>
-								<linearGradient id="cdiGrad" x1="0" y1="0" x2="0" y2="1">
-									<stop offset="5%" stopColor="#a855f7" stopOpacity={0.3} />
-									<stop offset="95%" stopColor="#a855f7" stopOpacity={0} />
+								<linearGradient id="cfWalletGrad" x1="0" y1="0" x2="0" y2="1">
+									<stop
+										offset="5%"
+										stopColor={palette.wallet}
+										stopOpacity={0.3}
+									/>
+									<stop
+										offset="95%"
+										stopColor={palette.wallet}
+										stopOpacity={0}
+									/>
 								</linearGradient>
 							</defs>
-							<CartesianGrid strokeDasharray="3 3" stroke="#333" />
+							<CartesianGrid stroke={palette.grid} vertical={false} />
 							<XAxis
 								dataKey="month"
-								tick={{ fill: "#B2B2B2", fontSize: 11 }}
+								tick={axis}
 								axisLine={false}
 								tickLine={false}
 							/>
 							<YAxis
 								tickFormatter={(v: number) => fmtBrlShort(v * 100)}
-								tick={{ fill: "#B2B2B2", fontSize: 10 }}
+								tick={axis}
 								axisLine={false}
 								tickLine={false}
 								width={60}
@@ -229,25 +262,18 @@ const MonthlyCashFlow: React.FC = () => {
 							<Tooltip
 								formatter={(v) => `R$ ${(v as number).toLocaleString("pt-BR")}`}
 								contentStyle={{
-									background: "#1E1E1E",
-									border: "1px solid #444",
-									borderRadius: 6,
+									background: palette.tooltip,
+									border: `1px solid ${palette.tooltipLine}`,
+									borderRadius: 4,
 									fontSize: 12,
 								}}
-								labelStyle={{ color: "#B2B2B2" }}
-							/>
-							<Legend
-								iconType="circle"
-								iconSize={8}
-								formatter={(v) => (
-									<span style={{ fontSize: 11, color: "#B2B2B2" }}>{v}</span>
-								)}
+								labelStyle={{ color: palette.axis }}
 							/>
 							<Area
 								type="monotone"
 								dataKey="accumulated"
 								name="Acc. Injection"
-								stroke="#666"
+								stroke={palette.acc}
 								fill="none"
 								strokeWidth={1}
 								strokeDasharray="4 2"
@@ -256,27 +282,28 @@ const MonthlyCashFlow: React.FC = () => {
 							<Area
 								type="monotone"
 								dataKey="wallet"
-								name="Wallet"
-								stroke="#E8B931"
-								fill="url(#walletGrad)"
-								strokeWidth={2}
-								dot={false}
+								name="Wallet (Portfolio)"
+								stroke={palette.wallet}
+								fill="url(#cfWalletGrad)"
+								strokeWidth={2.5}
+								dot={{ r: 3, fill: palette.wallet, strokeWidth: 0 }}
 							/>
 							<Area
 								type="monotone"
 								dataKey="ibov_inj"
 								name="IBOV w/ Inj."
-								stroke="#3b82f6"
-								fill="url(#ibovGrad)"
+								stroke={palette.ibov}
+								fill="none"
 								strokeWidth={1.5}
+								strokeDasharray="1 3"
 								dot={false}
 							/>
 							<Area
 								type="monotone"
 								dataKey="ifix_inj"
 								name="IFIX w/ Inj."
-								stroke="#ec4899"
-								fill="url(#ifixGrad)"
+								stroke={palette.ifix}
+								fill="none"
 								strokeWidth={1.5}
 								dot={false}
 							/>
@@ -284,8 +311,8 @@ const MonthlyCashFlow: React.FC = () => {
 								type="monotone"
 								dataKey="cdi_inj"
 								name="CDI w/ Inj."
-								stroke="#a855f7"
-								fill="url(#cdiGrad)"
+								stroke={palette.cdi}
+								fill="none"
 								strokeWidth={1.5}
 								dot={false}
 							/>
@@ -293,15 +320,30 @@ const MonthlyCashFlow: React.FC = () => {
 								type="monotone"
 								dataKey="liquid"
 								name="Liquid Wallet"
-								stroke="#008043"
+								stroke={palette.liquid}
 								fill="none"
 								strokeWidth={1.5}
-								strokeDasharray="3 2"
 								dot={false}
 							/>
 						</AreaChart>
 					</ResponsiveContainer>
-				</div>
+
+					<div className="cf-legend">
+						{[
+							["Acc. Injection", palette.acc],
+							["CDI w/ Inj.", palette.cdi],
+							["IBOV w/ Inj.", palette.ibov],
+							["IFIX w/ Inj.", palette.ifix],
+							["Liquid Wallet", palette.liquid],
+							["Wallet (Portfolio)", palette.wallet],
+						].map(([label, color]) => (
+							<span key={label}>
+								<i style={{ backgroundColor: color }} />
+								{label}
+							</span>
+						))}
+					</div>
+				</section>
 			)}
 		</main>
 	);

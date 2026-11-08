@@ -28,12 +28,12 @@ const InitialModal: React.FC<InitialModalProps> = ({ onSave, onClose }) => {
 	};
 
 	return (
-		<div className="cf-modal-backdrop" onClick={onClose}>
-			<div className="cf-modal" onClick={(e) => e.stopPropagation()}>
-				<button type="button" className="cf-modal-close" onClick={onClose}>
+		<div className="dy-modal-backdrop" onClick={onClose}>
+			<div className="dy-modal" onClick={(e) => e.stopPropagation()}>
+				<button type="button" className="dy-modal-close" onClick={onClose}>
 					<X size={14} />
 				</button>
-				<h2>Initial Values</h2>
+				<h2 className="dy-modal-title">Initial Values</h2>
 				<p className="cf-modal-desc">
 					Set your portfolio values before you started tracking. Used as
 					baseline for all calculations.
@@ -68,7 +68,7 @@ const InitialModal: React.FC<InitialModalProps> = ({ onSave, onClose }) => {
 						placeholder="3000"
 					/>
 				</label>
-				<button type="button" className="cf-modal-save" onClick={handleSave}>
+				<button type="button" className="dy-modal-save" onClick={handleSave}>
 					Save Initial Values
 				</button>
 			</div>

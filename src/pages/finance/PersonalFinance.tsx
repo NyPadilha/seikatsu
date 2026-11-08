@@ -1,17 +1,41 @@
+import {
+	ArrowLeft,
+	CalendarDays,
+	Landmark,
+	type LucideIcon,
+	PersonStanding,
+	PieChart,
+	Receipt,
+} from "lucide-react";
 import type React from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import Retire from "../investments/Retire";
 import Accounts from "./Accounts";
 import Daily from "./Daily";
 import Debts from "./Debts";
 import FinancialAssets from "./FinancialAssets";
 
-const TABS = [
-	{ key: "accounts", label: "Accounts", Page: Accounts },
-	{ key: "daily", label: "Daily", Page: Daily },
-	{ key: "financial-assets", label: "Financial Assets", Page: FinancialAssets },
-	{ key: "debts", label: "Debts", Page: Debts },
-	{ key: "retire", label: "Retire Planner", Page: Retire },
+const TABS: {
+	key: string;
+	label: string;
+	Icon: LucideIcon;
+	Page: React.FC;
+}[] = [
+	{ key: "accounts", label: "Accounts", Icon: Landmark, Page: Accounts },
+	{ key: "daily", label: "Daily", Icon: CalendarDays, Page: Daily },
+	{
+		key: "financial-assets",
+		label: "Financial Assets",
+		Icon: PieChart,
+		Page: FinancialAssets,
+	},
+	{ key: "debts", label: "Debts", Icon: Receipt, Page: Debts },
+	{
+		key: "retire",
+		label: "Retire Planner",
+		Icon: PersonStanding,
+		Page: Retire,
+	},
 ];
 
 const PersonalFinance: React.FC = () => {
@@ -20,18 +44,27 @@ const PersonalFinance: React.FC = () => {
 
 	return (
 		<div id="personal-finance">
-			<div className="pf-nav">
-				{TABS.map((t) => (
-					<button
-						key={t.key}
-						type="button"
-						className={t.key === active.key ? "active" : ""}
-						onClick={() => setParams({ tab: t.key }, { replace: true })}
-					>
-						{t.label}
-					</button>
-				))}
-			</div>
+			<nav className="pf-tabs">
+				<div className="pf-tabs-inner">
+					<div className="pf-tab-list">
+						{TABS.map(({ key, label, Icon }) => (
+							<button
+								key={key}
+								type="button"
+								className={key === active.key ? "is-active" : ""}
+								onClick={() => setParams({ tab: key }, { replace: true })}
+							>
+								<Icon size={13} />
+								{label}
+							</button>
+						))}
+					</div>
+					<Link to="/finance" className="pf-back">
+						<ArrowLeft size={12} />
+						Return to Finance Overview
+					</Link>
+				</div>
+			</nav>
 			<active.Page />
 		</div>
 	);

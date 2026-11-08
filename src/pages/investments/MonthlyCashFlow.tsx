@@ -35,7 +35,7 @@ const CHART_COLORS = {
 	ibov: "#38bdf8",
 	ifix: "#ec4899",
 	liquid: "#10b981",
-	wallet: "#e0b83c",
+	wallet: "#d9d9d9",
 	axis: "#b2b2b2",
 	grid: "rgba(178, 178, 178, 0.12)",
 	tooltip: "#1e1e1e",

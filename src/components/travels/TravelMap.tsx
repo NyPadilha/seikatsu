@@ -13,14 +13,14 @@ import type { Travel, TravelStatus } from "../../types/ITravel";
 // ── status colours ────────────────────────────────────────────────────────────
 // completed trips take the theme accent, the others keep one color per status
 const STATUS_COLOR: Record<TravelStatus, string> = {
-	completed: "#e8b931",
+	completed: "#d9d9d9",
 	upcoming: "#a855f7",
 	confirmed: "#3b82f6",
 	planning: "#f59e0b",
 	cancelled: "#ef4444",
 };
-const ROUTE_COLOR = "#e8b931";
-const COMPLETED_COLOR = "#e8b931";
+const ROUTE_COLOR = "#d9d9d9";
+const COMPLETED_COLOR = "#d9d9d9";
 
 // ── geocoding cache ───────────────────────────────────────────────────────────
 const GEO_CACHE_KEY = "travels-geo-cache";

@@ -23,11 +23,11 @@
   --t-text: #cdcdcd;
   --t-strong: #ffffff;
   --t-muted: #b2b2b2;
-  --t-accent: #e8b931;
-  --t-accent-2: #e8b931;
+  --t-accent: #d9d9d9;
+  --t-accent-2: #d9d9d9;
   --t-on-accent: #1e1e1e;
-  --t-accent-line: rgba(232, 185, 49, 0.5);
-  --t-accent-soft: rgba(232, 185, 49, 0.3);
+  --t-accent-line: rgba(217, 217, 217, 0.5);
+  --t-accent-soft: rgba(217, 217, 217, 0.3);
   --t-accent-faint: rgba(255, 255, 255, 0.06);
   --t-primary: #f5f5f5;
   --t-on-primary: #1e1e1e;
@@ -115,7 +115,7 @@
     height: 36px;
     box-sizing: border-box;
     background: var(--t-inner);
-    border: 1px solid rgba(232, 185, 49, 0.6);
+    border: 1px solid rgba(217, 217, 217, 0.6);
     border-radius: 2px;
     box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
   }
@@ -1266,9 +1266,9 @@
 #goals-v2 {
   --gl-row-line: rgba(68, 68, 68, 0.7);
   --gl-add-bg: #1e1e1e;
-  --gl-add-line: rgba(232, 185, 49, 0.5);
-  --gl-gold-line: rgba(232, 185, 49, 0.6);
-  --gl-btn-bg: rgba(232, 185, 49, 0.1);
+  --gl-add-line: rgba(217, 217, 217, 0.5);
+  --gl-gold-line: rgba(217, 217, 217, 0.6);
+  --gl-btn-bg: rgba(217, 217, 217, 0.1);
   --gl-tfoot: rgba(44, 44, 44, 0.6);
   --gl-tfoot-soft: rgba(44, 44, 44, 0.4);
   --gl-deficit: #ec221f;
@@ -1333,7 +1333,7 @@
     height: 40px;
     box-sizing: border-box;
     background: var(--t-inner);
-    border: 1px solid rgba(232, 185, 49, 0.6);
+    border: 1px solid rgba(217, 217, 217, 0.6);
     border-radius: 2px;
     box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
   }
@@ -1963,7 +1963,7 @@
   --tn-side-fg: #c084fc;
   --tn-sec-bg: rgba(69, 26, 3, 0.6);
   --tn-sec-line: rgba(146, 64, 14, 0.4);
-  --tn-sec-fg: #fbbf24;
+  --tn-sec-fg: #ededed;
 
   display: flex;
   flex-direction: column;
@@ -2021,7 +2021,7 @@
     height: 40px;
     box-sizing: border-box;
     background: var(--t-inner);
-    border: 1px solid rgba(232, 185, 49, 0.6);
+    border: 1px solid rgba(217, 217, 217, 0.6);
     border-radius: 2px;
     box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
   }
@@ -2588,7 +2588,7 @@
 
     .is-main {
       border-color: var(--t-accent-line);
-      box-shadow: 0 0 15px -3px rgba(232, 185, 49, 0.15);
+      box-shadow: 0 0 15px -3px rgba(217, 217, 217, 0.15);
 
       span {
         font-weight: 700;
@@ -2799,7 +2799,7 @@
     height: 40px;
     box-sizing: border-box;
     background: var(--t-inner);
-    border: 1px solid rgba(232, 185, 49, 0.6);
+    border: 1px solid rgba(217, 217, 217, 0.6);
     border-radius: 2px;
     color: var(--t-accent);
   }
@@ -3741,7 +3741,7 @@
     height: 40px;
     box-sizing: border-box;
     background: var(--t-inner);
-    border: 1px solid rgba(232, 185, 49, 0.6);
+    border: 1px solid rgba(217, 217, 217, 0.6);
     border-radius: 2px;
     color: var(--t-accent);
   }
@@ -3882,7 +3882,7 @@
       border-color: var(--t-accent-line);
       box-shadow:
         0 4px 20px -2px rgba(0, 0, 0, 0.35),
-        0 0 15px -3px rgba(232, 185, 49, 0.2);
+        0 0 15px -3px rgba(217, 217, 217, 0.2);
 
       span {
         color: var(--t-accent);
@@ -4297,7 +4297,7 @@
     height: 40px;
     box-sizing: border-box;
     background: var(--t-inner);
-    border: 1px solid rgba(232, 185, 49, 0.6);
+    border: 1px solid rgba(217, 217, 217, 0.6);
     border-radius: 2px;
     color: var(--t-accent);
   }
@@ -4592,14 +4592,16 @@
     background: var(--t-surface);
     border: 1px solid var(--an-card-line);
     border-radius: 10px;
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
+    transition: box-shadow 0.15s;
 
-    // episodes waiting: a soft golden glow around the card
+    &:hover {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    // episodes waiting: accent border with a tight glow
     &.is-watch {
-      border-color: var(--t-accent-soft);
-      box-shadow:
-        0 4px 20px -2px rgba(0, 0, 0, 0.35),
-        0 0 22px 1px rgba(232, 185, 49, 0.3);
+      border-color: var(--t-accent);
+      box-shadow: 0 0 8px rgba(217, 217, 217, 0.2);
     }
   }
 
@@ -5139,7 +5141,7 @@
   // second column tag is a pill
   .fn-pie:nth-child(2) .fn-tag {
     padding: 2px 8px;
-    background: rgba(232, 185, 49, 0.1);
+    background: rgba(217, 217, 217, 0.1);
     border: 1px solid var(--t-accent-soft);
     border-radius: 2px;
     color: var(--t-accent);
@@ -5348,7 +5350,7 @@
       border: 0;
       border-radius: 9999px;
       background: var(--t-accent);
-      box-shadow: 0 0 0 3px rgba(232, 185, 49, 0.2);
+      box-shadow: 0 0 0 3px rgba(217, 217, 217, 0.2);
       -webkit-appearance: none;
     }
 
@@ -5609,7 +5611,7 @@
         background: var(--t-accent-faint);
         border-color: var(--t-accent);
         color: var(--t-accent);
-        box-shadow: 0 0 12px -3px rgba(232, 185, 49, 0.3);
+        box-shadow: 0 0 12px -3px rgba(217, 217, 217, 0.3);
       }
     }
   }
@@ -6177,7 +6179,7 @@
 #daily-v2 {
   --dy-green: #14ae5c;
   --dy-red: #ec221f;
-  --dy-amber: #fbbf24;
+  --dy-amber: #ededed;
   --dy-row-cols: 90px 190px 220px minmax(0, 1fr) 300px 32px;
 
   display: block;
@@ -6702,12 +6704,7 @@
 // ── Financial assets ─────────────────────────────────────────────────────────
 
 #financial-assets-v2 {
-  --fa-gold-grad: linear-gradient(
-    90deg,
-    #c2680a 0%,
-    #eab308 55%,
-    #d97706 100%
-  );
+  --fa-gold-grad: linear-gradient(90deg, #9a9a9a 0%, #d4d4d4 55%, #9a9a9a 100%);
   --fa-on-gold: #1e1e1e;
 
   display: block;
@@ -6974,7 +6971,7 @@
 #debts-v2 {
   --dy-green: #14ae5c;
   --dy-red: #ec221f;
-  --db-amber: #fbbf24;
+  --db-amber: #ededed;
 
   display: block;
   box-sizing: border-box;
@@ -7385,7 +7382,7 @@
 #retire-v2 {
   --dy-green: #14ae5c;
   --dy-red: #ec221f;
-  --rt-amber: #fbbf24;
+  --rt-amber: #ededed;
 
   display: block;
   box-sizing: border-box;
@@ -9010,7 +9007,7 @@
     &.is-off {
       background: rgba(251, 191, 36, 0.1);
       border-color: rgba(251, 191, 36, 0.5);
-      color: #fbbf24;
+      color: #ededed;
     }
   }
 }
@@ -9371,7 +9368,7 @@
 #crypto-v2 {
   --dy-green: #14ae5c;
   --dy-red: #ec221f;
-  --hd-amber: #fbbf24;
+  --hd-amber: #ededed;
 
   display: block;
   box-sizing: border-box;
@@ -10282,8 +10279,8 @@
   .ea-type {
     display: inline-block;
     padding: 1px 8px;
-    background: rgba(232, 185, 49, 0.12);
-    border: 1px solid rgba(232, 185, 49, 0.5);
+    background: rgba(217, 217, 217, 0.12);
+    border: 1px solid rgba(217, 217, 217, 0.5);
     border-radius: 3px;
     font: normal 700 9px/14px var(--f-mono);
     text-transform: uppercase;

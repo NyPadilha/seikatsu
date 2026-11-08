@@ -208,7 +208,7 @@ export const formatQty = (q: number) => {
 //// overview
 
 export const COLORS = [
-	"#E8B931",
+	"#D9D9D9",
 	"#3b82f6",
 	"#ec4899",
 	"#a855f7",

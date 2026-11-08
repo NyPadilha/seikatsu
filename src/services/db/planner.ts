@@ -4,7 +4,8 @@
  *   daily_planner_blocks — activities, each tagged with the mode it belongs to
  */
 
-import Database, { type QueryResult } from "@tauri-apps/plugin-sql";
+import type { QueryResult } from "@tauri-apps/plugin-sql";
+import { getDb } from "./connection";
 
 export type PlannerMode = "weekday" | "weekend";
 
@@ -23,12 +24,6 @@ export interface PlannerBlock {
 	end_minutes: number;
 	mode: PlannerMode;
 }
-
-let db: Database | null = null;
-const getDb = async (): Promise<Database> => {
-	if (!db) db = await Database.load("sqlite:app.db");
-	return db;
-};
 
 export const getPlannerSettings = async (
 	mode: PlannerMode,

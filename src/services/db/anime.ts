@@ -1,18 +1,10 @@
 import { invoke } from "@tauri-apps/api/core";
-import Database, { type QueryResult } from "@tauri-apps/plugin-sql";
+import type { QueryResult } from "@tauri-apps/plugin-sql";
+import { getDb } from "./connection";
 import type { Anime, Values } from "../../types/IAnime";
 
-let db: Database | null = null;
-
-export const initDb = async (): Promise<Database> => {
-	if (!db) {
-		db = await Database.load("sqlite:app.db");
-	}
-	return db;
-};
-
 export const createAnime = async (anime: Omit<Anime, "id">): Promise<Anime> => {
-	const db = await initDb();
+	const db = await getDb();
 
 	const result: QueryResult = await db.execute(
 		`INSERT INTO animelist (title, url, image, eps_to_watch, description, tag)
@@ -32,7 +24,7 @@ export const createAnime = async (anime: Omit<Anime, "id">): Promise<Anime> => {
 };
 
 export const getAllAnimes = async (): Promise<Anime[]> => {
-	const db = await initDb();
+	const db = await getDb();
 
 	const rows = await db.select(
 		`SELECT id, title, url, image, eps_to_watch, description, tag
@@ -55,7 +47,7 @@ export const updateAnime = async (
 	id: number,
 	updates: Partial<Pick<Anime, "title" | "eps_to_watch" | "description" | "tag">>,
 ): Promise<void> => {
-	const db = await initDb();
+	const db = await getDb();
 
 	const fields: string[] = [];
 	const values: Values = [];
@@ -87,7 +79,7 @@ export const updateAnime = async (
 };
 
 export const deleteAnime = async (id: number): Promise<void> => {
-	const db = await initDb();
+	const db = await getDb();
 	await db.execute("DELETE FROM animelist WHERE id = $1", [id]);
 };
 
@@ -107,7 +99,7 @@ export const addNewSeason = async (): Promise<Anime[]> => {
 };
 
 export const deleteNewSeason = async (): Promise<number> => {
-	const db = await initDb();
+	const db = await getDb();
 	const result: QueryResult = await db.execute(
 		"DELETE FROM animelist WHERE tag = 'new_season'",
 	);

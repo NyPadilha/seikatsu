@@ -3,8 +3,8 @@ import type React from "react";
 import { useState } from "react";
 import { createTransfer } from "../../services/db/finance";
 import { brlInputToCents, centsToBrl } from "../../services/formats";
-import { today } from "../../services/investmentsHelper";
 import type { Account } from "../../types/IFinance";
+import { toDateStr } from "../../services/dates";
 
 interface PayBillModalProps {
 	accounts: Account[];
@@ -25,7 +25,7 @@ const PayBillModal: React.FC<PayBillModalProps> = ({
 	const [creditId, setCreditId] = useState<number>(creditAccounts[0]?.id ?? 0);
 	const [fromId, setFromId] = useState<number>(bankAccounts[0]?.id ?? 0);
 	const [valueInput, setValueInput] = useState("");
-	const [date, setDate] = useState(today());
+	const [date, setDate] = useState(toDateStr());
 
 	const selectedCredit = accounts.find((a) => a.id === creditId);
 	const owed = selectedCredit ? Math.abs(selectedCredit.balance_cents) : 0;

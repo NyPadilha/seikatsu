@@ -7,8 +7,8 @@ import {
 	updateFixedIncome,
 } from "../../services/db/investments";
 import { brlInputToCents, centsToBrl } from "../../services/formats";
-import { today } from "../../services/investmentsHelper";
 import type { Account, FixedIncomeAsset } from "../../types/IFinance";
+import { toDateStr } from "../../services/dates";
 
 interface SellModalProps {
 	asset: FixedIncomeAsset;
@@ -30,7 +30,7 @@ const SellModal: React.FC<SellModalProps> = ({
 	const [receivedInput, setReceivedInput] = useState(
 		(asset.net_cents / 100).toFixed(2), // default = full net total
 	);
-	const [date, setDate] = useState(today());
+	const [date, setDate] = useState(toDateStr());
 	const account = accounts.find((a) => a.name === asset.broker);
 
 	// Update received suggestion when qty changes
@@ -100,7 +100,7 @@ const SellModal: React.FC<SellModalProps> = ({
 						max={asset.quantity}
 						value={sellQty}
 						onChange={(e) =>
-							handleQtyChange(Number.parseInt(e.target.value) || 1)
+							handleQtyChange(Number.parseInt(e.target.value, 10) || 1)
 						}
 					/>
 				</label>

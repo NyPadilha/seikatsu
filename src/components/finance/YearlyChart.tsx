@@ -11,14 +11,9 @@ import {
 	XAxis,
 	YAxis,
 } from "recharts";
-import { centsToBrl } from "../../services/formats";
+import { brlShort, centsToBrl } from "../../services/formats";
 import { COPY } from "../../services/copy";
 import type { MonthlyChartData } from "../../types/IFinance";
-
-const formatBrlShort = (v: number) => {
-	if (v >= 100000) return `R$${(v / 100000).toFixed(0)}k`;
-	return `R$${(v / 100).toFixed(0)}`;
-};
 
 const short = (cents: number) =>
 	`R$ ${Math.round(cents / 100).toLocaleString("pt-BR")}`;
@@ -119,7 +114,7 @@ const YearlyChart: React.FC<YearlyChartProps> = ({ year, data }) => {
 						tickLine={false}
 					/>
 					<YAxis
-						tickFormatter={formatBrlShort}
+						tickFormatter={brlShort}
 						tick={{ fill: axis, fontSize: 10 }}
 						axisLine={false}
 						tickLine={false}

@@ -1,12 +1,5 @@
-import Database from "@tauri-apps/plugin-sql";
+import { getDb } from "./connection";
 import type { PlannerSettings, RetireGoal } from "../../types/IFinance";
-
-let db: Database | null = null;
-const initDb = async (): Promise<Database> => {
-	if (!db) db = await Database.load("sqlite:app.db");
-	return db;
-};
-const getDb = async () => (!db ? initDb() : db);
 
 /* ====================== RETIRE GOALS ====================== */
 

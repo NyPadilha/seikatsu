@@ -27,3 +27,15 @@ export type Anime = {
 }
 
 export type Values = (string | number)[];
+
+// a series lives under one weekday tag; "alone" and "together" lists use different tags
+export const ALONE_TAGS: Tag[] = [
+  "sunday",
+  "monday",
+  "tuesday",
+  "wednesday",
+  "thursday",
+  "friday",
+  "saturday",
+];
+export const TOGETHER_TAGS: Tag[] = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];

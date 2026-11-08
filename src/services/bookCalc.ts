@@ -47,7 +47,7 @@ export const writeCalc = (
 	window.dispatchEvent(new Event(CALC_EVENT));
 };
 
-export interface CalcProjection {
+interface CalcProjection {
 	pagesLeft: number;
 	daysAtPace: number;
 	pagesNeeded: number;

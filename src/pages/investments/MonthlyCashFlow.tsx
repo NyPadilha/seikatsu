@@ -1,4 +1,3 @@
-/** biome-ignore-all lint/suspicious/noExplicitAny: <explanation> */
 import { Plus, Settings, X } from "lucide-react";
 import type React from "react";
 import { useEffect, useMemo, useState } from "react";
@@ -17,11 +16,10 @@ import {
 	deleteMonthlyFlow,
 	getAllMonthlyFlow,
 } from "../../services/db/investments";
-import { fmtPct, fmtPctSigned } from "../../services/formats";
+import { brlShort, fmtPct, fmtPctSigned } from "../../services/formats";
 import {
 	computeRows,
 	fmtBrl,
-	fmtBrlShort,
 	getInitial,
 	type InitialValues,
 	monthLabel,
@@ -150,7 +148,7 @@ const MonthlyCashFlow: React.FC = () => {
 							</tr>
 						</thead>
 						<tbody>
-							{rows.map((r: any) => (
+							{rows.map((r) => (
 								<tr key={r.flow.date}>
 									<td className="cf-date">{monthLabel(r.flow.date)}</td>
 									<td>{fmtBrl(r.flow.received_cents)}</td>
@@ -236,7 +234,7 @@ const MonthlyCashFlow: React.FC = () => {
 								tickLine={false}
 							/>
 							<YAxis
-								tickFormatter={(v: number) => fmtBrlShort(v * 100)}
+								tickFormatter={(v: number) => brlShort(v * 100)}
 								tick={axis}
 								axisLine={false}
 								tickLine={false}

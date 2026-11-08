@@ -86,11 +86,11 @@ const BookCalculator: React.FC<Props> = ({ id = "1", books = [] }) => {
 			<dl className="bk-results">
 				<div>
 					<dt>Days at my pace:</dt>
-					<dd className="is-gold">{daysAtPace}</dd>
+					<dd className="is-accent">{daysAtPace}</dd>
 				</div>
 				<div>
 					<dt>Finish at my pace:</dt>
-					<dd className="is-gold">{fmt(paceDate)}</dd>
+					<dd className="is-accent">{fmt(paceDate)}</dd>
 				</div>
 				<div>
 					<dt>Pages/day needed:</dt>

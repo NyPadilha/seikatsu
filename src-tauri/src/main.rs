@@ -8,12 +8,11 @@ mod models;
 mod scrapers;
 
 use migrations::all_migrations;
-use tauri_plugin_fs;
 use tauri_plugin_sql::Builder;
 
 #[tokio::main]
 async fn main() {
-    let migrations = all_migrations(); // Your function
+    let migrations = all_migrations();
 
     tauri::Builder::default()
         .plugin(tauri_plugin_fs::init())
@@ -29,7 +28,6 @@ async fn main() {
             commands::investments::brokerage_note_reader,
             commands::fetch_cdi::fetch_cdi_rate,
             commands::fetch_market_data::fetch_monthly_market_data,
-            // commands::investments::get_ifix,
         ])
         .run(tauri::generate_context!())
         .expect("error while running Tauri application");

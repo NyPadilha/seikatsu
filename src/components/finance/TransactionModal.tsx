@@ -3,8 +3,8 @@ import type React from "react";
 import { useState } from "react";
 import { createTransaction } from "../../services/db/finance";
 import { brlInputToCents } from "../../services/formats";
-import { today } from "../../services/investmentsHelper";
 import type { Account, Category } from "../../types/IFinance";
+import { toDateStr } from "../../services/dates";
 
 interface TransactionModalProps {
 	type: "income" | "expense";
@@ -21,7 +21,7 @@ const TransactionModal: React.FC<TransactionModalProps> = ({
 	onSave,
 	onClose,
 }) => {
-	const [date, setDate] = useState(today());
+	const [date, setDate] = useState(toDateStr());
 	const [valueInput, setValueInput] = useState("");
 	const [categoryId, setCategoryId] = useState<number>(
 		categories.find((c) => c.type === type)?.id ?? 0,

@@ -39,19 +39,12 @@ import type {
 	TransactionWithDetails,
 	TransferWithDetails,
 } from "../../types/IFinance";
+import { formatMonthLong } from "../../services/dates";
 
 const nextMonth = (ym: string) => {
 	const [y, m] = ym.split("-").map(Number);
 	const d = new Date(y, m, 1);
 	return toYYYYMM(d);
-};
-
-const formatMonth = (ym: string) => {
-	const [y, m] = ym.split("-").map(Number);
-	return new Date(y, m - 1, 1).toLocaleDateString("en-US", {
-		month: "long",
-		year: "numeric",
-	});
 };
 
 // categories carry no color of their own, so each name gets a stable one
@@ -205,7 +198,7 @@ const Daily: React.FC = () => {
 					</button>
 					<span>
 						<CalendarDays size={14} />
-						{formatMonth(month)}
+						{formatMonthLong(month)}
 					</span>
 					<button
 						type="button"
@@ -414,7 +407,7 @@ const Daily: React.FC = () => {
 				<div className="dy-foot">
 					<span>
 						{entries.length} transaction{entries.length === 1 ? "" : "s"}{" "}
-						recorded for {formatMonth(month)}
+						recorded for {formatMonthLong(month)}
 					</span>
 				</div>
 			</section>

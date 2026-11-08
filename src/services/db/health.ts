@@ -1,11 +1,5 @@
-import Database from "@tauri-apps/plugin-sql";
+import { getDb } from "./connection";
 import type { BioAgeLog, BodyMetric } from "../../types/IHealth";
-
-let db: Database | null = null;
-const getDb = async (): Promise<Database> => {
-	if (!db) db = await Database.load("sqlite:app.db");
-	return db;
-};
 
 // ─── body metrics ─────────────────────────────────────────────────────────────
 

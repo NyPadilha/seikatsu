@@ -1,15 +1,9 @@
-import Database, { type QueryResult } from "@tauri-apps/plugin-sql";
+import type { QueryResult } from "@tauri-apps/plugin-sql";
+import { getDb } from "./connection";
 import type {
     AssetWithPaper, CryptoAsset, Earning, FixedIncomeAsset,
     MonthlyFlow, NewEarning, NewTrade, Paper, Trade,
 } from "../../types/IFinance";
-
-let db: Database | null = null;
-const initDb = async (): Promise<Database> => {
-    if (!db) db = await Database.load("sqlite:app.db");
-    return db;
-};
-const getDb = async () => (!db ? initDb() : db);
 
 /* ====================== PAPERS ====================== */
 

@@ -180,7 +180,6 @@ const SetupTable: React.FC<SetupTableProps> = ({ items, onChange }) => {
 									value={newName}
 									onChange={(e) => setNewName(e.target.value)}
 									onKeyDown={onEnter}
-									// biome-ignore lint/a11y/noAutofocus: the row appears on explicit user action
 									autoFocus
 								/>
 							</td>

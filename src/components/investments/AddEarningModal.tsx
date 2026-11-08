@@ -4,8 +4,8 @@ import { useState } from "react";
 import { setAccountBalance } from "../../services/db/finance";
 import { createEarning } from "../../services/db/investments";
 import { brlInputToCents, centsToBrl } from "../../services/formats";
-import { today } from "../../services/investmentsHelper";
 import type { Account, EarningType } from "../../types/IFinance";
+import { toDateStr } from "../../services/dates";
 
 const EARNING_TYPES: EarningType[] = [
 	"Dividends",
@@ -25,7 +25,7 @@ const AddEarningModal: React.FC<AddEarningModalProps> = ({
 	onSave,
 	onClose,
 }) => {
-	const [date, setDate] = useState(today());
+	const [date, setDate] = useState(toDateStr());
 	const [ticker, setTicker] = useState("");
 	const [type, setType] = useState<EarningType>("Dividends");
 	const [quantity, setQuantity] = useState("");
@@ -34,7 +34,7 @@ const AddEarningModal: React.FC<AddEarningModalProps> = ({
 	const [loading, setLoading] = useState(false);
 
 	const total_cents = brlInputToCents(totalInput);
-	const qty = Number.parseInt(quantity) || 0;
+	const qty = Number.parseInt(quantity, 10) || 0;
 	const price_cents =
 		qty > 0 && total_cents > 0 ? Math.round(total_cents / qty) : 0;
 

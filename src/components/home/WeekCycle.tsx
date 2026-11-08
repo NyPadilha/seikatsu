@@ -3,8 +3,8 @@ import { useState } from "react";
 import { icon } from "../../services/icons";
 import { COPY } from "../../services/copy";
 import type { Workout } from "../../types/ITraining";
+import { WEEKDAYS_SHORT } from "../../services/dates";
 
-const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
 const STORAGE_KEY = "week-planner";
 
 type DayPlan = Record<string, string>; // day -> workout id | "rest" | ""
@@ -46,7 +46,7 @@ const WeekCycle: React.FC<WeekCycleProps> = ({ workouts }) => {
 				</div>
 			</div>
 			<div className="hm-days">
-				{DAYS.map((day, idx) => {
+				{WEEKDAYS_SHORT.map((day, idx) => {
 					const value = plan[day] ?? "";
 					const isRest = value === "rest";
 					const workout = workouts.find((w) => String(w.id) === value);

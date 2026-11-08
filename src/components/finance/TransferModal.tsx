@@ -3,8 +3,8 @@ import type React from "react";
 import { useState } from "react";
 import { createTransfer } from "../../services/db/finance";
 import { brlInputToCents } from "../../services/formats";
-import { today } from "../../services/investmentsHelper";
 import type { Account } from "../../types/IFinance";
+import { toDateStr } from "../../services/dates";
 
 interface TransferModalProps {
 	accounts: Account[];
@@ -17,7 +17,7 @@ const TransferModal: React.FC<TransferModalProps> = ({
 	onSave,
 	onClose,
 }) => {
-	const [date, setDate] = useState(today());
+	const [date, setDate] = useState(toDateStr());
 	const [fromId, setFromId] = useState<number>(accounts[0]?.id ?? 0);
 	const [toId, setToId] = useState<number>(
 		accounts[1]?.id ?? accounts[0]?.id ?? 0,

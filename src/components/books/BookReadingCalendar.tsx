@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { CALC_EVENT, project, readCalc } from "../../services/bookCalc";
 import { COPY } from "../../services/copy";
 import type { Book } from "../../types/IBooks";
+import { MONTHS, toDateStr, WEEKDAYS_SHORT } from "../../services/dates";
 
 const CALENDAR_KEY = "books-reading-calendar";
 
@@ -25,30 +26,12 @@ const saveCalendar = (data: Record<string, DayEntry>) => {
 	}
 };
 
-const toDateStr = (d: Date): string =>
-	`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-
-const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const MONTHS = [
-	"January",
-	"February",
-	"March",
-	"April",
-	"May",
-	"June",
-	"July",
-	"August",
-	"September",
-	"October",
-	"November",
-	"December",
-];
 const MONTHS_SHORT = MONTHS.map((m) => m.slice(0, 3));
 
 interface Projection {
 	kind: "Finish" | "Target";
 	label: string;
-	tone: "gold" | "blue" | "green";
+	tone: "accent" | "blue" | "green";
 }
 
 interface Props {
@@ -89,7 +72,7 @@ const BookReadingCalendar: React.FC<Props> = ({ books }) => {
 			add(paceDate, {
 				kind: "Finish",
 				label: title,
-				tone: id === "1" ? "gold" : "blue",
+				tone: id === "1" ? "accent" : "blue",
 			});
 			if (!sameDay)
 				add(targetDate, { kind: "Target", label: title, tone: "green" });
@@ -184,7 +167,7 @@ const BookReadingCalendar: React.FC<Props> = ({ books }) => {
 			</div>
 
 			<div className="bk-cal-grid">
-				{DAYS.map((d, i) => (
+				{WEEKDAYS_SHORT.map((d, i) => (
 					<div
 						key={d}
 						className={`bk-dow${viewingNow && i === now.getDay() ? " is-today" : ""}`}

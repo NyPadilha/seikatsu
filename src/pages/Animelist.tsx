@@ -10,18 +10,8 @@ import {
 	getAllAnimes,
 } from "../services/db/anime";
 import { COPY } from "../services/copy";
-import type { Anime } from "../types/IAnime";
+import { ALONE_TAGS, type Anime, TOGETHER_TAGS } from "../types/IAnime";
 
-const ALONE_TAGS = [
-	"sunday",
-	"monday",
-	"tuesday",
-	"wednesday",
-	"thursday",
-	"friday",
-	"saturday",
-];
-const TOGETHER_TAGS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
 const DAY_KEYS = ALONE_TAGS; // keys of the stored "open" state
 
 const alphabetical = (a: Anime, b: Anime) => a.title.localeCompare(b.title);
@@ -74,7 +64,7 @@ const Animelist: React.FC = () => {
 		getAllAnimes().then(setAnimes);
 	}, []);
 
-	const tagsFor = (isAlone: boolean) => (isAlone ? ALONE_TAGS : TOGETHER_TAGS);
+	const tagsFor = (isAlone: boolean): readonly string[] => (isAlone ? ALONE_TAGS : TOGETHER_TAGS);
 	const withTag = (tag: string) =>
 		animes.filter((a) => a.tag === tag).sort(alphabetical);
 	const countFor = (isAlone: boolean) =>

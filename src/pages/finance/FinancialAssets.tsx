@@ -1,3 +1,4 @@
+import { ShieldCheck } from "lucide-react";
 import type React from "react";
 import { useEffect, useMemo, useState } from "react";
 import EditableRow from "../../components/finance/EditableRow";
@@ -15,6 +16,8 @@ import {
 	getAllFixedIncome,
 } from "../../services/db/investments";
 import { fetchPrices, getBrapiToken } from "../../services/investmentsHelper";
+import { useTheme } from "../../services/theme";
+import { themeCopy } from "../../services/themeCopy";
 import type {
 	Account,
 	AssetWithPaper,
@@ -25,24 +28,40 @@ import type { SetupItem } from "../../types/IGoals";
 
 const PERSONAL_KEYS = [
 	{ key: "personal_own_properties", label: "Own Properties" },
-	{ key: "personal_income_properties", label: "Income-Gen Properties" },
-	{ key: "personal_vehicles", label: "Vehicles" },
-	{ key: "personal_land", label: "Land" },
-	{ key: "personal_company", label: "Own Company (Market Value)" },
-	{ key: "personal_other", label: "Other" },
+	{
+		key: "personal_income_properties",
+		label: "Income-Generating Real Estate",
+	},
+	{ key: "personal_vehicles", label: "Vehicles & Transport" },
+	{ key: "personal_land", label: "" }, // themed, see LAND_KEY
+	{ key: "personal_company", label: "Own Enterprise (Market Value)" },
+	{ key: "personal_other", label: "Other Valuables & Collectibles" },
 ];
+const LAND_KEY = "personal_land";
 
 const LIABILITY_CURRENT_KEYS = [
-	{ key: "liab_personal_credit", label: "Personal Credit" },
-	{ key: "liab_other_current", label: "Other" },
+	{ key: "liab_personal_credit", label: "Personal Loan / Credit Line" },
+	{ key: "liab_other_current", label: "Other Short Obligations" },
 ];
 
 const LIABILITY_NONCURRENT_KEYS = [
-	{ key: "liab_real_estate", label: "Real Estate Debt" },
-	{ key: "liab_vehicle", label: "Vehicle Debt" },
-	{ key: "liab_educational", label: "Educational Debt" },
-	{ key: "liab_other_noncurrent", label: "Other" },
+	{ key: "liab_real_estate", label: "Mortgage & Real Estate Debt" },
+	{ key: "liab_vehicle", label: "Vehicle Financing / Lease" },
+	{ key: "liab_educational", label: "Educational Debt (Student Loan)" },
+	{ key: "liab_other_noncurrent", label: "Other Long Obligations" },
 ];
+
+// nicer names for the investment rows
+const FIXED_LABELS: Record<string, string> = {
+	CDBs: "CDBs (Fixed Income)",
+	"Fixed Income IF": "Inflation-Linked Fixed Income",
+	"Fixed Income Prefixed": "Prefixed Fixed Income",
+};
+const ASSET_LABELS: Record<string, string> = {
+	"BR Stocks": "BR Stocks (B3 Equities)",
+	FIIs: "FIIs (Real Estate Funds)",
+	"US Stocks": "US Stocks & Global Equities",
+};
 
 const classifyFixed = (f: FixedIncomeAsset): string => {
 	const idx = f.indexer.toLowerCase();
@@ -54,6 +73,8 @@ const classifyFixed = (f: FixedIncomeAsset): string => {
 };
 
 const FinancialAssets: React.FC = () => {
+	const theme = useTheme();
+	const copy = themeCopy(theme).assets;
 	const [accounts, setAccounts] = useState<Account[]>([]);
 	const [assets, setAssets] = useState<AssetWithPaper[]>([]);
 	const [fixedIncome, setFixedIncome] = useState<FixedIncomeAsset[]>([]);
@@ -201,17 +222,17 @@ const FinancialAssets: React.FC = () => {
 
 	if (loading)
 		return (
-			<main id="financial-assets">
+			<main id="financial-assets-v2">
 				<div className="fa-loading">Loading...</div>
 			</main>
 		);
 
 	return (
-		<main id="financial-assets">
+		<main id="financial-assets-v2">
 			<div className="fa-grid">
 				{/* ══ ASSETS ══ */}
 				<div className="fa-column">
-					<h1 className="fa-column-title">Assets</h1>
+					<h1 className="fa-column-title">{copy.assets}</h1>
 					<table className="fa-table">
 						<tbody>
 							<StaticRow
@@ -237,14 +258,19 @@ const FinancialAssets: React.FC = () => {
 							/>
 							{FIXED_TYPES.map((t) =>
 								fixedByType[t] !== undefined ? (
-									<StaticRow key={t} label={t} value={fixedByType[t]} indent />
+									<StaticRow
+										key={t}
+										label={FIXED_LABELS[t] ?? t}
+										value={fixedByType[t]}
+										indent
+									/>
 								) : null,
 							)}
 							{ASSET_CATEGORIES.map((cat) =>
 								assetByCategory[cat] !== undefined ? (
 									<StaticRow
 										key={cat}
-										label={cat}
+										label={ASSET_LABELS[cat] ?? cat}
 										value={assetByCategory[cat]}
 										indent
 									/>
@@ -256,11 +282,15 @@ const FinancialAssets: React.FC = () => {
 
 							{/* Personal Assets */}
 							<SectionRow label="Personal Assets" value={personalTotal} />
-							<StaticRow label="Setup" value={setupTotal} indent />
+							<StaticRow
+								label="Workstation Setup & Hardware"
+								value={setupTotal}
+								indent
+							/>
 							{PERSONAL_KEYS.map(({ key, label }) => (
 								<EditableRow
 									key={key}
-									label={label}
+									label={key === LAND_KEY ? copy.land : label}
 									value={getM(key)}
 									onSave={(cents) => handleManual(key, cents)}
 									indent
@@ -284,7 +314,7 @@ const FinancialAssets: React.FC = () => {
 								highlight="dark"
 							/>
 							<StaticRow
-								label="Net Worth"
+								label={copy.netWorth}
 								value={netWorth}
 								highlight="yellow"
 							/>
@@ -294,7 +324,7 @@ const FinancialAssets: React.FC = () => {
 
 				{/* ══ LIABILITIES ══ */}
 				<div className="fa-column">
-					<h1 className="fa-column-title">Liabilities</h1>
+					<h1 className="fa-column-title">{copy.liabilities}</h1>
 					<table className="fa-table">
 						<tbody>
 							<StaticRow
@@ -305,10 +335,14 @@ const FinancialAssets: React.FC = () => {
 
 							{/* Current Liabilities */}
 							<SectionRow
-								label="Current Liabilities"
+								label="Current Liabilities (Short-Term)"
 								value={currentLiabTotal}
 							/>
-							<StaticRow label="Card Debt" value={cardDebt} indent />
+							<StaticRow
+								label="Credit Card Revolving Debt"
+								value={cardDebt}
+								indent
+							/>
 							{LIABILITY_CURRENT_KEYS.map(({ key, label }) => (
 								<EditableRow
 									key={key}
@@ -321,7 +355,7 @@ const FinancialAssets: React.FC = () => {
 
 							{/* Non-Current Liabilities */}
 							<SectionRow
-								label="Non-Current Liabilities"
+								label="Non-Current Liabilities (Long-Term)"
 								value={nonCurrentLiabTotal}
 							/>
 							{LIABILITY_NONCURRENT_KEYS.map(({ key, label }) => (
@@ -335,6 +369,21 @@ const FinancialAssets: React.FC = () => {
 							))}
 						</tbody>
 					</table>
+
+					{totalLiabilities === 0 && (
+						<div className="fa-solvency">
+							<span className="fa-solvency-icon">
+								<ShieldCheck size={18} />
+							</span>
+							<div>
+								<h2>{copy.solvency.title}</h2>
+								{copy.solvency.quote && <p>{copy.solvency.quote}</p>}
+								{copy.solvency.lines.map((line) => (
+									<p key={line}>{line}</p>
+								))}
+							</div>
+						</div>
+					)}
 				</div>
 			</div>
 		</main>

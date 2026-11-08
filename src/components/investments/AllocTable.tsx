@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import type React from "react";
 import { fmtPct } from "../../services/formats";
 import { fmtBrl } from "../../services/monthlyCashFlowHelper";
@@ -23,22 +24,29 @@ const AllocTable: React.FC<AllocTableProps> = ({
 	onTargetChange,
 }) => {
 	const totalTarget = rows.reduce((s, r) => s + r.targetPct, 0);
-	const over = totalTarget > 100;
+	const state =
+		totalTarget > 100 ? "over" : totalTarget === 100 ? "ok" : "under";
+
+	const tone = (v: number) => (v > 0 ? "is-positive" : v < 0 ? "is-negative" : "");
 
 	return (
-		<div className="inv-alloc-card">
-			<div className="inv-alloc-header">
+		<section className="iv-card iv-alloc">
+			<div className="iv-alloc-head">
 				<div>
 					<h2>{title}</h2>
-					<span className="inv-alloc-sub">{subtitle}</span>
+					<p>{subtitle}</p>
 				</div>
-				<span
-					className={`inv-target-badge ${over ? "over" : totalTarget === 100 ? "ok" : "under"}`}
-				>
-					{totalTarget}% {over ? "⚠" : totalTarget === 100 ? "✓" : ""}
+				<span className={`iv-badge is-${state}`}>
+					{totalTarget}%{" "}
+					{state === "ok" ? (
+						<Check size={11} />
+					) : state === "over" ? (
+						"⚠"
+					) : null}
 				</span>
 			</div>
-			<table className="inv-alloc-table">
+
+			<table className={`iv-table${showDiff ? " has-diff" : ""}`}>
 				<thead>
 					<tr>
 						<th>Asset Allocation</th>
@@ -57,12 +65,13 @@ const AllocTable: React.FC<AllocTableProps> = ({
 				<tbody>
 					{rows.map((r) => (
 						<tr key={r.label}>
-							<td className="inv-alloc-label">{r.label}</td>
-							<td>{fmtBrl(r.value)}</td>
-							<td>
+							<td className="iv-label">{r.label}</td>
+							<td className={r.value > 0 ? "is-strong" : "is-zero"}>
+								{fmtBrl(r.value)}
+							</td>
+							<td className="is-center">
 								<input
 									type="number"
-									className="inv-target-input"
 									value={r.targetPct}
 									min={0}
 									max={100}
@@ -72,27 +81,19 @@ const AllocTable: React.FC<AllocTableProps> = ({
 									}
 								/>
 							</td>
-							<td className="inv-actual-pct">{fmtPct(r.actualPct)}</td>
-							<td>{fmtBrl(r.idealValue)}</td>
+							<td className={r.actualPct > 0 ? "is-strong" : "is-zero"}>
+								{fmtPct(r.actualPct)}
+							</td>
+							<td className={r.idealValue > 0 ? "is-strong" : "is-zero"}>
+								{fmtBrl(r.idealValue)}
+							</td>
 							{showDiff && (
 								<>
-									<td
-										className={
-											r.diff > 0 ? "positive" : r.diff < 0 ? "negative" : ""
-										}
-									>
+									<td className={tone(r.diff)}>
 										{r.diff > 0 ? "+" : ""}
 										{fmtBrl(r.diff)}
 									</td>
-									<td
-										className={
-											r.diffPct > 0
-												? "positive"
-												: r.diffPct < 0
-													? "negative"
-													: ""
-										}
-									>
+									<td className={tone(r.diffPct)}>
 										{Number.isFinite(r.diffPct)
 											? `${r.diffPct > 0 ? "+" : ""}${r.diffPct.toFixed(0)}%`
 											: "—"}
@@ -101,22 +102,22 @@ const AllocTable: React.FC<AllocTableProps> = ({
 							)}
 						</tr>
 					))}
-					<tr className="inv-total-row">
+					<tr className="iv-total">
 						<td>Total</td>
 						<td>{fmtBrl(total)}</td>
-						<td>{totalTarget}%</td>
+						<td className="is-center">{totalTarget}%</td>
 						<td>100%</td>
 						<td>{fmtBrl(total)}</td>
 						{showDiff && (
 							<>
-								<td />
-								<td />
+								<td>-</td>
+								<td>-</td>
 							</>
 						)}
 					</tr>
 				</tbody>
 			</table>
-		</div>
+		</section>
 	);
 };
 

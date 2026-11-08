@@ -1,5 +1,5 @@
 import type React from "react";
-import { useRef, useState } from "react";
+import { useState } from "react";
 
 interface EditableCellProps {
 	value: string;
@@ -18,7 +18,6 @@ const EditableCell: React.FC<EditableCellProps> = ({
 }) => {
 	const [editing, setEditing] = useState(false);
 	const [draft, setDraft] = useState(value);
-	const inputRef = useRef<HTMLInputElement>(null);
 
 	const commit = () => {
 		setEditing(false);
@@ -28,10 +27,10 @@ const EditableCell: React.FC<EditableCellProps> = ({
 	if (editing) {
 		return (
 			<input
-				ref={inputRef}
 				type={type}
+				step={type === "number" ? "0.01" : undefined}
 				value={draft}
-				className={`goals-inline-input ${className ?? ""}`}
+				className={`gl-input ${className ?? ""}`}
 				onChange={(e) => setDraft(e.target.value)}
 				onBlur={commit}
 				onKeyDown={(e) => {
@@ -41,21 +40,21 @@ const EditableCell: React.FC<EditableCellProps> = ({
 						setEditing(false);
 					}
 				}}
-				autoFocus
 			/>
 		);
 	}
 
 	return (
-		<span
-			className={`goals-editable ${className ?? ""}`}
+		<button
+			type="button"
+			className={`gl-editable ${className ?? ""}`}
 			onClick={() => {
 				setDraft(value);
 				setEditing(true);
 			}}
 		>
-			{value || <span className="goals-placeholder">{placeholder}</span>}
-		</span>
+			{value || <span className="gl-placeholder">{placeholder}</span>}
+		</button>
 	);
 };
 

@@ -1,4 +1,4 @@
-import { ArrowDownLeft, ArrowUpRight, RefreshCw } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, RefreshCw } from "lucide-react";
 import type React from "react";
 import { useEffect, useMemo, useState } from "react";
 import AddCryptoModal from "../../components/investments/AddCryptoModal";
@@ -7,6 +7,8 @@ import { getActiveAccounts } from "../../services/db/finance";
 import { getAllCrypto } from "../../services/db/investments";
 import { centsToBrl } from "../../services/formats";
 import { formatQty, profitPct } from "../../services/investmentsHelper";
+import { useTheme } from "../../services/theme";
+import { themeCopy } from "../../services/themeCopy";
 import type { Account, CryptoAsset } from "../../types/IFinance";
 
 const fetchCryptoPrices = async (
@@ -32,6 +34,8 @@ const fetchCryptoPrices = async (
 };
 
 const Crypto: React.FC = () => {
+	const theme = useTheme();
+	const copy = { tag: themeCopy(theme).holdings.cryptoTag };
 	const [assets, setAssets] = useState<CryptoAsset[]>([]);
 	const [accounts, setAccounts] = useState<Account[]>([]);
 	const [prices, setPrices] = useState<Record<string, number>>({});
@@ -87,7 +91,7 @@ const Crypto: React.FC = () => {
 	);
 
 	return (
-		<main id="crypto">
+		<main id="crypto-v2" className="hd-page">
 			{showAdd && (
 				<AddCryptoModal
 					accounts={accounts}
@@ -109,63 +113,55 @@ const Crypto: React.FC = () => {
 			)}
 
 			{/* ── header ── */}
-			<div className="crypto-header">
-				<div className="crypto-header-left">
+			<div className="hd-head">
+				<div className="hd-title">
 					<h1>Crypto</h1>
-					<div className="crypto-totals">
-						<div className="crypto-total-item">
+					<span className="hd-tag">{copy.tag}</span>
+					<div className="hd-totals">
+						<div>
 							<span>Cost</span>
 							<strong>{centsToBrl(totalCost)}</strong>
 						</div>
-						<div className="crypto-total-divider" />
-						<div className="crypto-total-item">
+						<div>
 							<span>Value</span>
-							<strong>{centsToBrl(totalValue)}</strong>
+							<strong className="is-up">{centsToBrl(totalValue)}</strong>
 						</div>
 						{totalCost > 0 && (
-							<>
-								<div className="crypto-total-divider" />
-								<div className="crypto-total-item">
-									<span>Profit</span>
-									<strong
-										className={
-											totalValue >= totalCost ? "positive" : "negative"
-										}
-									>
-										{totalValue >= totalCost ? "+" : ""}
-										{centsToBrl(totalValue - totalCost)} (
-										{(((totalValue - totalCost) / totalCost) * 100).toFixed(2)}
+							<div>
+								<span>Profit</span>
+								<strong
+									className={totalValue >= totalCost ? "is-up" : "is-down"}
+								>
+									{totalValue >= totalCost ? "+" : ""}
+									{centsToBrl(totalValue - totalCost)}{" "}
+									<small>
+										({(((totalValue - totalCost) / totalCost) * 100).toFixed(2)}
 										%)
-									</strong>
-								</div>
-							</>
+									</small>
+								</strong>
+							</div>
 						)}
 					</div>
 				</div>
-				<div className="crypto-header-actions">
+				<div className="hd-actions">
 					<button
 						type="button"
-						className="crypto-refresh-btn"
 						onClick={handleRefresh}
 						disabled={refreshing || assets.length === 0}
 					>
-						<RefreshCw size={13} className={refreshing ? "spinning" : ""} />
+						<RefreshCw size={13} className={refreshing ? "is-spinning" : ""} />
 						{refreshing ? "Updating..." : "Refresh"}
 					</button>
-					<button
-						type="button"
-						className="crypto-add-btn"
-						onClick={() => setShowAdd(true)}
-					>
+					<button type="button" className="is-buy" onClick={() => setShowAdd(true)}>
 						+ Add
 					</button>
 				</div>
 			</div>
 
 			{/* ── cards ── */}
-			<div className="crypto-grid">
+			<div className="hd-grid">
 				{assets.length === 0 && (
-					<div className="crypto-empty">
+					<div className="hd-empty">
 						No crypto assets yet. Click Add to get started.
 					</div>
 				)}
@@ -177,68 +173,54 @@ const Crypto: React.FC = () => {
 					const hasPrice = currentPrice > 0;
 
 					return (
-						<div
+						<article
 							key={asset.id}
-							className={`crypto-card ${isPositive ? "positive" : "negative"}`}
+							className={`hd-card ${hasPrice ? (isPositive ? "is-profit" : "is-loss") : ""}`}
 						>
-							<div className="crypto-card-top">
-								<div className="crypto-card-identity">
-									<span className="crypto-symbol">{asset.symbol}</span>
-									<span className="crypto-coin">{asset.coin}</span>
+							<div className="hd-card-top">
+								<div>
+									<h3>{asset.symbol}</h3>
+									<p>
+										<span>{asset.coin}</span>
+									</p>
 								</div>
-								<div className="crypto-card-right">
-									{hasPrice ? (
-										isPositive ? (
-											<ArrowUpRight size={16} className="trend-icon positive" />
-										) : (
-											<ArrowDownLeft
-												size={16}
-												className="trend-icon negative"
-											/>
-										)
-									) : null}
-									<span className="crypto-exchange">{asset.exchange}</span>
-								</div>
+								<span className="hd-badge">{asset.exchange}</span>
 							</div>
 
-							<div className="crypto-card-stats">
-								<div className="crypto-stat">
+							<div className="hd-stats">
+								<div>
 									<span>Quantity</span>
 									<strong>{formatQty(asset.quantity)}</strong>
 								</div>
-								<div className="crypto-stat">
+								<div>
 									<span>Avg Price</span>
 									<strong>{centsToBrl(asset.avg_price_cents)}</strong>
 								</div>
-								<div className="crypto-stat">
+								<div>
 									<span>Current</span>
-									<strong className={hasPrice ? "" : "no-price"}>
-										{hasPrice ? centsToBrl(currentPrice) : "—"}
-									</strong>
+									<strong>{hasPrice ? centsToBrl(currentPrice) : "—"}</strong>
 								</div>
 							</div>
 
-							<div className="crypto-card-values">
-								<div className="crypto-value-row">
+							<div className="hd-rows">
+								<div>
 									<span>Cost</span>
 									<strong>{centsToBrl(asset.total_paid_cents)}</strong>
 								</div>
-								<div className="crypto-value-row">
+								<div>
 									<span>Value</span>
 									<strong>{hasPrice ? centsToBrl(currentValue) : "—"}</strong>
 								</div>
 							</div>
 
 							{hasPrice && (
-								<div
-									className={`crypto-profit ${isPositive ? "positive" : "negative"}`}
-								>
-									{isPositive ? (
-										<ArrowUpRight size={11} />
-									) : (
-										<ArrowDownLeft size={11} />
-									)}
-									<span>
+								<div className="hd-foot">
+									<span className={isPositive ? "is-up" : "is-down"}>
+										{isPositive ? (
+											<ArrowUpRight size={12} />
+										) : (
+											<ArrowDownRight size={12} />
+										)}
 										{isPositive ? "+" : ""}
 										{centsToBrl(profit)} (
 										{profitPct(asset.total_paid_cents, currentValue)}%)
@@ -248,12 +230,12 @@ const Crypto: React.FC = () => {
 
 							<button
 								type="button"
-								className="crypto-sell-btn"
+								className="hd-sell"
 								onClick={() => setSelling(asset)}
 							>
 								Sell
 							</button>
-						</div>
+						</article>
 					);
 				})}
 			</div>

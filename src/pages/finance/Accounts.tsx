@@ -9,6 +9,9 @@ import {
 	unarchiveAccount,
 } from "../../services/db/finance";
 import { centsToBrl } from "../../services/formats";
+import { useTheme } from "../../services/theme";
+import { themeAsset } from "../../services/themeAssets";
+import { themeCopy } from "../../services/themeCopy";
 import type { Account, AccountType } from "../../types/IFinance";
 
 const typeLabel: Record<AccountType, string> = {
@@ -20,6 +23,8 @@ const typeLabel: Record<AccountType, string> = {
 };
 
 const Accounts: React.FC = () => {
+	const theme = useTheme();
+	const copy = themeCopy(theme).accounts;
 	const [accounts, setAccounts] = useState<Account[]>([]);
 	const [modalOpen, setModalOpen] = useState(false);
 	const [editingAccount, setEditingAccount] = useState<Account | undefined>();
@@ -59,89 +64,96 @@ const Accounts: React.FC = () => {
 		fetch();
 	};
 
-	const totalBalance = active.reduce((sum, a) => {
-		return sum + a.balance_cents;
-	}, 0);
+	const totalBalance = active.reduce((sum, a) => sum + a.balance_cents, 0);
+
+	const card = (account: Account, isArchived: boolean) => (
+		<div
+			key={account.id}
+			className={`ac-card is-${account.type}${isArchived ? " is-archived" : ""}`}
+		>
+			<div className="ac-card-top">
+				<span className="ac-type">{typeLabel[account.type]}</span>
+				<div className="ac-tools">
+					{isArchived ? (
+						<>
+							<button
+								type="button"
+								onClick={() => handleUnarchive(account.id)}
+								aria-label="Restore"
+							>
+								<ArchiveRestore size={13} />
+							</button>
+							<button
+								type="button"
+								className="is-danger"
+								onClick={() => handleDelete(account.id)}
+								aria-label="Delete"
+							>
+								<X size={13} />
+							</button>
+						</>
+					) : (
+						<>
+							<button
+								type="button"
+								onClick={() => openEdit(account)}
+								aria-label="Edit"
+							>
+								<Pencil size={13} />
+							</button>
+							<button
+								type="button"
+								onClick={() => handleArchive(account.id)}
+								aria-label="Archive"
+							>
+								<Archive size={13} />
+							</button>
+						</>
+					)}
+				</div>
+			</div>
+			<h2 className="ac-name">{account.name}</h2>
+			<div className="ac-foot">
+				<span>{copy.flavor[account.type]}</span>
+				<strong className={account.balance_cents < 0 ? "is-negative" : ""}>
+					{centsToBrl(account.balance_cents)}
+				</strong>
+			</div>
+		</div>
+	);
 
 	return (
-		<main id="accounts">
-			<div className="accounts-header">
-				<div className="accounts-title">
+		<main id="accounts-v2">
+			<div className="ac-head">
+				<div className="ac-title">
+					<img src={themeAsset(theme, "logo")} alt="" />
 					<h1>Accounts</h1>
-					<span className="net-worth">{centsToBrl(totalBalance)}</span>
+					<span className="ac-total">
+						Total Balance: <strong>{centsToBrl(totalBalance)}</strong>
+					</span>
 				</div>
-				<div className="accounts-actions">
+				<div className="ac-actions">
 					<button
 						type="button"
-						className="toggle-archived"
+						className="ac-btn"
 						onClick={() => setShowArchived(!showArchived)}
 					>
-						{showArchived ? "Hide Archived" : "Show Archived"}
+						<Archive size={12} />
+						{showArchived ? "Hide" : "Show"} Archived ({archived.length})
 					</button>
-					<button type="button" className="create-btn" onClick={openCreate}>
-						<Plus size={16} />
-						Create
+					<button type="button" className="ac-btn is-primary" onClick={openCreate}>
+						<Plus size={12} />
+						Create Account
 					</button>
 				</div>
 			</div>
 
-			<div className="accounts-grid">
-				{active.map((account) => (
-					<div key={account.id} className={`account-card type-${account.type}`}>
-						<div className="card-top">
-							<span className="account-type">{typeLabel[account.type]}</span>
-							<div className="card-actions">
-								<button type="button" onClick={() => openEdit(account)}>
-									<Pencil size={13} />
-								</button>
-								<button type="button" onClick={() => handleArchive(account.id)}>
-									<Archive size={13} />
-								</button>
-							</div>
-						</div>
-						<div className="card-name">{account.name}</div>
-						<div
-							className={`card-balance ${account.balance_cents < 0 ? "negative" : ""}`}
-						>
-							{centsToBrl(account.balance_cents)}
-						</div>
-					</div>
-				))}
-			</div>
+			<div className="ac-grid">{active.map((a) => card(a, false))}</div>
 
 			{showArchived && archived.length > 0 && (
 				<>
-					<h2 className="archived-title">Archived</h2>
-					<div className="accounts-grid archived">
-						{archived.map((account) => (
-							<div key={account.id} className="account-card archived-card">
-								<div className="card-top">
-									<span className="account-type">
-										{typeLabel[account.type]}
-									</span>
-									<div className="card-actions">
-										<button
-											type="button"
-											onClick={() => handleUnarchive(account.id)}
-										>
-											<ArchiveRestore size={13} />
-										</button>
-										<button
-											type="button"
-											className="delete-btn"
-											onClick={() => handleDelete(account.id)}
-										>
-											<X size={13} />
-										</button>
-									</div>
-								</div>
-								<div className="card-name">{account.name}</div>
-								<div className="card-balance">
-									{centsToBrl(account.balance_cents)}
-								</div>
-							</div>
-						))}
-					</div>
+					<h2 className="ac-archived-title">Archived</h2>
+					<div className="ac-grid">{archived.map((a) => card(a, true))}</div>
 				</>
 			)}
 

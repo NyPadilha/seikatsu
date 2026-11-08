@@ -1,28 +1,36 @@
 import type React from "react";
+import { useCallback, useEffect, useState } from "react";
+import GoalsHeader from "../components/goals/GoalsHeader";
 import GoalsSection from "../components/goals/GoalsSection";
 import ListSection from "../components/goals/ListSection";
 import SetupTable from "../components/goals/SetupTable";
+import { getAllSetupItems } from "../services/db/goals";
+import type { SetupItem } from "../types/IGoals";
 
 const Goals: React.FC = () => {
+	const [items, setItems] = useState<SetupItem[]>([]);
+
+	const loadItems = useCallback(async () => {
+		setItems(await getAllSetupItems());
+	}, []);
+
+	useEffect(() => {
+		loadItems();
+	}, [loadItems]);
+
 	return (
-		<main id="goals">
-			<div className="goals-header">
-				<h1>Goals</h1>
-			</div>
+		<main id="goals-v2">
+			<GoalsHeader items={items} />
 
-			<div className="goals-content">
-				{/* Setup table — full width */}
-				<SetupTable />
+			<div className="gl-content">
+				<SetupTable items={items} onChange={loadItems} />
 
-				{/* Goals — two columns */}
-				<div className="goals-columns">
-					<div className="goals-section">
-						<GoalsSection type="short" title="Short Term Goals" />
-						<GoalsSection type="annual" title="Annual Goals" />
+				<div className="gl-columns">
+					<div className="gl-column">
+						<GoalsSection type="short" />
+						<GoalsSection type="annual" />
 					</div>
-
-					{/* Buy & Sell lists */}
-					<div className="goals-section">
+					<div className="gl-column">
 						<ListSection type="buy" />
 						<ListSection type="sell" />
 					</div>

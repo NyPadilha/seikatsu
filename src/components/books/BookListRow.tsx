@@ -1,7 +1,9 @@
-import { BookOpenText, CircleX, ScrollText, Star } from "lucide-react";
+import { Book as BookIcon, ScrollText, Star } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
 import { deleteBook, updateBook } from "../../services/db/books";
+import { useTheme } from "../../services/theme";
+import { themeAsset } from "../../services/themeAssets";
 import type { Book, Status, Type } from "../../types/IBooks";
 
 interface BookListRowProps {
@@ -15,6 +17,7 @@ const BookListRow: React.FC<BookListRowProps> = ({
 	onDelete,
 	onUpdate,
 }) => {
+	const theme = useTheme();
 	const [id] = useState<number>(book.id);
 	const [title, setTitle] = useState<string>(book.title);
 	const [author, setAuthor] = useState<string>(book.author);
@@ -62,8 +65,6 @@ const BookListRow: React.FC<BookListRowProps> = ({
 		setIsEditingReadTimes(false);
 	};
 
-	const statusClass = `status-select status--${status.replace(/\s+/g, "-")}`;
-
 	const handleTypeChange = async () => {
 		const newType = type === "book" ? "magazine" : "book";
 		await updateBook(id, { type: newType });
@@ -71,15 +72,15 @@ const BookListRow: React.FC<BookListRowProps> = ({
 	};
 
 	return (
-		<tr>
-			<td className="type" onClick={handleTypeChange}>
-				{type === "book" ? (
-					<BookOpenText size={16} />
-				) : type === "magazine" ? (
-					<ScrollText size={16} />
-				) : null}
+		<tr className={`bk-row is-${status}`}>
+			<td className="bk-type" onClick={handleTypeChange}>
+				{type === "magazine" ? (
+					<ScrollText size={14} />
+				) : (
+					<BookIcon size={14} />
+				)}
 			</td>
-			<td className="title" onDoubleClick={() => setIsEditingTitle(true)}>
+			<td className="bk-title" onDoubleClick={() => setIsEditingTitle(true)}>
 				{isEditingTitle ? (
 					<input
 						type="text"
@@ -93,7 +94,7 @@ const BookListRow: React.FC<BookListRowProps> = ({
 					title
 				)}
 			</td>
-			<td className="author" onDoubleClick={() => setIsEditingAuthor(true)}>
+			<td className="bk-author" onDoubleClick={() => setIsEditingAuthor(true)}>
 				{isEditingAuthor ? (
 					<input
 						type="text"
@@ -107,12 +108,12 @@ const BookListRow: React.FC<BookListRowProps> = ({
 					author
 				)}
 			</td>
-			<td className="status">
+			<td className="bk-status">
 				<select
 					name="status"
 					value={status}
 					onChange={({ target }) => handleStatus(target.value as Status)}
-					className={statusClass}
+					className={`bk-status-select is-${status}`}
 				>
 					<option value="on-hold">On-Hold</option>
 					<option value="reading">Reading</option>
@@ -123,7 +124,7 @@ const BookListRow: React.FC<BookListRowProps> = ({
 				</select>
 			</td>
 			<td
-				className={`rating ${rating === 10 ? "rating--perfect" : ""}`}
+				className={`bk-rating${rating === 10 ? " is-perfect" : ""}`}
 				onDoubleClick={() => setIsEditingRating(true)}
 			>
 				{isEditingRating ? (
@@ -139,42 +140,27 @@ const BookListRow: React.FC<BookListRowProps> = ({
 						step={0.5}
 					/>
 				) : (
-					<div className="stars">
+					<div className="bk-stars">
 						{[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((star) => {
 							const fill = Math.min(Math.max(rating - (star - 1), 0), 1);
 							if (fill >= 1) {
-								return <Star key={star} size={14} strokeWidth={4} />;
+								return <Star key={star} size={11} className="is-full" />;
 							}
 							if (fill >= 0.5) {
 								return (
-									<span key={star} className="star-half-wrap">
-										<Star
-											size={14}
-											strokeWidth={4}
-											className="star-half-filled"
-										/>
-										<Star
-											size={14}
-											strokeWidth={1}
-											className="star-half-empty"
-										/>
+									<span key={star} className="bk-star-half">
+										<Star size={11} className="is-full" />
+										<Star size={11} />
 									</span>
 								);
 							}
-							return (
-								<Star
-									key={star}
-									size={14}
-									strokeWidth={1}
-									absoluteStrokeWidth={false}
-								/>
-							);
+							return <Star key={star} size={11} />;
 						})}
 					</div>
 				)}
 			</td>
 			<td
-				className="read-times"
+				className="bk-times"
 				onDoubleClick={() => setIsEditingReadTimes(true)}
 			>
 				{isEditingReadTimes ? (
@@ -190,8 +176,10 @@ const BookListRow: React.FC<BookListRowProps> = ({
 					readTimes
 				)}
 			</td>
-			<td className="delete" onClick={() => delBook()}>
-				<CircleX size={14} />
+			<td className="bk-del">
+				<button type="button" onClick={delBook} aria-label={`Delete ${title}`}>
+					<img src={themeAsset(theme, "close")} alt="" />
+				</button>
 			</td>
 		</tr>
 	);

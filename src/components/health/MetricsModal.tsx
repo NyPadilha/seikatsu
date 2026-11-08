@@ -38,9 +38,9 @@ const MetricsModal: React.FC<MetricsModalProps> = ({
 	};
 
 	return (
-		<div className="health-modal-backdrop" onClick={onClose}>
-			<div className="health-modal" onClick={(e) => e.stopPropagation()}>
-				<button type="button" className="health-modal-close" onClick={onClose}>
+		<div className="hl-modal-backdrop" onClick={onClose}>
+			<div className="hl-modal" onClick={(e) => e.stopPropagation()}>
+				<button type="button" className="hl-modal-close" onClick={onClose}>
 					<X size={14} />
 				</button>
 				<h2>Log Body Metrics</h2>
@@ -54,7 +54,7 @@ const MetricsModal: React.FC<MetricsModalProps> = ({
 					/>
 				</label>
 
-				<div className="health-modal-row">
+				<div className="hl-modal-row">
 					<label>
 						<span>Weight (kg)</span>
 						<input
@@ -100,7 +100,7 @@ const MetricsModal: React.FC<MetricsModalProps> = ({
 
 				<button
 					type="button"
-					className="health-modal-save"
+					className="hl-modal-save"
 					onClick={handleSave}
 				>
 					Save

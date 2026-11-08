@@ -24,8 +24,8 @@ const BioAgeModal: React.FC<BioAgeModalProps> = ({ onSave, onClose }) => {
 			? Number.parseFloat((waistNum / heightNum).toFixed(3))
 			: null;
 	const sitNum = Number.parseFloat(sitReach) || null;
-	const reactNum = Number.parseInt(reaction) || null;
-	const pushNum = Number.parseInt(pushUps) || null;
+	const reactNum = Number.parseInt(reaction, 10) || null;
+	const pushNum = Number.parseInt(pushUps, 10) || null;
 
 	const estimated = estimateBioAge(whRatio, sitNum, reactNum, pushNum);
 
@@ -43,9 +43,9 @@ const BioAgeModal: React.FC<BioAgeModalProps> = ({ onSave, onClose }) => {
 	};
 
 	return (
-		<div className="health-modal-backdrop" onClick={onClose}>
-			<div className="health-modal wide" onClick={(e) => e.stopPropagation()}>
-				<button type="button" className="health-modal-close" onClick={onClose}>
+		<div className="hl-modal-backdrop" onClick={onClose}>
+			<div className="hl-modal wide" onClick={(e) => e.stopPropagation()}>
+				<button type="button" className="hl-modal-close" onClick={onClose}>
 					<X size={14} />
 				</button>
 				<h2>BioAge Test</h2>
@@ -60,7 +60,7 @@ const BioAgeModal: React.FC<BioAgeModalProps> = ({ onSave, onClose }) => {
 				</label>
 
 				<div className="bioage-section-title">W/H Ratio (calculated)</div>
-				<div className="health-modal-row">
+				<div className="hl-modal-row">
 					<label>
 						<span>Waist (cm)</span>
 						<input
@@ -89,7 +89,7 @@ const BioAgeModal: React.FC<BioAgeModalProps> = ({ onSave, onClose }) => {
 				</div>
 
 				<div className="bioage-section-title">Tests</div>
-				<div className="health-modal-row">
+				<div className="hl-modal-row">
 					<label>
 						<span>Sit & Reach (cm)</span>
 						<input
@@ -130,7 +130,7 @@ const BioAgeModal: React.FC<BioAgeModalProps> = ({ onSave, onClose }) => {
 
 				<button
 					type="button"
-					className="health-modal-save"
+					className="hl-modal-save"
 					onClick={handleSave}
 				>
 					Save

@@ -2,12 +2,23 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 import { ChevronLeft, House, Minus, X } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { type ThemeName, setTheme, useTheme } from "../services/theme";
+import { themeAsset } from "../services/themeAssets";
+import { deskLabel, themeCopy } from "../services/themeCopy";
 
 const win = getCurrentWindow();
 
+const THEME_OPTIONS: { name: ThemeName; label: string }[] = [
+	{ name: "orthodox", label: "Orthodox" },
+	{ name: "psychedelic", label: "Psychedelic Heptagram" },
+];
+
 const TitleBar: React.FC = () => {
 	const [isMax, setIsMax] = useState(false);
+	const theme = useTheme();
+	const copy = themeCopy(theme);
+	const { pathname, search } = useLocation();
 
 	const minimize = () => win.minimize();
 	const close = () => win.close();
@@ -89,6 +100,24 @@ const TitleBar: React.FC = () => {
 				<button type="button" onClick={goBack} className="back">
 					<ChevronLeft size={16} strokeWidth={3} />
 				</button>
+				<span className="tb-divider" />
+				<span className="tb-dot" />
+				<span className="tb-desk">{deskLabel(copy, pathname, search)}</span>
+			</div>
+
+			<div className="theme-switch" role="group" aria-label="Theme">
+				{THEME_OPTIONS.map((opt) => (
+					<button
+						key={opt.name}
+						type="button"
+						className={theme === opt.name ? "is-active" : ""}
+						aria-pressed={theme === opt.name}
+						onClick={() => setTheme(opt.name)}
+					>
+						<img src={themeAsset(theme, `toggle-${opt.name}`)} alt="" />
+						<span>{opt.label}</span>
+					</button>
+				))}
 			</div>
 
 			<div className="window-controls">

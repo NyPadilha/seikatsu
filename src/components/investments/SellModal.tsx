@@ -69,24 +69,24 @@ const SellModal: React.FC<SellModalProps> = ({
 	};
 
 	return (
-		<div className="fi-modal-backdrop" onClick={onClose}>
-			<div className="fi-modal" onClick={(e) => e.stopPropagation()}>
-				<button type="button" className="fi-modal-close" onClick={onClose}>
+		<div className="dy-modal-backdrop" onClick={onClose}>
+			<div className="dy-modal" onClick={(e) => e.stopPropagation()}>
+				<button type="button" className="dy-modal-close" onClick={onClose}>
 					<X size={14} />
 				</button>
-				<h2>Redeem / Sell Early</h2>
-				<p className="fi-asset-name">{asset.name}</p>
+				<h2 className="dy-modal-title">Redeem / Sell Early</h2>
+				<p className="hd-sub">{asset.name}</p>
 
-				<div className="fi-sell-info">
-					<div className="fi-sell-row">
+				<div className="hd-info">
+					<div className="hd-info-row">
 						<span>Total quantity</span>
 						<strong>{asset.quantity}</strong>
 					</div>
-					<div className="fi-sell-row">
+					<div className="hd-info-row">
 						<span>Applied per unit</span>
 						<strong>{centsToBrl(appliedPerUnit)}</strong>
 					</div>
-					<div className="fi-sell-row">
+					<div className="hd-info-row">
 						<span>Net per unit</span>
 						<strong>{centsToBrl(netPerUnit)}</strong>
 					</div>
@@ -126,13 +126,13 @@ const SellModal: React.FC<SellModalProps> = ({
 				</label>
 
 				{account && (
-					<p className="fi-account-note">
+					<p className="hd-note">
 						Will add to: <strong>{account.name}</strong>
 					</p>
 				)}
 
 				{sellQty < asset.quantity && (
-					<p className="fi-partial-note">
+					<p className="hd-note">
 						Selling {sellQty} of {asset.quantity} — {asset.quantity - sellQty}{" "}
 						will remain
 					</p>
@@ -140,7 +140,7 @@ const SellModal: React.FC<SellModalProps> = ({
 
 				<button
 					type="button"
-					className="fi-modal-save sell"
+					className="dy-modal-save is-transfer"
 					onClick={handleSell}
 				>
 					{sellQty >= asset.quantity

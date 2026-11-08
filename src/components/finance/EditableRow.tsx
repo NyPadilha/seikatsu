@@ -3,6 +3,9 @@ import { useState } from "react";
 import { brlInputToCents } from "../../services/formats";
 import { fmtBrl } from "../../services/monthlyCashFlowHelper";
 
+// the "R$" has its own column
+const amount = (cents: number) => fmtBrl(cents).replace(/R\$\s*/, "");
+
 interface EditableRowProps {
 	label: string;
 	value: number;
@@ -54,7 +57,7 @@ const EditableRow: React.FC<EditableRowProps> = ({
 					/>
 				) : (
 					<span className={value > 0 ? "fa-has-value" : "fa-zero"}>
-						{value > 0 ? fmtBrl(value) : "-"}
+						{value > 0 ? amount(value) : "-"}
 					</span>
 				)}
 			</td>

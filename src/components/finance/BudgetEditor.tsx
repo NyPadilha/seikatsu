@@ -1,4 +1,4 @@
-import { Plus, Trash2 } from "lucide-react";
+import { Check, SlidersHorizontal, Trash2 } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
 import {
@@ -7,26 +7,33 @@ import {
 	setBudgetGroupCategories,
 	updateBudgetGroup,
 } from "../../services/db/finance";
+import { centsToBrl } from "../../services/formats";
+import { useTheme } from "../../services/theme";
+import { themeCopy } from "../../services/themeCopy";
 import type { BudgetGroupWithCategories, Category } from "../../types/IFinance";
 import AssignModal from "./AssignModal";
 
 interface BudgetEditorProps {
 	groups: BudgetGroupWithCategories[];
 	allCategories: Category[];
+	salaryBase: number;
 	onChange: () => void;
 }
 
 const BudgetEditor: React.FC<BudgetEditorProps> = ({
 	groups,
 	allCategories,
+	salaryBase,
 	onChange,
 }) => {
+	const theme = useTheme();
+	const copy = themeCopy(theme).finance.budget;
 	const [assigningGroup, setAssigningGroup] =
 		useState<BudgetGroupWithCategories | null>(null);
 	const [newName, setNewName] = useState("");
-	const [newColor, setNewColor] = useState("#888888");
+	const [newColor, setNewColor] = useState("#a855f7");
 	const total = groups.reduce((s, g) => s + g.percentage, 0);
-	const over = total > 100;
+	const state = total > 100 ? "over" : total === 100 ? "ok" : "under";
 
 	const handleSlider = async (id: number, val: number) => {
 		await updateBudgetGroup(id, { percentage: val });
@@ -55,7 +62,7 @@ const BudgetEditor: React.FC<BudgetEditorProps> = ({
 	};
 
 	return (
-		<div className="budget-editor">
+		<section className="fn-card fn-editor">
 			{assigningGroup && (
 				<AssignModal
 					group={assigningGroup}
@@ -65,98 +72,105 @@ const BudgetEditor: React.FC<BudgetEditorProps> = ({
 				/>
 			)}
 
-			<div className="budget-editor-header">
-				<h3>Budget Allocation</h3>
-				<span
-					className={`total-badge ${over ? "over" : total === 100 ? "ok" : "under"}`}
-				>
-					{total}%{" "}
-					{over
-						? "⚠ over 100%"
-						: total === 100
-							? "✓"
-							: `(${100 - total}% unallocated)`}
-				</span>
-			</div>
-
-			<div className="budget-groups">
-				{groups.map((g) => (
-					<div key={g.id} className="budget-group-row">
-						<div className="group-top">
-							<span
-								className="group-dot"
-								style={{ backgroundColor: g.color }}
-							/>
-							<span className="group-name">{g.name}</span>
-							<span className="group-pct">{g.percentage}%</span>
-							<button
-								type="button"
-								className="group-assign"
-								onClick={() => setAssigningGroup(g)}
-								title="Assign categories"
-							>
-								categories
-							</button>
-							<button
-								type="button"
-								className="group-delete"
-								onClick={() => handleDelete(g.id)}
-								disabled={g.name === "Investments"}
-								style={{ opacity: g.name === "Investments" ? 0 : undefined }}
-								title={
-									g.name === "Investments"
-										? "Cannot delete Investments group"
-										: "Delete"
-								}
-							>
-								<Trash2 size={11} />
-							</button>
-						</div>
-						<input
-							type="range"
-							min={0}
-							max={100}
-							value={g.percentage}
-							style={{ accentColor: g.color }}
-							onChange={(e) => handleSlider(g.id, Number(e.target.value))}
-						/>
-						<div className="assigned-cats">
-							{g.category_ids.map((id) => {
-								const cat = allCategories.find((c) => c.id === id);
-								return cat ? (
-									<span
-										key={id}
-										className="cat-chip"
-										style={{ borderColor: g.color }}
-									>
-										{cat.name}
-									</span>
-								) : null;
-							})}
-						</div>
+			{/* the card follows the height of its neighbours; the list scrolls */}
+			<div className="fn-editor-inner">
+				<div className="fn-head">
+					<div className="fn-title">
+						<SlidersHorizontal size={14} />
+						<h2>{copy.title}</h2>
 					</div>
-				))}
-			</div>
+					<span className={`fn-total is-${state}`}>
+						{total}%{" "}
+						{state === "ok" ? (
+							<Check size={11} />
+						) : state === "over" ? (
+							"⚠ over"
+						) : (
+							`(${100 - total}% free)`
+						)}
+					</span>
+				</div>
+				<p className="fn-sub">{copy.sub}</p>
 
-			<div className="budget-add">
-				<input
-					type="color"
-					value={newColor}
-					onChange={(e) => setNewColor(e.target.value)}
-					className="color-picker"
-				/>
-				<input
-					type="text"
-					placeholder="New group name"
-					value={newName}
-					onChange={(e) => setNewName(e.target.value)}
-					onKeyDown={(e) => e.key === "Enter" && handleCreate()}
-				/>
-				<button type="button" onClick={handleCreate}>
-					<Plus size={13} /> Add
-				</button>
+				<div className="fn-groups">
+					{groups.map((g) => (
+						<div key={g.id} className="fn-group">
+							<div className="fn-group-top">
+								<span className="fn-group-name">
+									<i style={{ backgroundColor: g.color }} />
+									{g.name}
+								</span>
+								<span className="fn-group-pct">{g.percentage}%</span>
+								<span className="fn-group-amount">
+									{centsToBrl(Math.round((g.percentage / 100) * salaryBase))}
+								</span>
+								<button
+									type="button"
+									className="fn-group-assign"
+									onClick={() => setAssigningGroup(g)}
+									title="Assign categories"
+								>
+									Categories
+								</button>
+								<button
+									type="button"
+									className="fn-group-delete"
+									onClick={() => handleDelete(g.id)}
+									disabled={g.name === "Investments"}
+									title={
+										g.name === "Investments"
+											? "Cannot delete Investments group"
+											: "Delete"
+									}
+								>
+									<Trash2 size={11} />
+								</button>
+							</div>
+							<input
+								type="range"
+								className="fn-range"
+								min={0}
+								max={100}
+								value={g.percentage}
+								style={{ "--pct": `${g.percentage}%` } as React.CSSProperties}
+								onChange={(e) => handleSlider(g.id, Number(e.target.value))}
+							/>
+							{g.category_ids.length > 0 && (
+								<div className="fn-chips">
+									{g.category_ids.map((id) => {
+										const cat = allCategories.find((c) => c.id === id);
+										return cat ? (
+											<span key={id} style={{ "--c": g.color } as React.CSSProperties}>
+												{cat.name}
+											</span>
+										) : null;
+									})}
+								</div>
+							)}
+						</div>
+					))}
+				</div>
+
+				<div className="fn-add">
+					<input
+						type="color"
+						value={newColor}
+						onChange={(e) => setNewColor(e.target.value)}
+						className="fn-color"
+					/>
+					<input
+						type="text"
+						placeholder="New group name..."
+						value={newName}
+						onChange={(e) => setNewName(e.target.value)}
+						onKeyDown={(e) => e.key === "Enter" && handleCreate()}
+					/>
+					<button type="button" onClick={handleCreate}>
+						+ Add
+					</button>
+				</div>
 			</div>
-		</div>
+		</section>
 	);
 };
 

@@ -1,5 +1,6 @@
 import type React from "react";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { CircleDot, SlidersHorizontal, Wallet } from "lucide-react";
 import { Link } from "react-router-dom";
 import AllocTable from "../../components/investments/AllocTable";
 import PieCard from "../../components/investments/PieCard";
@@ -17,6 +18,8 @@ import {
 	saveTargets,
 } from "../../services/investmentsHelper";
 import { fmtBrl } from "../../services/monthlyCashFlowHelper";
+import { useTheme } from "../../services/theme";
+import { themeCopy } from "../../services/themeCopy";
 import type {
 	Account,
 	AllocRow,
@@ -52,6 +55,8 @@ const bucketOf = (a: AssetWithPaper): string =>
 	isCryptoAsset(a) ? "Crypto" : a.category;
 
 const Investments: React.FC = () => {
+	const theme = useTheme();
+	const copy = themeCopy(theme).investments;
 	const [assets, setAssets] = useState<AssetWithPaper[]>([]);
 	const [fixedIncome, setFixedIncome] = useState<FixedIncomeAsset[]>([]);
 	const [crypto, setCrypto] = useState<CryptoAsset[]>([]);
@@ -307,46 +312,48 @@ const Investments: React.FC = () => {
 	);
 
 	return (
-		<main id="investments">
-			{/* ── nav ── */}
-			<div className="inv-nav">
-				<Link to="/assets" className="inv-nav-btn">
-					Assets
-				</Link>
-				<Link to="/first-allocation" className="inv-nav-btn">
-					First Allocation
-				</Link>
-			</div>
+		<main id="investments-v2">
+			<div className="iv-content">
+				{/* ── nav + portfolio totals ── */}
+				<div className="iv-top">
+					<div className="iv-nav">
+						<Link to="/assets">
+							<Wallet size={12} />
+							Assets
+						</Link>
+						<Link to="/first-allocation">
+							<SlidersHorizontal size={12} />
+							First Allocation
+						</Link>
+					</div>
 
-			{/* ── summary ── */}
-			<div className="inv-summary">
-				<div className="inv-summary-item">
-					<span>Fixed Income</span>
-					<strong>{fmtBrl(totalFixed)}</strong>
+					<div className="iv-totals">
+						<div>
+							<span>Fixed Income</span>
+							<strong>{fmtBrl(totalFixed)}</strong>
+						</div>
+						<div>
+							<span>Variable Assets</span>
+							<strong>{fmtBrl(totalVariable)}</strong>
+						</div>
+						<div>
+							<span>Crypto</span>
+							<strong>{fmtBrl(totalCrypto)}</strong>
+						</div>
+						<div className="is-total">
+							<span>Total Portfolio</span>
+							<strong>{fmtBrl(totalAll)}</strong>
+						</div>
+					</div>
 				</div>
-				<div className="inv-summary-divider" />
-				<div className="inv-summary-item">
-					<span>Variable Assets</span>
-					<strong>{fmtBrl(totalVariable)}</strong>
-				</div>
-				<div className="inv-summary-divider" />
-				<div className="inv-summary-item">
-					<span>Crypto</span>
-					<strong>{fmtBrl(totalCrypto)}</strong>
-				</div>
-				<div className="inv-summary-divider" />
-				<div className="inv-summary-item total">
-					<span>Total Portfolio</span>
-					<strong>{fmtBrl(totalAll)}</strong>
-				</div>
-			</div>
 
-			{loading && <div className="inv-loading">Loading portfolio data...</div>}
+				{loading && (
+					<div className="iv-loading">Loading portfolio data...</div>
+				)}
 
-			{!loading && (
-				<>
-					{/* ── allocation tables ── */}
-					<div className="inv-tables">
+				{!loading && (
+					<>
+						{/* ── allocation tables ── */}
 						<AllocTable
 							title="Short Term"
 							subtitle="Fixed income maturing in less than 1 year"
@@ -372,16 +379,14 @@ const Investments: React.FC = () => {
 							tableKey="long"
 							onTargetChange={handleTargetChange}
 						/>
-					</div>
 
-					{/* ── global total ── */}
-					<div className="inv-global-total">
-						<span>Global Total</span>
-						<strong>{fmtBrl(globalTotal)}</strong>
-					</div>
+						{/* ── global total ── */}
+						<div className="iv-card iv-global">
+							<span>{copy.globalTotal}</span>
+							<strong>{fmtBrl(globalTotal)}</strong>
+						</div>
 
-					{/* ── auxiliar rebalancing table ── */}
-					<div className="inv-aux-card">
+						{/* ── auxiliar rebalancing table ── */}
 						<AllocTable
 							title="Auxiliar — Rebalancing"
 							subtitle="All categories combined (variable assets + fixed income)"
@@ -391,20 +396,43 @@ const Investments: React.FC = () => {
 							tableKey="aux"
 							onTargetChange={handleTargetChange}
 						/>
-					</div>
 
-					{/* ── pie charts ── */}
-					<div className="inv-pies-title">Portfolio Charts</div>
-					<div className="inv-pies">
-						<PieCard title="Wallet" data={walletPie} total={totalAll} />
-						<PieCard title="Assets Allocation" data={assetAllocPie} />
-						<PieCard title="Brazil Stocks" data={brStocksPie} />
-						<PieCard title="Variable Income / Sector" data={sectorPie} />
-						<PieCard title="Variable Income / Sub Category" data={subCatPie} />
-						<PieCard title="Crypto" data={cryptoPie} />
-					</div>
-				</>
-			)}
+						{/* ── pie charts ── */}
+						<h2 className="iv-charts-title">
+							<CircleDot size={15} />
+							{copy.chartsTitle}
+						</h2>
+						<div className="iv-pies">
+							<PieCard title="Wallet" caption="Broad Classes" data={walletPie} />
+							<PieCard
+								title="Assets Allocation"
+								caption="Equities & Risk"
+								data={assetAllocPie}
+							/>
+							<PieCard
+								title="Brazil Stocks"
+								caption={`${brStocksPie.length} Holdings`}
+								data={brStocksPie}
+							/>
+							<PieCard
+								title="Variable Income / Sector"
+								caption="Sector Exposure"
+								data={sectorPie}
+							/>
+							<PieCard
+								title="Variable Income / Sub Category"
+								caption="Granular Asset Class"
+								data={subCatPie}
+							/>
+							<PieCard
+								title="Crypto"
+								caption="Digital Store of Value"
+								data={cryptoPie}
+							/>
+						</div>
+					</>
+				)}
+			</div>
 		</main>
 	);
 };

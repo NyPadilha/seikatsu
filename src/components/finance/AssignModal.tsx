@@ -25,17 +25,17 @@ const AssignModal: React.FC<AssignModalProps> = ({
 		);
 
 	return (
-		<div className="fin-modal-backdrop" onClick={onClose}>
-			<div className="fin-modal" onClick={(e) => e.stopPropagation()}>
-				<button type="button" className="fin-modal-close" onClick={onClose}>
+		<div className="fn-modal-backdrop" onClick={onClose}>
+			<div className="fn-modal" onClick={(e) => e.stopPropagation()}>
+				<button type="button" className="fn-modal-close" onClick={onClose}>
 					<X size={14} />
 				</button>
 				<h2>Assign Categories — {group.name}</h2>
-				<div className="assign-list">
+				<div className="fn-assign-list">
 					{expense.map((c) => (
 						<div
 							key={c.id}
-							className={`assign-row ${selected.includes(c.id) ? "selected" : ""}`}
+							className={`fn-assign-row${selected.includes(c.id) ? " is-selected" : ""}`}
 							onClick={() => toggle(c.id)}
 						>
 							{selected.includes(c.id) && <Check size={12} />}
@@ -45,7 +45,7 @@ const AssignModal: React.FC<AssignModalProps> = ({
 				</div>
 				<button
 					type="button"
-					className="fin-modal-save"
+					className="fn-modal-save"
 					onClick={() => {
 						onSave(selected);
 						onClose();

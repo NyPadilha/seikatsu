@@ -63,14 +63,14 @@ const AddEarningModal: React.FC<AddEarningModalProps> = ({
 	};
 
 	return (
-		<div className="earn-modal-backdrop" onClick={onClose}>
-			<div className="earn-modal" onClick={(e) => e.stopPropagation()}>
-				<button type="button" className="earn-modal-close" onClick={onClose}>
+		<div className="dy-modal-backdrop" onClick={onClose}>
+			<div className="dy-modal" onClick={(e) => e.stopPropagation()}>
+				<button type="button" className="dy-modal-close" onClick={onClose}>
 					<X size={14} />
 				</button>
-				<h2>Add Earning</h2>
+				<h2 className="dy-modal-title">Add Earning</h2>
 
-				<div className="earn-row">
+				<div className="as-row">
 					<label>
 						<span>Date</span>
 						<input
@@ -91,7 +91,7 @@ const AddEarningModal: React.FC<AddEarningModalProps> = ({
 					</label>
 				</div>
 
-				<div className="earn-row">
+				<div className="as-row">
 					<label>
 						<span>Type</span>
 						<select
@@ -130,7 +130,7 @@ const AddEarningModal: React.FC<AddEarningModalProps> = ({
 				</label>
 
 				{price_cents > 0 && (
-					<p className="earn-per-share">
+					<p className="as-note">
 						Per share: <strong>{centsToBrl(price_cents)}</strong>
 					</p>
 				)}
@@ -151,7 +151,7 @@ const AddEarningModal: React.FC<AddEarningModalProps> = ({
 
 				<button
 					type="button"
-					className="earn-modal-save"
+					className="dy-modal-save"
 					onClick={handleSave}
 					disabled={loading || !ticker.trim() || !total_cents || qty < 1}
 				>

@@ -524,5 +524,13 @@ pub fn all_migrations() -> Vec<Migration> {
             "#,
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 17,
+            description: "budget pie: no silver slice",
+            sql: r#"
+                UPDATE budget_groups SET color = '#0D9488' WHERE upper(color) = '#D9D9D9';
+            "#,
+            kind: MigrationKind::Up,
+        },
     ]
 }

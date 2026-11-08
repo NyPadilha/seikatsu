@@ -17,8 +17,7 @@ import {
 } from "../services/db/finance";
 import { centsToBrl } from "../services/formats";
 import { monthRange, toYYYYMM } from "../services/monthlyCashFlowHelper";
-import { useTheme } from "../services/theme";
-import { themeCopy } from "../services/themeCopy";
+import { COPY } from "../services/copy";
 import type {
 	Account,
 	BudgetGroupWithCategories,
@@ -32,8 +31,7 @@ const DEFAULT_SALARY_KEY = "finance-default-salary";
 const DEFAULT_SALARY = 300000;
 
 const Finance: React.FC = () => {
-	const theme = useTheme();
-	const copy = themeCopy(theme).finance;
+	const copy = COPY.finance;
 	const now = new Date();
 	const [usdBrl, setUsdBrl] = useState<string | null>(null);
 	const [groups, setGroups] = useState<BudgetGroupWithCategories[]>([]);
@@ -145,7 +143,6 @@ const Finance: React.FC = () => {
 		}
 	};
 
-	const monthName = now.toLocaleString("en-US", { month: "long" });
 
 	return (
 		<main id="finance-v2">
@@ -188,7 +185,6 @@ const Finance: React.FC = () => {
 							<DollarSign size={12} />
 							USD / BRL:{" "}
 							<strong>{usdBrl ? `R$ ${usdBrl}` : "unavailable"}</strong>
-							{usdBrl && <em>({copy.rateNote})</em>}
 						</span>
 					</div>
 				</section>
@@ -198,15 +194,11 @@ const Finance: React.FC = () => {
 					<AllocationPie
 						icon={Orbit}
 						title={copy.ideal.title}
-						tag={copy.ideal.tag}
-						sub={copy.ideal.sub}
 						data={idealPieData}
 					/>
 					<AllocationPie
 						icon={CircleDot}
 						title={copy.actual.title}
-						tag={copy.actual.tag}
-						sub={copy.actual.sub(monthName)}
 						data={actualPieData}
 					/>
 					<BudgetEditor

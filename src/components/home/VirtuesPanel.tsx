@@ -1,8 +1,7 @@
 import type React from "react";
 import { updateSkillLevel, updateSkillMaxLevel } from "../../services/db/home";
-import { useTheme } from "../../services/theme";
-import { themeAsset } from "../../services/themeAssets";
-import { themeCopy } from "../../services/themeCopy";
+import { icon } from "../../services/icons";
+import { COPY } from "../../services/copy";
 import type { Skill } from "../../types/IHome";
 
 interface VirtueRowProps {
@@ -84,17 +83,15 @@ interface VirtuesPanelProps {
 }
 
 const VirtuesPanel: React.FC<VirtuesPanelProps> = ({ skills, onChange }) => {
-	const theme = useTheme();
-	const copy = themeCopy(theme);
+	const copy = COPY;
 
 	return (
 		<section className="hm-card is-raised hm-virtues">
 			<div className="hm-card-head">
 				<div className="hm-card-title">
-					<img src={themeAsset(theme, "virtues")} alt="" />
+					<img src={icon("virtues")} alt="" />
 					<h2>{copy.virtues.title}</h2>
 				</div>
-				<span className="hm-card-tag">{copy.virtues.tag}</span>
 			</div>
 			<div className="hm-virtue-list">
 				{skills.map((s) => (

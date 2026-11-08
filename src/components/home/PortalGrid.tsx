@@ -1,17 +1,31 @@
+import {
+	BookOpen,
+	Cross,
+	DollarSign,
+	Dumbbell,
+	type LucideIcon,
+	Map as MapIcon,
+	Target,
+	Tv,
+} from "lucide-react";
 import type React from "react";
 import { Link } from "react-router-dom";
-import { useTheme } from "../../services/theme";
-import { themeAsset } from "../../services/themeAssets";
-import { type PortalKey, themeCopy } from "../../services/themeCopy";
+import { type PortalKey, COPY } from "../../services/copy";
 
-const PORTALS: { key: PortalKey; to: string; label: string }[] = [
-	{ key: "anime", to: "/animelist", label: "Anime" },
-	{ key: "books", to: "/books", label: "Books" },
-	{ key: "finance", to: "/finance", label: "Finance" },
-	{ key: "travels", to: "/travels", label: "Travels" },
-	{ key: "training", to: "/training", label: "Training" },
-	{ key: "goals", to: "/goals", label: "Goals" },
-	{ key: "health", to: "/health", label: "Health" },
+const PORTALS: {
+	key: PortalKey;
+	to: string;
+	label: string;
+	Icon: LucideIcon;
+	color: string;
+}[] = [
+	{ key: "anime", to: "/animelist", label: "Anime", Icon: Tv, color: "#E8B931" },
+	{ key: "books", to: "/books", label: "Books", Icon: BookOpen, color: "#3b82f6" },
+	{ key: "finance", to: "/finance", label: "Finance", Icon: DollarSign, color: "#14ae5c" },
+	{ key: "travels", to: "/travels", label: "Travels", Icon: MapIcon, color: "#06b6d4" },
+	{ key: "training", to: "/training", label: "Training", Icon: Dumbbell, color: "#f97316" },
+	{ key: "goals", to: "/goals", label: "Goals", Icon: Target, color: "#a855f7" },
+	{ key: "health", to: "/health", label: "Health", Icon: Cross, color: "#EC221F" },
 ];
 
 interface PortalGridProps {
@@ -19,8 +33,7 @@ interface PortalGridProps {
 }
 
 const PortalGrid: React.FC<PortalGridProps> = ({ animeCount }) => {
-	const theme = useTheme();
-	const copy = themeCopy(theme);
+	const copy = COPY;
 
 	return (
 		<section className="hm-portals">
@@ -29,21 +42,18 @@ const PortalGrid: React.FC<PortalGridProps> = ({ animeCount }) => {
 					<span className="hm-dot" />
 					{copy.portals.title}
 				</h2>
-				<p>{copy.portals.hint}</p>
 			</div>
 			<div className="hm-portal-grid">
 				{PORTALS.map((p) => (
 					<Link key={p.key} to={p.to} className="hm-portal">
-						<span className="hm-portal-icon">
-							<img src={themeAsset(theme, `portal-${p.key}`)} alt="" />
+						<span className="hm-portal-icon" style={{ color: p.color }}>
+							<p.Icon size={22} />
 						</span>
 						<span className="hm-portal-text">
 							<strong>{p.label}</strong>
-							<em>
-								{p.key === "anime"
-									? copy.portals.anime(animeCount)
-									: copy.portals.sub[p.key]}
-							</em>
+							{p.key === "anime" && (
+								<em>{copy.portals.anime(animeCount)}</em>
+							)}
 						</span>
 					</Link>
 				))}

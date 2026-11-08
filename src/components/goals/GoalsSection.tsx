@@ -7,9 +7,8 @@ import {
 	updateGoal,
 } from "../../services/db/goals";
 import { formatDate } from "../../services/investmentsHelper";
-import { useTheme } from "../../services/theme";
-import { themeAsset } from "../../services/themeAssets";
-import { themeCopy } from "../../services/themeCopy";
+import { icon } from "../../services/icons";
+import { COPY } from "../../services/copy";
 import type { Goal } from "../../types/IGoals";
 
 const isPast = (d: string | null) => {
@@ -22,8 +21,7 @@ interface GoalsSectionProps {
 }
 
 const GoalsSection: React.FC<GoalsSectionProps> = ({ type }) => {
-	const theme = useTheme();
-	const copy = themeCopy(theme).goals[type];
+	const copy = COPY.goals[type];
 	const [goals, setGoals] = useState<Goal[]>([]);
 	const [newTitle, setNewTitle] = useState("");
 	const [newDeadline, setNewDeadline] = useState("");
@@ -73,7 +71,7 @@ const GoalsSection: React.FC<GoalsSectionProps> = ({ type }) => {
 		<section className="gl-card gl-goals">
 			<div className="gl-card-head">
 				<div className="gl-section-title">
-					<img src={themeAsset(theme, `goals-${type}`)} alt="" />
+					<img src={icon(`goals-${type}`)} alt="" />
 					<h3>{copy.title}</h3>
 				</div>
 				<div className="gl-head-right">
@@ -108,7 +106,7 @@ const GoalsSection: React.FC<GoalsSectionProps> = ({ type }) => {
 									aria-pressed={!!goal.completed}
 								>
 									{goal.completed ? (
-										<img src={themeAsset(theme, "goals-done")} alt="" />
+										<img src={icon("goals-done")} alt="" />
 									) : (
 										<span className="gl-box" />
 									)}
@@ -127,7 +125,7 @@ const GoalsSection: React.FC<GoalsSectionProps> = ({ type }) => {
 										onClick={() => handleDelete(goal.id)}
 										aria-label={`Delete ${goal.title}`}
 									>
-										<img src={themeAsset(theme, "close")} alt="" />
+										<img src={icon("close")} alt="" />
 									</button>
 								</span>
 							</div>
@@ -161,7 +159,7 @@ const GoalsSection: React.FC<GoalsSectionProps> = ({ type }) => {
 						</button>
 						<span className="gl-del is-visible">
 							<button type="button" onClick={resetAdd} aria-label="Cancel">
-								<img src={themeAsset(theme, "close")} alt="" />
+								<img src={icon("close")} alt="" />
 							</button>
 						</span>
 					</div>

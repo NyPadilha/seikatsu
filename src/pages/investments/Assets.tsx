@@ -41,9 +41,7 @@ import {
 	profitPct,
 } from "../../services/investmentsHelper";
 import { prevMonth, toYYYYMM } from "../../services/monthlyCashFlowHelper";
-import { useTheme } from "../../services/theme";
-import { themeAsset } from "../../services/themeAssets";
-import { themeCopy } from "../../services/themeCopy";
+import { COPY } from "../../services/copy";
 import Crypto from "./Crypto";
 import FixedIncome from "./FixedIncome";
 import MonthlyCashFlow from "./MonthlyCashFlow";
@@ -102,8 +100,7 @@ const TABS: { key: View; label: string; icon?: React.ReactNode }[] = [
 ];
 
 const Assets: React.FC = () => {
-	const theme = useTheme();
-	const copy = { ...themeCopy(theme).invAssets, trades: themeCopy(theme).trades };
+	const copy = { ...COPY.invAssets, trades: COPY.trades };
 	const [view, setView] = useState<View>("assets");
 	const [assets, setAssets] = useState<AssetWithPaper[]>([]);
 	const [trades, setTrades] = useState<Trade[]>([]);
@@ -292,8 +289,7 @@ const Assets: React.FC = () => {
 						<section key={cat} className="as-category">
 							<div className="as-category-head">
 								<h2>
-									<img src={themeAsset(theme, "logo")} alt="" />
-									{copy.categories[cat] ?? cat}
+									{cat}
 								</h2>
 								<span>
 									{centsToBrl(
@@ -395,7 +391,6 @@ const Assets: React.FC = () => {
 												<ListChecks size={15} />
 												Reallocation Table
 											</h2>
-											<p>{copy.reallocSub}</p>
 										</div>
 										<span
 											className={`as-target ${Math.abs(targetTotal - 100) < 0.05 ? "is-ok" : "is-off"}`}
@@ -508,7 +503,6 @@ const Assets: React.FC = () => {
 					<div className="tl-head">
 						<div className="tl-title">
 							<h1>Trades Log</h1>
-							<span>{copy.trades.tag}</span>
 						</div>
 						<div className="tl-actions">
 							<span className="tl-count">

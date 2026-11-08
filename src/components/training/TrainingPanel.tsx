@@ -1,7 +1,6 @@
 import type React from "react";
 import { useMemo } from "react";
-import { useTheme } from "../../services/theme";
-import { themeCopy } from "../../services/themeCopy";
+import { COPY } from "../../services/copy";
 
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
 const PLAN_KEY = "week-planner";
@@ -21,8 +20,7 @@ interface TrainingPanelProps {
 }
 
 const TrainingPanel: React.FC<TrainingPanelProps> = ({ span }) => {
-	const theme = useTheme();
-	const copy = themeCopy(theme).training.panel;
+	const copy = COPY.training.panel;
 
 	const facts = useMemo(() => {
 		const plan = readPlan();
@@ -40,7 +38,6 @@ const TrainingPanel: React.FC<TrainingPanelProps> = ({ span }) => {
 					<i className="tn-dot" />
 					{copy.title}
 				</h2>
-				<blockquote>“{copy.quote}”</blockquote>
 				<dl>
 					{copy.stats(facts).map((stat) => (
 						<div key={stat.label}>
@@ -49,12 +46,6 @@ const TrainingPanel: React.FC<TrainingPanelProps> = ({ span }) => {
 						</div>
 					))}
 				</dl>
-			</div>
-
-			<div className="tn-panel-split">
-				<span>{copy.split.label}</span>
-				<strong>{copy.split.value}</strong>
-				<em>{copy.split.note}</em>
 			</div>
 		</aside>
 	);

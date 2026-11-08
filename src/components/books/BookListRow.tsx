@@ -2,8 +2,7 @@ import { Book as BookIcon, ScrollText, Star } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
 import { deleteBook, updateBook } from "../../services/db/books";
-import { useTheme } from "../../services/theme";
-import { themeAsset } from "../../services/themeAssets";
+import { icon } from "../../services/icons";
 import type { Book, Status, Type } from "../../types/IBooks";
 
 interface BookListRowProps {
@@ -17,7 +16,6 @@ const BookListRow: React.FC<BookListRowProps> = ({
 	onDelete,
 	onUpdate,
 }) => {
-	const theme = useTheme();
 	const [id] = useState<number>(book.id);
 	const [title, setTitle] = useState<string>(book.title);
 	const [author, setAuthor] = useState<string>(book.author);
@@ -178,7 +176,7 @@ const BookListRow: React.FC<BookListRowProps> = ({
 			</td>
 			<td className="bk-del">
 				<button type="button" onClick={delBook} aria-label={`Delete ${title}`}>
-					<img src={themeAsset(theme, "close")} alt="" />
+					<img src={icon("close")} alt="" />
 				</button>
 			</td>
 		</tr>

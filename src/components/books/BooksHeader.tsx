@@ -1,8 +1,7 @@
 import { BookOpen } from "lucide-react";
 import type React from "react";
-import { useTheme } from "../../services/theme";
-import { themeAsset } from "../../services/themeAssets";
-import { themeCopy } from "../../services/themeCopy";
+import { icon } from "../../services/icons";
+import { COPY } from "../../services/copy";
 
 interface BooksHeaderProps {
 	yearCount: number;
@@ -15,8 +14,7 @@ const BooksHeader: React.FC<BooksHeaderProps> = ({
 	monthCount,
 	onAdd,
 }) => {
-	const theme = useTheme();
-	const copy = themeCopy(theme).books;
+	const copy = COPY.books;
 
 	return (
 		<header className="bk-header">
@@ -27,9 +25,7 @@ const BooksHeader: React.FC<BooksHeaderProps> = ({
 				<div className="bk-brand-text">
 					<div className="bk-brand-row">
 						<h1>{copy.title}</h1>
-						<span className="bk-badge">{copy.badge}</span>
 					</div>
-					<p>{copy.tagline}</p>
 				</div>
 			</div>
 
@@ -43,7 +39,7 @@ const BooksHeader: React.FC<BooksHeaderProps> = ({
 					<strong>{monthCount}</strong>
 				</div>
 				<button type="button" className="bk-add" onClick={onAdd}>
-					<img src={themeAsset(theme, "training-new")} alt="" />
+					<img src={icon("training-new")} alt="" />
 					Add Book
 				</button>
 			</div>

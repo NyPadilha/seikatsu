@@ -1,215 +1,56 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Theme system + redesigned screens (migrated page by page).
-//
-// Tokens live on <html data-theme="orthodox | psychedelic"> (see services/theme.ts).
-// Screens that are not migrated yet keep their App.scss styles untouched.
-// Migrated so far: title bar, Home, Goals, Training, Books, Health, Anime, Finance, Accounts, Daily, Financial assets, Debts, Retire, Investments, First allocation, Assets, Monthly cash flow, Fixed income, Crypto, Trades, Earnings, Paper list and Travels.
+// Page styles. Colors, fonts and radii come from the tokens below, which follow
+// the app's original dark-grey look (App.scss keeps the global/title-bar rules).
 // ─────────────────────────────────────────────────────────────────────────────
 
 // ── tokens ───────────────────────────────────────────────────────────────────
 
-html[data-theme="orthodox"] {
-  --t-page: #14120f;
-  --t-titlebar: #0e0c0a;
-  --t-titlebar-line: rgba(62, 52, 39, 0.9);
-  --t-header: rgba(24, 20, 15, 0.95);
+// Single look: the app's original dark-grey palette (Simple Design System).
+:root {
+  --t-page: #2c2c2c;
+  --t-titlebar: #000000;
+  --t-titlebar-line: #000000;
+  --t-header: rgba(44, 44, 44, 0.96);
 
-  --t-surface: #1c1813;
-  --t-card-line: #3e3427;
-  --t-inner: #241f18;
-  --t-field: #14120f;
-  --t-line: #3e3427;
-  --t-line-soft: rgba(62, 52, 39, 0.6);
-  --t-modal: #1c1813;
+  --t-surface: #1e1e1e;
+  --t-card-line: #444444;
+  --t-inner: #2c2c2c;
+  --t-field: #2c2c2c;
+  --t-line: #444444;
+  --t-line-soft: rgba(68, 68, 68, 0.6);
+  --t-modal: #1e1e1e;
 
-  --t-text: #e8dec8;
-  --t-strong: #f3e5ab;
-  --t-muted: #9a8d79;
-  --t-accent: #d4af37;
-  --t-accent-2: #d4af37;
-  --t-on-accent: #14120f;
-  --t-accent-line: rgba(212, 175, 55, 0.4);
-  --t-accent-soft: rgba(212, 175, 55, 0.3);
-  --t-accent-faint: rgba(212, 175, 55, 0.1);
-  --t-income: #34d399;
-  --t-expense: #fb7185;
+  --t-text: #cdcdcd;
+  --t-strong: #ffffff;
+  --t-muted: #b2b2b2;
+  --t-accent: #e8b931;
+  --t-accent-2: #e8b931;
+  --t-on-accent: #1e1e1e;
+  --t-accent-line: rgba(232, 185, 49, 0.5);
+  --t-accent-soft: rgba(232, 185, 49, 0.3);
+  --t-accent-faint: rgba(255, 255, 255, 0.06);
+  --t-primary: #f5f5f5;
+  --t-on-primary: #1e1e1e;
+  --t-income: #14ae5c;
+  --t-expense: #ec221f;
 
-  --t-ring-track: #241f18;
-  --t-ring-sleep: #3b4b8a;
-  --t-ring-fasting: #c2572b;
-  --t-chip-sleep: #818cf8;
-  --t-chip-fasting: #d97706;
+  --t-ring-track: #2c2c2c;
+  --t-ring-sleep: #5b6af0;
+  --t-ring-fasting: #f97316;
+  --t-chip-sleep: #5b6af0;
+  --t-chip-fasting: #f97316;
 
-  --t-radius: 4px;
-  --t-radius-sm: 4px;
-  --t-shadow-flat: inset 0 0 0 2px rgba(212, 175, 55, 0.15);
-  --t-shadow-raised: 0 4px 20px -2px rgba(0, 0, 0, 0.7),
-    0 0 15px -3px rgba(212, 175, 55, 0.1);
-  --t-shadow-hover: 0 4px 20px -2px rgba(0, 0, 0, 0.7),
-    0 0 15px -3px rgba(212, 175, 55, 0.1);
+  --t-radius: 10px;
+  --t-radius-sm: 5px;
+  --t-shadow-flat: none;
+  --t-shadow-raised: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --t-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.5);
 
-  --f-display: "Cinzel Variable", serif;
+  --f-display: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --fd: 1;
+  --f-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --f-label: var(--f-body);
-  --f-body: "EB Garamond Variable", serif;
-  --f-mono: "JetBrains Mono Variable", monospace;
-}
-
-html[data-theme="psychedelic"] {
-  --t-page: #0b0914;
-  --t-titlebar: #07050e;
-  --t-titlebar-line: #2f2757;
-  --t-header: rgba(14, 12, 26, 0.95);
-
-  --t-surface: #171127;
-  --t-card-line: rgba(244, 197, 66, 0.25);
-  --t-inner: #1b1733;
-  --t-field: #0b0914;
-  --t-line: #2f2757;
-  --t-line-soft: rgba(47, 39, 87, 0.8);
-  --t-modal: #130f26;
-
-  --t-text: #eee6d8;
-  --t-strong: #eee6d8;
-  --t-muted: #9e95be;
-  --t-accent: #f4c542;
-  --t-accent-2: #a855f7;
-  --t-on-accent: #0a0814;
-  --t-accent-line: rgba(244, 197, 66, 0.6);
-  --t-accent-soft: rgba(244, 197, 66, 0.3);
-  --t-accent-faint: rgba(168, 85, 247, 0.1);
-  --t-income: #34d399;
-  --t-expense: #fb7185;
-
-  --t-ring-track: #1b1733;
-  --t-ring-sleep: #7c3aed;
-  --t-ring-fasting: #d97706;
-  --t-chip-sleep: #38bdf8;
-  --t-chip-fasting: #d97706;
-
-  --t-radius: 8px;
-  --t-radius-sm: 4px;
-  --t-shadow-flat: 0 4px 24px -1px rgba(0, 0, 0, 0.7),
-    inset 0 0 12px 1px rgba(244, 197, 66, 0.05);
-  --t-shadow-raised: 0 4px 24px -1px rgba(0, 0, 0, 0.7),
-    inset 0 0 12px 1px rgba(244, 197, 66, 0.05);
-  --t-shadow-hover: 0 0 25px -4px rgba(168, 85, 247, 0.25),
-    0 0 15px -2px rgba(244, 197, 66, 0.2);
-
-  --f-display: "Syne Variable", sans-serif;
-  // Syne is much wider than Cinzel: every display-font size is multiplied by this
-  --fd: 0.88;
-  --f-label: var(--f-mono); // micro uppercase labels are mono in this theme
-  --f-body: "Cormorant Garamond Variable", serif;
-  --f-mono: "Space Mono", monospace;
-}
-
-// ── title bar ────────────────────────────────────────────────────────────────
-
-#titlebar {
-  background-color: var(--t-titlebar);
-  border-bottom: 1px solid var(--t-titlebar-line);
-  box-sizing: border-box;
-  padding-right: 0;
-
-  .nav {
-    .home-btn,
-    .back {
-      color: var(--t-muted);
-    }
-
-    .back {
-      background-color: transparent;
-    }
-
-    .home-btn:hover,
-    .back:hover {
-      color: var(--t-accent);
-    }
-
-    .tb-divider {
-      width: 1px;
-      height: 14px;
-      margin: 0 10px 0 12px;
-      background: var(--t-line);
-    }
-
-    .tb-dot {
-      width: 8px;
-      height: 8px;
-      margin-right: 8px;
-      border-radius: 9999px;
-      background: var(--t-accent-2);
-    }
-
-    .tb-desk {
-      font: 500 calc(11px * var(--fd))/16px var(--f-display);
-      letter-spacing: 0.55px;
-      text-transform: uppercase;
-      color: var(--t-accent);
-      white-space: nowrap;
-    }
-  }
-
-  .theme-switch {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    padding: 2px;
-    background: rgba(0, 0, 0, 0.6);
-    border: 1px solid var(--t-line);
-    border-radius: 4px;
-    -webkit-app-region: no-drag;
-
-    button {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 10px;
-      border: 0;
-      border-radius: 4px;
-      background: transparent;
-      color: var(--t-muted);
-      font: 500 calc(10px * var(--fd))/16px var(--f-display);
-      letter-spacing: 0.5px;
-      cursor: pointer;
-      white-space: nowrap;
-
-      img {
-        width: 10px;
-        height: 10px;
-      }
-
-      &:hover {
-        color: var(--t-accent);
-      }
-
-      &.is-active {
-        background: var(--t-accent);
-        color: var(--t-on-accent);
-        font-weight: 700;
-        text-transform: uppercase;
-        filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.05));
-      }
-    }
-  }
-
-  .window-controls button {
-    color: var(--t-muted);
-
-    &:hover {
-      background: var(--t-inner);
-      color: var(--t-text);
-    }
-
-    &.close:hover {
-      background: #c42b1c;
-      color: #fff;
-    }
-  }
+  --f-mono: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 // ── Home ─────────────────────────────────────────────────────────────────────
@@ -274,7 +115,7 @@ html[data-theme="psychedelic"] {
     height: 36px;
     box-sizing: border-box;
     background: var(--t-inner);
-    border: 1px solid rgba(212, 175, 55, 0.6);
+    border: 1px solid rgba(232, 185, 49, 0.6);
     border-radius: 2px;
     box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
   }
@@ -287,23 +128,23 @@ html[data-theme="psychedelic"] {
 
   .hm-brand h1 {
     font: 700 calc(16px * var(--fd))/24px var(--f-display);
-    letter-spacing: 1.6px;
+    letter-spacing: 1.2px;
     text-transform: uppercase;
-    color: var(--t-accent);
+    color: var(--t-text);
   }
 
   .hm-badge {
     padding: 2px 8px;
     background: var(--t-accent-faint);
     border: 1px solid var(--t-accent-soft);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 400 12px/16px var(--f-mono);
     color: var(--t-strong);
     white-space: nowrap;
   }
 
   .hm-tagline {
-    font: italic 400 12px/16px var(--f-body);
+    font: 400 12px/16px var(--f-body);
     letter-spacing: 0.3px;
     color: var(--t-muted);
   }
@@ -445,7 +286,7 @@ html[data-theme="psychedelic"] {
       font: 600 calc(14px * var(--fd))/20px var(--f-display);
       letter-spacing: 0.7px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
     }
   }
 
@@ -539,7 +380,7 @@ html[data-theme="psychedelic"] {
     padding: 0;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
     color: var(--t-muted);
     font: 400 12px/16px var(--f-body);
     cursor: pointer;
@@ -563,7 +404,7 @@ html[data-theme="psychedelic"] {
     overflow: hidden;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
   }
 
   .hm-fill {
@@ -595,8 +436,8 @@ html[data-theme="psychedelic"] {
     box-sizing: border-box;
     background: linear-gradient(145deg, var(--t-inner), var(--t-field));
     border: 1px solid var(--t-accent-line);
-    border-radius: 4px;
-    font: 600 calc(24px * var(--fd))/1 var(--f-display);
+    border-radius: 5px;
+    font: 800 16px/22px var(--f-display);
     color: var(--t-accent);
   }
 
@@ -610,13 +451,13 @@ html[data-theme="psychedelic"] {
       font: 500 calc(12px * var(--fd))/16px var(--f-display);
       letter-spacing: 0.6px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
     }
   }
 
   .hm-reading-title {
     overflow: hidden;
-    font: italic 400 12px/16px var(--f-body);
+    font: 400 12px/16px var(--f-body);
     color: var(--t-muted);
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -699,16 +540,16 @@ html[data-theme="psychedelic"] {
     height: 6px;
     overflow: hidden;
     background: var(--t-inner);
-    border-radius: 4px;
+    border-radius: 5px;
 
     div {
       height: 100%;
       min-width: 5%;
-      border-radius: 4px;
+      border-radius: 5px;
       background: var(--t-accent);
 
       &.tone-muted {
-        background: rgba(154, 141, 121, 0.4);
+        background: rgba(178, 178, 178, 0.4);
       }
 
       &.tone-purple {
@@ -736,11 +577,11 @@ html[data-theme="psychedelic"] {
       font: 600 calc(14px * var(--fd))/20px var(--f-display);
       letter-spacing: 1.4px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
     }
 
     p {
-      font: italic 400 12px/16px var(--f-body);
+      font: 400 12px/16px var(--f-body);
       color: var(--t-muted);
     }
   }
@@ -807,7 +648,7 @@ html[data-theme="psychedelic"] {
     box-sizing: border-box;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
     transition: border-color 0.15s ease;
   }
 
@@ -827,7 +668,7 @@ html[data-theme="psychedelic"] {
 
     em {
       overflow: hidden;
-      font: italic 400 11px/16.5px var(--f-body);
+      font: 400 11px/16.5px var(--f-body);
       color: var(--t-muted);
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -853,11 +694,11 @@ html[data-theme="psychedelic"] {
       font: 700 calc(16px * var(--fd))/24px var(--f-display);
       letter-spacing: 0.8px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
     }
 
     p {
-      font: italic 400 12px/16px var(--f-body);
+      font: 400 12px/16px var(--f-body);
       color: var(--t-muted);
     }
   }
@@ -875,7 +716,7 @@ html[data-theme="psychedelic"] {
     padding: 6px 12px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 400 12px/16px var(--f-mono);
     color: var(--t-muted);
     cursor: pointer;
@@ -990,7 +831,7 @@ html[data-theme="psychedelic"] {
   }
 
   .hm-ring-phase {
-    font: italic 400 10px/15px var(--f-body);
+    font: 400 10px/15px var(--f-body);
     color: var(--t-muted);
   }
 
@@ -1076,7 +917,7 @@ html[data-theme="psychedelic"] {
       padding: 10px;
       background: var(--t-inner);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
 
       &.is-active {
         border-color: var(--t-accent-soft);
@@ -1172,7 +1013,7 @@ html[data-theme="psychedelic"] {
     justify-content: space-between;
 
     p {
-      font: italic 400 12px/16px var(--f-body);
+      font: 400 12px/16px var(--f-body);
       color: var(--t-muted);
     }
   }
@@ -1227,7 +1068,7 @@ html[data-theme="psychedelic"] {
     padding: 4px 30px 4px 6px;
     background: var(--t-field) var(--chevron) no-repeat right 7px center;
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
     color: var(--t-strong);
     font: 400 12px/16px var(--f-body);
     cursor: pointer;
@@ -1259,7 +1100,7 @@ html[data-theme="psychedelic"] {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.35);
   }
 
   .hm-modal {
@@ -1272,13 +1113,13 @@ html[data-theme="psychedelic"] {
     background: var(--t-modal);
     border: 1px solid var(--t-accent-soft);
     border-radius: var(--t-radius);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
 
     h3 {
       font: 700 calc(14px * var(--fd))/20px var(--f-display);
       letter-spacing: 0.7px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
     }
 
     label,
@@ -1305,7 +1146,7 @@ html[data-theme="psychedelic"] {
       padding: 7px 10px;
       background: var(--t-field);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       color: var(--t-strong);
       font: 400 13px/18px var(--f-body);
 
@@ -1354,7 +1195,7 @@ html[data-theme="psychedelic"] {
       padding: 7px 16px;
       background: transparent;
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       color: var(--t-muted);
       font: 600 calc(12px * var(--fd))/16px var(--f-display);
       letter-spacing: 0.4px;
@@ -1365,9 +1206,9 @@ html[data-theme="psychedelic"] {
       }
 
       &.is-primary {
-        background: var(--t-accent);
-        border-color: var(--t-accent);
-        color: var(--t-on-accent);
+        background: var(--t-primary);
+        border-color: var(--t-primary);
+        color: var(--t-on-primary);
 
         &:disabled {
           opacity: 0.45;
@@ -1386,236 +1227,17 @@ html[data-theme="psychedelic"] {
 
 // ── per-theme overrides ──────────────────────────────────────────────────────
 
-html[data-theme="psychedelic"] {
-  #titlebar .tb-desk {
-    font-weight: 700;
-  }
-
-  #titlebar .theme-switch button {
-    font-weight: 600;
-  }
-
-  #home-v2 {
-    .hm-logo {
-      width: 40px;
-      height: 40px;
-      background: var(--t-inner);
-      border: 1px solid rgba(244, 197, 66, 0.4);
-      border-radius: 4px;
-      box-shadow:
-        0 0 25px -4px rgba(168, 85, 247, 0.25),
-        0 0 15px -2px rgba(244, 197, 66, 0.2);
-    }
-
-    .hm-brand h1 {
-      letter-spacing: 1.4px;
-    }
-
-    .hm-badge {
-      font: 400 11px/16.5px var(--f-mono);
-      color: #a855f7;
-      background: rgba(168, 85, 247, 0.1);
-      border-color: rgba(168, 85, 247, 0.4);
-      text-transform: uppercase;
-    }
-
-    .hm-meta {
-      font-size: 10px;
-      letter-spacing: 1px;
-    }
-
-    .hm-year-text strong {
-      color: var(--t-accent);
-    }
-
-    .hm-year-bar div {
-      background: linear-gradient(90deg, #a855f7, #f4c542);
-    }
-
-    .hm-money-value {
-      font-weight: 400;
-    }
-
-    .hm-card-title h2 {
-      font: 700 calc(12px * var(--fd))/16px var(--f-display);
-      letter-spacing: 1.2px;
-    }
-
-    .hm-card-tag {
-      font-size: 10px;
-      line-height: 15px;
-      text-transform: uppercase;
-      color: #a855f7;
-    }
-
-    .hm-virtue {
-      gap: 6px;
-    }
-
-    .hm-virtue-name {
-      font: 600 14px/20px var(--f-body);
-      letter-spacing: 0.35px;
-      color: var(--t-text);
-    }
-
-    .hm-virtue-max {
-      color: var(--t-accent);
-    }
-
-    .hm-step {
-      font-family: var(--f-body);
-      font-weight: 500;
-    }
-
-    .hm-virtue[data-skill="soul"],
-    .hm-virtue[data-skill="mind"],
-    .hm-virtue[data-skill="logic"] {
-      --from: #a855f7;
-      --to: #f4c542;
-    }
-
-    .hm-virtue[data-skill="body"] {
-      --from: #a855f7;
-      --to: #38bdf8;
-    }
-
-    .hm-virtue[data-skill="intellect"] {
-      --from: #38bdf8;
-      --to: #a855f7;
-    }
-
-    .hm-virtue[data-skill="aim"] {
-      --from: #f43f5e;
-      --to: #f4c542;
-    }
-
-    .hm-cover {
-      background: linear-gradient(145deg, #3e2764, #1b1733);
-      border-color: rgba(244, 197, 66, 0.5);
-      font-weight: 700;
-    }
-
-    .hm-reading-text h2 {
-      font: 700 calc(12px * var(--fd))/16px var(--f-display);
-    }
-
-    .hm-reading-author {
-      padding-top: 4px;
-      font: 400 10px/15px var(--f-mono);
-      color: #a855f7;
-    }
-
-    .hm-reading-list li {
-      font: 400 12px/16px var(--f-mono);
-    }
-
-    .hm-reading-list {
-      border-top-color: var(--t-line);
-    }
-
-    .hm-horizons h2 {
-      font: 600 calc(10px * var(--fd))/16px var(--f-display);
-      letter-spacing: 1px;
-    }
-
-    .hm-portals-head h2 {
-      font: 700 calc(12px * var(--fd))/16px var(--f-display);
-      letter-spacing: 1.2px;
-      color: var(--t-accent);
-    }
-
-    .hm-portal-text {
-      gap: 5px;
-
-      strong {
-        font: 700 calc(12px * var(--fd))/16px var(--f-display);
-      }
-    }
-
-    .hm-horologion-head h2 {
-      font: 700 calc(14px * var(--fd))/20px var(--f-display);
-      letter-spacing: 0.7px;
-    }
-
-    .hm-ring-top {
-      font: 600 calc(10px * var(--fd))/15px var(--f-display);
-      letter-spacing: 1px;
-      color: var(--t-accent);
-    }
-
-    .hm-ring-time {
-      font: 700 24px/32px var(--f-mono);
-    }
-
-    .hm-ring-phase {
-      font: 400 10px/15px var(--f-mono);
-      font-style: normal;
-      color: #a855f7;
-    }
-
-    .hm-ordinal-head > span {
-      font: 600 calc(10px * var(--fd))/16px var(--f-display);
-      letter-spacing: 0.5px;
-    }
-
-    .hm-ordinal-head button {
-      font: 400 12px/16px var(--f-mono);
-      color: var(--t-accent);
-    }
-
-    .hm-ordinal-time {
-      color: var(--t-text);
-    }
-
-    .hm-cycle .hm-card-title h2 {
-      font: 700 calc(12px * var(--fd))/16px var(--f-display);
-      letter-spacing: 0.6px;
-    }
-
-    .hm-day {
-      padding: 11px 12px 12px;
-      border-radius: 6px;
-
-      &.is-today {
-        border-color: rgba(244, 197, 66, 0.6);
-      }
-    }
-
-    .hm-day-name {
-      font: 600 calc(11px * var(--fd))/16.5px var(--f-display);
-      letter-spacing: 0.55px;
-    }
-
-    .hm-select {
-      font: 500 12px/16px var(--f-body);
-      color: var(--t-accent);
-    }
-
-    .hm-day-tag {
-      font: 400 11px/16.5px var(--f-mono);
-    }
-
-    .hm-day.is-today .hm-day-tag {
-      font-weight: 700;
-    }
-
-    .hm-modal-actions button {
-      font-family: var(--f-display);
-    }
-  }
-}
-
 // ── Goals ────────────────────────────────────────────────────────────────────
 
 #goals-v2 {
-  --gl-row-line: rgba(62, 52, 39, 0.7);
-  --gl-add-bg: #1e1913;
-  --gl-add-line: rgba(212, 175, 55, 0.5);
-  --gl-gold-line: rgba(212, 175, 55, 0.6);
-  --gl-btn-bg: rgba(212, 175, 55, 0.1);
-  --gl-tfoot: rgba(36, 31, 24, 0.6);
-  --gl-tfoot-soft: rgba(36, 31, 24, 0.4);
-  --gl-deficit: #fb7185;
+  --gl-row-line: rgba(68, 68, 68, 0.7);
+  --gl-add-bg: #1e1e1e;
+  --gl-add-line: rgba(232, 185, 49, 0.5);
+  --gl-gold-line: rgba(232, 185, 49, 0.6);
+  --gl-btn-bg: rgba(232, 185, 49, 0.1);
+  --gl-tfoot: rgba(44, 44, 44, 0.6);
+  --gl-tfoot-soft: rgba(44, 44, 44, 0.4);
+  --gl-deficit: #ec221f;
   --gl-owned-bg: rgba(2, 44, 34, 0.2);
   --gl-done-bg: rgba(2, 44, 34, 0.15);
   --gl-row-h: 45px;
@@ -1677,7 +1299,7 @@ html[data-theme="psychedelic"] {
     height: 40px;
     box-sizing: border-box;
     background: var(--t-inner);
-    border: 1px solid rgba(212, 175, 55, 0.6);
+    border: 1px solid rgba(232, 185, 49, 0.6);
     border-radius: 2px;
     box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
   }
@@ -1689,9 +1311,9 @@ html[data-theme="psychedelic"] {
 
     h1 {
       font: 700 calc(16px * var(--fd))/24px var(--f-display);
-      letter-spacing: 1.6px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
       white-space: nowrap;
     }
   }
@@ -1700,14 +1322,14 @@ html[data-theme="psychedelic"] {
     padding: 2px 10px;
     background: var(--t-accent-faint);
     border: 1px solid var(--t-accent-soft);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 400 12px/16px var(--f-mono);
     color: var(--t-strong);
     white-space: nowrap;
   }
 
   .gl-brand-text > p {
-    font: italic 400 12px/16px var(--f-body);
+    font: 400 12px/16px var(--f-body);
     color: var(--t-muted);
   }
 
@@ -1814,7 +1436,7 @@ html[data-theme="psychedelic"] {
       font: 700 calc(14px * var(--fd))/20px var(--f-display);
       letter-spacing: 1.4px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
     }
 
     span {
@@ -1835,11 +1457,11 @@ html[data-theme="psychedelic"] {
     align-items: center;
     gap: 6px;
     padding: 6px 12px;
-    background: var(--gl-btn-bg);
-    border: 1px solid var(--gl-gold-line);
-    border-radius: 4px;
+    background: var(--t-inner);
+    border: 1px solid var(--t-line);
+    border-radius: 5px;
     font: 400 12px/16px var(--f-mono);
-    color: var(--t-accent);
+    color: var(--t-muted);
     cursor: pointer;
 
     &:hover {
@@ -1856,7 +1478,7 @@ html[data-theme="psychedelic"] {
       font: 700 calc(12px * var(--fd))/16px var(--f-display);
       letter-spacing: 0.6px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
     }
   }
 
@@ -1885,7 +1507,7 @@ html[data-theme="psychedelic"] {
     padding: 0;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 400 12px/16px var(--f-body);
     color: var(--t-muted);
     cursor: pointer;
@@ -2023,7 +1645,7 @@ html[data-theme="psychedelic"] {
     padding: 4px 9px;
     background: var(--t-field);
     border: 1px solid var(--gl-gold-line);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 400 12px/16px var(--f-mono);
     color: var(--t-text);
     -moz-appearance: textfield;
@@ -2068,7 +1690,7 @@ html[data-theme="psychedelic"] {
     padding: 0;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
     cursor: pointer;
 
     &.is-on {
@@ -2090,16 +1712,16 @@ html[data-theme="psychedelic"] {
   }
 
   .gl-auto {
-    font-style: italic;
+    font-style: normal;
   }
 
   .gl-save {
     padding: 4px 8px;
-    background: var(--t-accent);
+    background: var(--t-primary);
     border: 0;
-    border-radius: 4px;
+    border-radius: 5px;
     font: 600 12px/16px var(--f-mono);
-    color: var(--t-on-accent);
+    color: var(--t-on-primary);
     cursor: pointer;
 
     &:hover {
@@ -2194,7 +1816,7 @@ html[data-theme="psychedelic"] {
     gap: 12px;
     padding: 10px;
     border-bottom: 1px solid var(--gl-row-line);
-    border-radius: 4px;
+    border-radius: 5px;
 
     &.is-done {
       background: var(--gl-done-bg);
@@ -2246,7 +1868,7 @@ html[data-theme="psychedelic"] {
     box-sizing: border-box;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
   }
 
   .gl-check:hover .gl-box {
@@ -2257,7 +1879,7 @@ html[data-theme="psychedelic"] {
     padding: 2px 8px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 400 11px/16px var(--f-mono);
     color: var(--t-muted);
 
@@ -2278,54 +1900,8 @@ html[data-theme="psychedelic"] {
 
   .gl-empty {
     padding: 12px 0 4px;
-    font: italic 400 12px/16px var(--f-body);
+    font: 400 12px/16px var(--f-body);
     color: var(--t-muted);
-  }
-}
-
-html[data-theme="psychedelic"] #goals-v2 {
-  --gl-row-line: rgba(46, 37, 88, 0.8);
-  --gl-add-bg: #16112d;
-  --gl-add-line: rgba(244, 197, 66, 0.5);
-  --gl-gold-line: rgba(244, 197, 66, 0.6);
-  --gl-btn-bg: rgba(244, 197, 66, 0.15);
-  --gl-tfoot: rgba(27, 21, 53, 0.6);
-  --gl-tfoot-soft: rgba(27, 21, 53, 0.4);
-  --gl-deficit: #f43f5e;
-  --gl-row-h: 48px;
-  --gl-list-row-h: 44px;
-  --gl-name: 500 16px/24px var(--f-body);
-  --gl-goal: 500 16px/24px var(--f-body);
-
-  .gl-logo {
-    background: var(--t-inner);
-    border-color: rgba(244, 197, 66, 0.4);
-    border-radius: 4px;
-    box-shadow:
-      0 10px 15px -3px rgba(0, 0, 0, 0.1),
-      0 4px 6px -4px rgba(0, 0, 0, 0.1);
-  }
-
-  .gl-badge {
-    color: #a855f7;
-    background: rgba(168, 85, 247, 0.1);
-    border-color: rgba(168, 85, 247, 0.4);
-  }
-
-  .gl-card {
-    border-radius: 8px;
-  }
-
-  .gl-setup {
-    border-color: rgba(244, 197, 66, 0.28);
-  }
-
-  .gl-list-table td.gl-name {
-    font: 500 16px/24px var(--f-body);
-  }
-
-  .gl-adding .gl-field {
-    background: #0a0814;
   }
 }
 
@@ -2335,7 +1911,7 @@ html[data-theme="psychedelic"] #goals-v2 {
   --tn-sets: var(--t-text);
   --tn-play-bg: rgba(76, 5, 25, 0.3);
   --tn-play-line: rgba(136, 19, 55, 0.6);
-  --tn-failure: #fb7185;
+  --tn-failure: #ec221f;
   --tn-name: 400 14px/20px var(--f-body);
   --tn-card-title: 700 14px/20px var(--f-display);
   --tn-card-title-spacing: 0.7px;
@@ -2344,7 +1920,7 @@ html[data-theme="psychedelic"] #goals-v2 {
 
   --tn-fatigue-bg: rgba(76, 5, 25, 0.6);
   --tn-fatigue-line: rgba(159, 18, 57, 0.4);
-  --tn-fatigue-fg: #fb7185;
+  --tn-fatigue-fg: #ec221f;
   --tn-reps-bg: rgba(23, 37, 84, 0.6);
   --tn-reps-line: rgba(30, 64, 175, 0.4);
   --tn-reps-fg: #60a5fa;
@@ -2411,7 +1987,7 @@ html[data-theme="psychedelic"] #goals-v2 {
     height: 40px;
     box-sizing: border-box;
     background: var(--t-inner);
-    border: 1px solid rgba(212, 175, 55, 0.6);
+    border: 1px solid rgba(232, 185, 49, 0.6);
     border-radius: 2px;
     box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
   }
@@ -2423,9 +1999,9 @@ html[data-theme="psychedelic"] #goals-v2 {
 
     h1 {
       font: 700 calc(16px * var(--fd))/24px var(--f-display);
-      letter-spacing: 1.6px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
       white-space: nowrap;
     }
   }
@@ -2434,14 +2010,14 @@ html[data-theme="psychedelic"] #goals-v2 {
     padding: 2px 10px;
     background: var(--t-accent-faint);
     border: 1px solid var(--t-accent-soft);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 400 12px/16px var(--f-mono);
     color: var(--t-strong);
     white-space: nowrap;
   }
 
   .tn-brand-text > p {
-    font: italic 400 12px/16px var(--f-body);
+    font: 400 12px/16px var(--f-body);
     color: var(--t-muted);
   }
 
@@ -2450,16 +2026,16 @@ html[data-theme="psychedelic"] #goals-v2 {
     align-items: center;
     gap: 8px;
     padding: 8px 16px;
-    background: var(--t-accent);
-    border: 1px solid var(--t-accent);
-    border-radius: 4px;
+    background: var(--t-primary);
+    border: 1px solid var(--t-primary);
+    border-radius: 5px;
     box-shadow:
       0 1px 3px rgba(0, 0, 0, 0.1),
       0 1px 2px -1px rgba(0, 0, 0, 0.1);
     font: 700 calc(12px * var(--fd))/16px var(--f-display);
     letter-spacing: 0.6px;
     text-transform: uppercase;
-    color: var(--t-on-accent);
+    color: var(--t-on-primary);
     cursor: pointer;
 
     &:hover {
@@ -2492,8 +2068,8 @@ html[data-theme="psychedelic"] #goals-v2 {
     padding: 20px;
     background: var(--t-surface);
     border: 1px solid var(--t-card-line);
-    border-radius: 8px;
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
   }
 
   .tn-card-body {
@@ -2520,7 +2096,7 @@ html[data-theme="psychedelic"] #goals-v2 {
       font: var(--tn-card-title);
       letter-spacing: var(--tn-card-title-spacing);
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
       cursor: text;
     }
   }
@@ -2531,7 +2107,7 @@ html[data-theme="psychedelic"] #goals-v2 {
     padding: 0 6px;
     background: var(--t-field);
     border: 1px solid var(--t-accent-line);
-    border-radius: 4px;
+    border-radius: 5px;
     font: var(--tn-card-title);
     letter-spacing: var(--tn-card-title-spacing);
     text-transform: uppercase;
@@ -2552,7 +2128,7 @@ html[data-theme="psychedelic"] #goals-v2 {
       padding: 2px 8px;
       background: var(--t-inner);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       font: 400 11px/17px var(--f-mono);
       color: var(--tn-sets);
       white-space: nowrap;
@@ -2580,7 +2156,7 @@ html[data-theme="psychedelic"] #goals-v2 {
     padding: 1px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
     cursor: pointer;
 
     &.is-play {
@@ -2602,7 +2178,7 @@ html[data-theme="psychedelic"] #goals-v2 {
 
   .tn-no-exercises {
     padding: 8px;
-    font: italic 400 13px/20px var(--f-body);
+    font: 400 13px/20px var(--f-body);
     color: var(--t-muted);
   }
 
@@ -2613,7 +2189,7 @@ html[data-theme="psychedelic"] #goals-v2 {
     gap: 8px;
     padding: 6px 8px;
     border-bottom: 1px solid var(--t-line-soft);
-    border-radius: 4px;
+    border-radius: 5px;
 
     &:hover .tn-ex-delete {
       opacity: 1;
@@ -2631,7 +2207,7 @@ html[data-theme="psychedelic"] #goals-v2 {
     flex-shrink: 0;
     padding: 2px 6px;
     border: 1px solid var(--line);
-    border-radius: 4px;
+    border-radius: 5px;
     background: var(--bg);
     font: 700 9px/16px var(--f-mono);
     text-transform: uppercase;
@@ -2711,7 +2287,7 @@ html[data-theme="psychedelic"] #goals-v2 {
   }
 
   .tn-failure {
-    font: italic 400 12px/16px var(--f-body);
+    font: 400 12px/16px var(--f-body);
     color: var(--tn-failure);
   }
 
@@ -2742,9 +2318,9 @@ html[data-theme="psychedelic"] #goals-v2 {
     padding: 8px 1px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 400 12px/16px var(--f-mono);
-    color: var(--t-accent);
+    color: var(--t-muted);
     cursor: pointer;
 
     &:hover {
@@ -2763,8 +2339,8 @@ html[data-theme="psychedelic"] #goals-v2 {
     padding: 24px;
     background: var(--t-surface);
     border: 1px solid var(--t-accent-soft);
-    border-radius: 8px;
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
   }
 
   .tn-panel-main {
@@ -2780,12 +2356,12 @@ html[data-theme="psychedelic"] #goals-v2 {
       font: 700 calc(12px * var(--fd))/16px var(--f-display);
       letter-spacing: 1.2px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
     }
 
     blockquote {
       max-width: 640px;
-      font: italic 400 16px/26px var(--f-body);
+      font: 400 16px/26px var(--f-body);
       color: var(--t-text);
     }
 
@@ -2856,7 +2432,7 @@ html[data-theme="psychedelic"] #goals-v2 {
     }
 
     em {
-      font: italic 400 11px/16px var(--f-mono);
+      font: 400 11px/16px var(--f-mono);
       color: var(--t-muted);
     }
   }
@@ -2867,8 +2443,8 @@ html[data-theme="psychedelic"] #goals-v2 {
     padding: 24px;
     background: var(--t-surface);
     border: 1px solid var(--t-accent-soft);
-    border-radius: 8px;
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
   }
 
   .tn-sens-head {
@@ -2888,7 +2464,7 @@ html[data-theme="psychedelic"] #goals-v2 {
       font: 700 calc(14px * var(--fd))/20px var(--f-display);
       letter-spacing: 0.7px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
     }
 
     span {
@@ -2929,7 +2505,7 @@ html[data-theme="psychedelic"] #goals-v2 {
       padding: 10px 11px;
       background: var(--t-field);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       font: 400 14px/20px var(--f-mono);
       color: var(--t-strong);
       -moz-appearance: textfield;
@@ -2961,7 +2537,7 @@ html[data-theme="psychedelic"] #goals-v2 {
       padding: 16px;
       background: var(--t-inner);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
     }
 
     span {
@@ -2978,7 +2554,7 @@ html[data-theme="psychedelic"] #goals-v2 {
 
     .is-main {
       border-color: var(--t-accent-line);
-      box-shadow: 0 0 15px -3px rgba(212, 175, 55, 0.15);
+      box-shadow: 0 0 15px -3px rgba(232, 185, 49, 0.15);
 
       span {
         font-weight: 700;
@@ -2999,7 +2575,7 @@ html[data-theme="psychedelic"] #goals-v2 {
     padding: 8px 20px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 600 12px/16px var(--f-mono);
     color: var(--t-strong);
     cursor: pointer;
@@ -3022,7 +2598,7 @@ html[data-theme="psychedelic"] #goals-v2 {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.35);
   }
 
   .tn-modal {
@@ -3035,14 +2611,14 @@ html[data-theme="psychedelic"] #goals-v2 {
     padding: 24px;
     background: var(--t-modal);
     border: 1px solid var(--t-accent-soft);
-    border-radius: 8px;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
 
     h2 {
       font: 700 calc(14px * var(--fd))/20px var(--f-display);
       letter-spacing: 0.7px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
     }
 
     label {
@@ -3067,7 +2643,7 @@ html[data-theme="psychedelic"] #goals-v2 {
       padding: 7px 10px;
       background: var(--t-field);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       color: var(--t-strong);
       font: 400 13px/18px var(--f-body);
 
@@ -3101,10 +2677,10 @@ html[data-theme="psychedelic"] #goals-v2 {
 
   .tn-modal-save {
     padding: 8px 16px;
-    background: var(--t-accent);
-    border: 1px solid var(--t-accent);
-    border-radius: 4px;
-    color: var(--t-on-accent);
+    background: var(--t-primary);
+    border: 1px solid var(--t-primary);
+    border-radius: 5px;
+    color: var(--t-on-primary);
     font: 700 calc(12px * var(--fd))/16px var(--f-display);
     letter-spacing: 0.4px;
     cursor: pointer;
@@ -3122,65 +2698,6 @@ html[data-theme="psychedelic"] #goals-v2 {
   color: var(--t-strong);
 }
 
-html[data-theme="psychedelic"] #training-v2 {
-  --tn-sets: var(--t-text);
-  --tn-play-bg: rgba(76, 5, 25, 0.35);
-  --tn-play-line: rgba(190, 18, 60, 0.6);
-  --tn-failure: #f43f5e;
-  --tn-name: 400 18px/24px var(--f-body);
-  --tn-card-title: 700 12px/16px var(--f-display);
-  --tn-card-title-spacing: 0.6px;
-  --tn-label: 400 11px/16px var(--f-mono);
-  --tn-label-spacing: 0.5px;
-
-  --tn-reps-bg: rgba(88, 28, 135, 0.45);
-  --tn-reps-line: rgba(147, 51, 234, 0.5);
-  --tn-reps-fg: #a78bfa;
-  --tn-side-bg: rgba(8, 51, 68, 0.6);
-  --tn-side-line: rgba(14, 116, 144, 0.55);
-  --tn-side-fg: #22d3ee;
-
-  .tn-logo {
-    border-color: rgba(244, 197, 66, 0.4);
-    border-radius: 4px;
-  }
-
-  .tn-badge {
-    color: #a855f7;
-    background: rgba(168, 85, 247, 0.1);
-    border-color: rgba(168, 85, 247, 0.4);
-  }
-
-  .tn-panel-split span {
-    letter-spacing: 0.8px;
-  }
-
-  .tn-panel,
-  .tn-sens {
-    border-color: rgba(244, 197, 66, 0.3);
-  }
-
-  .tn-panel-main h2,
-  .tn-sens-title h2 {
-    letter-spacing: 0.6px;
-  }
-
-  .tn-panel-main blockquote {
-    font: italic 400 18px/30px var(--f-body);
-  }
-
-  .tn-sens-inputs input {
-    background: #0a0814;
-  }
-
-  .tn-sens-results {
-    .is-main {
-      border-color: rgba(244, 197, 66, 0.6);
-      box-shadow: 0 0 15px -3px rgba(244, 197, 66, 0.2);
-    }
-  }
-}
-
 // ── Books ────────────────────────────────────────────────────────────────────
 
 #books-v2 {
@@ -3188,9 +2705,9 @@ html[data-theme="psychedelic"] #training-v2 {
   --bk-label: 400 11px/16px var(--f-label);
   --bk-label-spacing: 0.6px;
   --bk-blue: #60a5fa;
-  --bk-green: #34d399;
+  --bk-green: #14ae5c;
   --bk-amber: #fb923c;
-  --bk-rose: #fb7185;
+  --bk-rose: #ec221f;
   --bk-cell-h: 76px;
 
   display: flex;
@@ -3248,7 +2765,7 @@ html[data-theme="psychedelic"] #training-v2 {
     height: 40px;
     box-sizing: border-box;
     background: var(--t-inner);
-    border: 1px solid rgba(212, 175, 55, 0.6);
+    border: 1px solid rgba(232, 185, 49, 0.6);
     border-radius: 2px;
     color: var(--t-accent);
   }
@@ -3260,9 +2777,9 @@ html[data-theme="psychedelic"] #training-v2 {
 
     h1 {
       font: 700 calc(16px * var(--fd))/24px var(--f-display);
-      letter-spacing: 1.6px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
       white-space: nowrap;
     }
   }
@@ -3271,14 +2788,14 @@ html[data-theme="psychedelic"] #training-v2 {
     padding: 2px 10px;
     background: var(--t-accent-faint);
     border: 1px solid var(--t-accent-soft);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 400 12px/16px var(--f-mono);
     color: var(--t-strong);
     white-space: nowrap;
   }
 
   .bk-brand-text > p {
-    font: italic 400 12px/16px var(--f-body);
+    font: 400 12px/16px var(--f-body);
     color: var(--t-muted);
   }
 
@@ -3297,7 +2814,7 @@ html[data-theme="psychedelic"] #training-v2 {
     padding: 8px 12px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
 
     span {
       font: 400 10px/16px var(--f-mono);
@@ -3319,16 +2836,16 @@ html[data-theme="psychedelic"] #training-v2 {
     align-items: center;
     gap: 8px;
     padding: 12px 20px;
-    background: var(--t-accent);
-    border: 1px solid var(--t-accent);
-    border-radius: 4px;
+    background: var(--t-primary);
+    border: 1px solid var(--t-primary);
+    border-radius: 5px;
     box-shadow:
       0 1px 3px rgba(0, 0, 0, 0.1),
       0 1px 2px -1px rgba(0, 0, 0, 0.1);
     font: 700 calc(12px * var(--fd))/16px var(--f-display);
     letter-spacing: 0.6px;
     text-transform: uppercase;
-    color: var(--t-on-accent);
+    color: var(--t-on-primary);
     cursor: pointer;
 
     &:hover {
@@ -3382,7 +2899,7 @@ html[data-theme="psychedelic"] #training-v2 {
     background: var(--t-surface);
     border: 1px solid var(--bk-card-line);
     border-radius: var(--t-radius);
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.7);
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
   }
 
   // ── pacing calculators ──
@@ -3398,7 +2915,7 @@ html[data-theme="psychedelic"] #training-v2 {
     display: flex;
     align-items: center;
     gap: 8px;
-    color: var(--t-accent);
+    color: var(--t-text);
 
     h2 {
       font: 700 calc(12px * var(--fd))/16px var(--f-display);
@@ -3446,7 +2963,7 @@ html[data-theme="psychedelic"] #training-v2 {
       padding: 6px 11px;
       background: var(--t-field);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       font: 400 12px/18px var(--f-mono);
       color: var(--t-strong);
       -moz-appearance: textfield;
@@ -3517,7 +3034,7 @@ html[data-theme="psychedelic"] #training-v2 {
     display: flex;
     align-items: center;
     gap: 10px;
-    color: var(--t-accent);
+    color: var(--t-text);
 
     h2 {
       font: 700 calc(14px * var(--fd))/20px var(--f-display);
@@ -3552,7 +3069,7 @@ html[data-theme="psychedelic"] #training-v2 {
       padding: 0;
       background: var(--t-inner);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       color: var(--t-muted);
       cursor: pointer;
 
@@ -3596,7 +3113,7 @@ html[data-theme="psychedelic"] #training-v2 {
     padding: 8px;
     background: var(--t-inner);
     border: 1px solid var(--t-line-soft);
-    border-radius: 4px;
+    border-radius: 5px;
 
     &.is-outside {
       background: transparent;
@@ -3738,7 +3255,7 @@ html[data-theme="psychedelic"] #training-v2 {
       font: 700 calc(14px * var(--fd))/20px var(--f-display);
       letter-spacing: 0.7px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
     }
 
     span {
@@ -3769,7 +3286,7 @@ html[data-theme="psychedelic"] #training-v2 {
       padding: 3px 10px;
       background: var(--t-inner);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       font: 400 12px/16px var(--f-mono);
       color: var(--c);
       cursor: pointer;
@@ -3807,8 +3324,8 @@ html[data-theme="psychedelic"] #training-v2 {
 
     &:first-child button:first-child.is-active {
       --c: var(--t-accent);
-      background: var(--t-accent);
-      color: var(--t-on-accent);
+      background: #383838;
+      color: var(--t-accent);
     }
   }
 
@@ -3894,7 +3411,7 @@ html[data-theme="psychedelic"] #training-v2 {
     padding: 3px 8px;
     background: var(--t-field);
     border: 1px solid var(--t-accent-line);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 400 12px/16px var(--f-mono);
     color: var(--t-strong);
 
@@ -3920,7 +3437,7 @@ html[data-theme="psychedelic"] #training-v2 {
       no-repeat right 2px center;
     background-size: 14px;
     border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 700 11px/16px var(--f-mono);
     color: var(--c);
     cursor: pointer;
@@ -4016,7 +3533,7 @@ html[data-theme="psychedelic"] #training-v2 {
       padding: 0;
       background: none;
       border: 0;
-      border-radius: 4px;
+      border-radius: 5px;
       opacity: 0.55;
       cursor: pointer;
 
@@ -4026,7 +3543,7 @@ html[data-theme="psychedelic"] #training-v2 {
       }
 
       &:hover {
-        background: rgba(251, 113, 133, 0.15);
+        background: rgba(236, 34, 31, 0.15);
         opacity: 1;
       }
     }
@@ -4040,7 +3557,7 @@ html[data-theme="psychedelic"] #training-v2 {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.35);
   }
 
   .bk-modal {
@@ -4053,14 +3570,14 @@ html[data-theme="psychedelic"] #training-v2 {
     padding: 24px;
     background: var(--t-modal);
     border: 1px solid var(--t-accent-soft);
-    border-radius: 8px;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
 
     h2 {
       font: 700 calc(14px * var(--fd))/20px var(--f-display);
       letter-spacing: 0.7px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
     }
 
     label {
@@ -4084,7 +3601,7 @@ html[data-theme="psychedelic"] #training-v2 {
       padding: 7px 10px;
       background: var(--t-field);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       color: var(--t-strong);
       font: 400 13px/18px var(--f-body);
 
@@ -4113,10 +3630,10 @@ html[data-theme="psychedelic"] #training-v2 {
 
   .bk-modal-save {
     padding: 8px 16px;
-    background: var(--t-accent);
-    border: 1px solid var(--t-accent);
-    border-radius: 4px;
-    color: var(--t-on-accent);
+    background: var(--t-primary);
+    border: 1px solid var(--t-primary);
+    border-radius: 5px;
+    color: var(--t-on-primary);
     font: 700 calc(12px * var(--fd))/16px var(--f-display);
     letter-spacing: 0.4px;
     cursor: pointer;
@@ -4128,65 +3645,18 @@ html[data-theme="psychedelic"] #training-v2 {
   color: var(--t-strong);
 }
 
-html[data-theme="psychedelic"] #books-v2 {
-  --bk-card-line: rgba(124, 58, 237, 0.4);
-  --bk-label: 400 10px/16px var(--f-mono);
-  --bk-label-spacing: 0.5px;
-  --bk-amber: #f97316;
-  --bk-rose: #f43f5e;
-
-  .bk-logo {
-    border-color: rgba(244, 197, 66, 0.4);
-    border-radius: 4px;
-  }
-
-  .bk-badge {
-    color: #a855f7;
-    background: rgba(168, 85, 247, 0.1);
-    border-color: rgba(168, 85, 247, 0.4);
-  }
-
-  .bk-card-title h2,
-  .bk-list-title h2,
-  .bk-cal-title h2 {
-    letter-spacing: 0.6px;
-  }
-
-  .bk-tag {
-    color: #a855f7;
-  }
-
-  .bk-day.is-finish {
-    background: rgba(244, 197, 66, 0.1);
-  }
-
-  .bk-row.is-read .bk-title {
-    color: var(--t-accent);
-  }
-
-  .bk-title {
-    font-weight: 500;
-    font-size: 16px;
-  }
-
-  .bk-fields input,
-  .bk-fields select {
-    background-color: #0a0814;
-  }
-}
-
 // ── Health ───────────────────────────────────────────────────────────────────
 
 #health-v2 {
   --hl-card-line: var(--t-card-line);
   --hl-label: 400 10px/16px var(--f-label);
   --hl-label-spacing: 0.8px;
-  --hl-green: #34d399;
+  --hl-green: #14ae5c;
   --hl-blue: #38bdf8;
   --hl-weight: #f59e0b;
   --hl-bio: #22c55e;
   --hl-orange: #fb923c;
-  --hl-red: #fb7185;
+  --hl-red: #ec221f;
 
   display: flex;
   flex-direction: column;
@@ -4237,7 +3707,7 @@ html[data-theme="psychedelic"] #books-v2 {
     height: 40px;
     box-sizing: border-box;
     background: var(--t-inner);
-    border: 1px solid rgba(212, 175, 55, 0.6);
+    border: 1px solid rgba(232, 185, 49, 0.6);
     border-radius: 2px;
     color: var(--t-accent);
   }
@@ -4249,9 +3719,9 @@ html[data-theme="psychedelic"] #books-v2 {
 
     h1 {
       font: 700 calc(16px * var(--fd))/24px var(--f-display);
-      letter-spacing: 1.6px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
       white-space: nowrap;
     }
   }
@@ -4260,14 +3730,14 @@ html[data-theme="psychedelic"] #books-v2 {
     padding: 2px 10px;
     background: var(--t-accent-faint);
     border: 1px solid var(--t-accent-soft);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 400 12px/16px var(--f-mono);
     color: var(--t-strong);
     white-space: nowrap;
   }
 
   .hl-brand-text > p {
-    font: italic 400 12px/16px var(--f-body);
+    font: 400 12px/16px var(--f-body);
     color: var(--t-muted);
   }
 
@@ -4284,7 +3754,7 @@ html[data-theme="psychedelic"] #books-v2 {
     padding: 9px 16px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 400 12px/16px var(--f-mono);
     color: var(--t-strong);
     cursor: pointer;
@@ -4294,14 +3764,14 @@ html[data-theme="psychedelic"] #books-v2 {
     }
 
     &.is-primary {
-      background: var(--t-accent-soft);
-      border-color: var(--t-accent);
-      color: var(--t-accent);
+      background: var(--t-primary);
+      border-color: var(--t-primary);
+      color: var(--t-on-primary);
       font-weight: 700;
 
       &:hover {
-        background: var(--t-accent);
-        color: var(--t-on-accent);
+        background: var(--t-primary);
+        color: var(--t-on-primary);
       }
     }
   }
@@ -4321,12 +3791,12 @@ html[data-theme="psychedelic"] #books-v2 {
     background: var(--t-surface);
     border: 1px solid var(--hl-card-line);
     border-radius: var(--t-radius);
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.7);
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
   }
 
   .hl-empty {
     padding: 24px 0;
-    font: italic 400 13px/20px var(--f-body);
+    font: 400 13px/20px var(--f-body);
     color: var(--t-muted);
   }
 
@@ -4349,7 +3819,7 @@ html[data-theme="psychedelic"] #books-v2 {
     background: var(--t-surface);
     border: 1px solid var(--hl-card-line);
     border-radius: var(--t-radius);
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.7);
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
 
     span {
       font: var(--hl-label);
@@ -4377,8 +3847,8 @@ html[data-theme="psychedelic"] #books-v2 {
     &.is-bio {
       border-color: var(--t-accent-line);
       box-shadow:
-        0 4px 20px -2px rgba(0, 0, 0, 0.7),
-        0 0 15px -3px rgba(212, 175, 55, 0.2);
+        0 4px 20px -2px rgba(0, 0, 0, 0.35),
+        0 0 15px -3px rgba(232, 185, 49, 0.2);
 
       span {
         color: var(--t-accent);
@@ -4428,7 +3898,7 @@ html[data-theme="psychedelic"] #books-v2 {
     display: flex;
     align-items: center;
     gap: 8px;
-    color: var(--t-accent);
+    color: var(--t-text);
 
     h2 {
       font: 700 calc(11px * var(--fd))/16px var(--f-display);
@@ -4480,7 +3950,7 @@ html[data-theme="psychedelic"] #books-v2 {
       font: 700 calc(11px * var(--fd))/16px var(--f-display);
       letter-spacing: 0.8px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
     }
 
     > span {
@@ -4572,13 +4042,13 @@ html[data-theme="psychedelic"] #books-v2 {
     padding: 0;
     background: none;
     border: 0;
-    border-radius: 4px;
+    border-radius: 5px;
     color: var(--t-muted);
     opacity: 0.4;
     cursor: pointer;
 
     &:hover {
-      background: rgba(251, 113, 133, 0.15);
+      background: rgba(236, 34, 31, 0.15);
       color: var(--hl-red);
       opacity: 1;
     }
@@ -4592,7 +4062,7 @@ html[data-theme="psychedelic"] #books-v2 {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.35);
   }
 
   .hl-modal {
@@ -4605,8 +4075,8 @@ html[data-theme="psychedelic"] #books-v2 {
     padding: 24px;
     background: var(--t-modal);
     border: 1px solid var(--t-accent-soft);
-    border-radius: 8px;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
 
     &.wide {
       width: 520px;
@@ -4616,7 +4086,7 @@ html[data-theme="psychedelic"] #books-v2 {
       font: 700 calc(14px * var(--fd))/20px var(--f-display);
       letter-spacing: 0.7px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
     }
 
     label {
@@ -4641,7 +4111,7 @@ html[data-theme="psychedelic"] #books-v2 {
       padding: 7px 10px;
       background: var(--t-field);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       color: var(--t-strong);
       font: 400 13px/18px var(--f-mono);
 
@@ -4705,7 +4175,7 @@ html[data-theme="psychedelic"] #books-v2 {
     padding: 8px 12px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 400 12px/18px var(--f-mono);
     color: var(--t-muted);
     text-align: center;
@@ -4718,54 +4188,13 @@ html[data-theme="psychedelic"] #books-v2 {
 
   .hl-modal-save {
     padding: 8px 16px;
-    background: var(--t-accent);
-    border: 1px solid var(--t-accent);
-    border-radius: 4px;
-    color: var(--t-on-accent);
+    background: var(--t-primary);
+    border: 1px solid var(--t-primary);
+    border-radius: 5px;
+    color: var(--t-on-primary);
     font: 700 calc(12px * var(--fd))/16px var(--f-display);
     letter-spacing: 0.4px;
     cursor: pointer;
-  }
-}
-
-html[data-theme="psychedelic"] #health-v2 {
-  --hl-card-line: #2f2757;
-  --hl-label: 700 9px/16px var(--f-display);
-  --hl-label-spacing: 0.8px;
-  --hl-weight: #f4c542;
-  --hl-orange: #f97316;
-  --hl-red: #f43f5e;
-
-  .hl-logo {
-    border-color: rgba(244, 197, 66, 0.4);
-    border-radius: 4px;
-  }
-
-  .hl-badge {
-    color: #a855f7;
-    background: rgba(168, 85, 247, 0.1);
-    border-color: rgba(168, 85, 247, 0.4);
-  }
-
-  .hl-stat.is-bio {
-    border-color: rgba(244, 197, 66, 0.6);
-    box-shadow:
-      0 4px 20px -2px rgba(0, 0, 0, 0.7),
-      0 0 15px -3px rgba(244, 197, 66, 0.2);
-  }
-
-  .hl-table th {
-    font: 400 9px/16px var(--f-mono);
-    letter-spacing: 0.5px;
-  }
-
-  .hl-table tr.is-current td {
-    background: rgba(168, 85, 247, 0.12);
-  }
-
-  .hl-table td.is-date,
-  .hl-table td.is-age {
-    color: var(--t-strong);
   }
 }
 
@@ -4777,8 +4206,8 @@ html[data-theme="psychedelic"] #health-v2 {
   --an-shelf-desc: 400 9px/14px var(--f-mono);
   --an-card-line: var(--t-line);
   --an-day-bar: var(--t-surface);
-  --an-art: linear-gradient(180deg, #2a241b 0%, #14120f 100%);
-  --an-red: #fb7185;
+  --an-art: linear-gradient(180deg, #383838 0%, #1e1e1e 100%);
+  --an-red: #ec221f;
 
   display: flex;
   flex-direction: column;
@@ -4834,7 +4263,7 @@ html[data-theme="psychedelic"] #health-v2 {
     height: 40px;
     box-sizing: border-box;
     background: var(--t-inner);
-    border: 1px solid rgba(212, 175, 55, 0.6);
+    border: 1px solid rgba(232, 185, 49, 0.6);
     border-radius: 2px;
     color: var(--t-accent);
   }
@@ -4846,9 +4275,9 @@ html[data-theme="psychedelic"] #health-v2 {
 
     h1 {
       font: 700 calc(16px * var(--fd))/24px var(--f-display);
-      letter-spacing: 1.6px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
       white-space: nowrap;
     }
   }
@@ -4857,14 +4286,14 @@ html[data-theme="psychedelic"] #health-v2 {
     padding: 2px 10px;
     background: var(--t-accent-faint);
     border: 1px solid var(--t-accent-soft);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 400 12px/16px var(--f-mono);
     color: var(--t-strong);
     white-space: nowrap;
   }
 
   .an-brand-text > p {
-    font: italic 400 12px/16px var(--f-body);
+    font: 400 12px/16px var(--f-body);
     color: var(--t-muted);
   }
 
@@ -4881,7 +4310,7 @@ html[data-theme="psychedelic"] #health-v2 {
     padding: 9px 16px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 400 12px/16px var(--f-mono);
     color: var(--t-strong);
     cursor: pointer;
@@ -4897,12 +4326,12 @@ html[data-theme="psychedelic"] #health-v2 {
 
     &.is-primary {
       padding: 9px 18px;
-      background: var(--t-accent);
-      border-color: var(--t-accent);
+      background: var(--t-primary);
+      border-color: var(--t-primary);
       font: 700 calc(12px * var(--fd))/16px var(--f-display);
       letter-spacing: 0.6px;
       text-transform: uppercase;
-      color: var(--t-on-accent);
+      color: var(--t-on-primary);
 
       &:hover {
         filter: brightness(1.1);
@@ -4994,7 +4423,7 @@ html[data-theme="psychedelic"] #health-v2 {
     box-sizing: border-box;
     background: var(--an-day-bar);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
 
     &.is-open:not(.is-empty) {
       border-color: var(--t-accent-soft);
@@ -5074,7 +4503,7 @@ html[data-theme="psychedelic"] #health-v2 {
     display: flex;
     align-items: center;
     gap: 10px;
-    color: var(--t-accent);
+    color: var(--t-text);
 
     h2 {
       font: 700 calc(12px * var(--fd))/16px var(--f-display);
@@ -5092,7 +4521,7 @@ html[data-theme="psychedelic"] #health-v2 {
       padding: 3px 10px;
       background: var(--t-inner);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       font: 400 10px/16px var(--f-mono);
       color: var(--an-red);
       cursor: pointer;
@@ -5110,7 +4539,7 @@ html[data-theme="psychedelic"] #health-v2 {
   }
 
   .an-empty {
-    font: italic 400 13px/20px var(--f-body);
+    font: 400 13px/20px var(--f-body);
     color: var(--t-muted);
   }
 
@@ -5124,15 +4553,15 @@ html[data-theme="psychedelic"] #health-v2 {
     overflow: hidden;
     background: var(--t-surface);
     border: 1px solid var(--an-card-line);
-    border-radius: 8px;
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
 
     // episodes waiting: a soft golden glow around the card
     &.is-watch {
       border-color: var(--t-accent-soft);
       box-shadow:
-        0 4px 20px -2px rgba(0, 0, 0, 0.7),
-        0 0 22px 1px rgba(212, 175, 55, 0.3);
+        0 4px 20px -2px rgba(0, 0, 0, 0.35),
+        0 0 22px 1px rgba(232, 185, 49, 0.3);
     }
   }
 
@@ -5181,9 +4610,9 @@ html[data-theme="psychedelic"] #health-v2 {
     align-items: center;
     gap: 6px;
     padding: 2px 6px;
-    background: rgba(0, 0, 0, 0.7);
+    background: rgba(0, 0, 0, 0.35);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 400 10px/14px var(--f-mono);
     color: var(--t-strong);
 
@@ -5220,9 +4649,9 @@ html[data-theme="psychedelic"] #health-v2 {
       width: 20px;
       height: 20px;
       padding: 0;
-      background: rgba(0, 0, 0, 0.7);
+      background: rgba(0, 0, 0, 0.35);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       color: var(--t-muted);
       cursor: pointer;
 
@@ -5268,7 +4697,7 @@ html[data-theme="psychedelic"] #health-v2 {
     padding: 2px 6px;
     background: var(--t-field);
     border: 1px solid var(--t-accent-line);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 400 11px/16px var(--f-body);
     color: var(--t-strong);
 
@@ -5300,7 +4729,7 @@ html[data-theme="psychedelic"] #health-v2 {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.35);
   }
 
   .an-modal {
@@ -5312,14 +4741,14 @@ html[data-theme="psychedelic"] #health-v2 {
     padding: 24px;
     background: var(--t-modal);
     border: 1px solid var(--t-accent-soft);
-    border-radius: 8px;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
 
     h2 {
       font: 700 calc(14px * var(--fd))/20px var(--f-display);
       letter-spacing: 0.7px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
     }
 
     label {
@@ -5341,7 +4770,7 @@ html[data-theme="psychedelic"] #health-v2 {
       padding: 7px 10px;
       background: var(--t-field);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       color: var(--t-strong);
       font: 400 13px/18px var(--f-mono);
 
@@ -5359,10 +4788,10 @@ html[data-theme="psychedelic"] #health-v2 {
 
   .an-modal-save {
     padding: 8px 16px;
-    background: var(--t-accent);
-    border: 1px solid var(--t-accent);
-    border-radius: 4px;
-    color: var(--t-on-accent);
+    background: var(--t-primary);
+    border: 1px solid var(--t-primary);
+    border-radius: 5px;
+    color: var(--t-on-primary);
     font: 700 calc(12px * var(--fd))/16px var(--f-display);
     letter-spacing: 0.4px;
     cursor: pointer;
@@ -5392,7 +4821,7 @@ html[data-theme="psychedelic"] #health-v2 {
       padding: 6px 10px;
       background: var(--t-inner);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       font: 400 12px/16px var(--f-mono);
       color: var(--t-strong);
       text-align: left;
@@ -5409,7 +4838,7 @@ html[data-theme="psychedelic"] #health-v2 {
     padding: 7px 10px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 400 12px/16px var(--f-mono);
     color: var(--t-strong);
     cursor: pointer;
@@ -5422,58 +4851,12 @@ html[data-theme="psychedelic"] #health-v2 {
   }
 }
 
-html[data-theme="psychedelic"] #anime-v2 {
-  --an-title: 700 11px/16px var(--f-display);
-  --an-desc: italic 400 11px/14px var(--f-body);
-  --an-shelf-desc: 400 9px/14px var(--f-mono);
-  --an-art: linear-gradient(180deg, #1c1734 0%, #0a0814 100%);
-  --an-red: #f43f5e;
-
-  .an-logo {
-    border-color: rgba(244, 197, 66, 0.4);
-    border-radius: 4px;
-  }
-
-  .an-badge {
-    color: #a855f7;
-    background: rgba(168, 85, 247, 0.1);
-    border-color: rgba(168, 85, 247, 0.4);
-  }
-
-  .an-card.is-watch {
-    border-color: rgba(244, 197, 66, 0.4);
-    box-shadow:
-      0 4px 20px -2px rgba(0, 0, 0, 0.7),
-      0 0 22px 1px rgba(244, 197, 66, 0.3);
-  }
-
-  .an-card.is-watch h3 {
-    color: var(--t-accent);
-  }
-
-  .an-card .an-desc {
-    color: #8279b0;
-  }
-
-  .an-card.is-shelf .an-desc {
-    color: #6d63a0;
-  }
-
-  .an-day:not(.is-empty) .an-day-count {
-    color: var(--t-strong);
-  }
-
-  .an-day.is-empty .an-day-name {
-    color: #6d63a0;
-  }
-}
-
 // ── Finance ──────────────────────────────────────────────────────────────────
 
 #finance-v2 {
   --fn-card-line: var(--t-card-line);
-  --fn-green: #34d399;
-  --fn-red: #fb7185;
+  --fn-green: #14ae5c;
+  --fn-red: #ec221f;
   --fn-sub: italic 400 11px/16px var(--f-body);
 
   display: flex;
@@ -5510,8 +4893,8 @@ html[data-theme="psychedelic"] #anime-v2 {
     padding: 24px;
     background: var(--t-surface);
     border: 1px solid var(--fn-card-line);
-    border-radius: 8px;
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
   }
 
   // ── navigation + salary ──
@@ -5534,7 +4917,7 @@ html[data-theme="psychedelic"] #anime-v2 {
       padding: 9px 16px;
       background: var(--t-inner);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       font: 600 calc(11px * var(--fd))/16px var(--f-display);
       letter-spacing: 0.6px;
       text-transform: uppercase;
@@ -5560,7 +4943,7 @@ html[data-theme="psychedelic"] #anime-v2 {
       padding: 6px 8px 6px 16px;
       background: var(--t-inner);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
     }
 
     label > span {
@@ -5578,7 +4961,7 @@ html[data-theme="psychedelic"] #anime-v2 {
     padding: 4px 10px;
     background: var(--t-field);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
 
     &:focus-within {
       border-color: var(--t-accent);
@@ -5615,9 +4998,9 @@ html[data-theme="psychedelic"] #anime-v2 {
     align-items: center;
     gap: 8px;
     padding: 8px 14px;
-    background: rgba(52, 211, 153, 0.08);
-    border: 1px solid rgba(52, 211, 153, 0.4);
-    border-radius: 4px;
+    background: rgba(20, 174, 92, 0.08);
+    border: 1px solid rgba(20, 174, 92, 0.4);
+    border-radius: 5px;
     font: 400 11px/16px var(--f-mono);
     color: var(--fn-green);
 
@@ -5629,7 +5012,7 @@ html[data-theme="psychedelic"] #anime-v2 {
     }
 
     em {
-      font: italic 400 12px/16px var(--f-body);
+      font: 400 12px/16px var(--f-body);
     }
 
     strong {
@@ -5644,7 +5027,7 @@ html[data-theme="psychedelic"] #anime-v2 {
     padding: 8px 14px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 400 11px/16px var(--f-mono);
     color: var(--t-strong);
 
@@ -5688,7 +5071,7 @@ html[data-theme="psychedelic"] #anime-v2 {
     display: flex;
     align-items: center;
     gap: 10px;
-    color: var(--t-accent);
+    color: var(--t-text);
 
     h2 {
       font: 700 calc(12px * var(--fd))/16px var(--f-display);
@@ -5718,7 +5101,7 @@ html[data-theme="psychedelic"] #anime-v2 {
   // second column tag is a pill
   .fn-pie:nth-child(2) .fn-tag {
     padding: 2px 8px;
-    background: rgba(212, 175, 55, 0.1);
+    background: rgba(232, 185, 49, 0.1);
     border: 1px solid var(--t-accent-soft);
     border-radius: 2px;
     color: var(--t-accent);
@@ -5750,7 +5133,7 @@ html[data-theme="psychedelic"] #anime-v2 {
       padding: 2px 8px;
       background: var(--t-inner);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       font: 400 10px/16px var(--f-mono);
       color: var(--t-strong);
     }
@@ -5794,8 +5177,8 @@ html[data-theme="psychedelic"] #anime-v2 {
     font: 700 10px/16px var(--f-mono);
 
     &.is-ok {
-      background: rgba(52, 211, 153, 0.1);
-      border-color: rgba(52, 211, 153, 0.5);
+      background: rgba(20, 174, 92, 0.1);
+      border-color: rgba(20, 174, 92, 0.5);
       color: var(--fn-green);
     }
 
@@ -5806,8 +5189,8 @@ html[data-theme="psychedelic"] #anime-v2 {
     }
 
     &.is-over {
-      background: rgba(251, 113, 133, 0.1);
-      border-color: rgba(251, 113, 133, 0.5);
+      background: rgba(236, 34, 31, 0.1);
+      border-color: rgba(236, 34, 31, 0.5);
       color: var(--fn-red);
     }
   }
@@ -5829,7 +5212,7 @@ html[data-theme="psychedelic"] #anime-v2 {
     padding: 12px 14px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
   }
 
   .fn-group-top {
@@ -5927,7 +5310,7 @@ html[data-theme="psychedelic"] #anime-v2 {
       border: 0;
       border-radius: 9999px;
       background: var(--t-accent);
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+      box-shadow: 0 0 0 3px rgba(232, 185, 49, 0.2);
       -webkit-appearance: none;
     }
 
@@ -5962,8 +5345,8 @@ html[data-theme="psychedelic"] #anime-v2 {
       padding: 6px 10px;
       background: var(--t-field);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
-      font: italic 400 12px/18px var(--f-body);
+      border-radius: 5px;
+      font: 400 12px/18px var(--f-body);
       color: var(--t-strong);
 
       &:focus {
@@ -5974,13 +5357,13 @@ html[data-theme="psychedelic"] #anime-v2 {
 
     button {
       padding: 6px 14px;
-      background: var(--t-accent);
-      border: 1px solid var(--t-accent);
-      border-radius: 4px;
+      background: var(--t-primary);
+      border: 1px solid var(--t-primary);
+      border-radius: 5px;
       font: 700 calc(11px * var(--fd))/16px var(--f-display);
       letter-spacing: 0.4px;
       text-transform: uppercase;
-      color: var(--t-on-accent);
+      color: var(--t-on-primary);
       cursor: pointer;
 
       &:hover {
@@ -5995,7 +5378,7 @@ html[data-theme="psychedelic"] #anime-v2 {
     padding: 2px;
     background: var(--t-field);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
     cursor: pointer;
   }
 
@@ -6022,7 +5405,7 @@ html[data-theme="psychedelic"] #anime-v2 {
       gap: 8px;
       padding: 6px 12px;
       border: 1px solid;
-      border-radius: 4px;
+      border-radius: 5px;
       font: 400 11px/16px var(--f-mono);
     }
 
@@ -6031,14 +5414,14 @@ html[data-theme="psychedelic"] #anime-v2 {
     }
 
     .is-in {
-      background: rgba(52, 211, 153, 0.08);
-      border-color: rgba(52, 211, 153, 0.4);
+      background: rgba(20, 174, 92, 0.08);
+      border-color: rgba(20, 174, 92, 0.4);
       color: var(--fn-green);
     }
 
     .is-out {
-      background: rgba(251, 113, 133, 0.08);
-      border-color: rgba(251, 113, 133, 0.4);
+      background: rgba(236, 34, 31, 0.08);
+      border-color: rgba(236, 34, 31, 0.4);
       color: var(--fn-red);
     }
 
@@ -6057,7 +5440,7 @@ html[data-theme="psychedelic"] #anime-v2 {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.35);
   }
 
   .fn-modal {
@@ -6071,15 +5454,15 @@ html[data-theme="psychedelic"] #anime-v2 {
     padding: 24px;
     background: var(--t-modal);
     border: 1px solid var(--t-accent-soft);
-    border-radius: 8px;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
 
     h2 {
       padding-right: 24px;
       font: 700 calc(13px * var(--fd))/20px var(--f-display);
       letter-spacing: 0.7px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
     }
   }
 
@@ -6114,7 +5497,7 @@ html[data-theme="psychedelic"] #anime-v2 {
     padding: 6px 10px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 400 12px/18px var(--f-mono);
     color: var(--t-text);
     cursor: pointer;
@@ -6127,34 +5510,13 @@ html[data-theme="psychedelic"] #anime-v2 {
 
   .fn-modal-save {
     padding: 8px 16px;
-    background: var(--t-accent);
-    border: 1px solid var(--t-accent);
-    border-radius: 4px;
-    color: var(--t-on-accent);
+    background: var(--t-primary);
+    border: 1px solid var(--t-primary);
+    border-radius: 5px;
+    color: var(--t-on-primary);
     font: 700 calc(12px * var(--fd))/16px var(--f-display);
     letter-spacing: 0.4px;
     cursor: pointer;
-  }
-}
-
-html[data-theme="psychedelic"] #finance-v2 {
-  --fn-card-line: #2f2757;
-  --fn-red: #f43f5e;
-
-  .fn-pie:nth-child(2) .fn-tag {
-    color: #a855f7;
-    background: rgba(168, 85, 247, 0.12);
-    border-color: rgba(168, 85, 247, 0.4);
-  }
-
-  .fn-note {
-    background: rgba(168, 85, 247, 0.1);
-    border-color: rgba(168, 85, 247, 0.45);
-    color: #c4a1f7;
-
-    i {
-      background: #a855f7;
-    }
   }
 }
 
@@ -6194,7 +5556,7 @@ html[data-theme="psychedelic"] #finance-v2 {
       padding: 8px 16px;
       background: var(--t-inner);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       font: 600 calc(11px * var(--fd))/16px var(--f-display);
       letter-spacing: 0.6px;
       text-transform: uppercase;
@@ -6209,7 +5571,7 @@ html[data-theme="psychedelic"] #finance-v2 {
         background: var(--t-accent-faint);
         border-color: var(--t-accent);
         color: var(--t-accent);
-        box-shadow: 0 0 12px -3px rgba(212, 175, 55, 0.3);
+        box-shadow: 0 0 12px -3px rgba(232, 185, 49, 0.3);
       }
     }
   }
@@ -6229,9 +5591,9 @@ html[data-theme="psychedelic"] #finance-v2 {
 }
 
 #accounts-v2 {
-  --ac-cash: #34d399;
+  --ac-cash: #14ae5c;
   --ac-bank: #3b82f6;
-  --ac-credit: #f43f5e;
+  --ac-credit: #ec221f;
   --ac-investment: var(--t-accent);
   --ac-wallet: #a78bfa;
 
@@ -6273,10 +5635,10 @@ html[data-theme="psychedelic"] #finance-v2 {
     }
 
     h1 {
-      font: 700 calc(24px * var(--fd))/32px var(--f-display);
+      font: 800 16px/22px var(--f-display);
       letter-spacing: 1.2px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
     }
   }
 
@@ -6288,7 +5650,7 @@ html[data-theme="psychedelic"] #finance-v2 {
     padding: 6px 12px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 400 10px/16px var(--f-label);
     letter-spacing: 0.6px;
     text-transform: uppercase;
@@ -6314,7 +5676,7 @@ html[data-theme="psychedelic"] #finance-v2 {
     padding: 8px 14px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 400 11px/16px var(--f-mono);
     color: var(--t-strong);
     cursor: pointer;
@@ -6324,12 +5686,12 @@ html[data-theme="psychedelic"] #finance-v2 {
     }
 
     &.is-primary {
-      background: var(--t-accent);
-      border-color: var(--t-accent);
+      background: var(--t-primary);
+      border-color: var(--t-primary);
       font: 700 calc(11px * var(--fd))/16px var(--f-display);
       letter-spacing: 0.6px;
       text-transform: uppercase;
-      color: var(--t-on-accent);
+      color: var(--t-on-primary);
 
       &:hover {
         filter: brightness(1.1);
@@ -6361,8 +5723,8 @@ html[data-theme="psychedelic"] #finance-v2 {
     background: var(--t-surface);
     border: 1px solid var(--t-line);
     border-left: 4px solid var(--c);
-    border-radius: 8px;
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
 
     &.is-cash {
       --c: var(--ac-cash);
@@ -6425,14 +5787,14 @@ html[data-theme="psychedelic"] #finance-v2 {
       }
 
       &.is-danger:hover {
-        color: #fb7185;
+        color: #ec221f;
       }
     }
   }
 
   .ac-name {
     margin-top: 4px;
-    font: 700 calc(18px * var(--fd))/26px var(--f-display);
+    font: 800 16px/22px var(--f-display);
     letter-spacing: 0.4px;
     text-transform: uppercase;
     color: var(--t-strong);
@@ -6447,7 +5809,7 @@ html[data-theme="psychedelic"] #finance-v2 {
     border-top: 1px solid var(--t-line-soft);
 
     span {
-      font: italic 400 11px/16px var(--f-body);
+      font: 400 11px/16px var(--f-body);
       color: var(--t-muted);
     }
 
@@ -6456,7 +5818,7 @@ html[data-theme="psychedelic"] #finance-v2 {
       color: var(--t-accent);
 
       &.is-negative {
-        color: #fb7185;
+        color: #ec221f;
       }
     }
   }
@@ -6469,7 +5831,7 @@ html[data-theme="psychedelic"] #finance-v2 {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.35);
   }
 
   .ac-modal {
@@ -6482,14 +5844,14 @@ html[data-theme="psychedelic"] #finance-v2 {
     padding: 24px;
     background: var(--t-modal);
     border: 1px solid var(--t-accent-soft);
-    border-radius: 8px;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
 
     h2 {
       font: 700 calc(14px * var(--fd))/20px var(--f-display);
       letter-spacing: 0.7px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
     }
 
     label {
@@ -6512,7 +5874,7 @@ html[data-theme="psychedelic"] #finance-v2 {
       padding: 7px 10px;
       background: var(--t-field);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       color: var(--t-strong);
       font: 400 13px/18px var(--f-mono);
 
@@ -6541,41 +5903,20 @@ html[data-theme="psychedelic"] #finance-v2 {
 
   .ac-modal-save {
     padding: 8px 16px;
-    background: var(--t-accent);
-    border: 1px solid var(--t-accent);
-    border-radius: 4px;
-    color: var(--t-on-accent);
+    background: var(--t-primary);
+    border: 1px solid var(--t-primary);
+    border-radius: 5px;
+    color: var(--t-on-primary);
     font: 700 calc(12px * var(--fd))/16px var(--f-display);
     letter-spacing: 0.4px;
     cursor: pointer;
   }
 }
 
-html[data-theme="psychedelic"] #accounts-v2 {
-  .ac-name {
-    font-weight: 500;
-    letter-spacing: 0;
-    text-transform: none;
-  }
-
-  .ac-title h1 {
-    text-transform: none;
-    letter-spacing: 0.5px;
-  }
-
-  .ac-foot span {
-    color: #8279b0;
-  }
-}
-
-html[data-theme="psychedelic"] #personal-finance .pf-tab-list button.is-active {
-  box-shadow: 0 0 12px -3px rgba(244, 197, 66, 0.35);
-}
-
 // ── selects inside modals: custom arrow with breathing room ─────────────────
 
-html[data-theme] {
-  --t-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18' fill='none'%3E%3Cpath d='M5.4 7.2L9 10.8L12.6 7.2' stroke='%236B7280' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+:root {
+  --t-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18' fill='none'%3E%3Cpath d='M5.4 7.2L9 10.8L12.6 7.2' stroke='%23B2B2B2' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 #home-v2 .hm-modal select,
@@ -6597,7 +5938,6 @@ html[data-theme] {
   padding: 6px 14px;
 }
 
-
 // ── Daily ────────────────────────────────────────────────────────────────────
 
 // modal look shared by the Daily and Debts pages
@@ -6610,7 +5950,7 @@ html[data-theme] {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.35);
   }
 
   .dy-modal {
@@ -6625,8 +5965,8 @@ html[data-theme] {
     overflow-y: auto;
     background: var(--t-modal);
     border: 1px solid var(--t-accent-soft);
-    border-radius: 8px;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
 
     &.is-large {
       width: min(860px, calc(100vw - 96px));
@@ -6653,7 +5993,7 @@ html[data-theme] {
       padding: 7px 10px;
       background: var(--t-field);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       color: var(--t-strong);
       font: 400 13px/18px var(--f-mono);
 
@@ -6684,7 +6024,7 @@ html[data-theme] {
     font: 700 calc(14px * var(--fd))/20px var(--f-display);
     letter-spacing: 0.7px;
     text-transform: uppercase;
-    color: var(--t-accent);
+    color: var(--t-text);
 
     &.is-income {
       color: var(--dy-green);
@@ -6721,10 +6061,10 @@ html[data-theme] {
 
   .dy-modal-save {
     padding: 9px 16px;
-    background: var(--t-accent);
-    border: 1px solid var(--t-accent);
-    border-radius: 4px;
-    color: var(--t-on-accent);
+    background: var(--t-primary);
+    border: 1px solid var(--t-primary);
+    border-radius: 5px;
+    color: var(--t-on-primary);
     font: 700 calc(12px * var(--fd))/16px var(--f-display);
     letter-spacing: 0.4px;
     text-transform: uppercase;
@@ -6759,7 +6099,7 @@ html[data-theme] {
     padding: 8px 12px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 400 12px/18px var(--f-mono);
     color: var(--t-muted);
 
@@ -6777,7 +6117,7 @@ html[data-theme] {
       padding: 6px 10px;
       background: var(--t-inner);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       font: 400 11px/16px var(--f-mono);
       color: var(--t-strong);
       cursor: pointer;
@@ -6791,15 +6131,14 @@ html[data-theme] {
 
   .dy-no-bills {
     margin: 0;
-    font: italic 400 13px/20px var(--f-body);
+    font: 400 13px/20px var(--f-body);
     color: var(--t-muted);
   }
 }
 
-
 #daily-v2 {
-  --dy-green: #34d399;
-  --dy-red: #fb7185;
+  --dy-green: #14ae5c;
+  --dy-red: #ec221f;
   --dy-amber: #fbbf24;
   --dy-row-cols: 90px 190px 220px minmax(0, 1fr) 300px 32px;
 
@@ -6826,8 +6165,8 @@ html[data-theme] {
     box-sizing: border-box;
     background: var(--t-surface);
     border: 1px solid var(--t-line);
-    border-radius: 8px;
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
   }
 
   .dy-card + .dy-card {
@@ -6858,7 +6197,7 @@ html[data-theme] {
       padding: 0;
       background: var(--t-inner);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       color: var(--t-muted);
       cursor: pointer;
 
@@ -6875,7 +6214,7 @@ html[data-theme] {
       padding: 7px 16px;
       background: var(--t-field);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       font: 700 calc(17px * var(--fd))/24px var(--f-display);
       letter-spacing: 0.8px;
       text-transform: uppercase;
@@ -6894,7 +6233,7 @@ html[data-theme] {
     padding: 8px 4px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
 
     > div {
       display: flex;
@@ -6941,7 +6280,7 @@ html[data-theme] {
       padding: 9px 14px;
       background: var(--t-inner);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       font: 700 calc(11px * var(--fd))/16px var(--f-display);
       letter-spacing: 0.6px;
       text-transform: uppercase;
@@ -7009,7 +6348,7 @@ html[data-theme] {
       background: var(--t-field) var(--t-chevron) no-repeat right 8px center;
       background-size: 16px;
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       font: 700 11px/16px var(--f-mono);
       color: var(--t-strong);
       cursor: pointer;
@@ -7031,7 +6370,7 @@ html[data-theme] {
       padding: 4px 12px;
       background: var(--t-inner);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       font: 400 calc(10px * var(--fd))/16px var(--f-display);
       letter-spacing: 0.6px;
       text-transform: uppercase;
@@ -7134,7 +6473,7 @@ html[data-theme] {
 
   .dy-obs {
     overflow: hidden;
-    font: italic 400 13px/18px var(--f-body);
+    font: 400 13px/18px var(--f-body);
     text-overflow: ellipsis;
     white-space: nowrap;
     color: var(--t-text);
@@ -7167,13 +6506,13 @@ html[data-theme] {
     padding: 0;
     background: none;
     border: 0;
-    border-radius: 4px;
+    border-radius: 5px;
     color: var(--t-muted);
     opacity: 0.35;
     cursor: pointer;
 
     &:hover {
-      background: rgba(251, 113, 133, 0.15);
+      background: rgba(236, 34, 31, 0.15);
       color: var(--dy-red);
       opacity: 1 !important;
     }
@@ -7181,7 +6520,7 @@ html[data-theme] {
 
   .dy-empty {
     padding: 40px 20px;
-    font: italic 400 13px/20px var(--f-body);
+    font: 400 13px/20px var(--f-body);
     text-align: center;
     color: var(--t-muted);
   }
@@ -7213,7 +6552,7 @@ html[data-theme] {
     padding: 16px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 6px;
+    border-radius: 8px;
 
     h3 {
       display: flex;
@@ -7257,7 +6596,7 @@ html[data-theme] {
       padding: 6px 10px;
       background: var(--t-field);
       border: 1px solid var(--t-line-soft);
-      border-radius: 4px;
+      border-radius: 5px;
       font: 400 12px/18px var(--f-mono);
       color: var(--t-strong);
 
@@ -7266,7 +6605,7 @@ html[data-theme] {
         background: none;
         border-style: dashed;
         font-family: var(--f-body);
-        font-style: italic;
+        font-style: normal;
         color: var(--t-muted);
       }
 
@@ -7304,43 +6643,15 @@ html[data-theme] {
       align-items: center;
       gap: 6px;
       padding: 7px 18px;
-      background: var(--t-accent);
-      border: 1px solid var(--t-accent);
-      border-radius: 4px;
+      background: var(--t-primary);
+      border: 1px solid var(--t-primary);
+      border-radius: 5px;
       font: 700 calc(11px * var(--fd))/16px var(--f-display);
       letter-spacing: 0.6px;
       text-transform: uppercase;
-      color: var(--t-on-accent);
+      color: var(--t-on-primary);
       cursor: pointer;
     }
-  }
-}
-
-html[data-theme="psychedelic"] #daily-v2 {
-  --dy-red: #f43f5e;
-
-  .dy-month span {
-    text-transform: none;
-    letter-spacing: 0.4px;
-  }
-
-  .dy-top {
-    border-color: rgba(244, 197, 66, 0.3);
-  }
-
-  .dy-category {
-    text-transform: none;
-    font-weight: 500;
-    letter-spacing: 0.2px;
-  }
-
-  .dy-types button {
-    text-transform: none;
-    font-weight: 500;
-  }
-
-  .dy-row.is-head {
-    background: transparent;
   }
 }
 
@@ -7359,7 +6670,7 @@ html[data-theme="psychedelic"] #daily-v2 {
     #eab308 55%,
     #d97706 100%
   );
-  --fa-on-gold: #14120f;
+  --fa-on-gold: #1e1e1e;
 
   display: block;
   box-sizing: border-box;
@@ -7378,7 +6689,7 @@ html[data-theme="psychedelic"] #daily-v2 {
 
   .fa-loading {
     padding: 48px;
-    font: italic 400 14px/20px var(--f-body);
+    font: 400 14px/20px var(--f-body);
     text-align: center;
     color: var(--t-muted);
   }
@@ -7394,18 +6705,18 @@ html[data-theme="psychedelic"] #daily-v2 {
     overflow: hidden;
     background: var(--t-surface);
     border: 1px solid var(--t-accent-soft);
-    border-radius: 8px;
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
   }
 
   .fa-column-title {
     padding: 12px 24px;
     background: var(--t-titlebar);
-    font: 700 calc(18px * var(--fd))/26px var(--f-display);
-    letter-spacing: 2px;
+    font: 800 16px/22px var(--f-display);
+    letter-spacing: 1.2px;
     text-align: center;
     text-transform: uppercase;
-    color: var(--t-accent);
+    color: var(--t-text);
   }
 
   // rows are grids (label | R$ | value) so a gradient on a row runs across
@@ -7564,7 +6875,7 @@ html[data-theme="psychedelic"] #daily-v2 {
     padding: 2px 8px;
     background: var(--t-field);
     border: 1px solid var(--t-accent);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 700 12px/16px var(--f-mono);
     text-align: right;
     color: var(--t-strong);
@@ -7590,18 +6901,18 @@ html[data-theme="psychedelic"] #daily-v2 {
     padding: 18px 22px;
     background: var(--t-inner);
     border: 1px solid var(--t-accent-soft);
-    border-radius: 8px;
+    border-radius: 10px;
 
     h2 {
       margin-bottom: 4px;
       font: 700 calc(13px * var(--fd))/18px var(--f-display);
       letter-spacing: 1px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
     }
 
     p {
-      font: italic 400 10px/18px var(--f-body);
+      font: 400 10px/18px var(--f-body);
       color: var(--t-muted);
     }
   }
@@ -7613,45 +6924,18 @@ html[data-theme="psychedelic"] #daily-v2 {
     justify-content: center;
     width: 38px;
     height: 38px;
-    background: rgba(52, 211, 153, 0.1);
-    border: 1px solid rgba(52, 211, 153, 0.5);
+    background: rgba(20, 174, 92, 0.1);
+    border: 1px solid rgba(20, 174, 92, 0.5);
     border-radius: 9999px;
-    color: #34d399;
-  }
-}
-
-html[data-theme="psychedelic"] #financial-assets-v2 {
-  --fa-gold-grad: linear-gradient(
-    90deg,
-    #f5a30b 0%,
-    #fbbf24 50%,
-    #f59e0b 100%
-  );
-
-  .fa-row .fa-label {
-    font: 400 15px/20px var(--f-body);
-  }
-
-  .fa-column-title {
-    letter-spacing: 1.5px;
-  }
-
-  .fa-solvency-icon {
-    background: rgba(168, 85, 247, 0.12);
-    border-color: rgba(168, 85, 247, 0.5);
-    color: #c084fc;
-  }
-
-  .fa-solvency {
-    border-color: rgba(168, 85, 247, 0.4);
+    color: #14ae5c;
   }
 }
 
 // ── Debts ────────────────────────────────────────────────────────────────────
 
 #debts-v2 {
-  --dy-green: #34d399;
-  --dy-red: #fb7185;
+  --dy-green: #14ae5c;
+  --dy-red: #ec221f;
   --db-amber: #fbbf24;
 
   display: block;
@@ -7715,13 +6999,13 @@ html[data-theme="psychedelic"] #financial-assets-v2 {
     gap: 8px;
     margin-bottom: 12px;
     padding: 9px 18px;
-    background: var(--t-accent);
-    border: 1px solid var(--t-accent);
-    border-radius: 4px;
+    background: var(--t-primary);
+    border: 1px solid var(--t-primary);
+    border-radius: 5px;
     font: 700 calc(11px * var(--fd))/16px var(--f-display);
     letter-spacing: 0.6px;
     text-transform: uppercase;
-    color: var(--t-on-accent);
+    color: var(--t-on-primary);
     cursor: pointer;
 
     &:hover {
@@ -7741,8 +7025,8 @@ html[data-theme="psychedelic"] #financial-assets-v2 {
     overflow: hidden;
     background: var(--t-surface);
     border: 1px solid var(--t-line);
-    border-radius: 8px;
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
   }
 
   // ── tables ──
@@ -7816,7 +7100,7 @@ html[data-theme="psychedelic"] #financial-assets-v2 {
 
   .db-obs {
     overflow: hidden;
-    font: italic 400 13px/18px var(--f-body);
+    font: 400 13px/18px var(--f-body);
     text-overflow: ellipsis;
     white-space: nowrap;
     color: var(--t-text);
@@ -7832,8 +7116,8 @@ html[data-theme="psychedelic"] #financial-assets-v2 {
     text-transform: uppercase;
 
     &.is-paid {
-      background: rgba(52, 211, 153, 0.12);
-      border-color: rgba(52, 211, 153, 0.5);
+      background: rgba(20, 174, 92, 0.12);
+      border-color: rgba(20, 174, 92, 0.5);
       color: var(--dy-green);
     }
 
@@ -7857,7 +7141,7 @@ html[data-theme="psychedelic"] #financial-assets-v2 {
       padding: 3px;
       background: none;
       border: 0;
-      border-radius: 4px;
+      border-radius: 5px;
       color: var(--t-muted);
       opacity: 0.5;
       cursor: pointer;
@@ -7868,7 +7152,7 @@ html[data-theme="psychedelic"] #financial-assets-v2 {
       }
 
       &.is-danger:hover {
-        background: rgba(251, 113, 133, 0.15);
+        background: rgba(236, 34, 31, 0.15);
         color: var(--dy-red);
       }
     }
@@ -7893,7 +7177,7 @@ html[data-theme="psychedelic"] #financial-assets-v2 {
       background: var(--t-field) var(--t-chevron) no-repeat right 6px center;
       background-size: 14px;
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       font: 400 10px/16px var(--f-mono);
       color: var(--t-strong);
       -webkit-appearance: none;
@@ -7921,7 +7205,7 @@ html[data-theme="psychedelic"] #financial-assets-v2 {
 
   .db-empty {
     padding: 40px 20px;
-    font: italic 400 13px/20px var(--f-body);
+    font: 400 13px/20px var(--f-body);
     text-align: center;
     color: var(--t-muted);
   }
@@ -7964,7 +7248,7 @@ html[data-theme="psychedelic"] #financial-assets-v2 {
       font: 700 calc(13px * var(--fd))/18px var(--f-display);
       letter-spacing: 1px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
     }
   }
 
@@ -8016,7 +7300,7 @@ html[data-theme="psychedelic"] #financial-assets-v2 {
     padding: 3px 10px;
     background: var(--t-field);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
 
     &:focus-within {
       border-color: var(--t-accent);
@@ -8052,24 +7336,6 @@ html[data-theme="psychedelic"] #financial-assets-v2 {
   @include dy-modal-skin;
 }
 
-html[data-theme="psychedelic"] #debts-v2 {
-  --dy-red: #f43f5e;
-
-  .db-person {
-    text-transform: none;
-    letter-spacing: 0.2px;
-    font-weight: 600;
-  }
-
-  .db-tabs button {
-    text-transform: none;
-  }
-
-  .db-row.is-head {
-    background: transparent;
-  }
-}
-
 // option lists are rendered by the OS, give them the theme colors
 #debts-v2 select option {
   background: var(--t-field);
@@ -8079,8 +7345,8 @@ html[data-theme="psychedelic"] #debts-v2 {
 // ── Retire planner ───────────────────────────────────────────────────────────
 
 #retire-v2 {
-  --dy-green: #34d399;
-  --dy-red: #fb7185;
+  --dy-green: #14ae5c;
+  --dy-red: #ec221f;
   --rt-amber: #fbbf24;
 
   display: block;
@@ -8107,14 +7373,14 @@ html[data-theme="psychedelic"] #debts-v2 {
     padding: 24px;
     background: var(--t-surface);
     border: 1px solid var(--t-line);
-    border-radius: 8px;
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
 
     h2 {
       font: 700 calc(13px * var(--fd))/18px var(--f-display);
       letter-spacing: 1px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
     }
   }
 
@@ -8135,7 +7401,7 @@ html[data-theme="psychedelic"] #debts-v2 {
 
     p {
       margin-top: 4px;
-      font: italic 400 11px/16px var(--f-body);
+      font: 400 11px/16px var(--f-body);
       color: var(--t-muted);
     }
   }
@@ -8147,7 +7413,7 @@ html[data-theme="psychedelic"] #debts-v2 {
     padding: 7px 14px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 700 calc(10px * var(--fd))/16px var(--f-display);
     letter-spacing: 0.6px;
     text-transform: uppercase;
@@ -8162,7 +7428,7 @@ html[data-theme="psychedelic"] #debts-v2 {
 
   .rt-empty {
     padding: 28px 0;
-    font: italic 400 13px/20px var(--f-body);
+    font: 400 13px/20px var(--f-body);
     text-align: center;
     color: var(--t-muted);
   }
@@ -8211,7 +7477,7 @@ html[data-theme="psychedelic"] #debts-v2 {
       padding: 3px;
       background: none;
       border: 0;
-      border-radius: 4px;
+      border-radius: 5px;
       color: var(--t-muted);
       cursor: pointer;
 
@@ -8246,7 +7512,7 @@ html[data-theme="psychedelic"] #debts-v2 {
 
     &.is-sub {
       > span {
-        font: italic 400 11px/16px var(--f-body);
+        font: 400 11px/16px var(--f-body);
         letter-spacing: 0;
         text-transform: none;
         color: var(--t-muted);
@@ -8283,7 +7549,7 @@ html[data-theme="psychedelic"] #debts-v2 {
     padding: 5px 12px;
     background: var(--t-field);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
 
     &:focus-within {
       border-color: var(--t-accent);
@@ -8329,13 +7595,13 @@ html[data-theme="psychedelic"] #debts-v2 {
   }
 
   .rt-sub {
-    font: italic 400 11px/16px var(--f-body);
+    font: 400 11px/16px var(--f-body);
     color: var(--t-muted);
   }
 
   .rt-note {
     margin-top: 4px;
-    font: italic 400 10px/16px var(--f-body);
+    font: 400 10px/16px var(--f-body);
     text-align: center;
     color: var(--t-muted);
   }
@@ -8344,7 +7610,7 @@ html[data-theme="psychedelic"] #debts-v2 {
     padding: 14px 16px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 6px;
+    border-radius: 8px;
 
     span {
       display: block;
@@ -8397,7 +7663,7 @@ html[data-theme="psychedelic"] #debts-v2 {
     font: 700 calc(16px * var(--fd))/22px var(--f-display);
     letter-spacing: 1px;
     text-transform: uppercase;
-    color: var(--t-accent);
+    color: var(--t-text);
   }
 
   .rt-years {
@@ -8418,7 +7684,7 @@ html[data-theme="psychedelic"] #debts-v2 {
       font: 700 calc(13px * var(--fd))/18px var(--f-display);
       letter-spacing: 0.8px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
       white-space: nowrap;
     }
   }
@@ -8445,7 +7711,7 @@ html[data-theme="psychedelic"] #debts-v2 {
       padding: 4px 8px;
       background: var(--t-field);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       font: 400 12px/16px var(--f-mono);
       color: var(--t-strong);
       -moz-appearance: textfield;
@@ -8515,19 +7781,11 @@ html[data-theme="psychedelic"] #debts-v2 {
   @include dy-modal-skin;
 }
 
-html[data-theme="psychedelic"] #retire-v2 {
-  --dy-red: #f43f5e;
-
-  .rt-trow.is-head {
-    font-family: var(--f-mono);
-  }
-}
-
 // ── Investments ──────────────────────────────────────────────────────────────
 
 #investments-v2 {
-  --iv-green: #34d399;
-  --iv-red: #fb7185;
+  --iv-green: #14ae5c;
+  --iv-red: #ec221f;
 
   display: block;
   box-sizing: border-box;
@@ -8554,7 +7812,7 @@ html[data-theme="psychedelic"] #retire-v2 {
 
   .iv-loading {
     padding: 48px;
-    font: italic 400 14px/20px var(--f-body);
+    font: 400 14px/20px var(--f-body);
     text-align: center;
     color: var(--t-muted);
   }
@@ -8564,8 +7822,8 @@ html[data-theme="psychedelic"] #retire-v2 {
     overflow: hidden;
     background: var(--t-surface);
     border: 1px solid var(--t-line);
-    border-radius: 8px;
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
   }
 
   // ── nav + totals ──
@@ -8587,7 +7845,7 @@ html[data-theme="psychedelic"] #retire-v2 {
       padding: 8px 16px;
       background: var(--t-inner);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       font: 600 calc(11px * var(--fd))/16px var(--f-display);
       letter-spacing: 0.6px;
       text-transform: uppercase;
@@ -8612,7 +7870,7 @@ html[data-theme="psychedelic"] #retire-v2 {
       padding: 6px 14px;
       background: var(--t-inner);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
     }
 
     span {
@@ -8654,12 +7912,12 @@ html[data-theme="psychedelic"] #retire-v2 {
       font: 700 calc(13px * var(--fd))/18px var(--f-display);
       letter-spacing: 1px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
     }
 
     p {
       margin-top: 2px;
-      font: italic 400 11px/16px var(--f-body);
+      font: 400 11px/16px var(--f-body);
       color: var(--t-muted);
     }
   }
@@ -8674,8 +7932,8 @@ html[data-theme="psychedelic"] #retire-v2 {
     font: 700 10px/16px var(--f-mono);
 
     &.is-ok {
-      background: rgba(52, 211, 153, 0.1);
-      border-color: rgba(52, 211, 153, 0.5);
+      background: rgba(20, 174, 92, 0.1);
+      border-color: rgba(20, 174, 92, 0.5);
       color: var(--iv-green);
     }
 
@@ -8686,8 +7944,8 @@ html[data-theme="psychedelic"] #retire-v2 {
     }
 
     &.is-over {
-      background: rgba(251, 113, 133, 0.1);
-      border-color: rgba(251, 113, 133, 0.5);
+      background: rgba(236, 34, 31, 0.1);
+      border-color: rgba(236, 34, 31, 0.5);
       color: var(--iv-red);
     }
   }
@@ -8760,7 +8018,7 @@ html[data-theme="psychedelic"] #retire-v2 {
       padding: 3px 8px;
       background: var(--t-field);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       font: 700 11px/16px var(--f-mono);
       text-align: center;
       color: var(--t-strong);
@@ -8824,7 +8082,7 @@ html[data-theme="psychedelic"] #retire-v2 {
     font: 700 calc(13px * var(--fd))/18px var(--f-display);
     letter-spacing: 1px;
     text-transform: uppercase;
-    color: var(--t-accent);
+    color: var(--t-text);
   }
 
   .iv-pies {
@@ -8849,7 +8107,7 @@ html[data-theme="psychedelic"] #retire-v2 {
       font: 700 calc(11px * var(--fd))/16px var(--f-display);
       letter-spacing: 0.8px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
     }
 
     span {
@@ -8860,7 +8118,7 @@ html[data-theme="psychedelic"] #retire-v2 {
 
   .iv-pie-empty {
     padding: 80px 0;
-    font: italic 400 13px/20px var(--f-body);
+    font: 400 13px/20px var(--f-body);
     text-align: center;
     color: var(--t-muted);
   }
@@ -8879,7 +8137,7 @@ html[data-theme="psychedelic"] #retire-v2 {
       padding: 1px 8px;
       background: var(--t-inner);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       font: 400 9px/16px var(--f-mono);
       color: var(--t-strong);
     }
@@ -8892,24 +8150,10 @@ html[data-theme="psychedelic"] #retire-v2 {
   }
 }
 
-html[data-theme="psychedelic"] #investments-v2 {
-  --iv-red: #f43f5e;
-
-  .iv-table td.iv-label {
-    font-weight: 500;
-    font-size: 14px;
-  }
-
-  .iv-table th {
-    font: 400 9px/14px var(--f-mono);
-    color: #8279b0;
-  }
-}
-
 // ── First allocation ─────────────────────────────────────────────────────────
 
 #first-allocation-v2 {
-  --fa-green: #34d399;
+  --fa-green: #14ae5c;
 
   display: block;
   box-sizing: border-box;
@@ -8954,7 +8198,7 @@ html[data-theme="psychedelic"] #investments-v2 {
       padding: 8px 16px;
       background: var(--t-inner);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       font: 600 calc(11px * var(--fd))/16px var(--f-display);
       letter-spacing: 0.6px;
       text-transform: uppercase;
@@ -8990,8 +8234,8 @@ html[data-theme="psychedelic"] #investments-v2 {
     box-sizing: border-box;
     background: var(--t-surface);
     border: 1px solid var(--t-line);
-    border-radius: 8px;
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
   }
 
   .fa-row {
@@ -9015,7 +8259,7 @@ html[data-theme="psychedelic"] #investments-v2 {
       font: 700 calc(12px * var(--fd))/16px var(--f-display);
       letter-spacing: 0.8px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
     }
 
     span {
@@ -9050,7 +8294,7 @@ html[data-theme="psychedelic"] #investments-v2 {
       padding: 9px 12px;
       background: var(--t-field);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       font: 400 13px/18px var(--f-mono);
       color: var(--t-strong);
       -moz-appearance: textfield;
@@ -9075,7 +8319,7 @@ html[data-theme="psychedelic"] #investments-v2 {
     padding: 0 12px;
     background: var(--t-field);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
 
     &:focus-within {
       border-color: var(--t-accent);
@@ -9100,7 +8344,7 @@ html[data-theme="psychedelic"] #investments-v2 {
     padding: 10px 14px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
 
     span {
       font: 400 10px/16px var(--f-label);
@@ -9121,13 +8365,13 @@ html[data-theme="psychedelic"] #investments-v2 {
     justify-content: center;
     gap: 8px;
     padding: 10px;
-    background: var(--t-accent-faint);
-    border: 1px solid var(--t-accent-line);
-    border-radius: 4px;
+    background: var(--t-primary);
+    border: 1px solid var(--t-primary);
+    border-radius: 5px;
     font: 700 calc(11px * var(--fd))/16px var(--f-display);
     letter-spacing: 0.6px;
     text-transform: uppercase;
-    color: var(--t-accent);
+    color: var(--t-on-primary);
     cursor: pointer;
 
     &:hover:not(:disabled) {
@@ -9146,7 +8390,7 @@ html[data-theme="psychedelic"] #investments-v2 {
 
   .fa-error {
     font: 400 11px/16px var(--f-mono);
-    color: #fb7185;
+    color: #ec221f;
   }
 
   // ── tickers ──
@@ -9156,7 +8400,7 @@ html[data-theme="psychedelic"] #investments-v2 {
 
   .fa-sub {
     margin-top: 14px;
-    font: italic 400 11px/16px var(--f-body);
+    font: 400 11px/16px var(--f-body);
     color: var(--t-muted);
   }
 
@@ -9174,7 +8418,7 @@ html[data-theme="psychedelic"] #investments-v2 {
     padding: 6px 12px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
 
     &:focus-within {
       border-color: var(--t-accent);
@@ -9221,12 +8465,12 @@ html[data-theme="psychedelic"] #investments-v2 {
       font: 700 calc(13px * var(--fd))/18px var(--f-display);
       letter-spacing: 1px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
     }
 
     p {
       margin-top: 2px;
-      font: italic 400 11px/16px var(--f-body);
+      font: 400 11px/16px var(--f-body);
       color: var(--t-muted);
     }
   }
@@ -9332,7 +8576,7 @@ html[data-theme="psychedelic"] #investments-v2 {
     border-top: 1px solid var(--t-line-soft);
 
     span {
-      font: italic 400 11px/16px var(--f-body);
+      font: 400 11px/16px var(--f-body);
       color: var(--t-muted);
     }
 
@@ -9346,21 +8590,6 @@ html[data-theme="psychedelic"] #investments-v2 {
 @keyframes fa-spin {
   to {
     transform: rotate(360deg);
-  }
-}
-
-html[data-theme="psychedelic"] #first-allocation-v2 {
-  .fa-field > span,
-  .fa-per span {
-    font: 400 10px/16px var(--f-mono);
-  }
-
-  .fa-table th {
-    font: 400 9px/14px var(--f-mono);
-  }
-
-  .fa-table .is-ticker {
-    font-weight: 700;
   }
 }
 
@@ -9395,7 +8624,7 @@ html[data-theme="psychedelic"] #first-allocation-v2 {
       padding: 7px 14px;
       background: var(--t-inner);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       font: 600 calc(10px * var(--fd))/16px var(--f-display);
       letter-spacing: 0.6px;
       text-transform: uppercase;
@@ -9444,7 +8673,7 @@ html[data-theme="psychedelic"] #first-allocation-v2 {
 
   .as-empty {
     padding: 48px;
-    font: italic 400 14px/20px var(--f-body);
+    font: 400 14px/20px var(--f-body);
     text-align: center;
     color: var(--t-muted);
   }
@@ -9464,7 +8693,7 @@ html[data-theme="psychedelic"] #first-allocation-v2 {
       font: 700 calc(11px * var(--fd))/16px var(--f-display);
       letter-spacing: 0.8px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
     }
 
     img {
@@ -9487,7 +8716,7 @@ html[data-theme="psychedelic"] #first-allocation-v2 {
   }
 
   .as-card {
-    --c: #34d399;
+    --c: #14ae5c;
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -9496,16 +8725,16 @@ html[data-theme="psychedelic"] #first-allocation-v2 {
     background: var(--t-surface);
     border: 1px solid var(--t-line);
     border-top: 2px solid var(--c);
-    border-radius: 8px;
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
 
     &.is-down {
-      --c: #fb7185;
+      --c: #ec221f;
     }
 
     &:hover {
       box-shadow:
-        0 4px 20px -2px rgba(0, 0, 0, 0.7),
+        0 4px 20px -2px rgba(0, 0, 0, 0.35),
         0 0 16px -4px var(--c);
     }
   }
@@ -9552,7 +8781,7 @@ html[data-theme="psychedelic"] #first-allocation-v2 {
     padding: 10px 6px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 6px;
+    border-radius: 8px;
     text-align: center;
 
     span {
@@ -9595,8 +8824,8 @@ html[data-theme="psychedelic"] #first-allocation-v2 {
     overflow: hidden;
     background: var(--t-surface);
     border: 1px solid var(--t-line);
-    border-radius: 8px;
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
 
     table {
       width: 100%;
@@ -9647,12 +8876,12 @@ html[data-theme="psychedelic"] #first-allocation-v2 {
 
       &.is-positive {
         font-weight: 700;
-        color: #34d399;
+        color: #14ae5c;
       }
 
       &.is-negative {
         font-weight: 700;
-        color: #fb7185;
+        color: #ec221f;
       }
 
       &.is-input input {
@@ -9661,7 +8890,7 @@ html[data-theme="psychedelic"] #first-allocation-v2 {
         padding: 3px 8px;
         background: var(--t-field);
         border: 1px solid var(--t-line);
-        border-radius: 4px;
+        border-radius: 5px;
         font: 700 11px/16px var(--f-mono);
         text-align: center;
         color: var(--t-strong);
@@ -9714,12 +8943,12 @@ html[data-theme="psychedelic"] #first-allocation-v2 {
       font: 700 calc(13px * var(--fd))/18px var(--f-display);
       letter-spacing: 0.8px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
     }
 
     p {
       margin: 2px 0 0 25px;
-      font: italic 400 10px/16px var(--f-body);
+      font: 400 10px/16px var(--f-body);
       color: var(--t-muted);
     }
   }
@@ -9727,7 +8956,7 @@ html[data-theme="psychedelic"] #first-allocation-v2 {
   .as-target {
     padding: 3px 10px;
     border: 1px solid;
-    border-radius: 4px;
+    border-radius: 5px;
     font: 400 10px/16px var(--f-mono);
 
     strong {
@@ -9735,9 +8964,9 @@ html[data-theme="psychedelic"] #first-allocation-v2 {
     }
 
     &.is-ok {
-      background: rgba(52, 211, 153, 0.1);
-      border-color: rgba(52, 211, 153, 0.5);
-      color: #34d399;
+      background: rgba(20, 174, 92, 0.1);
+      border-color: rgba(20, 174, 92, 0.5);
+      color: #14ae5c;
     }
 
     &.is-off {
@@ -9748,30 +8977,11 @@ html[data-theme="psychedelic"] #first-allocation-v2 {
   }
 }
 
-html[data-theme="psychedelic"] #assets {
-  .as-card.is-down {
-    --c: #f43f5e;
-  }
-
-  .as-card-top h3 {
-    font-weight: 600;
-  }
-
-  .as-nav-left button,
-  .as-realloc td.as-ticker {
-    text-transform: none;
-  }
-
-  .as-nav-left button {
-    font-weight: 600;
-  }
-}
-
 // ── Monthly cash flow (view inside the Assets hub) ──────────────────────────
 
 #monthly-cashflow-v2 {
-  --dy-green: #34d399;
-  --dy-red: #fb7185;
+  --dy-green: #14ae5c;
+  --dy-red: #ec221f;
   --cf-real: var(--t-accent);
 
   display: block;
@@ -9806,8 +9016,8 @@ html[data-theme="psychedelic"] #assets {
     gap: 16px;
 
     h1 {
-      font: 700 calc(24px * var(--fd))/32px var(--f-display);
-      letter-spacing: 4px;
+      font: 800 16px/22px var(--f-display);
+      letter-spacing: 1.2px;
       text-transform: uppercase;
       color: var(--t-strong);
     }
@@ -9833,7 +9043,7 @@ html[data-theme="psychedelic"] #assets {
       padding: 8px 16px;
       background: var(--t-inner);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       font: 600 calc(11px * var(--fd))/16px var(--f-display);
       letter-spacing: 0.6px;
       text-transform: uppercase;
@@ -9845,10 +9055,10 @@ html[data-theme="psychedelic"] #assets {
       }
 
       &.is-primary {
-        background: var(--t-accent);
-        border-color: var(--t-accent);
+        background: var(--t-primary);
+        border-color: var(--t-primary);
         font-weight: 700;
-        color: var(--t-on-accent);
+        color: var(--t-on-primary);
 
         &:hover {
           filter: brightness(1.1);
@@ -9861,8 +9071,8 @@ html[data-theme="psychedelic"] #assets {
     box-sizing: border-box;
     background: var(--t-surface);
     border: 1px solid var(--t-line);
-    border-radius: 8px;
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
   }
 
   // ── table ──
@@ -9874,7 +9084,7 @@ html[data-theme="psychedelic"] #assets {
 
   .cf-empty {
     padding: 40px;
-    font: italic 400 13px/20px var(--f-body);
+    font: 400 13px/20px var(--f-body);
     text-align: center;
     color: var(--t-muted);
   }
@@ -9960,13 +9170,13 @@ html[data-theme="psychedelic"] #assets {
     padding: 3px;
     background: none;
     border: 0;
-    border-radius: 4px;
+    border-radius: 5px;
     color: var(--t-muted);
     opacity: 0.3;
     cursor: pointer;
 
     &:hover {
-      background: rgba(251, 113, 133, 0.15);
+      background: rgba(236, 34, 31, 0.15);
       color: var(--dy-red);
       opacity: 1 !important;
     }
@@ -9985,9 +9195,9 @@ html[data-theme="psychedelic"] #assets {
 
     h2 {
       font: 700 calc(12px * var(--fd))/16px var(--f-display);
-      letter-spacing: 2px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
 
       span {
         margin-left: 6px;
@@ -10061,7 +9271,7 @@ html[data-theme="psychedelic"] #assets {
     padding: 8px 12px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
 
     span {
       display: block;
@@ -10078,7 +9288,7 @@ html[data-theme="psychedelic"] #assets {
   }
 
   .cf-modal-desc {
-    font: italic 400 12px/18px var(--f-body);
+    font: 400 12px/18px var(--f-body);
     color: var(--t-muted);
   }
 
@@ -10095,7 +9305,7 @@ html[data-theme="psychedelic"] #assets {
     padding: 3px 10px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 400 10px/16px var(--f-mono);
     letter-spacing: 0;
     text-transform: none;
@@ -10115,32 +9325,14 @@ html[data-theme="psychedelic"] #assets {
 
 // the same sizes in both themes: the display font of the Psychedelic theme
 // is wide, so its table labels and month names use the compact mono instead
-html[data-theme="psychedelic"] #monthly-cashflow-v2 {
-  --cf-real: #38bdf8;
-
-  .cf-table th {
-    font: 700 9px/14px var(--f-mono);
-    letter-spacing: 0.3px;
-  }
-
-  .cf-table td.cf-date {
-    font: 700 10px/16px var(--f-mono);
-    letter-spacing: 0;
-    text-transform: none;
-  }
-
-  .cf-chart-head h2 {
-    letter-spacing: 1.5px;
-  }
-}
 
 // ── Fixed income + Crypto (views inside the Assets hub) ─────────────────────
 // Both views share one look: header with totals, a grid of holding cards.
 
 #fixed-income-v2,
 #crypto-v2 {
-  --dy-green: #34d399;
-  --dy-red: #fb7185;
+  --dy-green: #14ae5c;
+  --dy-red: #ec221f;
   --hd-amber: #fbbf24;
 
   display: block;
@@ -10178,8 +9370,8 @@ html[data-theme="psychedelic"] #monthly-cashflow-v2 {
     gap: 16px;
 
     h1 {
-      font: 700 calc(24px * var(--fd))/32px var(--f-display);
-      letter-spacing: 4px;
+      font: 800 16px/22px var(--f-display);
+      letter-spacing: 1.2px;
       text-transform: uppercase;
       color: var(--t-strong);
     }
@@ -10239,7 +9431,7 @@ html[data-theme="psychedelic"] #monthly-cashflow-v2 {
       padding: 8px 16px;
       background: var(--t-inner);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       font: 400 11px/16px var(--f-mono);
       letter-spacing: 0.4px;
       text-transform: uppercase;
@@ -10283,7 +9475,7 @@ html[data-theme="psychedelic"] #monthly-cashflow-v2 {
   .hd-empty {
     grid-column: 1 / -1;
     padding: 48px;
-    font: italic 400 14px/20px var(--f-body);
+    font: 400 14px/20px var(--f-body);
     text-align: center;
     color: var(--t-muted);
   }
@@ -10296,15 +9488,15 @@ html[data-theme="psychedelic"] #monthly-cashflow-v2 {
     padding: 16px 18px 18px;
     background: var(--t-surface);
     border: 1px solid var(--t-line);
-    border-radius: 8px;
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
 
     &.is-soon {
       border-color: rgba(251, 191, 36, 0.5);
     }
 
     &.is-matured {
-      border-color: rgba(52, 211, 153, 0.55);
+      border-color: rgba(20, 174, 92, 0.55);
     }
 
     &.is-profit {
@@ -10372,7 +9564,7 @@ html[data-theme="psychedelic"] #monthly-cashflow-v2 {
   }
 
   .hd-card.is-matured .hd-badge {
-    border-color: rgba(52, 211, 153, 0.6);
+    border-color: rgba(20, 174, 92, 0.6);
     color: var(--dy-green);
   }
 
@@ -10400,7 +9592,7 @@ html[data-theme="psychedelic"] #monthly-cashflow-v2 {
     padding: 10px 4px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 6px;
+    border-radius: 8px;
     text-align: center;
 
     > div + div {
@@ -10487,7 +9679,7 @@ html[data-theme="psychedelic"] #monthly-cashflow-v2 {
     padding: 8px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 400 10px/16px var(--f-mono);
     letter-spacing: 0.8px;
     text-transform: uppercase;
@@ -10524,7 +9716,7 @@ html[data-theme="psychedelic"] #monthly-cashflow-v2 {
 
   .hd-sub {
     margin: 0;
-    font: italic 400 12px/18px var(--f-body);
+    font: 400 12px/18px var(--f-body);
     color: var(--t-muted);
   }
 
@@ -10532,7 +9724,7 @@ html[data-theme="psychedelic"] #monthly-cashflow-v2 {
     padding: 8px 12px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
   }
 
   .hd-info-row {
@@ -10556,28 +9748,6 @@ html[data-theme="psychedelic"] #monthly-cashflow-v2 {
 @keyframes hd-spin {
   to {
     transform: rotate(360deg);
-  }
-}
-
-html[data-theme="psychedelic"] #fixed-income-v2,
-html[data-theme="psychedelic"] #crypto-v2 {
-  --dy-red: #f43f5e;
-
-  .hd-tag {
-    color: #a855f7;
-  }
-
-  .hd-totals span {
-    color: #8279b0;
-  }
-
-  .hd-card-top h3 {
-    font-weight: 600;
-  }
-
-  .hd-actions button.is-buy {
-    background: linear-gradient(90deg, #22c55e, #34d399);
-    color: #052e1a;
   }
 }
 
@@ -10607,8 +9777,8 @@ html[data-theme="psychedelic"] #crypto-v2 {
     gap: 16px;
 
     h1 {
-      font: 700 calc(24px * var(--fd))/32px var(--f-display);
-      letter-spacing: 4px;
+      font: 800 16px/22px var(--f-display);
+      letter-spacing: 1.2px;
       text-transform: uppercase;
       color: var(--t-strong);
     }
@@ -10635,7 +9805,7 @@ html[data-theme="psychedelic"] #crypto-v2 {
       padding: 7px 16px;
       background: var(--t-inner);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       font: 600 calc(11px * var(--fd))/16px var(--f-display);
       letter-spacing: 0.6px;
       text-transform: uppercase;
@@ -10648,10 +9818,10 @@ html[data-theme="psychedelic"] #crypto-v2 {
       }
 
       &.is-primary {
-        background: var(--t-accent);
-        border-color: var(--t-accent);
+        background: var(--t-primary);
+        border-color: var(--t-primary);
         font-weight: 700;
-        color: var(--t-on-accent);
+        color: var(--t-on-primary);
 
         &:hover {
           filter: brightness(1.1);
@@ -10664,7 +9834,7 @@ html[data-theme="psychedelic"] #crypto-v2 {
     padding: 6px 12px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 400 10px/16px var(--f-mono);
     color: var(--t-muted);
   }
@@ -10677,7 +9847,7 @@ html[data-theme="psychedelic"] #crypto-v2 {
     padding: 12px 16px;
     background: var(--t-surface);
     border: 1px solid var(--t-line);
-    border-radius: 8px;
+    border-radius: 10px;
 
     label {
       display: flex;
@@ -10698,7 +9868,7 @@ html[data-theme="psychedelic"] #crypto-v2 {
       background: var(--t-field) var(--t-chevron) no-repeat right 8px center;
       background-size: 16px;
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       font: 400 12px/16px var(--f-mono);
       color: var(--t-strong);
       -webkit-appearance: none;
@@ -10714,7 +9884,7 @@ html[data-theme="psychedelic"] #crypto-v2 {
       padding: 6px 14px;
       background: none;
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       font: 400 11px/16px var(--f-mono);
       color: var(--t-muted);
       cursor: pointer;
@@ -10730,8 +9900,8 @@ html[data-theme="psychedelic"] #crypto-v2 {
     padding: 4px 28px 12px;
     background: var(--t-surface);
     border: 1px solid var(--t-line);
-    border-radius: 8px;
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
 
     table {
       width: 100%;
@@ -10787,12 +9957,12 @@ html[data-theme="psychedelic"] #crypto-v2 {
 
       &.is-buy {
         font-weight: 700;
-        color: #34d399;
+        color: #14ae5c;
       }
 
       &.is-sellqty {
         font-weight: 700;
-        color: #fb7185;
+        color: #ec221f;
       }
 
       &.is-total {
@@ -10812,7 +9982,7 @@ html[data-theme="psychedelic"] #crypto-v2 {
 
       &.is-empty {
         padding: 32px;
-        font: italic 400 13px/20px var(--f-body);
+        font: 400 13px/20px var(--f-body);
         text-align: center;
         color: var(--t-muted);
       }
@@ -10831,14 +10001,14 @@ html[data-theme="psychedelic"] #crypto-v2 {
     }
 
     tr.is-sell td {
-      background: rgba(244, 63, 94, 0.07);
+      background: rgba(236, 34, 31, 0.07);
 
       &:first-child {
-        box-shadow: inset 2px 0 0 #fb7185;
+        box-shadow: inset 2px 0 0 #ec221f;
       }
 
       &.is-total {
-        color: #fb7185;
+        color: #ec221f;
       }
     }
 
@@ -10847,45 +10017,17 @@ html[data-theme="psychedelic"] #crypto-v2 {
       padding: 3px;
       background: none;
       border: 0;
-      border-radius: 4px;
+      border-radius: 5px;
       color: var(--t-muted);
       opacity: 0.3;
       cursor: pointer;
 
       &:hover {
-        background: rgba(251, 113, 133, 0.15);
-        color: #fb7185;
+        background: rgba(236, 34, 31, 0.15);
+        color: #ec221f;
         opacity: 1 !important;
       }
     }
-  }
-}
-
-html[data-theme="psychedelic"] #assets {
-  .tl-title span {
-    color: #a855f7;
-  }
-
-  .tl-card td.is-total {
-    color: var(--t-accent);
-  }
-
-  .tl-card tr.is-sell td.is-total {
-    color: #fb7185;
-  }
-
-  .tl-card td.is-muted:last-child,
-  .tl-card td.is-center.is-muted {
-    color: #38bdf8;
-  }
-
-  .tl-card th {
-    font-family: var(--f-mono);
-  }
-
-  .tl-actions button.is-primary {
-    background: linear-gradient(90deg, #f4c542, #f472b6 60%, #38bdf8);
-    color: #1a1033;
   }
 }
 
@@ -10916,11 +10058,11 @@ html[data-theme="psychedelic"] #assets {
 
     strong {
       padding: 4px 12px;
-      background: rgba(52, 211, 153, 0.08);
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      border-radius: 4px;
+      background: rgba(20, 174, 92, 0.08);
+      border: 1px solid rgba(20, 174, 92, 0.45);
+      border-radius: 5px;
       font: 700 12px/16px var(--f-mono);
-      color: #34d399;
+      color: #14ae5c;
     }
   }
 
@@ -10931,7 +10073,7 @@ html[data-theme="psychedelic"] #assets {
     padding: 5px 8px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
 
     span {
       min-width: 130px;
@@ -10950,7 +10092,7 @@ html[data-theme="psychedelic"] #assets {
       padding: 0;
       background: var(--t-surface);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       color: var(--t-accent);
       cursor: pointer;
 
@@ -10963,13 +10105,13 @@ html[data-theme="psychedelic"] #assets {
   .ea-add {
     justify-self: end;
     padding: 8px 18px;
-    background: var(--t-accent);
-    border: 1px solid var(--t-accent);
-    border-radius: 4px;
+    background: var(--t-primary);
+    border: 1px solid var(--t-primary);
+    border-radius: 5px;
     font: 700 calc(11px * var(--fd))/16px var(--f-display);
     letter-spacing: 0.6px;
     text-transform: uppercase;
-    color: var(--t-on-accent);
+    color: var(--t-on-primary);
     cursor: pointer;
 
     &:hover {
@@ -10982,8 +10124,8 @@ html[data-theme="psychedelic"] #assets {
     padding: 6px 24px 12px;
     background: var(--t-surface);
     border: 1px solid var(--t-line);
-    border-radius: 8px;
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
 
     table {
       width: 100%;
@@ -11012,7 +10154,7 @@ html[data-theme="psychedelic"] #assets {
       }
 
       &:nth-child(6) {
-        color: #34d399;
+        color: #14ae5c;
       }
     }
 
@@ -11048,7 +10190,7 @@ html[data-theme="psychedelic"] #assets {
 
       &.is-total {
         font-weight: 700;
-        color: #34d399;
+        color: #14ae5c;
       }
 
       &.is-muted {
@@ -11063,7 +10205,7 @@ html[data-theme="psychedelic"] #assets {
 
       &.is-empty {
         padding: 40px;
-        font: italic 400 13px/20px var(--f-body);
+        font: 400 13px/20px var(--f-body);
         text-align: center;
         color: var(--t-muted);
       }
@@ -11086,14 +10228,14 @@ html[data-theme="psychedelic"] #assets {
       padding: 3px;
       background: none;
       border: 0;
-      border-radius: 4px;
+      border-radius: 5px;
       color: var(--t-muted);
       opacity: 0.3;
       cursor: pointer;
 
       &:hover {
-        background: rgba(251, 113, 133, 0.15);
-        color: #fb7185;
+        background: rgba(236, 34, 31, 0.15);
+        color: #ec221f;
         opacity: 1 !important;
       }
     }
@@ -11102,17 +10244,17 @@ html[data-theme="psychedelic"] #assets {
   .ea-type {
     display: inline-block;
     padding: 1px 8px;
-    background: rgba(212, 175, 55, 0.12);
-    border: 1px solid rgba(212, 175, 55, 0.5);
+    background: rgba(232, 185, 49, 0.12);
+    border: 1px solid rgba(232, 185, 49, 0.5);
     border-radius: 3px;
     font: normal 700 9px/14px var(--f-mono);
     text-transform: uppercase;
     color: var(--t-accent);
 
     &.dividends {
-      background: rgba(52, 211, 153, 0.1);
-      border-color: rgba(52, 211, 153, 0.5);
-      color: #34d399;
+      background: rgba(20, 174, 92, 0.1);
+      border-color: rgba(20, 174, 92, 0.5);
+      color: #14ae5c;
     }
 
     &.reit-income,
@@ -11124,63 +10266,13 @@ html[data-theme="psychedelic"] #assets {
   }
 }
 
-html[data-theme="psychedelic"] #assets {
-  .ea-month span {
-    font-family: var(--f-mono);
-    font-weight: 700;
-  }
-
-  .ea-card th {
-    font-family: var(--f-mono);
-  }
-
-  .ea-card td.is-muted {
-    color: #38bdf8;
-  }
-}
-
-// ── psychedelic: every main call-to-action button is chromatic ──────────────
 // gold -> pink -> blue, like the Stitch design (the Orthodox theme stays solid gold)
-
-html[data-theme="psychedelic"] {
-  --t-cta: linear-gradient(90deg, #f4c542 0%, #f472b6 55%, #38bdf8 100%);
-
-  #home-v2 .hm-modal-actions button.is-primary,
-  #goals-v2 .gl-save,
-  #training-v2 .tn-new,
-  #training-v2 .tn-modal-save,
-  #books-v2 .bk-add,
-  #books-v2 .bk-modal-save,
-  #health-v2 .hl-modal-save,
-  #anime-v2 .an-btn.is-primary,
-  #anime-v2 .an-modal-save,
-  #finance-v2 .fn-add button,
-  #finance-v2 .fn-modal-save,
-  #accounts-v2 .ac-btn.is-primary,
-  #accounts-v2 .ac-modal-save,
-  #daily-v2 .dy-cat-add button,
-  #debts-v2 .db-add,
-  #assets .ea-add,
-  #assets .tl-actions .is-primary,
-  #monthly-cashflow-v2 .cf-actions .is-primary,
-  #daily-v2 .dy-modal-save:not(.is-income, .is-expense, .is-transfer, .is-credit),
-  #debts-v2 .dy-modal-save:not(.is-income, .is-expense, .is-transfer, .is-credit),
-  #retire-v2 .dy-modal-save:not(.is-income, .is-expense, .is-transfer, .is-credit),
-  #monthly-cashflow-v2 .dy-modal-save:not(.is-income, .is-expense, .is-transfer, .is-credit),
-  #fixed-income-v2 .dy-modal-save:not(.is-income, .is-expense, .is-transfer, .is-credit),
-  #crypto-v2 .dy-modal-save:not(.is-income, .is-expense, .is-transfer, .is-credit),
-  #travels-v2 .dy-modal-save {
-    background: var(--t-cta);
-    border-color: transparent;
-    color: #1a1033;
-  }
-}
 
 // ── Assets hub: popups (add earning, upload note, API token) ────────────────
 
 #assets {
-  --dy-green: #34d399;
-  --dy-red: #fb7185;
+  --dy-green: #14ae5c;
+  --dy-red: #ec221f;
 
   @include dy-modal-skin;
 
@@ -11235,7 +10327,7 @@ html[data-theme="psychedelic"] {
     padding: 6px 12px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 400 11px/16px var(--f-mono);
     color: var(--t-text);
 
@@ -11268,7 +10360,7 @@ html[data-theme="psychedelic"] {
       text-transform: uppercase;
 
       &.is-ok {
-        border-color: rgba(52, 211, 153, 0.5);
+        border-color: rgba(20, 174, 92, 0.5);
       }
 
       &.is-warn {
@@ -11291,7 +10383,7 @@ html[data-theme="psychedelic"] {
     padding: 9px 16px;
     background: none;
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 600 calc(12px * var(--fd))/16px var(--f-display);
     letter-spacing: 0.4px;
     text-transform: uppercase;
@@ -11323,13 +10415,13 @@ html[data-theme="psychedelic"] {
 
   .pp-add {
     padding: 8px 18px;
-    background: var(--t-accent);
-    border: 1px solid var(--t-accent);
-    border-radius: 4px;
+    background: var(--t-primary);
+    border: 1px solid var(--t-primary);
+    border-radius: 5px;
     font: 700 calc(11px * var(--fd))/16px var(--f-display);
     letter-spacing: 0.6px;
     text-transform: uppercase;
-    color: var(--t-on-accent);
+    color: var(--t-on-primary);
     cursor: pointer;
 
     &:hover {
@@ -11341,7 +10433,7 @@ html[data-theme="psychedelic"] {
     padding: 5px 12px;
     background: var(--t-inner);
     border: 1px solid var(--t-accent-soft);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 700 10px/16px var(--f-mono);
     color: var(--t-accent);
   }
@@ -11351,8 +10443,8 @@ html[data-theme="psychedelic"] {
     padding: 6px 24px 12px;
     background: var(--t-surface);
     border: 1px solid var(--t-line);
-    border-radius: 8px;
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
 
     table {
       width: 100%;
@@ -11398,7 +10490,7 @@ html[data-theme="psychedelic"] {
 
       &.is-empty {
         padding: 40px;
-        font: italic 400 13px/20px var(--f-body);
+        font: 400 13px/20px var(--f-body);
         text-align: center;
         color: var(--t-muted);
       }
@@ -11412,7 +10504,7 @@ html[data-theme="psychedelic"] {
       margin: 0 -6px;
       background: transparent;
       border: 1px solid transparent;
-      border-radius: 4px;
+      border-radius: 5px;
       font: 400 10px/16px var(--f-mono);
       color: #fb923c;
 
@@ -11445,51 +10537,25 @@ html[data-theme="psychedelic"] {
       padding: 3px;
       background: none;
       border: 0;
-      border-radius: 4px;
+      border-radius: 5px;
       color: var(--t-muted);
       opacity: 0.3;
       cursor: pointer;
 
       &:hover {
-        background: rgba(251, 113, 133, 0.15);
-        color: #fb7185;
+        background: rgba(236, 34, 31, 0.15);
+        color: #ec221f;
         opacity: 1 !important;
       }
     }
   }
 }
 
-html[data-theme="psychedelic"] #assets {
-  .pp-count {
-    border-color: rgba(168, 85, 247, 0.4);
-    color: #f4c542;
-  }
-
-  .pp-card td {
-    color: #a99fd3;
-  }
-
-  .pp-card td.is-ticker,
-  .pp-card td.is-name {
-    color: var(--t-strong);
-  }
-
-  .pp-card th {
-    font-family: var(--f-mono);
-  }
-
-  .pp-add {
-    background: var(--t-cta);
-    border-color: transparent;
-    color: #1a1033;
-  }
-}
-
 // ── Travels ──────────────────────────────────────────────────────────────────
 
 #travels-v2 {
-  --dy-green: #34d399;
-  --dy-red: #fb7185;
+  --dy-green: #14ae5c;
+  --dy-red: #ec221f;
 
   display: block;
   box-sizing: border-box;
@@ -11531,7 +10597,7 @@ html[data-theme="psychedelic"] #assets {
 
     h1 {
       font: 700 calc(14px * var(--fd))/20px var(--f-display);
-      letter-spacing: 2px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
       color: var(--t-strong);
     }
@@ -11555,13 +10621,13 @@ html[data-theme="psychedelic"] #assets {
       align-items: center;
       gap: 8px;
       padding: 6px 14px;
-      background: var(--t-accent-faint);
-      border: 1px solid var(--t-accent-soft);
-      border-radius: 4px;
+      background: var(--t-inner);
+      border: 1px solid var(--t-line);
+      border-radius: 5px;
       font: 600 calc(10px * var(--fd))/16px var(--f-display);
       letter-spacing: 0.6px;
       text-transform: uppercase;
-      color: var(--t-strong);
+      color: var(--t-text);
       text-decoration: none;
 
       svg {
@@ -11588,8 +10654,8 @@ html[data-theme="psychedelic"] #assets {
     overflow: hidden;
     background: var(--t-field);
     border: 1px solid var(--t-accent-soft);
-    border-radius: 8px;
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
 
     .leaflet-container {
       width: 100%;
@@ -11603,8 +10669,8 @@ html[data-theme="psychedelic"] #assets {
       padding: 3px 9px;
       background: var(--t-modal);
       border: 1px solid var(--t-accent-soft);
-      border-radius: 4px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+      border-radius: 5px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
       color: var(--t-strong);
     }
 
@@ -11622,8 +10688,8 @@ html[data-theme="psychedelic"] #assets {
     overflow: hidden;
     background: var(--t-surface);
     border: 1px solid var(--t-line);
-    border-radius: 8px;
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
 
     table {
       width: 100%;
@@ -11661,7 +10727,7 @@ html[data-theme="psychedelic"] #assets {
 
       &.is-empty {
         padding: 36px;
-        font: italic 400 13px/20px var(--f-body);
+        font: 400 13px/20px var(--f-body);
         text-align: center;
         color: var(--t-muted);
       }
@@ -11692,7 +10758,7 @@ html[data-theme="psychedelic"] #assets {
       font: 700 12px/16px var(--f-display);
       letter-spacing: 1px;
       text-transform: uppercase;
-      color: var(--t-accent);
+      color: var(--t-text);
 
       span {
         margin-left: 6px;
@@ -11708,13 +10774,13 @@ html[data-theme="psychedelic"] #assets {
     align-items: center;
     gap: 6px;
     padding: 7px 16px;
-    background: var(--t-accent);
-    border: 1px solid var(--t-accent);
-    border-radius: 4px;
+    background: var(--t-primary);
+    border: 1px solid var(--t-primary);
+    border-radius: 5px;
     font: 700 11px/16px var(--f-display);
     letter-spacing: 0.6px;
     text-transform: uppercase;
-    color: var(--t-on-accent);
+    color: var(--t-on-primary);
     cursor: pointer;
 
     &:hover {
@@ -11755,7 +10821,7 @@ html[data-theme="psychedelic"] #assets {
     border: 0;
     border-bottom: 1px solid transparent;
     border-radius: 0;
-    font: 700 calc(18px * var(--fd))/26px var(--f-display);
+    font: 800 16px/22px var(--f-display);
     letter-spacing: 0.6px;
     text-transform: uppercase;
     color: var(--t-accent);
@@ -11778,7 +10844,7 @@ html[data-theme="psychedelic"] #assets {
     padding: 6px;
     background: none;
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
     color: var(--t-muted);
     cursor: pointer;
 
@@ -11803,7 +10869,7 @@ html[data-theme="psychedelic"] #assets {
       padding: 7px 10px;
       background: var(--t-field);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       font: 400 13px/18px var(--f-mono);
       color: var(--t-strong);
       resize: vertical;
@@ -11834,7 +10900,7 @@ html[data-theme="psychedelic"] #assets {
     font: 700 11px/16px var(--f-display);
     letter-spacing: 0.8px;
     text-transform: uppercase;
-    color: var(--t-accent);
+    color: var(--t-text);
   }
 
   .travel-section-count {
@@ -11851,7 +10917,7 @@ html[data-theme="psychedelic"] #assets {
     padding: 5px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
     color: var(--t-accent);
     cursor: pointer;
 
@@ -11868,7 +10934,7 @@ html[data-theme="psychedelic"] #assets {
     padding: 12px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 6px;
+    border-radius: 8px;
 
     input[type="text"] {
       width: 100%;
@@ -11876,7 +10942,7 @@ html[data-theme="psychedelic"] #assets {
       padding: 6px 10px;
       background: var(--t-field);
       border: 1px solid var(--t-line);
-      border-radius: 4px;
+      border-radius: 5px;
       font: 400 12px/16px var(--f-mono);
       color: var(--t-strong);
 
@@ -11904,13 +10970,13 @@ html[data-theme="psychedelic"] #assets {
   .tv-save {
     align-self: flex-end;
     padding: 6px 18px;
-    background: var(--t-accent);
-    border: 1px solid var(--t-accent);
-    border-radius: 4px;
+    background: var(--t-primary);
+    border: 1px solid var(--t-primary);
+    border-radius: 5px;
     font: 700 11px/16px var(--f-display);
     letter-spacing: 0.6px;
     text-transform: uppercase;
-    color: var(--t-on-accent);
+    color: var(--t-on-primary);
     cursor: pointer;
 
     &:disabled {
@@ -11985,7 +11051,7 @@ html[data-theme="psychedelic"] #assets {
     padding: 6px 10px;
     background: var(--t-inner);
     border: 1px solid var(--t-line);
-    border-radius: 4px;
+    border-radius: 5px;
     font: 400 12px/18px var(--f-mono);
     color: var(--t-text);
 
@@ -12006,13 +11072,13 @@ html[data-theme="psychedelic"] #assets {
     padding: 3px;
     background: none;
     border: 0;
-    border-radius: 4px;
+    border-radius: 5px;
     color: var(--t-muted);
     opacity: 0.4;
     cursor: pointer;
 
     &:hover {
-      background: rgba(251, 113, 133, 0.15);
+      background: rgba(236, 34, 31, 0.15);
       color: var(--dy-red);
       opacity: 1;
     }
@@ -12028,70 +11094,8 @@ html[data-theme="psychedelic"] #assets {
   }
 }
 
-html[data-theme="psychedelic"] #travels-v2 {
-  --dy-red: #f43f5e;
-
-  .tv-title span {
-    color: #a855f7;
-  }
-
-  .tv-new,
-  .tv-save {
-    background: var(--t-cta);
-    border-color: transparent;
-    color: #1a1033;
-  }
-
-  .tv-plans td.is-name {
-    text-transform: none;
-    letter-spacing: 0.2px;
-    font-weight: 600;
-  }
-}
-
 // ── Psychedelic: one set of rules for the things every page shares ──────────
 // Buttons: a primary action is chromatic, everything else stays neutral, and
 // the selected state of tabs / pills / switches follows the same gradients.
 // Text: table headers use one size, the display font is scaled by --fd above.
 
-html[data-theme="psychedelic"] {
-  --t-cta-switch: linear-gradient(90deg, #a855f7 0%, #f4c542 100%);
-
-  // theme switch: the selected theme is chromatic too
-  #titlebar .theme-switch button.is-active {
-    background: var(--t-cta-switch);
-    color: #1a1033;
-  }
-
-  // the remaining gold "primary" buttons
-  #goals-v2 .gl-add-btn,
-  #health-v2 .hl-btn.is-primary,
-  #first-allocation-v2 .fa-fetch:not(:disabled) {
-    background: var(--t-cta);
-    border-color: transparent;
-    color: #1a1033;
-  }
-
-  #health-v2 .hl-btn.is-primary:hover,
-  #first-allocation-v2 .fa-fetch:hover:not(:disabled) {
-    background: var(--t-cta);
-    color: #1a1033;
-    filter: brightness(1.1);
-  }
-
-  // the "All" filter pill is a selected state, not an action: tinted, not solid
-  #books-v2 .bk-filter-group:first-child button:first-child.is-active {
-    background: color-mix(in srgb, var(--t-accent) 22%, transparent);
-    border-color: var(--t-accent);
-    color: var(--t-accent);
-  }
-
-  // table headers: same face, size and tracking on every page
-  main th {
-    font-family: var(--f-display) !important;
-    font-size: 9px !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.8px !important;
-    text-transform: uppercase !important;
-  }
-}

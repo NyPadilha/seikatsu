@@ -9,9 +9,8 @@ import {
 	getAllSellItems,
 } from "../../services/db/goals";
 import { brlInputToCents, centsToBrl } from "../../services/formats";
-import { useTheme } from "../../services/theme";
-import { themeAsset } from "../../services/themeAssets";
-import { themeCopy } from "../../services/themeCopy";
+import { icon } from "../../services/icons";
+import { COPY } from "../../services/copy";
 import type { BuyItem, ListType, SellItem } from "../../types/IGoals";
 
 interface ListSectionProps {
@@ -19,8 +18,7 @@ interface ListSectionProps {
 }
 
 const ListSection: React.FC<ListSectionProps> = ({ type }) => {
-	const theme = useTheme();
-	const copy = themeCopy(theme).goals;
+	const copy = COPY.goals;
 	const isBuy = type === "buy";
 	const title = isBuy ? copy.buy : copy.sell;
 
@@ -75,7 +73,7 @@ const ListSection: React.FC<ListSectionProps> = ({ type }) => {
 		<section className="gl-card gl-list">
 			<div className="gl-card-head">
 				<div className="gl-section-title">
-					<img src={themeAsset(theme, `goals-${type}`)} alt="" />
+					<img src={icon(`goals-${type}`)} alt="" />
 					<h3>{title}</h3>
 				</div>
 				<button
@@ -117,7 +115,7 @@ const ListSection: React.FC<ListSectionProps> = ({ type }) => {
 									onClick={() => handleDelete(item.id)}
 									aria-label={`Delete ${item.item}`}
 								>
-									<img src={themeAsset(theme, "close")} alt="" />
+									<img src={icon("close")} alt="" />
 								</button>
 							</td>
 						</tr>
@@ -160,7 +158,7 @@ const ListSection: React.FC<ListSectionProps> = ({ type }) => {
 							</td>
 							<td className="gl-del is-visible">
 								<button type="button" onClick={resetAdd} aria-label="Cancel">
-									<img src={themeAsset(theme, "close")} alt="" />
+									<img src={icon("close")} alt="" />
 								</button>
 							</td>
 						</tr>

@@ -19,13 +19,9 @@ import {
 	today,
 	weekdaysBetween,
 } from "../../services/investmentsHelper";
-import { useTheme } from "../../services/theme";
-import { themeCopy } from "../../services/themeCopy";
 import type { Account, FixedIncomeAsset } from "../../types/IFinance";
 
 const FixedIncome: React.FC = () => {
-	const theme = useTheme();
-	const copy = { tag: themeCopy(theme).holdings.fixedTag };
 	const [assets, setAssets] = useState<FixedIncomeAsset[]>([]);
 	const [accounts, setAccounts] = useState<Account[]>([]);
 	const [showBuy, setShowBuy] = useState(false);
@@ -113,7 +109,6 @@ const FixedIncome: React.FC = () => {
 			<div className="hd-head">
 				<div className="hd-title">
 					<h1>Fixed Income</h1>
-					<span className="hd-tag">{copy.tag}</span>
 					<div className="hd-totals">
 						<div>
 							<span>Applied</span>

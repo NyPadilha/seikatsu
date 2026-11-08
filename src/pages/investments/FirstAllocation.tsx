@@ -1,16 +1,13 @@
 import {
 	RefreshCw,
-	Scale,
 	Settings,
-	ShoppingCart,
 	SlidersHorizontal,
 } from "lucide-react";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { centsToBrl } from "../../services/formats";
 import { fetchPrices, getBrapiToken } from "../../services/investmentsHelper";
-import { useTheme } from "../../services/theme";
-import { themeCopy } from "../../services/themeCopy";
+import { COPY } from "../../services/copy";
 
 const LS_KEY = "first-allocation-state";
 
@@ -60,8 +57,7 @@ interface RowResult {
 }
 
 const FirstAllocation: React.FC = () => {
-	const theme = useTheme();
-	const copy = themeCopy(theme).firstAllocation;
+	const copy = COPY.firstAllocation;
 	const [state, setState] = useState<AllocState>(loadState);
 	const [numAssets, setNumAssets] = useState<number>(() => {
 		const s = loadState();
@@ -143,14 +139,6 @@ const FirstAllocation: React.FC = () => {
 	return (
 		<main id="first-allocation-v2">
 			<div className="fa-content">
-				{/* ── nav ── */}
-				<div className="fa-top">
-					<span className="fa-tag">
-						<Scale size={12} />
-						{copy.tag}
-					</span>
-				</div>
-
 				<div className="fa-row">
 					{/* ── Settings card ── */}
 					<section className="fa-card fa-settings">
@@ -221,11 +209,9 @@ const FirstAllocation: React.FC = () => {
 						<div className="fa-head">
 							<h2>
 								<SlidersHorizontal size={13} />
-								Stocks Target Selection
+								Stocks
 							</h2>
-							<span>Active Tickers</span>
 						</div>
-						<p className="fa-sub">{copy.tickersSub}</p>
 
 						<div className="fa-ticker-list">
 							{state.tickers.map((entry, i) => (
@@ -257,13 +243,8 @@ const FirstAllocation: React.FC = () => {
 					<section className="fa-card fa-plan">
 						<div className="fa-plan-head">
 							<div>
-								<h2>Allocation Execution Plan</h2>
-								<p>{copy.planSub}</p>
+								<h2>Allocation</h2>
 							</div>
-							<span className="fa-ready">
-								<ShoppingCart size={13} />
-								Order Plan Ready
-							</span>
 						</div>
 
 						<table className="fa-table">

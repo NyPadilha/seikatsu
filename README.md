@@ -1,3 +1,3 @@
 # Tauri + React + Typescript
 
-## IR calculator
+## IR calculator investments

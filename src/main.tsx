@@ -1,9 +1,24 @@
+import { openUrl } from "@tauri-apps/plugin-opener";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import "@fontsource-variable/inter";
 import "./App.scss";
 import "./Theme.scss";
+
+// Links to other sites (anime covers, YouTube, travel tools...) open in the
+// default browser instead of replacing the app or opening a bare popup window.
+const openExternal = (e: MouseEvent) => {
+	const link = (e.target as Element | null)?.closest?.("a[href]");
+	if (!(link instanceof HTMLAnchorElement)) return;
+	const url = new URL(link.href, window.location.href);
+	if (!/^https?:$/.test(url.protocol) || url.origin === window.location.origin)
+		return;
+	e.preventDefault();
+	openUrl(url.href);
+};
+document.addEventListener("click", openExternal);
+document.addEventListener("auxclick", openExternal);
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
 	<BrowserRouter>

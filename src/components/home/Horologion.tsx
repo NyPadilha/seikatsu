@@ -71,7 +71,7 @@ const FASTING_DUR_OPTS = Array.from({ length: 7 }, (_, i) => ({
 
 const BLOCK_COLORS: string[] = [
 	"#10b981",
-	"#e8b931",
+	"#d9d9d9",
 	"#818cf8",
 	"#fb7185",
 	"#3b82f6",

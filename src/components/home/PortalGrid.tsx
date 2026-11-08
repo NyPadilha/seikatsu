@@ -19,7 +19,7 @@ const PORTALS: {
 	Icon: LucideIcon;
 	color: string;
 }[] = [
-	{ key: "anime", to: "/animelist", label: "Anime", Icon: Tv, color: "#E8B931" },
+	{ key: "anime", to: "/animelist", label: "Anime", Icon: Tv, color: "#D9D9D9" },
 	{ key: "books", to: "/books", label: "Books", Icon: BookOpen, color: "#3b82f6" },
 	{ key: "finance", to: "/finance", label: "Finance", Icon: DollarSign, color: "#14ae5c" },
 	{ key: "travels", to: "/travels", label: "Travels", Icon: MapIcon, color: "#06b6d4" },

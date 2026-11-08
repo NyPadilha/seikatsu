@@ -35,13 +35,13 @@ const renderLabel = ({
 
 // the three big wallet classes always get the same color, the rest follow the palette
 const FIXED_COLORS: Record<string, string> = {
-	"Fixed Income": "#eab308",
+	"Fixed Income": "#d9d9d9",
 	"Variable Assets": "#3b82f6",
 	Crypto: "#ec4899",
 };
 
 const PALETTE = [
-	"#eab308",
+	"#d9d9d9",
 	"#3b82f6",
 	"#ec4899",
 	"#a855f7",

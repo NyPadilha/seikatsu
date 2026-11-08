@@ -390,7 +390,7 @@ const Daily: React.FC = () => {
 								{centsToBrl(tf.value_cents)}
 							</span>
 							<span className="dy-category">
-								<i style={{ backgroundColor: "#fbbf24" }} />
+								<i style={{ backgroundColor: "#ededed" }} />
 								Transfer
 							</span>
 							<span className="dy-obs">{tf.obs ?? ""}</span>

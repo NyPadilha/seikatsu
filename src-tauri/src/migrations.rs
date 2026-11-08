@@ -488,5 +488,41 @@ pub fn all_migrations() -> Vec<Migration> {
             "#,
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 13,
+            description: "gold accent color",
+            sql: r#"
+                UPDATE budget_groups SET color = '#C9A24D' WHERE upper(color) = '#E8B931';
+                UPDATE daily_planner_blocks SET color = '#C9A24D' WHERE upper(color) = '#E8B931';
+            "#,
+            kind: MigrationKind::Up,
+        },
+        Migration {
+            version: 14,
+            description: "sage accent color",
+            sql: r#"
+                UPDATE budget_groups SET color = '#6EAE9B' WHERE upper(color) IN ('#E8B931', '#C9A24D');
+                UPDATE daily_planner_blocks SET color = '#6EAE9B' WHERE upper(color) IN ('#E8B931', '#C9A24D');
+            "#,
+            kind: MigrationKind::Up,
+        },
+        Migration {
+            version: 15,
+            description: "steel blue accent color",
+            sql: r#"
+                UPDATE budget_groups SET color = '#7AA2D4' WHERE upper(color) IN ('#E8B931', '#C9A24D', '#6EAE9B');
+                UPDATE daily_planner_blocks SET color = '#7AA2D4' WHERE upper(color) IN ('#E8B931', '#C9A24D', '#6EAE9B');
+            "#,
+            kind: MigrationKind::Up,
+        },
+        Migration {
+            version: 16,
+            description: "silver accent color",
+            sql: r#"
+                UPDATE budget_groups SET color = '#D9D9D9' WHERE upper(color) IN ('#E8B931', '#C9A24D', '#6EAE9B', '#7AA2D4');
+                UPDATE daily_planner_blocks SET color = '#D9D9D9' WHERE upper(color) IN ('#E8B931', '#C9A24D', '#6EAE9B', '#7AA2D4');
+            "#,
+            kind: MigrationKind::Up,
+        },
     ]
 }

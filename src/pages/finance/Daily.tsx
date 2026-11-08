@@ -1,15 +1,19 @@
-﻿import {
+import {
 	ArrowLeftRight,
+	ArrowRight,
+	CalendarDays,
 	ChevronLeft,
 	ChevronRight,
 	CreditCard,
+	Landmark,
 	Minus,
 	Plus,
+	Tags,
 	X,
 } from "lucide-react";
 import type React from "react";
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import CategoriesModal from "../../components/finance/CategoriesModal";
 import PayBillModal from "../../components/finance/PayBillModal";
 import TransactionModal from "../../components/finance/TransactionModal";
 import TransferModal from "../../components/finance/TransferModal";
@@ -27,6 +31,8 @@ import {
 	prevMonth,
 	toYYYYMM,
 } from "../../services/monthlyCashFlowHelper";
+import { useTheme } from "../../services/theme";
+import { themeCopy } from "../../services/themeCopy";
 import type {
 	Account,
 	Category,
@@ -49,7 +55,29 @@ const formatMonth = (ym: string) => {
 	});
 };
 
+// categories carry no color of their own, so each name gets a stable one
+const DOT_COLORS = [
+	"#34d399",
+	"#f472b6",
+	"#fb923c",
+	"#60a5fa",
+	"#a78bfa",
+	"#22d3ee",
+	"#f87171",
+	"#a3e635",
+];
+
+const dotFor = (name: string) => {
+	let hash = 0;
+	for (const ch of name) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+	return DOT_COLORS[hash % DOT_COLORS.length];
+};
+
+type Modal = "income" | "expense" | "transfer" | "paybill" | "categories" | null;
+
 const Daily: React.FC = () => {
+	const theme = useTheme();
+	const copy = themeCopy(theme).daily;
 	const now = new Date();
 	const [month, setMonth] = useState(toYYYYMM(now));
 	const [transactions, setTransactions] = useState<TransactionWithDetails[]>(
@@ -65,9 +93,7 @@ const Daily: React.FC = () => {
 		"income" | "expense" | "transfer" | null
 	>(null);
 
-	const [modal, setModal] = useState<
-		"income" | "expense" | "transfer" | "paybill" | null
-	>(null);
+	const [modal, setModal] = useState<Modal>(null);
 
 	const fetchData = async () => {
 		const [start, end] = monthRange(month);
@@ -113,11 +139,9 @@ const Daily: React.FC = () => {
 			})
 			.map((t) => ({ kind: "transfer", data: t }));
 
-		return [...txEntries, ...tfEntries].sort((a, b) => {
-			const da = a.kind === "transaction" ? a.data.date : a.data.date;
-			const db2 = b.kind === "transaction" ? b.data.date : b.data.date;
-			return db2.localeCompare(da);
-		});
+		return [...txEntries, ...tfEntries].sort((a, b) =>
+			b.data.date.localeCompare(a.data.date),
+		);
 	}, [transactions, transfers, filterAccount, filterCategory, filterType]);
 
 	// summary
@@ -127,6 +151,7 @@ const Daily: React.FC = () => {
 	const totalExpense = transactions
 		.filter((t) => t.type === "expense")
 		.reduce((s, t) => s + t.value_cents, 0);
+	const balance = totalIncome - totalExpense;
 
 	const handleDeleteTransaction = async (id: number) => {
 		await deleteTransaction(id);
@@ -138,15 +163,17 @@ const Daily: React.FC = () => {
 		fetchData();
 	};
 
+	const close = () => setModal(null);
+
 	return (
-		<main id="daily">
+		<main id="daily-v2">
 			{modal === "income" && (
 				<TransactionModal
 					type="income"
 					accounts={accounts}
 					categories={categories}
 					onSave={fetchData}
-					onClose={() => setModal(null)}
+					onClose={close}
 				/>
 			)}
 			{modal === "expense" && (
@@ -155,166 +182,198 @@ const Daily: React.FC = () => {
 					accounts={accounts}
 					categories={categories}
 					onSave={fetchData}
-					onClose={() => setModal(null)}
+					onClose={close}
 				/>
 			)}
 			{modal === "transfer" && (
-				<TransferModal
-					accounts={accounts}
-					onSave={fetchData}
-					onClose={() => setModal(null)}
-				/>
+				<TransferModal accounts={accounts} onSave={fetchData} onClose={close} />
 			)}
 			{modal === "paybill" && (
-				<PayBillModal
-					accounts={accounts}
-					onSave={fetchData}
-					onClose={() => setModal(null)}
-				/>
+				<PayBillModal accounts={accounts} onSave={fetchData} onClose={close} />
+			)}
+			{modal === "categories" && (
+				<CategoriesModal onChange={fetchData} onClose={close} />
 			)}
 
-			<div className="daily-header">
-				<div className="month-nav">
-					<button type="button" onClick={() => setMonth(prevMonth(month))}>
-						<ChevronLeft size={16} />
+			{/* ── month, summary, actions ── */}
+			<section className="dy-card dy-top">
+				<div className="dy-month">
+					<button
+						type="button"
+						onClick={() => setMonth(prevMonth(month))}
+						aria-label="Previous month"
+					>
+						<ChevronLeft size={14} />
 					</button>
-					<span>{formatMonth(month)}</span>
-					<button type="button" onClick={() => setMonth(nextMonth(month))}>
-						<ChevronRight size={16} />
+					<span>
+						<CalendarDays size={14} />
+						{formatMonth(month)}
+					</span>
+					<button
+						type="button"
+						onClick={() => setMonth(nextMonth(month))}
+						aria-label="Next month"
+					>
+						<ChevronRight size={14} />
 					</button>
 				</div>
 
-				<div className="daily-actions">
-					<Link to="/categories" className="btn-categories">
+				<div className="dy-summary">
+					<div>
+						<span>{copy.income}</span>
+						<strong className="is-income">{centsToBrl(totalIncome)}</strong>
+					</div>
+					<div>
+						<span>{copy.expense}</span>
+						<strong className="is-expense">{centsToBrl(totalExpense)}</strong>
+					</div>
+					<div>
+						<span>{copy.balance}</span>
+						<strong className={balance >= 0 ? "is-income" : "is-expense"}>
+							{centsToBrl(balance)}
+						</strong>
+					</div>
+				</div>
+
+				<div className="dy-actions">
+					<button type="button" onClick={() => setModal("categories")}>
+						<Tags size={12} />
 						Categories
-					</Link>
+					</button>
 					<button
 						type="button"
-						className="btn-income"
+						className="is-income"
 						onClick={() => setModal("income")}
 					>
-						<Plus size={14} /> Income
+						<Plus size={13} />
+						Income
 					</button>
 					<button
 						type="button"
-						className="btn-expense"
+						className="is-expense"
 						onClick={() => setModal("expense")}
 					>
-						<Minus size={14} /> Expense
+						<Minus size={13} />
+						Expense
 					</button>
 					<button
 						type="button"
-						className="btn-transfer"
+						className="is-transfer"
 						onClick={() => setModal("transfer")}
 					>
-						<ArrowLeftRight size={14} /> Transfer
+						<ArrowLeftRight size={13} />
+						Transfer
 					</button>
 					<button
 						type="button"
-						className="btn-paybill"
+						className="is-paybill"
 						onClick={() => setModal("paybill")}
 					>
-						<CreditCard size={14} /> Pay Bill
+						<CreditCard size={13} />
+						Pay Bill
 					</button>
 				</div>
-			</div>
+			</section>
 
-			<div className="daily-summary">
-				<div className="summary-item income">
-					<span>Income</span>
-					<strong>{centsToBrl(totalIncome)}</strong>
+			{/* ── filters ── */}
+			<section className="dy-card dy-filters">
+				<div className="dy-selects">
+					<label>
+						<span>Account:</span>
+						<select
+							value={filterAccount ?? ""}
+							onChange={(e) =>
+								setFilterAccount(e.target.value ? Number(e.target.value) : null)
+							}
+						>
+							<option value="">All Accounts</option>
+							{accounts.map((a) => (
+								<option key={a.id} value={a.id}>
+									{a.name}
+								</option>
+							))}
+						</select>
+					</label>
+					<label>
+						<span>Category:</span>
+						<select
+							value={filterCategory ?? ""}
+							onChange={(e) =>
+								setFilterCategory(e.target.value ? Number(e.target.value) : null)
+							}
+						>
+							<option value="">All Categories</option>
+							{categories.map((c) => (
+								<option key={c.id} value={c.id}>
+									{c.name}
+								</option>
+							))}
+						</select>
+					</label>
 				</div>
-				<div className="summary-divider" />
-				<div className="summary-item expense">
-					<span>Expenses</span>
-					<strong>{centsToBrl(totalExpense)}</strong>
-				</div>
-				<div className="summary-divider" />
-				<div
-					className={`summary-item balance ${totalIncome - totalExpense >= 0 ? "positive" : "negative"}`}
-				>
-					<span>Balance</span>
-					<strong>{centsToBrl(totalIncome - totalExpense)}</strong>
-				</div>
-			</div>
 
-			<div className="daily-filters">
-				<select
-					value={filterAccount ?? ""}
-					onChange={(e) =>
-						setFilterAccount(e.target.value ? Number(e.target.value) : null)
-					}
-				>
-					<option value="">All Accounts</option>
-					{accounts.map((a) => (
-						<option key={a.id} value={a.id}>
-							{a.name}
-						</option>
-					))}
-				</select>
-				<select
-					value={filterCategory ?? ""}
-					onChange={(e) =>
-						setFilterCategory(e.target.value ? Number(e.target.value) : null)
-					}
-				>
-					<option value="">All Categories</option>
-					{categories.map((c) => (
-						<option key={c.id} value={c.id}>
-							{c.name}
-						</option>
-					))}
-				</select>
-				<div className="type-filters">
+				<div className="dy-types">
+					<button
+						type="button"
+						className={!filterType ? "is-active" : ""}
+						onClick={() => setFilterType(null)}
+					>
+						All
+					</button>
 					{(["income", "expense", "transfer"] as const).map((t) => (
 						<button
 							key={t}
 							type="button"
-							className={filterType === t ? "active" : ""}
+							className={filterType === t ? "is-active" : ""}
 							onClick={() => setFilterType(filterType === t ? null : t)}
 						>
 							{t}
 						</button>
 					))}
 				</div>
-				{(filterAccount || filterCategory || filterType) && (
-					<button
-						type="button"
-						className="clear-filters"
-						onClick={() => {
-							setFilterAccount(null);
-							setFilterCategory(null);
-							setFilterType(null);
-						}}
-					>
-						Clear
-					</button>
-				)}
-			</div>
+			</section>
 
-			<div className="daily-list">
+			{/* ── ledger ── */}
+			<section className="dy-card dy-ledger">
+				<div className="dy-row is-head">
+					<span>Date</span>
+					<span className="is-right">Value</span>
+					<span>Category</span>
+					<span>Description</span>
+					<span className="is-right">Account / Route</span>
+					<span />
+				</div>
+
 				{entries.length === 0 && (
-					<div className="empty-state">No transactions for this period.</div>
+					<div className="dy-empty">No transactions for this period.</div>
 				)}
+
 				{entries.map((entry) => {
 					if (entry.kind === "transaction") {
 						const t = entry.data;
 						return (
-							<div key={`tx-${t.id}`} className={`daily-row ${t.type}`}>
-								<span className="row-date">
+							<div key={`tx-${t.id}`} className="dy-row">
+								<span className="dy-date">
 									{t.date.slice(8)}/{t.date.slice(5, 7)}
 								</span>
-								<span className={`row-value ${t.type}`}>
-									{t.type === "expense" ? "−" : "+"}
+								<span className={`dy-value is-${t.type}`}>
+									{t.type === "expense" ? "-" : "+"}
 									{centsToBrl(t.value_cents)}
 								</span>
-								<span className="row-category">{t.category_name}</span>
-								<span className="row-obs">{t.obs ?? ""}</span>
-								<span className="row-account">{t.account_name}</span>
+								<span className="dy-category">
+									<i style={{ backgroundColor: dotFor(t.category_name) }} />
+									{t.category_name}
+								</span>
+								<span className="dy-obs">{t.obs ?? ""}</span>
+								<span className="dy-account">
+									<Landmark size={12} />
+									{t.account_name}
+								</span>
 								<button
 									type="button"
-									className="row-delete"
+									className="dy-delete"
 									onClick={() => handleDeleteTransaction(t.id)}
+									aria-label="Delete transaction"
 								>
 									<X size={12} />
 								</button>
@@ -324,29 +383,44 @@ const Daily: React.FC = () => {
 
 					const tf = entry.data;
 					return (
-						<div key={`tf-${tf.id}`} className="daily-row transfer">
-							<span className="row-date">
+						<div key={`tf-${tf.id}`} className="dy-row">
+							<span className="dy-date">
 								{tf.date.slice(8)}/{tf.date.slice(5, 7)}
 							</span>
-							<span className="row-value transfer">
-								<ArrowLeftRight size={11} /> {centsToBrl(tf.value_cents)}
+							<span className="dy-value is-transfer">
+								<ArrowLeftRight size={12} />
+								{centsToBrl(tf.value_cents)}
 							</span>
-							<span className="row-category">Transfer</span>
-							<span className="row-obs">{tf.obs ?? ""}</span>
-							<span className="row-account">
-								{tf.from_account_name} → {tf.to_account_name}
+							<span className="dy-category">
+								<i style={{ backgroundColor: "#fbbf24" }} />
+								Transfer
+							</span>
+							<span className="dy-obs">{tf.obs ?? ""}</span>
+							<span className="dy-account">
+								{tf.from_account_name}
+								<ArrowRight size={12} />
+								<em>{tf.to_account_name}</em>
 							</span>
 							<button
 								type="button"
-								className="row-delete"
+								className="dy-delete"
 								onClick={() => handleDeleteTransfer(tf.id)}
+								aria-label="Delete transfer"
 							>
 								<X size={12} />
 							</button>
 						</div>
 					);
 				})}
-			</div>
+
+				<div className="dy-foot">
+					<span>
+						{entries.length} transaction{entries.length === 1 ? "" : "s"}{" "}
+						recorded for {formatMonth(month)}
+					</span>
+					<span>{copy.footer}</span>
+				</div>
+			</section>
 		</main>
 	);
 };

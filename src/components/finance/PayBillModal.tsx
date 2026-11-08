@@ -32,13 +32,13 @@ const PayBillModal: React.FC<PayBillModalProps> = ({
 
 	if (creditAccounts.length === 0) {
 		return (
-			<div className="daily-modal-backdrop" onClick={onClose}>
-				<div className="daily-modal" onClick={(e) => e.stopPropagation()}>
-					<button type="button" className="modal-close" onClick={onClose}>
+			<div className="dy-modal-backdrop" onClick={onClose}>
+				<div className="dy-modal" onClick={(e) => e.stopPropagation()}>
+					<button type="button" className="dy-modal-close" onClick={onClose}>
 						<X size={14} />
 					</button>
-					<h2 className="title-credit">Pay Bill</h2>
-					<p className="no-bills">No credit accounts with balance due.</p>
+					<h2 className="dy-modal-title is-credit">Pay Bill</h2>
+					<p className="dy-no-bills">No credit accounts with balance due.</p>
 				</div>
 			</div>
 		);
@@ -60,12 +60,12 @@ const PayBillModal: React.FC<PayBillModalProps> = ({
 	};
 
 	return (
-		<div className="daily-modal-backdrop" onClick={onClose}>
-			<div className="daily-modal" onClick={(e) => e.stopPropagation()}>
-				<button type="button" className="modal-close" onClick={onClose}>
+		<div className="dy-modal-backdrop" onClick={onClose}>
+			<div className="dy-modal" onClick={(e) => e.stopPropagation()}>
+				<button type="button" className="dy-modal-close" onClick={onClose}>
 					<X size={14} />
 				</button>
-				<h2 className="title-credit">Pay Credit Card</h2>
+				<h2 className="dy-modal-title is-credit">Pay Credit Card</h2>
 
 				<label>
 					<span>Credit Card</span>
@@ -82,10 +82,10 @@ const PayBillModal: React.FC<PayBillModalProps> = ({
 				</label>
 
 				{selectedCredit && (
-					<div className="bill-info">
+					<div className="dy-bill-info">
 						<span>
 							Balance due:{" "}
-							<strong className="remaining">{centsToBrl(owed)}</strong>
+							<strong className="is-owed">{centsToBrl(owed)}</strong>
 						</span>
 					</div>
 				)}
@@ -125,7 +125,7 @@ const PayBillModal: React.FC<PayBillModalProps> = ({
 					/>
 				</label>
 
-				<div className="bill-shortcuts">
+				<div className="dy-bill-shortcuts">
 					<button
 						type="button"
 						onClick={() => setValueInput((owed / 100).toFixed(2))}
@@ -142,7 +142,7 @@ const PayBillModal: React.FC<PayBillModalProps> = ({
 
 				<button
 					type="button"
-					className="modal-save credit"
+					className="dy-modal-save is-credit"
 					onClick={handleSave}
 				>
 					Pay

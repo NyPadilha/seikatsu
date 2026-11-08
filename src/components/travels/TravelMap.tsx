@@ -1,17 +1,27 @@
 import "leaflet/dist/leaflet.css";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
-import { CircleMarker, MapContainer, TileLayer, Tooltip } from "react-leaflet";
+import {
+	CircleMarker,
+	MapContainer,
+	Polyline,
+	TileLayer,
+	Tooltip,
+} from "react-leaflet";
+import { useTheme } from "../../services/theme";
 import type { Travel, TravelStatus } from "../../types/ITravel";
 
 // ── status colours ────────────────────────────────────────────────────────────
+// completed trips take the theme accent, the others keep one color per status
 const STATUS_COLOR: Record<TravelStatus, string> = {
-	completed: "#1a1a1a",
+	completed: "#d4af37",
 	upcoming: "#a855f7",
 	confirmed: "#3b82f6",
 	planning: "#f59e0b",
 	cancelled: "#ef4444",
 };
+const ROUTE_COLOR = { orthodox: "#d4af37", psychedelic: "#f472b6" } as const;
+const COMPLETED_COLOR = { orthodox: "#d4af37", psychedelic: "#f4c542" } as const;
 
 // ── geocoding cache ───────────────────────────────────────────────────────────
 const GEO_CACHE_KEY = "travels-geo-cache";
@@ -75,6 +85,7 @@ const geocode = async (
 
 // ── types ─────────────────────────────────────────────────────────────────────
 interface Pin {
+	travelId: number;
 	latlng: [number, number];
 	name: string;
 	status: TravelStatus;
@@ -86,6 +97,7 @@ interface TravelMapProps {
 
 // ── component ─────────────────────────────────────────────────────────────────
 const TravelMap: React.FC<TravelMapProps> = ({ travels }) => {
+	const theme = useTheme();
 	const [pins, setPins] = useState<Pin[]>([]);
 	// useRef so the geocoding loop always sees the latest cache without re-renders
 	const cacheRef = useRef<GeoCache>(loadCache());
@@ -110,6 +122,7 @@ const TravelMap: React.FC<TravelMapProps> = ({ travels }) => {
 					const coords = await geocode(place, cacheRef.current);
 					if (coords) {
 						next.push({
+							travelId: travel.id,
 							latlng: coords,
 							name: travel.name,
 							status: travel.status,
@@ -142,6 +155,22 @@ const TravelMap: React.FC<TravelMapProps> = ({ travels }) => {
 				url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
 				attribution="Tiles &copy; Esri"
 			/>
+			{/* dotted route between the destinations of each travel */}
+			{[...new Set(pins.map((p) => p.travelId))].map((id) => {
+				const route = pins.filter((p) => p.travelId === id);
+				return route.length > 1 ? (
+					<Polyline
+						key={`route-${id}`}
+						positions={route.map((p) => p.latlng)}
+						pathOptions={{
+							color: ROUTE_COLOR[theme],
+							weight: 1.5,
+							opacity: 0.7,
+							dashArray: "2 6",
+						}}
+					/>
+				) : null;
+			})}
 			{pins.map((pin, i) => (
 				<CircleMarker
 					// biome-ignore lint/suspicious/noArrayIndexKey: pins have no stable id
@@ -149,14 +178,17 @@ const TravelMap: React.FC<TravelMapProps> = ({ travels }) => {
 					center={pin.latlng}
 					radius={7}
 					pathOptions={{
-						color: "#fff",
-						weight: 1.5,
-						fillColor: STATUS_COLOR[pin.status],
+						color: theme === "orthodox" ? "#14120f" : "#0a0814",
+						weight: 2,
+						fillColor:
+							pin.status === "completed"
+								? COMPLETED_COLOR[theme]
+								: STATUS_COLOR[pin.status],
 						fillOpacity: 0.95,
 					}}
 				>
 					<Tooltip direction="top" offset={[0, -8]} permanent={false}>
-						<span style={{ fontSize: 12, fontWeight: 600 }}>{pin.name}</span>
+						<span className="tv-tip">{pin.name}</span>
 					</Tooltip>
 				</CircleMarker>
 			))}

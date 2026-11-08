@@ -104,15 +104,15 @@ const BrokerageNoteModal: React.FC<BrokerageNoteModalProps> = ({
 	};
 
 	return (
-		<div className="inv-modal-backdrop" onClick={onClose}>
+		<div className="dy-modal-backdrop" onClick={onClose}>
 			<div
-				className="inv-modal brokerage-modal"
+				className="dy-modal is-xwide"
 				onClick={(e) => e.stopPropagation()}
 			>
-				<button type="button" className="inv-modal-close" onClick={onClose}>
+				<button type="button" className="dy-modal-close" onClick={onClose}>
 					<X size={14} />
 				</button>
-				<h2>Upload Brokerage Note</h2>
+				<h2 className="dy-modal-title">Upload Brokerage Note</h2>
 
 				{pending.length === 0 ? (
 					<>
@@ -138,10 +138,10 @@ const BrokerageNoteModal: React.FC<BrokerageNoteModalProps> = ({
 								placeholder="Optional"
 							/>
 						</label>
-						{error && <p className="error-msg">{error}</p>}
+						{error && <p className="as-error">{error}</p>}
 						<button
 							type="button"
-							className="inv-modal-save"
+							className="dy-modal-save"
 							onClick={handleChooseFile}
 							disabled={loading}
 						>
@@ -150,44 +150,44 @@ const BrokerageNoteModal: React.FC<BrokerageNoteModalProps> = ({
 					</>
 				) : (
 					<>
-						<p className="preview-info">
+						<p className="as-note">
 							{pending.length} trade(s) found. Review tickers before importing:
 						</p>
-						<div className="pending-list">
+						<div className="as-pending">
 							{pending.map((t, i) => (
 								<div
 									key={`${t.date}-${t.asset}-${t.price_cents}-${t.quantity}-${i}`}
-									className={`pending-row ${t.matched ? "matched" : "unmatched"}`}
+									className={`as-pending-row ${t.matched ? "is-ok" : "is-warn"}`}
 								>
-									<span className="pending-date">{t.date}</span>
-									<span className="pending-asset">{t.asset}</span>
-									<span className="pending-qty">
+									<span className="is-date">{t.date}</span>
+									<span className="is-asset">{t.asset}</span>
+									<span className="is-qty">
 										{t.quantity > 0 ? `+${t.quantity}` : t.quantity}
 									</span>
-									<span className="pending-price">
+									<span className="is-price">
 										{centsToBrl(t.price_cents)}
 									</span>
 									<input
 										type="text"
 										value={t.ticker}
 										onChange={(e) => updateTicker(i, e.target.value)}
-										className={t.matched ? "ticker-ok" : "ticker-warn"}
+										className={t.matched ? "is-ok" : "is-warn"}
 										placeholder="Ticker"
 									/>
 								</div>
 							))}
 						</div>
-						<div className="modal-footer">
+						<div className="as-footer">
 							<button
 								type="button"
-								className="inv-btn-ghost"
+								className="as-ghost"
 								onClick={() => setPending([])}
 							>
 								Back
 							</button>
 							<button
 								type="button"
-								className="inv-modal-save"
+								className="dy-modal-save"
 								onClick={handleConfirm}
 							>
 								Import {pending.length} Trades

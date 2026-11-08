@@ -32,12 +32,12 @@ const RetireGoalModal: React.FC<RetireGoalModalProps> = ({
 	};
 
 	return (
-		<div className="daily-modal-backdrop" onClick={onClose}>
-			<div className="daily-modal" onClick={(e) => e.stopPropagation()}>
-				<button type="button" className="modal-close" onClick={onClose}>
+		<div className="dy-modal-backdrop" onClick={onClose}>
+			<div className="dy-modal" onClick={(e) => e.stopPropagation()}>
+				<button type="button" className="dy-modal-close" onClick={onClose}>
 					<X size={14} />
 				</button>
-				<h2>Retire Goal</h2>
+				<h2 className="dy-modal-title">Retire Goal</h2>
 
 				<label>
 					<span>Goal Name</span>
@@ -63,7 +63,7 @@ const RetireGoalModal: React.FC<RetireGoalModalProps> = ({
 
 				<button
 					type="button"
-					className="modal-save"
+					className="dy-modal-save"
 					onClick={handleSave}
 				>
 					{goal ? "Update" : "Add"}

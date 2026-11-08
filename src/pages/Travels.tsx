@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import TravelMap from "../components/travels/TravelMap";
 import TravelModal from "../components/travels/TravelModal";
 import { createChecklistItem, createTravel, getAllTravels } from "../services/db/travels";
+import { useTheme } from "../services/theme";
+import { themeCopy } from "../services/themeCopy";
 import type { Travel, TravelStatus } from "../types/ITravel";
 
 // ── Status config ─────────────────────────────────────────────────────────────
@@ -27,6 +29,8 @@ const fmtDate = (d: string | null) =>
 // ─────────────────────────────────────────────────────────────────────────────
 
 const Travels: React.FC = () => {
+	const theme = useTheme();
+	const copy = themeCopy(theme).travels;
 	const [travels, setTravels]   = useState<Travel[]>([]);
 	const [selected, setSelected] = useState<Travel | null>(null);
 
@@ -66,7 +70,7 @@ const Travels: React.FC = () => {
 	};
 
 	return (
-		<main id="travels">
+		<main id="travels-v2">
 			{selected && (
 				<TravelModal
 					travel={selected}
@@ -76,90 +80,100 @@ const Travels: React.FC = () => {
 			)}
 
 			{/* ── header ── */}
-			<div className="travels-header">
-				<h1>Travels</h1>
-				<div className="travels-ext-btns">
+			<header className="tv-header">
+				<div className="tv-title">
+					<h1>Travels</h1>
+					<span>{copy.tag}</span>
+				</div>
+				<div className="tv-ext">
 					<a
 						href="https://www.passportindex.org/"
 						target="_blank"
 						rel="noreferrer"
-						className="travels-ext-btn"
 					>
-						<Globe size={14} />
+						<Globe size={13} />
 						Passport Index
-						<ExternalLink size={11} />
+						<ExternalLink size={10} />
 					</a>
 					<a
 						href="https://apply.joinsherpa.com/travel-restrictions?language=pt-BR"
 						target="_blank"
 						rel="noreferrer"
-						className="travels-ext-btn"
 					>
-						<ShieldCheck size={14} />
+						<ShieldCheck size={13} />
 						Travel Restrictions
-						<ExternalLink size={11} />
+						<ExternalLink size={10} />
 					</a>
 				</div>
-			</div>
+			</header>
 
-			{/* ── map ── */}
-			<div className="travels-map">
-				<TravelMap travels={travels} />
-			</div>
+			<div className="tv-content">
+				{/* ── map ── */}
+				<section className="tv-map">
+					<TravelMap travels={travels} />
+				</section>
 
-			{/* ── travels table ── */}
-			<div className="travels-table-wrap">
-				<div className="travels-table-header">
-					<h2>Plans</h2>
-					<button type="button" className="travels-new-btn" onClick={handleNew}>
-						<Plus size={14} />
-						New Travel
-					</button>
-				</div>
+				{/* ── travels table ── */}
+				<section className="tv-plans">
+					<div className="tv-plans-head">
+						<h2>
+							Plans <span>• {copy.plansTag}</span>
+						</h2>
+						<button type="button" className="tv-new" onClick={handleNew}>
+							<Plus size={13} />
+							New Travel
+						</button>
+					</div>
 
-				<table className="travels-list-table">
-					<thead>
-						<tr>
-							<th>Name</th>
-							<th>Status</th>
-							<th>Dates</th>
-							<th>People</th>
-							<th>Destinations</th>
-						</tr>
-					</thead>
-					<tbody>
-						{travels.map((t) => {
-							const meta = STATUS_META[t.status];
-							return (
-								<tr key={t.id} className="travels-row" onClick={() => setSelected(t)}>
-									<td className="travels-td-name">{t.name}</td>
-									<td>
-										<span
-											className="travel-status-badge"
-											style={{ background: `${meta.color}22`, color: meta.color }}
-										>
-											{meta.label}
-										</span>
-									</td>
-									<td className="travels-td-dates">
-										{t.start_date
-											? `${fmtDate(t.start_date)} → ${fmtDate(t.end_date)}`
-											: "—"}
-									</td>
-									<td className="travels-td-people">{t.people || "—"}</td>
-									<td className="travels-td-dests">{t.destinations || "—"}</td>
-								</tr>
-							);
-						})}
-						{travels.length === 0 && (
+					<table>
+						<thead>
 							<tr>
-								<td colSpan={5} className="travels-empty">
-									No travels yet — click <strong>New Travel</strong> to start planning.
-								</td>
+								<th>Name</th>
+								<th>Status</th>
+								<th>Dates</th>
+								<th>People</th>
+								<th>Destinations</th>
 							</tr>
-						)}
-					</tbody>
-				</table>
+						</thead>
+						<tbody>
+							{travels.map((t) => {
+								const meta = STATUS_META[t.status];
+								return (
+									<tr key={t.id} onClick={() => setSelected(t)}>
+										<td className="is-name">{t.name}</td>
+										<td>
+											<span
+												className="tv-status"
+												style={{
+													background: `${meta.color}22`,
+													color: meta.color,
+													borderColor: `${meta.color}66`,
+												}}
+											>
+												{meta.label}
+											</span>
+										</td>
+										<td className="is-dates">
+											{t.start_date
+												? `${fmtDate(t.start_date)} → ${fmtDate(t.end_date)}`
+												: "—"}
+										</td>
+										<td className="is-people">{t.people || "—"}</td>
+										<td className="is-dests">{t.destinations || "—"}</td>
+									</tr>
+								);
+							})}
+							{travels.length === 0 && (
+								<tr>
+									<td colSpan={5} className="is-empty">
+										No travels yet — click <strong>New Travel</strong> to start
+										planning.
+									</td>
+								</tr>
+							)}
+						</tbody>
+					</table>
+				</section>
 			</div>
 		</main>
 	);

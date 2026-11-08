@@ -48,9 +48,9 @@ const AccountModal: React.FC<AccountModalProps> = ({
 	};
 
 	return (
-		<div className="account-modal-backdrop" onClick={onClose}>
-			<div className="account-modal" onClick={(e) => e.stopPropagation()}>
-				<button type="button" className="modal-close" onClick={onClose}>
+		<div className="ac-modal-backdrop" onClick={onClose}>
+			<div className="ac-modal" onClick={(e) => e.stopPropagation()}>
+				<button type="button" className="ac-modal-close" onClick={onClose}>
 					<X size={14} />
 				</button>
 				<h2>{account ? "Edit Account" : "New Account"}</h2>
@@ -85,7 +85,7 @@ const AccountModal: React.FC<AccountModalProps> = ({
 						onChange={(e) => setBalanceInput(e.target.value)}
 					/>
 				</label>
-				<button type="button" className="modal-save" onClick={handleSave}>
+				<button type="button" className="ac-modal-save" onClick={handleSave}>
 					{account ? "Save Changes" : "Create Account"}
 				</button>
 			</div>

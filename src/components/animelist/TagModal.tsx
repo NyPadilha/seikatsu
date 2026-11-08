@@ -1,12 +1,22 @@
+import type React from "react";
 import { updateAnime } from "../../services/db/anime";
 import type { Tag } from "../../types/IAnime";
-import "../../App.scss";
 
 interface TagModalProps {
 	id: number;
 	close: () => void;
 	newTag: (tag: Tag) => void;
 }
+
+const DAYS: [string, Tag, Tag][] = [
+	["Sunday", "sunday", "sun"],
+	["Monday", "monday", "mon"],
+	["Tuesday", "tuesday", "tue"],
+	["Wednesday", "wednesday", "wed"],
+	["Thursday", "thursday", "thu"],
+	["Friday", "friday", "fri"],
+	["Saturday", "saturday", "sat"],
+];
 
 const TagModal: React.FC<TagModalProps> = ({ id, close, newTag }) => {
 	const handleUpdate = async (tag: Tag) => {
@@ -16,69 +26,41 @@ const TagModal: React.FC<TagModalProps> = ({ id, close, newTag }) => {
 	};
 
 	return (
-		<div className="tag-modal-backdrop" onClick={() => close()}>
-			<div className="tag-modal" onClick={(e) => e.stopPropagation()}>
-				<section>
+		<div className="an-modal-backdrop" onClick={close}>
+			<div className="an-modal is-tags" onClick={(e) => e.stopPropagation()}>
+				<div className="an-modal-columns">
 					<div>
-						<h1>- Alone -</h1>
-						<button type="button" onClick={() => handleUpdate("sunday")}>
-							Sunday
-						</button>
-						<button type="button" onClick={() => handleUpdate("monday")}>
-							Monday
-						</button>
-						<button type="button" onClick={() => handleUpdate("tuesday")}>
-							Tuesday
-						</button>
-						<button type="button" onClick={() => handleUpdate("wednesday")}>
-							Wednesday
-						</button>
-						<button type="button" onClick={() => handleUpdate("thursday")}>
-							Thursday
-						</button>
-						<button type="button" onClick={() => handleUpdate("friday")}>
-							Friday
-						</button>
-						<button type="button" onClick={() => handleUpdate("saturday")}>
-							Saturday
-						</button>
+						<h2>Alone</h2>
+						{DAYS.map(([label, alone]) => (
+							<button key={alone} type="button" onClick={() => handleUpdate(alone)}>
+								{label}
+							</button>
+						))}
 					</div>
 					<div>
-						<h1>- Together -</h1>
-						<button type="button" onClick={() => handleUpdate("sun")}>
-							Sunday
-						</button>
-						<button type="button" onClick={() => handleUpdate("mon")}>
-							Monday
-						</button>
-						<button type="button" onClick={() => handleUpdate("tue")}>
-							Tuesday
-						</button>
-						<button type="button" onClick={() => handleUpdate("wed")}>
-							Wednesday
-						</button>
-						<button type="button" onClick={() => handleUpdate("thu")}>
-							Thursday
-						</button>
-						<button type="button" onClick={() => handleUpdate("fri")}>
-							Friday
-						</button>
-						<button type="button" onClick={() => handleUpdate("sat")}>
-							Saturday
-						</button>
+						<h2>Together</h2>
+						{DAYS.map(([label, , together]) => (
+							<button
+								key={together}
+								type="button"
+								onClick={() => handleUpdate(together)}
+							>
+								{label}
+							</button>
+						))}
 					</div>
-				</section>
+				</div>
 				<button
 					type="button"
+					className="is-wide"
 					onClick={() => handleUpdate("finished_airing")}
-					className="finished-airing"
 				>
 					Finished Airing
 				</button>
 				<button
 					type="button"
+					className="is-wide is-accent"
 					onClick={() => handleUpdate("new_season")}
-					className="new-season"
 				>
 					New Season
 				</button>

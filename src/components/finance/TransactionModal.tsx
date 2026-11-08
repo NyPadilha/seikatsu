@@ -47,12 +47,12 @@ const TransactionModal: React.FC<TransactionModalProps> = ({
 	};
 
 	return (
-		<div className="daily-modal-backdrop" onClick={onClose}>
-			<div className="daily-modal" onClick={(e) => e.stopPropagation()}>
-				<button type="button" className="modal-close" onClick={onClose}>
+		<div className="dy-modal-backdrop" onClick={onClose}>
+			<div className="dy-modal" onClick={(e) => e.stopPropagation()}>
+				<button type="button" className="dy-modal-close" onClick={onClose}>
 					<X size={14} />
 				</button>
-				<h2 className={type === "income" ? "title-income" : "title-expense"}>
+				<h2 className={`dy-modal-title is-${type}`}>
 					{type === "income" ? "Add Income" : "Add Expense"}
 				</h2>
 				<label>
@@ -112,7 +112,7 @@ const TransactionModal: React.FC<TransactionModalProps> = ({
 				</label>
 				<button
 					type="button"
-					className={`modal-save ${type}`}
+					className={`dy-modal-save is-${type}`}
 					onClick={handleSave}
 				>
 					Add {type === "income" ? "Income" : "Expense"}

@@ -24,8 +24,8 @@ const AddWorkoutModal: React.FC<AddWorkoutModalProps> = ({
 		await createWorkout({
 			name: name.trim(),
 			youtube_url: youtubeUrl.trim() || null,
-			sets: Number.parseInt(sets) || 3,
-			rest_seconds: Number.parseInt(rest) || 0,
+			sets: Number.parseInt(sets, 10) || 3,
+			rest_seconds: Number.parseInt(rest, 10) || 0,
 		});
 		onSave();
 		onClose();
@@ -33,9 +33,9 @@ const AddWorkoutModal: React.FC<AddWorkoutModalProps> = ({
 	};
 
 	return (
-		<div className="tr-modal-backdrop" onClick={onClose}>
-			<div className="tr-modal" onClick={(e) => e.stopPropagation()}>
-				<button type="button" className="tr-modal-close" onClick={onClose}>
+		<div className="tn-modal-backdrop" onClick={onClose}>
+			<div className="tn-modal" onClick={(e) => e.stopPropagation()}>
+				<button type="button" className="tn-modal-close" onClick={onClose}>
 					<X size={14} />
 				</button>
 				<h2>New Workout</h2>
@@ -62,7 +62,7 @@ const AddWorkoutModal: React.FC<AddWorkoutModalProps> = ({
 					/>
 				</label>
 
-				<div className="tr-modal-row">
+				<div className="tn-modal-row">
 					<label>
 						<span>Sets</span>
 						<input
@@ -85,7 +85,7 @@ const AddWorkoutModal: React.FC<AddWorkoutModalProps> = ({
 
 				<button
 					type="button"
-					className="tr-modal-save"
+					className="tn-modal-save"
 					onClick={handleSave}
 					disabled={loading || !name.trim()}
 				>

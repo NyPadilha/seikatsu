@@ -465,5 +465,28 @@ pub fn all_migrations() -> Vec<Migration> {
             "#,
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 12,
+            description: "daily planner weekday and weekend",
+            sql: r#"
+                CREATE TABLE IF NOT EXISTS daily_planner_modes (
+                    mode            TEXT    PRIMARY KEY CHECK (mode IN ('weekday', 'weekend')),
+                    sleep_start     INTEGER NOT NULL DEFAULT 1380,
+                    sleep_minutes   INTEGER NOT NULL DEFAULT 480,
+                    fasting_start   INTEGER NOT NULL DEFAULT 1200,
+                    fasting_minutes INTEGER NOT NULL DEFAULT 960
+                );
+                INSERT OR IGNORE INTO daily_planner_modes (mode, sleep_start, sleep_minutes, fasting_start, fasting_minutes)
+                    SELECT 'weekday', sleep_start, sleep_minutes, fasting_start, fasting_minutes FROM daily_planner WHERE id = 1;
+                INSERT OR IGNORE INTO daily_planner_modes (mode, sleep_start, sleep_minutes, fasting_start, fasting_minutes)
+                    SELECT 'weekend', sleep_start, sleep_minutes, fasting_start, fasting_minutes FROM daily_planner WHERE id = 1;
+                INSERT OR IGNORE INTO daily_planner_modes (mode) VALUES ('weekday'), ('weekend');
+
+                ALTER TABLE daily_planner_blocks ADD COLUMN mode TEXT NOT NULL DEFAULT 'weekday';
+                INSERT INTO daily_planner_blocks (label, color, start_minutes, end_minutes, mode)
+                    SELECT label, color, start_minutes, end_minutes, 'weekend' FROM daily_planner_blocks WHERE mode = 'weekday';
+            "#,
+            kind: MigrationKind::Up,
+        },
     ]
 }

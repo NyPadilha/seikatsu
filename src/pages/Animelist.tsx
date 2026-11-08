@@ -196,7 +196,11 @@ const Animelist: React.FC = () => {
 										{open ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
 										{copy.days[idx]}
 									</span>
-									<span className="an-day-count">{list.length} Series</span>
+									<span
+										className={`an-day-count${list.some((a) => a.eps_to_watch > 0) ? " is-pending" : ""}`}
+									>
+										{list.length} Series
+									</span>
 								</button>
 								{open && list.length > 0 && (
 									<div className="an-day-deck">

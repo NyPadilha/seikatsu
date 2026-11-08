@@ -1,25 +1,12 @@
 /**
- * Required migration:
- *
- * CREATE TABLE IF NOT EXISTS daily_planner (
- *   id      INTEGER PRIMARY KEY DEFAULT 1 CHECK (id = 1),
- *   sleep_start   INTEGER NOT NULL DEFAULT 1380,   -- 23:00
- *   sleep_minutes INTEGER NOT NULL DEFAULT 480,    -- 8 h
- *   fasting_start   INTEGER NOT NULL DEFAULT 1200, -- 20:00
- *   fasting_minutes INTEGER NOT NULL DEFAULT 960   -- 16 h
- * );
- * INSERT OR IGNORE INTO daily_planner (id) VALUES (1);
- *
- * CREATE TABLE IF NOT EXISTS daily_planner_blocks (
- *   id             INTEGER PRIMARY KEY AUTOINCREMENT,
- *   label          TEXT    NOT NULL,
- *   color          TEXT    NOT NULL DEFAULT '#E8B931',
- *   start_minutes  INTEGER NOT NULL,
- *   end_minutes    INTEGER NOT NULL
- * );
+ * Tables (migrations 10 and 12):
+ *   daily_planner_modes  — one row per mode ('weekday' | 'weekend') with sleep & fasting
+ *   daily_planner_blocks — activities, each tagged with the mode it belongs to
  */
 
 import Database, { type QueryResult } from "@tauri-apps/plugin-sql";
+
+export type PlannerMode = "weekday" | "weekend";
 
 export interface PlannerSettings {
 	sleep_start: number;
@@ -34,6 +21,7 @@ export interface PlannerBlock {
 	color: string;
 	start_minutes: number;
 	end_minutes: number;
+	mode: PlannerMode;
 }
 
 let db: Database | null = null;
@@ -42,30 +30,41 @@ const getDb = async (): Promise<Database> => {
 	return db;
 };
 
-export const getPlannerSettings = async (): Promise<PlannerSettings> => {
+export const getPlannerSettings = async (
+	mode: PlannerMode,
+): Promise<PlannerSettings> => {
 	const db = await getDb();
-	const rows = await db.select<PlannerSettings[]>("SELECT * FROM daily_planner WHERE id = 1");
+	const rows = await db.select<PlannerSettings[]>(
+		"SELECT sleep_start, sleep_minutes, fasting_start, fasting_minutes FROM daily_planner_modes WHERE mode = $1",
+		[mode],
+	);
 	return rows[0] ?? { sleep_start: 1380, sleep_minutes: 480, fasting_start: 1200, fasting_minutes: 960 };
 };
 
-export const savePlannerSettings = async (s: PlannerSettings): Promise<void> => {
+export const savePlannerSettings = async (
+	mode: PlannerMode,
+	s: PlannerSettings,
+): Promise<void> => {
 	const db = await getDb();
 	await db.execute(
-		`INSERT INTO daily_planner (id, sleep_start, sleep_minutes, fasting_start, fasting_minutes)
-		 VALUES (1, $1, $2, $3, $4)
-		 ON CONFLICT(id) DO UPDATE SET
+		`INSERT INTO daily_planner_modes (mode, sleep_start, sleep_minutes, fasting_start, fasting_minutes)
+		 VALUES ($1, $2, $3, $4, $5)
+		 ON CONFLICT(mode) DO UPDATE SET
 		   sleep_start = excluded.sleep_start,
 		   sleep_minutes = excluded.sleep_minutes,
 		   fasting_start = excluded.fasting_start,
 		   fasting_minutes = excluded.fasting_minutes`,
-		[s.sleep_start, s.sleep_minutes, s.fasting_start, s.fasting_minutes],
+		[mode, s.sleep_start, s.sleep_minutes, s.fasting_start, s.fasting_minutes],
 	);
 };
 
-export const getAllPlannerBlocks = async (): Promise<PlannerBlock[]> => {
+export const getAllPlannerBlocks = async (
+	mode: PlannerMode,
+): Promise<PlannerBlock[]> => {
 	const db = await getDb();
 	return db.select<PlannerBlock[]>(
-		"SELECT * FROM daily_planner_blocks ORDER BY start_minutes ASC",
+		"SELECT * FROM daily_planner_blocks WHERE mode = $1 ORDER BY start_minutes ASC",
+		[mode],
 	);
 };
 
@@ -74,9 +73,9 @@ export const createPlannerBlock = async (
 ): Promise<PlannerBlock> => {
 	const db = await getDb();
 	const res: QueryResult = await db.execute(
-		`INSERT INTO daily_planner_blocks (label, color, start_minutes, end_minutes)
-		 VALUES ($1, $2, $3, $4) RETURNING id`,
-		[block.label, block.color, block.start_minutes, block.end_minutes],
+		`INSERT INTO daily_planner_blocks (label, color, start_minutes, end_minutes, mode)
+		 VALUES ($1, $2, $3, $4, $5) RETURNING id`,
+		[block.label, block.color, block.start_minutes, block.end_minutes, block.mode],
 	);
 	return { ...block, id: Number(res.lastInsertId) };
 };

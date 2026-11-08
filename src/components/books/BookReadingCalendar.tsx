@@ -223,18 +223,17 @@ const BookReadingCalendar: React.FC<Props> = ({ books }) => {
 							<div className="bk-day-top">
 								<span className="bk-day-num">{dayLabel}</span>
 								{isToday && <span className="bk-day-today">Today</span>}
+								{events.map((e) => (
+									<span
+										key={`${e.kind}-${e.label}`}
+										className={`bk-event is-${e.tone}`}
+										title={`${e.kind}: ${e.label}`}
+									>
+										{e.kind}
+									</span>
+								))}
 								{isToday && <i className="bk-day-dot" />}
 							</div>
-
-							{events.map((e) => (
-								<span
-									key={`${e.kind}-${e.label}`}
-									className={`bk-event is-${e.tone}`}
-									title={`${e.kind}: ${e.label}`}
-								>
-									{e.kind}: {e.label}
-								</span>
-							))}
 
 							{bookSelect(ds, 0, id1)}
 							<div className={`bk-slot-2${id1 || id2 ? " is-open" : ""}`}>

@@ -1894,6 +1894,25 @@ main main {
             }
 
           }
+
+          select {
+            background-color: $bg-default-secondary;
+            border: 1px solid $border-default-default;
+            border-radius: 4px;
+            color: $text-neutral-secondary;
+            font-size: 12px;
+            font-family: 'Inter Variable', sans-serif;
+            font-weight: 600;
+            padding: 5px 8px;
+            width: 150px;
+            min-width: 0;
+            text-overflow: ellipsis;
+
+            &:focus {
+              outline: none;
+              border-color: $border-warning-secondary;
+            }
+          }
         }
       }
 

@@ -1,12 +1,6 @@
-import Database, { type QueryResult } from "@tauri-apps/plugin-sql";
-import type { Account, BudgetGroup, BudgetGroupWithCategories, Category, CreditBill, MonthlyChartData, NewTransaction, NewTransfer, Transaction, TransactionWithDetails, Transfer, TransferWithDetails } from "../../types/IFinance";
-
-let db: Database | null = null;
-const initDb = async (): Promise<Database> => {
-    if (!db) db = await Database.load("sqlite:app.db");
-    return db;
-};
-const getDb = async () => (!db ? initDb() : db);
+import type { QueryResult } from "@tauri-apps/plugin-sql";
+import { getDb } from "./connection";
+import type { Account, BudgetGroup, BudgetGroupWithCategories, Category, MonthlyChartData, NewTransaction, NewTransfer, Transaction, TransactionWithDetails, Transfer, TransferWithDetails } from "../../types/IFinance";
 
 /* ====================== ACCOUNTS ====================== */
 
@@ -194,81 +188,6 @@ export const deleteTransfer = async (id: number): Promise<void> => {
     );
 };
 
-/* ====================== CREDIT BILLS ====================== */
-
-export const getCreditBills = async (accountId: number): Promise<CreditBill[]> => {
-    const db = await getDb();
-    return db.select<CreditBill[]>(
-        "SELECT * FROM credit_bills WHERE account_id = $1 ORDER BY due_date DESC",
-        [accountId]
-    );
-};
-
-export const getOpenCreditBills = async (): Promise<CreditBill[]> => {
-    const db = await getDb();
-    return db.select<CreditBill[]>(
-        "SELECT * FROM credit_bills WHERE closed = 0 ORDER BY due_date ASC"
-    );
-};
-
-export const createCreditBill = async (
-    bill: Omit<CreditBill, 'id' | 'paid_cents' | 'closed'>
-): Promise<CreditBill> => {
-    const db = await getDb();
-    const res: QueryResult = await db.execute(
-        `INSERT INTO credit_bills (account_id, due_date, total_cents, paid_cents, closed)
-         VALUES ($1, $2, $3, 0, 0) RETURNING id`,
-        [bill.account_id, bill.due_date, bill.total_cents]
-    );
-    return { ...bill, id: Number(res.lastInsertId), paid_cents: 0, closed: 0 };
-};
-
-export const payCreditBill = async (
-    billId: number,
-    fromAccountId: number,
-    valueCents: number,
-    date: string
-): Promise<void> => {
-    const db = await getDb();
-    // record the payment
-    await db.execute(
-        `INSERT INTO credit_payments (bill_id, date, value_cents, from_account_id)
-         VALUES ($1, $2, $3, $4)`,
-        [billId, date, valueCents, fromAccountId]
-    );
-    // deduct from paying account
-    await db.execute(
-        "UPDATE accounts SET balance_cents = balance_cents - $1 WHERE id = $2",
-        [valueCents, fromAccountId]
-    );
-    // reduce credit account debt (credit account balance is negative = debt)
-    const bill = await db.select<{ account_id: number }[]>(
-        "SELECT account_id FROM credit_bills WHERE id = $1", [billId]
-    );
-    await db.execute(
-        "UPDATE accounts SET balance_cents = balance_cents + $1 WHERE id = $2",
-        [valueCents, bill[0].account_id]
-    );
-    // update paid_cents and check if fully paid
-    await db.execute(
-        "UPDATE credit_bills SET paid_cents = paid_cents + $1 WHERE id = $2",
-        [valueCents, billId]
-    );
-    // auto-close if fully paid
-    await db.execute(
-        `UPDATE credit_bills SET closed = 1
-         WHERE id = $1 AND paid_cents >= total_cents`,
-        [billId]
-    );
-};
-
-/* ====================== BUDGET GROUPS ====================== */
-
-export const getAllBudgetGroups = async (): Promise<BudgetGroup[]> => {
-    const db = await getDb();
-    return db.select<BudgetGroup[]>("SELECT * FROM budget_groups ORDER BY id ASC");
-};
-
 export const getBudgetGroupsWithCategories = async (): Promise<BudgetGroupWithCategories[]> => {
     const db = await getDb();
     const groups = await db.select<BudgetGroup[]>("SELECT * FROM budget_groups ORDER BY id ASC");
@@ -346,16 +265,6 @@ export const getYearlyChartData = async (year: number): Promise<MonthlyChartData
         const expense = rows.find((r) => r.month === mm && r.type === "expense")?.total ?? 0;
         return { month: label, income, expense };
     });
-};
-
-/* ====================== FINANCIAL ASSETS ====================== */
-
-export const getManualValue = async (key: string): Promise<number> => {
-    const db = await getDb();
-    const rows = await db.select<{ value_cents: number }[]>(
-        "SELECT value_cents FROM financial_asset_values WHERE key = $1", [key]
-    );
-    return rows[0]?.value_cents ?? 0;
 };
 
 export const setManualValue = async (key: string, value_cents: number): Promise<void> => {

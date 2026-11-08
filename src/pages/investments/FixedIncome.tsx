@@ -16,10 +16,10 @@ import {
 	formatDate,
 	irRate,
 	profitPct,
-	today,
 	weekdaysBetween,
 } from "../../services/investmentsHelper";
 import type { Account, FixedIncomeAsset } from "../../types/IFinance";
+import { toDateStr } from "../../services/dates";
 
 const FixedIncome: React.FC = () => {
 	const [assets, setAssets] = useState<FixedIncomeAsset[]>([]);
@@ -64,7 +64,7 @@ const FixedIncome: React.FC = () => {
 				cdi,
 			);
 			const newNet = newNetPerUnit * asset.quantity;
-			const irRateVal = irRate(weekdaysBetween(asset.issuance, today()));
+			const irRateVal = irRate(weekdaysBetween(asset.issuance, toDateStr()));
 			const newGrossPerUnit = Math.round(
 				(newNetPerUnit - perUnitApplied * irRateVal) / (1 - irRateVal),
 			);

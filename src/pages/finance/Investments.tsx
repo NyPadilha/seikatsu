@@ -33,7 +33,7 @@ const today = new Date();
 const FIXED_TYPES = ["Post-Fixed", "Inflation-Linked", "Prefixed"] as const;
 
 const daysUntil = (dateStr: string) => {
-	const t = new Date(dateStr + "T00:00:00");
+	const t = new Date(`${dateStr}T00:00:00`);
 	return Math.ceil((t.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
 };
 
@@ -169,17 +169,17 @@ const Investments: React.FC = () => {
 		const groups: Record<string, number> = {};
 		// seed all known categories with 0
 		for (const cat of CATEGORIES) groups[cat] = 0;
-		groups["Crypto"] = 0;
+		groups.Crypto = 0;
 		// fill actual values
 		for (const a of assets) {
 			const v = assetValue(a);
 			groups[bucketOf(a)] = (groups[bucketOf(a)] ?? 0) + v;
 		}
 		for (const c of crypto) {
-			groups["Crypto"] = (groups["Crypto"] ?? 0) + c.total_paid_cents;
+			groups.Crypto = (groups.Crypto ?? 0) + c.total_paid_cents;
 		}
 		if (cashInAccounts > 0) {
-			groups["Cash"] = cashInAccounts;
+			groups.Cash = cashInAccounts;
 		}
 		const total = Object.values(groups).reduce((s, v) => s + v, 0);
 		const labels = [...CATEGORIES, "Crypto", ...(cashInAccounts > 0 ? ["Cash"] : [])];
@@ -237,7 +237,7 @@ const Investments: React.FC = () => {
 			}
 		}
 		for (const c of crypto) {
-			varGroups["Crypto"] += c.total_paid_cents;
+			varGroups.Crypto += c.total_paid_cents;
 		}
 		// fixed income rows: merge short + medium by type
 		const fixedGroups: Record<string, number> = { "Post-Fixed": 0, "Inflation-Linked": 0, "Prefixed": 0 };

@@ -1,3 +1,5 @@
+import { WEEKDAYS } from "./dates";
+
 // Every label and title the pages show, in one place.
 
 export type PortalKey =
@@ -19,38 +21,28 @@ export interface TimeMetrics {
 	monthPct: number;
 }
 
-export interface HorizonRow {
+interface HorizonRow {
 	key: string;
 	label: string;
 	value: string;
 	pct: number;
-	tone: "gold" | "muted" | "purple";
+	tone: "accent" | "muted";
 }
 
-export interface PanelFacts {
+interface PanelFacts {
 	sessions: number;
 	restDays: number[];
 	today: number;
 }
 
-export interface PanelStat {
+interface PanelStat {
 	label: string;
 	value: string;
-	tone: "gold" | "green" | "plain" | "purple";
+	tone: "accent" | "plain";
 }
 
 const plural = (n: number, one: string, many: string) =>
 	`${n} ${n === 1 ? one : many}`;
-
-const DAYS = [
-	"Sunday",
-	"Monday",
-	"Tuesday",
-	"Wednesday",
-	"Thursday",
-	"Friday",
-	"Saturday",
-];
 
 export const COPY = {
 	brand: "Seikatsu",
@@ -79,7 +71,7 @@ export const COPY = {
 				label: "Day",
 				value: `${m.hours} / 24`,
 				pct: m.dayPct,
-				tone: "gold",
+				tone: "accent",
 			},
 			{
 				key: "week",
@@ -93,7 +85,7 @@ export const COPY = {
 				label: "Month",
 				value: `${m.monthDay} / ${m.monthDays}`,
 				pct: m.monthPct,
-				tone: "gold",
+				tone: "accent",
 			},
 		],
 	},
@@ -111,7 +103,7 @@ export const COPY = {
 	},
 	cycle: {
 		title: "Week Planner",
-		days: DAYS,
+		days: WEEKDAYS,
 		tag: (value: string) => (value === "rest" ? "Rest" : value),
 	},
 	goals: {
@@ -136,12 +128,12 @@ export const COPY = {
 				{
 					label: "Weekly Target",
 					value: plural(sessions, "Session", "Sessions"),
-					tone: "gold",
+					tone: "accent",
 				},
 				{
 					label: "Rest Days",
 					value: restDays.length
-						? restDays.map((d) => DAYS[d]).join(", ")
+						? restDays.map((d) => WEEKDAYS[d]).join(", ")
 						: "None",
 					tone: "plain",
 				},
@@ -183,7 +175,7 @@ export const COPY = {
 		alone: "Alone",
 		together: "Together",
 		season: "Season",
-		days: DAYS,
+		days: WEEKDAYS,
 		finished: {
 			title: "Finished Airing",
 			count: (n: number) => String(n),

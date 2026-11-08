@@ -2,7 +2,8 @@ import { X } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
 import { upsertBioAgeLog } from "../../services/db/health";
-import { estimateBioAge, todayStr } from "../../services/healthHelper";
+import { estimateBioAge } from "../../services/healthHelper";
+import { toDateStr } from "../../services/dates";
 
 interface BioAgeModalProps {
 	onSave: () => void;
@@ -10,7 +11,7 @@ interface BioAgeModalProps {
 }
 
 const BioAgeModal: React.FC<BioAgeModalProps> = ({ onSave, onClose }) => {
-	const [date, setDate] = useState(todayStr());
+	const [date, setDate] = useState(toDateStr());
 	const [waist, setWaist] = useState("");
 	const [height, setHeight] = useState("");
 	const [sitReach, setSitReach] = useState("");

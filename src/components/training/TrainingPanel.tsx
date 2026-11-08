@@ -1,8 +1,8 @@
 import type React from "react";
 import { useMemo } from "react";
 import { COPY } from "../../services/copy";
+import { WEEKDAYS_SHORT } from "../../services/dates";
 
-const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
 const PLAN_KEY = "week-planner";
 
 // the plan is edited on Home (day -> workout id | "rest" | "")
@@ -24,10 +24,10 @@ const TrainingPanel: React.FC<TrainingPanelProps> = ({ span }) => {
 
 	const facts = useMemo(() => {
 		const plan = readPlan();
-		const sessions = DAYS.filter(
+		const sessions = WEEKDAYS_SHORT.filter(
 			(d) => plan[d] && plan[d] !== "rest",
 		).length;
-		const restDays = DAYS.flatMap((d, i) => (plan[d] === "rest" ? [i] : []));
+		const restDays = WEEKDAYS_SHORT.flatMap((d, i) => (plan[d] === "rest" ? [i] : []));
 		return { sessions, restDays, today: new Date().getDay() };
 	}, []);
 

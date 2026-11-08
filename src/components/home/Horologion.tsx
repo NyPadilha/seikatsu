@@ -1,5 +1,6 @@
 /** biome-ignore-all lint/a11y/noStaticElementInteractions: backdrop click closes the modal */
 /** biome-ignore-all lint/a11y/useKeyWithClickEvents: backdrop click closes the modal */
+/** biome-ignore-all lint/a11y/noLabelWithoutControl: the <select> inside each label is rendered by timeSelect() */
 import type React from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNow } from "../../hooks/useNow";
@@ -9,6 +10,7 @@ import {
 	getAllPlannerBlocks,
 	getPlannerSettings,
 	type PlannerBlock,
+	type PlannerMode,
 	type PlannerSettings,
 	savePlannerSettings,
 } from "../../services/db/planner";
@@ -70,7 +72,7 @@ const FASTING_DUR_OPTS = Array.from({ length: 7 }, (_, i) => ({
 
 const BLOCK_COLORS: string[] = [
 	"#10b981",
-	"#e8b931",
+	"#d9d9d9",
 	"#818cf8",
 	"#fb7185",
 	"#3b82f6",
@@ -88,12 +90,22 @@ const DEFAULT_SETTINGS: PlannerSettings = {
 
 const hours = (min: number) => `${min / 60}h`;
 
+const modeFor = (date: Date): PlannerMode =>
+	date.getDay() === 0 || date.getDay() === 6 ? "weekend" : "weekday";
+
+const MODES: { value: PlannerMode; label: string }[] = [
+	{ value: "weekday", label: "Weekday" },
+	{ value: "weekend", label: "Weekend" },
+];
+
 // ─── component ───────────────────────────────────────────────────────────────
 
 const Horologion: React.FC = () => {
 	const copy = COPY;
 	const geo = GEO;
 	const now = useNow(30_000);
+	const todayMode = modeFor(now);
+	const [mode, setMode] = useState<PlannerMode>(todayMode);
 
 	const [settings, setSettings] = useState<PlannerSettings>(DEFAULT_SETTINGS);
 	const [blocks, setBlocks] = useState<PlannerBlock[]>([]);
@@ -107,10 +119,10 @@ const Horologion: React.FC = () => {
 	const [newEnd, setNewEnd] = useState(600);
 	const labelRef = useRef<HTMLInputElement>(null);
 
-	const load = async () => {
+	const load = async (m: PlannerMode = mode) => {
 		const [s, b] = await Promise.all([
-			getPlannerSettings(),
-			getAllPlannerBlocks(),
+			getPlannerSettings(m),
+			getAllPlannerBlocks(m),
 		]);
 		setSettings(s);
 		setBlocks(b);
@@ -118,8 +130,15 @@ const Horologion: React.FC = () => {
 	};
 
 	useEffect(() => {
-		load();
-	}, []);
+		load(mode);
+	}, [mode]);
+
+	// follow the calendar: switch by itself when the day crosses into / out of the weekend
+	useEffect(() => {
+		setMode(todayMode);
+	}, [todayMode]);
+
+	const isToday = mode === todayMode;
 
 	const sorted = useMemo(
 		() => [...blocks].sort((a, b) => a.start_minutes - b.start_minutes),
@@ -133,7 +152,7 @@ const Horologion: React.FC = () => {
 
 	const updateSettings = async (next: PlannerSettings) => {
 		setSettings(next);
-		await savePlannerSettings(next);
+		await savePlannerSettings(mode, next);
 	};
 
 	const openAdd = () => {
@@ -152,6 +171,7 @@ const Horologion: React.FC = () => {
 			color: newColor,
 			start_minutes: newStart,
 			end_minutes: newEnd,
+			mode,
 		});
 		setShowAdd(false);
 		load();
@@ -188,8 +208,22 @@ const Horologion: React.FC = () => {
 	return (
 		<section className="hm-card is-raised hm-horologion">
 			<div className="hm-horologion-head">
-				<div>
+				<div className="hm-horologion-title">
 					<h2>{copy.horologion.title}</h2>
+					<div className="hm-mode" role="tablist">
+						{MODES.map((m) => (
+							<button
+								key={m.value}
+								type="button"
+								role="tab"
+								aria-selected={mode === m.value}
+								className={mode === m.value ? "is-active" : ""}
+								onClick={() => setMode(m.value)}
+							>
+								{m.label}
+							</button>
+						))}
+					</div>
 				</div>
 				<div className="hm-chips">
 					<button
@@ -275,13 +309,15 @@ const Horologion: React.FC = () => {
 								strokeWidth={geo.fastW}
 								className="hm-ring-fasting"
 							/>
-							<line
-								x1={markInner.x}
-								y1={markInner.y}
-								x2={markOuter.x}
-								y2={markOuter.y}
-								className="hm-ring-now"
-							/>
+							{isToday && (
+								<line
+									x1={markInner.x}
+									y1={markInner.y}
+									x2={markOuter.x}
+									y2={markOuter.y}
+									className="hm-ring-now"
+								/>
+							)}
 						</svg>
 						<div className="hm-ring-center">
 							<span className="hm-ring-top">{copy.horologion.centerTop}</span>
@@ -328,7 +364,8 @@ const Horologion: React.FC = () => {
 					</div>
 					<ul>
 						{sorted.map((b) => {
-							const active = nowMin >= b.start_minutes && nowMin < b.end_minutes;
+							const active =
+								isToday && nowMin >= b.start_minutes && nowMin < b.end_minutes;
 							return (
 								<li key={b.id} className={active ? "is-active" : ""}>
 									<span className="hm-ordinal-label">
@@ -355,7 +392,9 @@ const Horologion: React.FC = () => {
 			{showAdd && (
 				<div className="hm-modal-backdrop" onClick={() => setShowAdd(false)}>
 					<div className="hm-modal" onClick={(e) => e.stopPropagation()}>
-						<h3>{copy.horologion.addTitle}</h3>
+						<h3>
+							{copy.horologion.addTitle} · {mode === "weekday" ? "Weekday" : "Weekend"}
+						</h3>
 						<label>
 							<span>Label</span>
 							<input
@@ -415,7 +454,9 @@ const Horologion: React.FC = () => {
 			{showSettings && (
 				<div className="hm-modal-backdrop" onClick={() => setShowSettings(false)}>
 					<div className="hm-modal" onClick={(e) => e.stopPropagation()}>
-						<h3>{copy.horologion.settingsTitle}</h3>
+						<h3>
+							{copy.horologion.settingsTitle} · {mode === "weekday" ? "Weekday" : "Weekend"}
+						</h3>
 						<div className="hm-modal-field">
 							<span>Sleep</span>
 							<div className="hm-modal-row">

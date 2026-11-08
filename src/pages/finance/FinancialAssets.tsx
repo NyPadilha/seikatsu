@@ -236,7 +236,7 @@ const FinancialAssets: React.FC = () => {
 							<StaticRow
 								label="Total Assets"
 								value={totalAssets}
-								highlight="yellow"
+								highlight="accent"
 							/>
 
 							{/* Current Assets */}
@@ -314,7 +314,7 @@ const FinancialAssets: React.FC = () => {
 							<StaticRow
 								label={copy.netWorth}
 								value={netWorth}
-								highlight="yellow"
+								highlight="accent"
 							/>
 						</tbody>
 					</table>
@@ -328,7 +328,7 @@ const FinancialAssets: React.FC = () => {
 							<StaticRow
 								label="Total Liabilities"
 								value={totalLiabilities}
-								highlight="yellow"
+								highlight="accent"
 							/>
 
 							{/* Current Liabilities */}

@@ -8,7 +8,7 @@ interface StaticRowProps {
 	label: string;
 	value: number;
 	indent?: boolean;
-	highlight?: "yellow" | "dark" | "total";
+	highlight?: "accent" | "dark" | "total";
 }
 
 const StaticRow: React.FC<StaticRowProps> = ({

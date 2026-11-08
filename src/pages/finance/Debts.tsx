@@ -18,7 +18,6 @@ import {
 	getLatestMonthIncome,
 } from "../../services/db/finance";
 import { brlInputToCents, centsToBrl } from "../../services/formats";
-import { today } from "../../services/investmentsHelper";
 import { COPY } from "../../services/copy";
 import type {
 	Account,
@@ -27,6 +26,7 @@ import type {
 	OwedToMe,
 	OwedToMeWithDetails,
 } from "../../types/IFinance";
+import { toDateStr } from "../../services/dates";
 
 const MONTHLY_INCOME_KEY = "debts-monthly-income";
 const DEFAULT_INCOME_CENTS = 200000; // R$ 2 000,00 fallback
@@ -143,7 +143,7 @@ const Debts: React.FC = () => {
 
 	const handleMarkPaid = async (id: number) => {
 		if (!payingAccountId) return;
-		await markOwedAsPaid(id, today(), payingAccountId);
+		await markOwedAsPaid(id, toDateStr(), payingAccountId);
 		setPayingId(null);
 		setPayingAccountId(0);
 		fetchAll();
@@ -358,7 +358,7 @@ const Debts: React.FC = () => {
 					{owedToMe.map((o) => (
 						<div key={o.id} className="db-row is-owed">
 							<span className="db-person">{o.person_name}</span>
-							<span className="db-amount is-gold">
+							<span className="db-amount is-accent">
 								{centsToBrl(o.value_cents)}
 							</span>
 							<span className="db-obs">{o.description ?? "—"}</span>

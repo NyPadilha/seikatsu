@@ -17,7 +17,7 @@ const STATUS_META: Record<TravelStatus, { label: string; color: string }> = {
 
 const fmtDate = (d: string | null) =>
 	d
-		? new Date(d + "T00:00:00").toLocaleDateString("en-GB", {
+		? new Date(`${d}T00:00:00`).toLocaleDateString("en-GB", {
 				day: "2-digit",
 				month: "short",
 				year: "numeric",

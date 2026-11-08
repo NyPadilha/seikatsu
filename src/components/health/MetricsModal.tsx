@@ -2,8 +2,9 @@ import { X } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
 import { upsertBodyMetric } from "../../services/db/health";
-import { bmiCategory, calcBMI, todayStr } from "../../services/healthHelper";
+import { bmiCategory, calcBMI } from "../../services/healthHelper";
 import type { BodyMetric } from "../../types/IHealth";
+import { toDateStr } from "../../services/dates";
 
 interface MetricsModalProps {
 	latest: BodyMetric | null;
@@ -16,7 +17,7 @@ const MetricsModal: React.FC<MetricsModalProps> = ({
 	onSave,
 	onClose,
 }) => {
-	const [date, setDate] = useState(todayStr());
+	const [date, setDate] = useState(toDateStr());
 	const [weight, setWeight] = useState(String(latest?.weight_kg ?? ""));
 	const [height, setHeight] = useState(String(latest?.height_cm ?? ""));
 	const [waist, setWaist] = useState(String(latest?.waist_cm ?? ""));

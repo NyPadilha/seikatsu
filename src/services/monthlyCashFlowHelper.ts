@@ -1,7 +1,7 @@
 import type { MonthlyFlow } from "../types/IFinance";
 import { centsToBrl } from "./formats";
 
-export const INITIAL_KEY = "cashflow-initial";
+const INITIAL_KEY = "cashflow-initial";
 
 export interface InitialValues {
 	investments_cents: number;
@@ -34,10 +34,6 @@ export const monthRange = (ym: string): [string, string] => {
 };
 
 export const fmtBrl = (v: number) => centsToBrl(Math.round(v));
-export const fmtBrlShort = (v: number) => {
-	if (Math.abs(v) >= 100000) return `R$${(v / 100000).toFixed(0)}k`;
-	return `R$${(v / 100).toFixed(0)}`;
-};
 
 export const toYYYYMM = (d: Date) =>
 	`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
@@ -50,7 +46,7 @@ export const monthLabel = (ym: string) => {
 	});
 };
 
-export interface ComputedRow {
+interface ComputedRow {
 	flow: MonthlyFlow;
 	invested_pct: number;
 	profitability: number;

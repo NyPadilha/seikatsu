@@ -1,5 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import type { AssetCategory, Paper } from "../types/IFinance";
+import { toDateStr } from "./dates";
 
 export const CATEGORIES: AssetCategory[] = [
 	"BR Stocks",
@@ -11,7 +12,7 @@ export const CATEGORIES: AssetCategory[] = [
 
 // ─── price fetching ──────────────────────────────────────────────────────────
 
-export const BRAPI_TOKEN_KEY = "brapi-token";
+const BRAPI_TOKEN_KEY = "brapi-token";
 
 export const getBrapiToken = () => localStorage.getItem(BRAPI_TOKEN_KEY) ?? "";
 export const setBrapiToken = (t: string) =>
@@ -47,7 +48,7 @@ export const fetchPrices = async (
 
 // ─── asset name → ticker matching ────────────────────────────────────────────
 
-export const STRIP_SUFFIXES = [
+const STRIP_SUFFIXES = [
 	" ON NM",
 	" PN NM",
 	" ON EDJ",
@@ -70,7 +71,7 @@ export const STRIP_SUFFIXES = [
 	" N1",
 ];
 
-export const cleanAssetName = (name: string): string => {
+const cleanAssetName = (name: string): string => {
 	let cleaned = name.toUpperCase().trim();
 	for (const suffix of STRIP_SUFFIXES) {
 		if (cleaned.endsWith(suffix)) {
@@ -113,13 +114,8 @@ export const INDEXERS = [
 	"Other",
 ];
 
-export const today = (): string => {
-	const d = new Date();
-	return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-};
-
 export const daysUntil = (dateStr: string): number => {
-	const target = new Date(dateStr + "T00:00:00");
+	const target = new Date(`${dateStr}T00:00:00`);
 	const now = new Date();
 	now.setHours(0, 0, 0, 0);
 	return Math.ceil((target.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
@@ -135,8 +131,8 @@ export const profitPct = (applied: number, net: number) =>
 	applied > 0 ? (((net - applied) / applied) * 100).toFixed(2) : "0.00";
 
 export const weekdaysBetween = (from: string, to: string): number => {
-	const start = new Date(from + "T00:00:00");
-	const end = new Date(to + "T00:00:00");
+	const start = new Date(`${from}T00:00:00`);
+	const end = new Date(`${to}T00:00:00`);
 	let count = 0;
 	const cur = new Date(start);
 	while (cur < end) {
@@ -171,7 +167,7 @@ export const calcNetValue = (
 	issuance: string,
 	cdiMonthly: number, // monthly rate as decimal e.g. 0.00879
 ): number => {
-	const businessDays = weekdaysBetween(issuance, today());
+	const businessDays = weekdaysBetween(issuance, toDateStr());
 	if (businessDays <= 0) return appliedCents;
 
 	const pctMatch = rateStr.match(/([\d.,]+)\s*%/);
@@ -205,27 +201,7 @@ export const formatQty = (q: number) => {
 	return q.toFixed(8);
 };
 
-//// overview
-
-export const COLORS = [
-	"#E8B931",
-	"#3b82f6",
-	"#ec4899",
-	"#a855f7",
-	"#f97316",
-	"#008043",
-	"#06b6d4",
-	"#ef4444",
-	"#84cc16",
-	"#f59e0b",
-	"#6366f1",
-	"#14b8a6",
-	"#fb923c",
-	"#e879f9",
-	"#4ade80",
-];
-
-export const TARGET_KEY = "investments-targets";
+const TARGET_KEY = "investments-targets";
 
 export const getTargets = (): Record<string, number> => {
 	try {

@@ -6,11 +6,13 @@ import {
 	PersonStanding,
 	PieChart,
 	Receipt,
+	Table2,
 } from "lucide-react";
 import type React from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Retire from "../investments/Retire";
 import Accounts from "./Accounts";
+import CashFlow from "./CashFlow";
 import Daily from "./Daily";
 import Debts from "./Debts";
 import FinancialAssets from "./FinancialAssets";
@@ -23,6 +25,7 @@ const TABS: {
 }[] = [
 	{ key: "accounts", label: "Accounts", Icon: Landmark, Page: Accounts },
 	{ key: "daily", label: "Daily", Icon: CalendarDays, Page: Daily },
+	{ key: "cashflow", label: "Cash Flow", Icon: Table2, Page: CashFlow },
 	{
 		key: "financial-assets",
 		label: "Financial Assets",

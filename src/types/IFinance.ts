@@ -25,6 +25,7 @@ export interface Transaction {
     category_id: number;
     obs?: string | null;
     account_id: number;
+    fixed: 0 | 1;           // recurring/locked-in cost vs one-off
 }
 
 export interface TransactionWithDetails extends Transaction {
@@ -63,6 +64,14 @@ export interface BudgetGroup {
 
 export interface BudgetGroupWithCategories extends BudgetGroup {
     category_ids: number[];
+}
+
+// one cell of the budget-vs-actual year matrix, straight from SQL
+export interface CategoryMonthTotal {
+    category_id: number;
+    month: number; // 1-12
+    fixed: 0 | 1;
+    total_cents: number;
 }
 
 export interface MonthlyChartData {

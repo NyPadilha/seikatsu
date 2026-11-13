@@ -138,6 +138,15 @@ const Investments: React.FC = () => {
 			}),
 		[fixedIncome],
 	);
+	// 5+ years is retirement money: it lives in the long-term table
+	const longTermFixed = useMemo(
+		() => fixedIncome.filter((f) => daysUntil(f.maturity) >= 365 * 5),
+		[fixedIncome],
+	);
+	const longFixedTotal = useMemo(
+		() => longTermFixed.reduce((s, f) => s + f.net_cents, 0),
+		[longTermFixed],
+	);
 
 	const buildFixedRows = (
 		list: FixedIncomeAsset[],
@@ -181,8 +190,17 @@ const Investments: React.FC = () => {
 		if (cashInAccounts > 0) {
 			groups.Cash = cashInAccounts;
 		}
+		for (const f of longTermFixed) {
+			const cls = classifyFixed(f);
+			groups[cls] = (groups[cls] ?? 0) + f.net_cents;
+		}
 		const total = Object.values(groups).reduce((s, v) => s + v, 0);
-		const labels = [...CATEGORIES, "Crypto", ...(cashInAccounts > 0 ? ["Cash"] : [])];
+		const labels = [
+			...CATEGORIES,
+			"Crypto",
+			...(cashInAccounts > 0 ? ["Cash"] : []),
+			...FIXED_TYPES.filter((ft) => (groups[ft] ?? 0) > 0),
+		];
 		return labels.map((label) => {
 			const value = groups[label] ?? 0;
 			const tgt = getTarget(tableKey, label);
@@ -214,11 +232,11 @@ const Investments: React.FC = () => {
 
 	const longRows = useMemo(
 		() => buildLongRows("long"),
-		[assets, crypto, targets, prices, cashInAccounts],
+		[assets, crypto, targets, prices, cashInAccounts, longTermFixed],
 	);
 	const longTotal = useMemo(
-		() => totalVariable + totalCrypto + cashInAccounts,
-		[totalVariable, totalCrypto, cashInAccounts],
+		() => totalVariable + totalCrypto + cashInAccounts + longFixedTotal,
+		[totalVariable, totalCrypto, cashInAccounts, longFixedTotal],
 	);
 
 	// ── global total ──
@@ -370,7 +388,7 @@ const Investments: React.FC = () => {
 						/>
 						<AllocTable
 							title="Long Term"
-							subtitle="Variable assets, crypto and cash"
+							subtitle="Variable assets, crypto, cash and 5y+ fixed income"
 							rows={longRows}
 							total={longTotal}
 							showDiff

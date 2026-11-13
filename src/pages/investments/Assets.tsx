@@ -403,6 +403,7 @@ const Assets: React.FC = () => {
 												<th className="num">Ideal Value</th>
 												<th className="num">Difference</th>
 												<th className="num">% Δ</th>
+										<th className="num">Δ Qty</th>
 											</tr>
 										</thead>
 										<tbody>
@@ -416,6 +417,11 @@ const Assets: React.FC = () => {
 												const diff = idealValue - marketValue;
 												const deltaPct =
 													marketValue > 0 ? (diff / marketValue) * 100 : 0;
+												// shares to buy (+) or sell (-) to land on the target
+												const deltaQty =
+													currentPrice > 0
+														? Math.round(idealValue / currentPrice) - asset.quantity
+														: null;
 
 												return (
 													<tr key={asset.ticker}>
@@ -442,6 +448,16 @@ const Assets: React.FC = () => {
 															{deltaPct >= 0 ? "+" : ""}
 															{deltaPct.toFixed(1)}%
 														</td>
+														{deltaQty === null ? (
+															<td className="num">—</td>
+														) : deltaQty === 0 ? (
+															<td className="num">OK</td>
+														) : (
+															<td className={`num is-strong ${tone(deltaQty)}`}>
+																{deltaQty > 0 ? "buy " : "sell "}
+																{Math.abs(deltaQty)}
+															</td>
+														)}
 													</tr>
 												);
 											})}
@@ -479,6 +495,7 @@ const Assets: React.FC = () => {
 																{deltaPct >= 0 ? "+" : ""}
 																{deltaPct.toFixed(1)}%
 															</td>
+															<td className="num">—</td>
 														</tr>
 													);
 												})()}

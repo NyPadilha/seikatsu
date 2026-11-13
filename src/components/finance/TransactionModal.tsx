@@ -28,6 +28,7 @@ const TransactionModal: React.FC<TransactionModalProps> = ({
 	);
 	const [accountId, setAccountId] = useState<number>(accounts[0]?.id ?? 0);
 	const [obs, setObs] = useState("");
+	const [fixed, setFixed] = useState(false);
 
 	const filtered = categories.filter((c) => c.type === type);
 
@@ -41,6 +42,7 @@ const TransactionModal: React.FC<TransactionModalProps> = ({
 			category_id: categoryId,
 			obs: obs || null,
 			account_id: accountId,
+			fixed: fixed ? 1 : 0,
 		});
 		onSave();
 		onClose();
@@ -109,6 +111,14 @@ const TransactionModal: React.FC<TransactionModalProps> = ({
 						onChange={(e) => setObs(e.target.value)}
 						onKeyDown={(e) => e.key === "Enter" && handleSave()}
 					/>
+				</label>
+				<label className="dy-check">
+					<input
+						type="checkbox"
+						checked={fixed}
+						onChange={(e) => setFixed(e.target.checked)}
+					/>
+					<span>Fixed (recurring every month)</span>
 				</label>
 				<button
 					type="button"

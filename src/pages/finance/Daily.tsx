@@ -24,6 +24,7 @@ import {
 	getAllCategories,
 	getTransactionsInRange,
 	getTransfersInRange,
+	setTransactionFixed,
 } from "../../services/db/finance";
 import { centsToBrl } from "../../services/formats";
 import {
@@ -354,6 +355,21 @@ const Daily: React.FC = () => {
 								<span className="dy-category">
 									<i style={{ backgroundColor: dotFor(t.category_name) }} />
 									{t.category_name}
+									<button
+									type="button"
+										className={`dy-fixed${t.fixed ? " is-on" : ""}`}
+										title={
+											t.fixed
+												? "Fixed cost - click to mark as variable"
+												: "Variable - click to mark as a fixed cost"
+										}
+										onClick={async () => {
+											await setTransactionFixed(t.id, t.fixed ? 0 : 1);
+											fetchData();
+										}}
+									>
+										{t.fixed ? "FIX" : "VAR"}
+									</button>
 								</span>
 								<span className="dy-obs">{t.obs ?? ""}</span>
 								<span className="dy-account">

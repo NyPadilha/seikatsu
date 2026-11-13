@@ -119,6 +119,19 @@ const Retire: React.FC = () => {
 	const needed4pct = Math.round(annualExpense / 0.04);
 	const needed6pct = Math.round(annualExpense / 0.06);
 
+	// years until the patrimony target, saving M per month at `rate` real return
+	const yearsTo = (target: number, monthly: number, rate: number) => {
+		if (totalCurrentAssets >= target) return 0;
+		if (monthly <= 0) return null;
+		const i = (1 + rate) ** (1 / 12) - 1;
+		const n =
+			Math.log((target * i + monthly) / (totalCurrentAssets * i + monthly)) /
+			Math.log(1 + i);
+		return n / 12;
+	};
+	const fmtYears = (y: number | null) =>
+		y === null ? "—" : y === 0 ? "done" : `${y.toFixed(1)}y`;
+
 	// ── Part 4: Annual Planning ─────────────────────────────────────────────────
 	const tysSalary = parseCents(thisYearSalary);
 	const tysMinFixed = parseCents(thisYearMinFixed);
@@ -342,6 +355,48 @@ const Retire: React.FC = () => {
 					</p>
 				</section>
 			</div>
+
+			{/* ══ PROGRESS TO GOAL ══ */}
+			<section className="rt-card rt-progress">
+				<h2>Progress to Patrimony Goal</h2>
+				{(
+					[
+						["Conservative (4%)", needed4pct, 0.04],
+						["Moderate (6%)", needed6pct, 0.06],
+					] as const
+				).map(([label, target, rate]) => {
+					const pct = target > 0 ? (totalCurrentAssets / target) * 100 : 0;
+					// savings range from the annual planning inputs below
+					const slowYears = yearsTo(target, tysSalary - tysMaxFixed, rate);
+					const fastYears = yearsTo(target, tysSalary - tysMinFixed, rate);
+					return (
+						<div key={label} className="rt-progress-row">
+							<div className="rt-progress-info">
+								<span>{label}</span>
+								<strong>
+									{centsToBrl(totalCurrentAssets)} / {centsToBrl(target)}
+								</strong>
+								<em>{pct.toFixed(1)}%</em>
+							</div>
+							<div className="rt-bar">
+								<i style={{ width: `${Math.min(100, pct)}%` }} />
+							</div>
+							<div className="rt-progress-eta">
+								<span>Missing {centsToBrl(Math.max(0, target - totalCurrentAssets))}</span>
+								{tysSalary > 0 && (
+									<span>
+										ETA at current savings rate:{" "}
+										<strong>
+											{fmtYears(fastYears)}
+											{fastYears !== slowYears && ` – ${fmtYears(slowYears)}`}
+										</strong>
+									</span>
+								)}
+							</div>
+						</div>
+					);
+				})}
+			</section>
 
 			{/* ══ ANNUAL PLANNING ══ */}
 			<h2 className="rt-planning-title">

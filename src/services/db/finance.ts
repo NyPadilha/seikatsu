@@ -1,6 +1,6 @@
 import type { QueryResult } from "@tauri-apps/plugin-sql";
 import { getDb } from "./connection";
-import type { Account, BudgetGroup, BudgetGroupWithCategories, Category, MonthlyChartData, NewTransaction, NewTransfer, Transaction, TransactionWithDetails, Transfer, TransferWithDetails } from "../../types/IFinance";
+import type { Account, BudgetGroup, BudgetGroupWithCategories, Category, CategoryMonthTotal, MonthlyChartData, NewTransaction, NewTransfer, Transaction, TransactionWithDetails, Transfer, TransferWithDetails } from "../../types/IFinance";
 
 /* ====================== ACCOUNTS ====================== */
 
@@ -104,12 +104,58 @@ export const getTransactionsInRange = async (
     );
 };
 
+export const setTransactionFixed = async (
+    id: number,
+    fixed: 0 | 1,
+): Promise<void> => {
+    const db = await getDb();
+    await db.execute("UPDATE transactions SET fixed = $1 WHERE id = $2", [fixed, id]);
+};
+
+/* ── budget vs actual (Cash Flow matrix) ── */
+
+export const getCategoryBudgets = async (): Promise<Record<number, number>> => {
+    const db = await getDb();
+    const rows = await db.select<{ category_id: number; monthly_cents: number }[]>(
+        "SELECT category_id, monthly_cents FROM category_budgets",
+    );
+    const map: Record<number, number> = {};
+    for (const r of rows) map[r.category_id] = r.monthly_cents;
+    return map;
+};
+
+export const setCategoryBudget = async (
+    categoryId: number,
+    monthlyCents: number,
+): Promise<void> => {
+    const db = await getDb();
+    await db.execute(
+        `INSERT INTO category_budgets (category_id, monthly_cents) VALUES ($1, $2)
+         ON CONFLICT(category_id) DO UPDATE SET monthly_cents = excluded.monthly_cents`,
+        [categoryId, monthlyCents],
+    );
+};
+
+export const getYearCategoryTotals = async (
+    year: number,
+): Promise<CategoryMonthTotal[]> => {
+    const db = await getDb();
+    return db.select<CategoryMonthTotal[]>(
+        `SELECT category_id, CAST(strftime('%m', date) AS INTEGER) AS month,
+                fixed, SUM(value_cents) AS total_cents
+         FROM transactions
+         WHERE strftime('%Y', date) = $1
+         GROUP BY category_id, month, fixed`,
+        [String(year)],
+    );
+};
+
 export const createTransaction = async (tx: NewTransaction): Promise<Transaction> => {
     const db = await getDb();
     const res: QueryResult = await db.execute(
-        `INSERT INTO transactions (date, value_cents, type, category_id, obs, account_id)
-         VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`,
-        [tx.date, tx.value_cents, tx.type, tx.category_id, tx.obs ?? null, tx.account_id]
+        `INSERT INTO transactions (date, value_cents, type, category_id, obs, account_id, fixed)
+         VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id`,
+        [tx.date, tx.value_cents, tx.type, tx.category_id, tx.obs ?? null, tx.account_id, tx.fixed]
     );
     const delta = tx.type === 'income' ? tx.value_cents : -tx.value_cents;
     await db.execute(

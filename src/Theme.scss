@@ -4298,6 +4298,11 @@
       border-color: var(--t-accent-soft);
     }
 
+    // episodes waiting: white stripe on the left edge
+    &.has-pending {
+      box-shadow: inset 3px 0 0 var(--t-primary);
+    }
+
     &.is-empty .an-day-name,
     &.is-empty .an-day-count {
       color: var(--t-muted);
@@ -4330,13 +4335,25 @@
     }
   }
 
+  .an-day-side {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .an-day-pending {
+    padding: 2px 8px;
+    background: var(--t-primary);
+    border-radius: 5px;
+    font: 700 10px/16px var(--f-body);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--t-on-primary);
+  }
+
   .an-day-count {
     font: 400 10px/16px var(--f-body);
     color: var(--t-muted);
-
-    &.is-pending {
-      color: var(--t-accent);
-    }
   }
 
   .an-day.is-open:not(.is-empty) .an-day-bar {
@@ -5783,6 +5800,26 @@
 
 // modal look shared by the Daily and Debts pages
 @mixin dy-modal-skin {
+  .dy-check {
+    display: flex;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+
+    input {
+      width: 13px;
+      height: 13px;
+      margin: 0;
+      accent-color: var(--t-accent);
+    }
+
+    span {
+      font: 400 11px/16px var(--f-body);
+      color: var(--t-muted);
+    }
+  }
+
   // ── modals ──
   .dy-modal-backdrop {
     position: fixed;
@@ -6319,6 +6356,30 @@
     }
   }
 
+  .dy-fixed {
+    flex-shrink: 0;
+    padding: 1px 6px;
+    background: none;
+    border: 1px solid var(--t-line);
+    border-radius: 5px;
+    font: 700 9px/12px var(--f-body);
+    letter-spacing: 0.5px;
+    color: var(--t-muted);
+    cursor: pointer;
+    opacity: 0.6;
+
+    &:hover {
+      opacity: 1;
+      border-color: var(--t-accent-line);
+    }
+
+    &.is-on {
+      border-color: var(--t-accent-line);
+      color: var(--t-accent);
+      opacity: 1;
+    }
+  }
+
   .dy-obs {
     overflow: hidden;
     font: 400 13px/18px var(--f-body);
@@ -6764,6 +6825,216 @@
   }
 }
 
+// ── Cash Flow (budget vs actual year matrix) ────────────────────────────────
+
+#cashflow-v2 {
+  --cf2-now: rgba(255, 255, 255, 0.05);
+
+  display: block;
+  box-sizing: border-box;
+  width: min(1660px, calc(100% - 104px));
+  margin: 0 auto;
+  padding: 32px 0 48px;
+  color: var(--t-text);
+  font-family: var(--f-body);
+
+  .cf2-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+
+    h1 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font: 800 16px/22px var(--f-body);
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--t-strong);
+
+      svg {
+        color: var(--t-accent);
+      }
+    }
+  }
+
+  .cf2-year {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    strong {
+      min-width: 48px;
+      font: 700 14px/20px var(--f-body);
+      text-align: center;
+      color: var(--t-accent);
+    }
+
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      background: var(--t-inner);
+      border: 1px solid var(--t-line);
+      border-radius: 5px;
+      color: var(--t-muted);
+      cursor: pointer;
+
+      &:hover {
+        border-color: var(--t-accent-line);
+        color: var(--t-strong);
+      }
+    }
+  }
+
+  .cf2-scroll {
+    overflow-x: auto;
+    background: var(--t-surface);
+    border: 1px solid var(--t-line);
+    border-radius: 10px;
+  }
+
+  .cf2-table {
+    width: 100%;
+    min-width: 1180px;
+    border-collapse: collapse;
+
+    th,
+    td {
+      padding: 7px 10px;
+      font: 400 11px/16px var(--f-body);
+      white-space: nowrap;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      background: var(--t-surface);
+      border-bottom: 1px solid var(--t-line);
+      font: 700 10px/16px var(--f-body);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--t-muted);
+      text-align: right;
+
+      &.cf2-name {
+        text-align: left;
+      }
+    }
+
+    .num {
+      text-align: right;
+      color: var(--t-text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .is-now {
+      background: var(--cf2-now);
+    }
+
+    .is-strong {
+      font-weight: 700;
+      color: var(--t-strong);
+    }
+
+    .is-over {
+      color: var(--t-expense);
+      font-weight: 700;
+    }
+
+    .cf2-name {
+      max-width: 220px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--t-strong);
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--t-line-soft);
+
+      &:hover {
+        background: var(--t-accent-faint);
+      }
+    }
+
+    .cf2-section td {
+      padding-top: 14px;
+      font: 700 10px/16px var(--f-body);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .cf2-section.is-income td {
+      color: var(--t-income);
+    }
+
+    .cf2-section.is-expense td {
+      color: var(--t-expense);
+    }
+
+    .cf2-sum {
+      background: rgba(44, 44, 44, 0.6);
+
+      td {
+        font-weight: 700;
+        color: var(--t-strong);
+      }
+
+      &.is-income .num {
+        color: var(--t-income);
+      }
+
+      &.is-expense .num {
+        color: var(--t-expense);
+      }
+
+      &.is-balance {
+        border-top: 1px solid var(--t-line);
+
+        .num {
+          color: var(--t-accent);
+        }
+      }
+    }
+
+    .is-input input {
+      box-sizing: border-box;
+      width: 72px;
+      padding: 3px 6px;
+      background: var(--t-field);
+      border: 1px solid var(--t-line);
+      border-radius: 5px;
+      font: 400 11px/16px var(--f-body);
+      text-align: right;
+      color: var(--t-strong);
+
+      &:focus {
+        outline: none;
+        border-color: var(--t-accent);
+      }
+    }
+  }
+
+  .cf2-empty {
+    padding: 48px;
+    background: var(--t-surface);
+    border: 1px dashed var(--t-line);
+    border-radius: 10px;
+    font: 400 13px/20px var(--f-body);
+    text-align: center;
+    color: var(--t-muted);
+  }
+
+  .cf2-note {
+    margin-top: 12px;
+    font: 400 11px/16px var(--f-body);
+    color: var(--t-muted);
+  }
+}
+
 // ── Debts ────────────────────────────────────────────────────────────────────
 
 #debts-v2 {
@@ -7200,6 +7471,7 @@
     border: 1px solid var(--t-line);
     border-radius: 10px;
     box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
+    margin-bottom: 30px;
 
     h2 {
       font: 700 13px/18px var(--f-body);
@@ -7468,6 +7740,72 @@
   }
 
   // ── annual planning ──
+  .rt-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 28px;
+
+    h2 {
+      font: 700 12px/16px var(--f-body);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--t-text);
+    }
+  }
+
+  .rt-progress-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .rt-progress-info {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font: 400 11px/16px var(--f-body);
+    color: var(--t-muted);
+
+    strong {
+      font: 700 12px/16px var(--f-body);
+      color: var(--t-strong);
+    }
+
+    em {
+      margin-left: auto;
+      font: 700 12px/16px var(--f-body);
+      font-style: normal;
+      color: var(--t-accent);
+    }
+  }
+
+  .rt-bar {
+    height: 8px;
+    overflow: hidden;
+    background: var(--t-inner);
+    border: 1px solid var(--t-line);
+    border-radius: 5px;
+
+    i {
+      display: block;
+      height: 100%;
+      background: var(--t-accent);
+      border-radius: 5px;
+    }
+  }
+
+  .rt-progress-eta {
+    display: flex;
+    justify-content: space-between;
+    font: 400 11px/16px var(--f-body);
+    color: var(--t-muted);
+
+    strong {
+      color: var(--t-strong);
+    }
+  }
+
   .rt-planning-title {
     display: flex;
     align-items: center;

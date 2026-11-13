@@ -532,5 +532,19 @@ pub fn all_migrations() -> Vec<Migration> {
             "#,
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 18,
+            description: "fixed-cost flag and category budgets",
+            sql: r#"
+                ALTER TABLE transactions ADD COLUMN fixed INTEGER NOT NULL DEFAULT 0;
+
+                CREATE TABLE IF NOT EXISTS category_budgets (
+                    category_id   INTEGER PRIMARY KEY,
+                    monthly_cents INTEGER NOT NULL DEFAULT 0,
+                    FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE CASCADE
+                );
+            "#,
+            kind: MigrationKind::Up,
+        },
     ]
 }

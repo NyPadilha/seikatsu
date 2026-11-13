@@ -171,10 +171,11 @@ const Animelist: React.FC = () => {
 						const list = withTag(tag);
 						const key = DAY_KEYS[idx];
 						const open = openDays[key] !== false;
+						const pending = list.reduce((n, a) => n + a.eps_to_watch, 0);
 						return (
 							<section
 								key={tag}
-								className={`an-day${open ? " is-open" : ""}${list.length === 0 ? " is-empty" : ""}`}
+								className={`an-day${open ? " is-open" : ""}${list.length === 0 ? " is-empty" : ""}${pending > 0 ? " has-pending" : ""}`}
 							>
 								<button
 									type="button"
@@ -186,10 +187,13 @@ const Animelist: React.FC = () => {
 										{open ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
 										{copy.days[idx]}
 									</span>
-									<span
-										className={`an-day-count${list.some((a) => a.eps_to_watch > 0) ? " is-pending" : ""}`}
-									>
-										{list.length} Series
+									<span className="an-day-side">
+										{pending > 0 && (
+											<span className="an-day-pending">
+												{pending} {pending === 1 ? "ep" : "eps"} to watch
+											</span>
+										)}
+										<span className="an-day-count">{list.length} Series</span>
 									</span>
 								</button>
 								{open && list.length > 0 && (

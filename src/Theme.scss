@@ -4298,6 +4298,11 @@
       border-color: var(--t-accent-soft);
     }
 
+    // episodes waiting: white stripe on the left edge
+    &.has-pending {
+      box-shadow: inset 3px 0 0 var(--t-primary);
+    }
+
     &.is-empty .an-day-name,
     &.is-empty .an-day-count {
       color: var(--t-muted);
@@ -4330,13 +4335,25 @@
     }
   }
 
+  .an-day-side {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .an-day-pending {
+    padding: 2px 8px;
+    background: var(--t-primary);
+    border-radius: 5px;
+    font: 700 10px/16px var(--f-body);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--t-on-primary);
+  }
+
   .an-day-count {
     font: 400 10px/16px var(--f-body);
     color: var(--t-muted);
-
-    &.is-pending {
-      color: var(--t-accent);
-    }
   }
 
   .an-day.is-open:not(.is-empty) .an-day-bar {

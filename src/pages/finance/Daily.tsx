@@ -8,6 +8,7 @@ import {
 	Landmark,
 	Minus,
 	Plus,
+	Repeat,
 	Tags,
 	X,
 } from "lucide-react";
@@ -15,6 +16,8 @@ import type React from "react";
 import { useEffect, useMemo, useState } from "react";
 import CategoriesModal from "../../components/finance/CategoriesModal";
 import PayBillModal from "../../components/finance/PayBillModal";
+import RecurringModal from "../../components/finance/RecurringModal";
+import RecurringPending from "../../components/finance/RecurringPending";
 import TransactionModal from "../../components/finance/TransactionModal";
 import TransferModal from "../../components/finance/TransferModal";
 import {
@@ -22,6 +25,8 @@ import {
 	deleteTransfer,
 	getActiveAccounts,
 	getAllCategories,
+	getRecurringLogForMonth,
+	getRecurringRules,
 	getTransactionsInRange,
 	getTransfersInRange,
 	setTransactionFixed,
@@ -33,10 +38,12 @@ import {
 	toYYYYMM,
 } from "../../services/monthlyCashFlowHelper";
 import { COPY } from "../../services/copy";
+import { groupCategories } from "../../services/categories";
 import type {
 	Account,
 	Category,
 	DailyEntry,
+	RecurringRuleWithDetails,
 	TransactionWithDetails,
 	TransferWithDetails,
 } from "../../types/IFinance";
@@ -66,7 +73,14 @@ const dotFor = (name: string) => {
 	return DOT_COLORS[hash % DOT_COLORS.length];
 };
 
-type Modal = "income" | "expense" | "transfer" | "paybill" | "categories" | null;
+type Modal =
+	| "income"
+	| "expense"
+	| "transfer"
+	| "paybill"
+	| "categories"
+	| "recurring"
+	| null;
 
 const Daily: React.FC = () => {
 	const copy = COPY.daily;
@@ -86,19 +100,25 @@ const Daily: React.FC = () => {
 	>(null);
 
 	const [modal, setModal] = useState<Modal>(null);
+	const [rules, setRules] = useState<RecurringRuleWithDetails[]>([]);
+	const [loggedRules, setLoggedRules] = useState<Set<number>>(new Set());
 
 	const fetchData = async () => {
 		const [start, end] = monthRange(month);
-		const [txs, tfs, accs, cats] = await Promise.all([
+		const [txs, tfs, accs, cats, recRules, recLog] = await Promise.all([
 			getTransactionsInRange(start, end),
 			getTransfersInRange(start, end),
 			getActiveAccounts(),
 			getAllCategories(),
+			getRecurringRules(),
+			getRecurringLogForMonth(month),
 		]);
 		setTransactions(txs);
 		setTransfers(tfs);
 		setAccounts(accs);
 		setCategories(cats);
+		setRules(recRules);
+		setLoggedRules(new Set(recLog.map((l) => l.rule_id)));
 	};
 
 	useEffect(() => {
@@ -186,6 +206,14 @@ const Daily: React.FC = () => {
 			{modal === "categories" && (
 				<CategoriesModal onChange={fetchData} onClose={close} />
 			)}
+			{modal === "recurring" && (
+				<RecurringModal
+					categories={categories}
+					accounts={accounts}
+					onChange={fetchData}
+					onClose={close}
+				/>
+			)}
 
 			{/* ── month, summary, actions ── */}
 			<section className="dy-card dy-top">
@@ -228,6 +256,10 @@ const Daily: React.FC = () => {
 				</div>
 
 				<div className="dy-actions">
+					<button type="button" onClick={() => setModal("recurring")}>
+						<Repeat size={12} />
+						Recurring
+					</button>
 					<button type="button" onClick={() => setModal("categories")}>
 						<Tags size={12} />
 						Categories
@@ -267,6 +299,14 @@ const Daily: React.FC = () => {
 				</div>
 			</section>
 
+			{/* ── recurring still unconfirmed this month ── */}
+			<RecurringPending
+				month={month}
+				rules={rules}
+				logged={loggedRules}
+				onChange={fetchData}
+			/>
+
 			{/* ── filters ── */}
 			<section className="dy-card dy-filters">
 				<div className="dy-selects">
@@ -295,10 +335,14 @@ const Daily: React.FC = () => {
 							}
 						>
 							<option value="">All Categories</option>
-							{categories.map((c) => (
-								<option key={c.id} value={c.id}>
-									{c.name}
-								</option>
+							{groupCategories(categories).map(([group, list]) => (
+								<optgroup key={group} label={group}>
+									{list.map((c) => (
+										<option key={c.id} value={c.id}>
+											{c.name}
+										</option>
+									))}
+								</optgroup>
 							))}
 						</select>
 					</label>

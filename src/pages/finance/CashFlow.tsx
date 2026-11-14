@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight, Table2 } from "lucide-react";
 import type React from "react";
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
+import { groupCategories } from "../../services/categories";
 import {
 	getAllCategories,
 	getCategoryBudgets,
@@ -64,6 +65,7 @@ const CashFlow: React.FC = () => {
 
 	const monthSum = (rows: Category[], month: number) =>
 		rows.reduce((s, c) => s + (cells[c.id]?.[month] ?? 0), 0);
+
 	// fixed vs variable, expenses only
 	const fixedSplit = useMemo(() => {
 		const fixed = Array(13).fill(0);
@@ -128,6 +130,7 @@ const CashFlow: React.FC = () => {
 		label: string,
 		valueAt: (month: number) => number,
 		cls = "",
+		budgetSum = 0,
 	) => {
 		const total = MONTHS.reduce((s, _, i) => s + valueAt(i + 1), 0);
 		return (
@@ -140,10 +143,24 @@ const CashFlow: React.FC = () => {
 				))}
 				<td className="num is-strong">{fmt(total)}</td>
 				<td className="num">{fmt(Math.round(total / elapsed))}</td>
-				<td className="num" />
+				<td className="num">{fmt(budgetSum)}</td>
 			</tr>
 		);
 	};
+
+	// a section per plano-de-contas group, subtotal first, like the sheet
+	const typeBlock = (type: "income" | "expense", rows: Category[]) =>
+		groupCategories(rows).map(([group, list]) => (
+			<Fragment key={`${type}-${group}`}>
+				{summaryRow(
+					group,
+					(m) => monthSum(list, m),
+					"is-group",
+					list.reduce((s, c) => s + (budgets[c.id] ?? 0), 0),
+				)}
+				{list.map(categoryRow)}
+			</Fragment>
+		));
 
 	return (
 		<main id="cashflow-v2">
@@ -185,13 +202,13 @@ const CashFlow: React.FC = () => {
 							<tr className="cf2-section is-income">
 								<td colSpan={16}>Income</td>
 							</tr>
-							{incomeRows.map(categoryRow)}
+							{typeBlock("income", incomeRows)}
 							{summaryRow("Total Income", (m) => monthSum(incomeRows, m), "is-income")}
 
 							<tr className="cf2-section is-expense">
 								<td colSpan={16}>Expenses</td>
 							</tr>
-							{expenseRows.map(categoryRow)}
+							{typeBlock("expense", expenseRows)}
 							{summaryRow("Total Expenses", (m) => monthSum(expenseRows, m), "is-expense")}
 
 							{summaryRow(

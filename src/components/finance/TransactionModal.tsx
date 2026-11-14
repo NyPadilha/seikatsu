@@ -2,6 +2,7 @@ import { X } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
 import { createTransaction } from "../../services/db/finance";
+import { groupCategories } from "../../services/categories";
 import { brlInputToCents } from "../../services/formats";
 import type { Account, Category } from "../../types/IFinance";
 import { toDateStr } from "../../services/dates";
@@ -82,10 +83,14 @@ const TransactionModal: React.FC<TransactionModalProps> = ({
 						value={categoryId}
 						onChange={(e) => setCategoryId(Number(e.target.value))}
 					>
-						{filtered.map((c) => (
-							<option key={c.id} value={c.id}>
-								{c.name}
-							</option>
+						{groupCategories(filtered).map(([group, list]) => (
+							<optgroup key={group} label={group}>
+								{list.map((c) => (
+									<option key={c.id} value={c.id}>
+										{c.name}
+									</option>
+								))}
+							</optgroup>
 						))}
 					</select>
 				</label>

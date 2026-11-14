@@ -218,6 +218,43 @@ const CashFlow: React.FC = () => {
 							)}
 							{summaryRow("Fixed Expenses", (m) => fixedSplit.fixed[m])}
 							{summaryRow("Variable Expenses", (m) => fixedSplit.variable[m])}
+							<tr className="cf2-sum is-rate">
+								<td className="cf2-name">Savings Rate</td>
+								{MONTHS.map((m, i) => {
+									const inc = monthSum(incomeRows, i + 1);
+									const rate =
+										inc > 0
+											? Math.round(
+													((inc - monthSum(expenseRows, i + 1)) / inc) * 100,
+												)
+											: null;
+									return (
+										<td
+											key={m}
+											className={`num${rate !== null && rate < 0 ? " is-over" : ""}${i + 1 === currentMonth ? " is-now" : ""}`}
+										>
+											{rate === null ? "–" : `${rate}%`}
+										</td>
+									);
+								})}
+								{(() => {
+									const inc = MONTHS.reduce(
+										(s, _, i) => s + monthSum(incomeRows, i + 1),
+										0,
+									);
+									const exp = MONTHS.reduce(
+										(s, _, i) => s + monthSum(expenseRows, i + 1),
+										0,
+									);
+									const rate =
+										inc > 0 ? Math.round(((inc - exp) / inc) * 100) : null;
+									return (
+										<td className="num is-strong" colSpan={3}>
+											{rate === null ? "–" : `${rate}% of income saved`}
+										</td>
+									);
+								})()}
+							</tr>
 						</tbody>
 					</table>
 				</div>

@@ -1,6 +1,7 @@
 import { ShieldCheck } from "lucide-react";
 import type React from "react";
 import { useEffect, useMemo, useState } from "react";
+import NetWorthChart from "../../components/finance/NetWorthChart";
 import EditableRow from "../../components/finance/EditableRow";
 import SectionRow from "../../components/finance/SectionRow";
 import StaticRow from "../../components/finance/StaticRow";
@@ -8,6 +9,8 @@ import {
 	getActiveAccounts,
 	getAllManualValues,
 	setManualValue,
+	getNetWorthSnapshots,
+	upsertNetWorthSnapshot,
 } from "../../services/db/finance";
 import { getAllSetupItems } from "../../services/db/goals";
 import {
@@ -18,6 +21,7 @@ import {
 import { fetchPrices, getBrapiToken } from "../../services/investmentsHelper";
 import { COPY } from "../../services/copy";
 import type {
+	NetWorthSnapshot,
 	Account,
 	AssetWithPaper,
 	CryptoAsset,
@@ -80,6 +84,7 @@ const FinancialAssets: React.FC = () => {
 	const [setup, setSetup] = useState<SetupItem[]>([]);
 	const [prices, setPrices] = useState<Record<string, number>>({});
 	const [manual, setManual] = useState<Record<string, number>>({});
+	const [history, setHistory] = useState<NetWorthSnapshot[]>([]);
 	const [loading, setLoading] = useState(true);
 
 	const fetchAll = async () => {
@@ -213,6 +218,16 @@ const FinancialAssets: React.FC = () => {
 	);
 	const totalLiabilities = currentLiabTotal + nonCurrentLiabTotal;
 	const netWorth = totalAssets - totalLiabilities;
+
+	// keep this month's net-worth snapshot fresh; past months stay frozen
+	useEffect(() => {
+		if (loading) return;
+		const now = new Date();
+		const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+		upsertNetWorthSnapshot(ym, totalAssets, totalLiabilities).then(() =>
+			getNetWorthSnapshots().then(setHistory),
+		);
+	}, [loading, totalAssets, totalLiabilities]);
 
 	// ── asset categories order ──
 	const ASSET_CATEGORIES = ["BR Stocks", "FIIs", "BDRs", "ETFs", "US Stocks"];
@@ -380,6 +395,8 @@ const FinancialAssets: React.FC = () => {
 					)}
 				</div>
 			</div>
+
+			<NetWorthChart history={history} />
 		</main>
 	);
 };

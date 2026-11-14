@@ -17,6 +17,7 @@ const Assets = lazy(() => import("./pages/investments/Assets"));
 const FirstAllocation = lazy(() => import("./pages/investments/FirstAllocation"));
 const Trainings = lazy(() => import("./pages/Trainings"));
 const Travels = lazy(() => import("./pages/Travels"));
+const Settings = lazy(() => import("./pages/Settings"));
 
 const App: React.FC = () => {
 	return (
@@ -36,6 +37,7 @@ const App: React.FC = () => {
 					<Route path="/training" element={<Trainings />} />
 					<Route path="/travels" element={<Travels />} />
 					<Route path="/health" element={<Health />} />
+					<Route path="/settings" element={<Settings />} />
 				</Routes>
 			</Suspense>
 		</main>

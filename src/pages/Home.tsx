@@ -2,9 +2,11 @@ import type React from "react";
 import { useCallback, useEffect, useState } from "react";
 import Horologion from "../components/home/Horologion";
 import HomeHeader from "../components/home/HomeHeader";
+import MonthReview from "../components/home/MonthReview";
 import PortalGrid from "../components/home/PortalGrid";
 import ReadingCanon from "../components/home/ReadingCanon";
 import TemporalHorizons from "../components/home/TemporalHorizons";
+import TodayStrip from "../components/home/TodayStrip";
 import VirtuesPanel from "../components/home/VirtuesPanel";
 import WeekCycle from "../components/home/WeekCycle";
 import { getAllAnimes } from "../services/db/anime";
@@ -85,11 +87,14 @@ const Home: React.FC = () => {
 		>
 			<HomeHeader income={income} expense={expense} />
 
+			<TodayStrip workouts={workouts} books={books} />
+
 			<div className="hm-layout">
 				<aside className="hm-aside">
-					<VirtuesPanel skills={skills} onChange={loadSkills} />
-					<ReadingCanon books={books} />
 					<TemporalHorizons />
+					<MonthReview income={income} expense={expense} books={books} />
+					<ReadingCanon books={books} />
+					<VirtuesPanel skills={skills} onChange={loadSkills} />
 				</aside>
 
 				<div className="hm-main">

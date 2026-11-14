@@ -171,7 +171,7 @@ export const COPY = {
 		refTitle: "BioAge Reference",
 	},
 	anime: {
-		title: "Anime",
+		title: "Watchlist",
 		alone: "Alone",
 		together: "Together",
 		season: "Season",

@@ -152,6 +152,23 @@ const Travels: React.FC = () => {
 											{t.start_date
 												? `${fmtDate(t.start_date)} → ${fmtDate(t.end_date)}`
 												: "—"}
+											{(() => {
+												if (!t.start_date || t.status === "cancelled") return null;
+												const today = new Date();
+												today.setHours(0, 0, 0, 0);
+												const start = new Date(`${t.start_date}T00:00:00`);
+												const days = Math.ceil(
+												(start.getTime() - today.getTime()) / 86_400_000,
+												);
+												const end = t.end_date
+												? new Date(`${t.end_date}T00:00:00`)
+												: start;
+												if (days > 0 && days <= 365)
+												return <span className="tv-count">in {days}d</span>;
+												if (days <= 0 && today <= end)
+												return <span className="tv-count is-now">now</span>;
+												return null;
+										})()}
 										</td>
 										<td className="is-people">{t.people || "—"}</td>
 										<td className="is-dests">{t.destinations || "—"}</td>

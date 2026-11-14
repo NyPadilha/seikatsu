@@ -4500,26 +4500,49 @@
     left: 8px;
     display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 2px 6px;
-    background: rgba(0, 0, 0, 0.35);
+    padding: 0;
+    background: rgba(0, 0, 0, 0.55);
     border: 1px solid var(--t-line);
     border-radius: 5px;
-    font: 400 10px/14px var(--f-body);
+    font: 400 11px/16px var(--f-body);
     color: var(--t-strong);
 
+    span {
+      padding: 0 4px;
+    }
+
     button {
-      padding: 0 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
       background: none;
       border: 0;
-      font: 700 11px/14px var(--f-body);
+      border-radius: 4px;
+      font: 700 13px/14px var(--f-body);
       color: var(--t-muted);
       cursor: pointer;
 
       &:hover {
+        background: rgba(255, 255, 255, 0.12);
         color: var(--t-accent);
       }
     }
+  }
+
+  .an-kind {
+    position: absolute;
+    top: 44px;
+    left: 8px;
+    padding: 1px 6px;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid var(--t-line);
+    border-radius: 5px;
+    font: 700 9px/14px var(--f-body);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--t-muted);
   }
 
   .an-card.is-watch .an-chip {
@@ -11380,6 +11403,460 @@
     font: 400 13px/20px var(--f-body);
     text-align: center;
     color: var(--t-muted);
+  }
+}
+
+// ── Home: today strip + month review ────────────────────────────────────────
+
+#home-v2 .hm-today {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  width: min(1660px, calc(100% - 104px));
+  margin: 20px auto 0;
+}
+
+#home-v2 .hm-today-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--t-surface);
+  border: 1px solid var(--t-line);
+  border-radius: 10px;
+  text-decoration: none;
+
+  svg {
+    flex-shrink: 0;
+    color: var(--t-accent);
+  }
+
+  span {
+    display: block;
+    font: 700 9px/14px var(--f-body);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--t-muted);
+  }
+
+  strong {
+    font: 600 12px/16px var(--f-body);
+    color: var(--t-strong);
+  }
+
+  &[href]:hover {
+    border-color: var(--t-accent-line);
+  }
+
+  &.is-alert {
+    border-color: var(--t-accent-soft);
+  }
+}
+
+#home-v2 .hm-review-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+
+  > div {
+    padding: 8px 10px;
+    background: var(--t-inner);
+    border: 1px solid var(--t-line);
+    border-radius: 5px;
+  }
+
+  span {
+    display: block;
+    font: 700 8px/12px var(--f-body);
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--t-muted);
+  }
+
+  strong {
+    font: 700 13px/18px var(--f-body);
+    color: var(--t-strong);
+
+    &.is-pos {
+      color: var(--t-income);
+    }
+
+    &.is-neg {
+      color: var(--t-expense);
+    }
+  }
+}
+
+// ── Cash Flow: savings-rate row ─────────────────────────────────────────────
+
+#cashflow-v2 .cf2-table .cf2-sum.is-rate .num {
+  color: var(--t-accent);
+}
+
+// ── Financial Assets: net worth history ─────────────────────────────────────
+
+#financial-assets-v2 .fa-chart {
+  margin-top: 24px;
+
+  h2 {
+    margin-bottom: 12px;
+    font: 700 12px/16px var(--f-body);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--t-text);
+  }
+
+  .fa-chart-box {
+    box-sizing: border-box;
+    padding: 16px 12px 8px;
+    background: var(--t-surface);
+    border: 1px solid var(--t-line);
+    border-radius: 10px;
+  }
+}
+
+// ── Travels: countdown ──────────────────────────────────────────────────────
+
+#travels-v2 .tv-count {
+  margin-left: 8px;
+  padding: 1px 7px;
+  background: var(--t-accent-faint);
+  border: 1px solid var(--t-accent-line);
+  border-radius: 5px;
+  font: 700 10px/16px var(--f-body);
+  color: var(--t-accent);
+
+  &.is-now {
+    border-color: var(--t-income);
+    color: var(--t-income);
+  }
+}
+
+// ── Goals: pace + deadlines ─────────────────────────────────────────────────
+
+#goals-v2 .gl-pace {
+  padding: 2px 8px;
+  background: var(--t-accent-faint);
+  border: 1px solid var(--t-line);
+  border-radius: 5px;
+  font: 700 10px/16px var(--f-body);
+  color: var(--t-income);
+
+  &.is-behind {
+    color: var(--t-expense);
+  }
+}
+
+#goals-v2 .gl-days {
+  padding: 1px 7px;
+  background: var(--t-accent-faint);
+  border: 1px solid var(--t-line);
+  border-radius: 5px;
+  font: 700 10px/16px var(--f-body);
+  color: var(--t-muted);
+
+  &.is-soon {
+    color: var(--t-accent);
+    border-color: var(--t-accent-line);
+  }
+
+  &.is-overdue {
+    color: var(--t-expense);
+    border-color: rgba(236, 34, 31, 0.5);
+  }
+}
+
+// ── Settings page ───────────────────────────────────────────────────────────
+
+#settings-v2 {
+  display: block;
+  box-sizing: border-box;
+  width: min(760px, calc(100% - 104px));
+  margin: 0 auto;
+  padding: 32px 0 48px;
+  color: var(--t-text);
+  font-family: var(--f-body);
+
+  h1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    font: 800 16px/22px var(--f-body);
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--t-strong);
+
+    svg {
+      color: var(--t-accent);
+    }
+  }
+
+  .st-card {
+    margin-bottom: 16px;
+    padding: 18px 20px;
+    background: var(--t-surface);
+    border: 1px solid var(--t-line);
+    border-radius: 10px;
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font: 700 11px/16px var(--f-body);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--t-strong);
+
+      svg {
+        color: var(--t-accent);
+      }
+    }
+
+    p {
+      margin-bottom: 10px;
+      font: 400 12px/18px var(--f-body);
+      color: var(--t-muted);
+    }
+
+    code {
+      display: block;
+      margin-bottom: 12px;
+      padding: 6px 10px;
+      overflow-x: auto;
+      background: var(--t-inner);
+      border: 1px solid var(--t-line);
+      border-radius: 5px;
+      font: 400 11px/16px var(--f-body);
+      color: var(--t-text);
+      white-space: nowrap;
+    }
+
+    input {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 8px 10px;
+      background: var(--t-field);
+      border: 1px solid var(--t-line);
+      border-radius: 5px;
+      font: 400 12px/18px var(--f-body);
+      color: var(--t-strong);
+
+      &:focus {
+        outline: none;
+        border-color: var(--t-accent);
+      }
+    }
+  }
+
+  .st-actions {
+    display: flex;
+    gap: 10px;
+
+    button {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: var(--t-inner);
+      border: 1px solid var(--t-line);
+      border-radius: 5px;
+      font: 700 11px/16px var(--f-body);
+      color: var(--t-text);
+      cursor: pointer;
+
+      &:hover {
+        border-color: var(--t-accent-line);
+      }
+
+      &.is-primary {
+        background: var(--t-primary);
+        border-color: var(--t-primary);
+        color: var(--t-on-primary);
+      }
+    }
+  }
+
+  .st-status {
+    font: 400 12px/18px var(--f-body);
+    color: var(--t-income);
+  }
+
+  .st-version {
+    margin-top: 20px;
+    font: 400 10px/16px var(--f-body);
+    color: var(--t-muted);
+  }
+}
+
+// ── Watchlist: manual add modal chrome ──────────────────────────────────────
+
+#anime-v2 .an-modal {
+  position: relative;
+}
+
+#anime-v2 .an-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  padding: 4px;
+  background: none;
+  border: 0;
+  color: var(--t-muted);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--t-strong);
+  }
+}
+
+#anime-v2 .an-modal-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 13px/18px var(--f-body);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--t-strong);
+
+  svg {
+    color: var(--t-accent);
+  }
+}
+
+// ── Books: year goal in the header ──────────────────────────────────────────
+
+#books-v2 .bk-goal {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+
+  strong {
+    font: 700 18px/24px var(--f-body);
+    color: var(--t-strong);
+  }
+
+  em {
+    font: 700 10px/14px var(--f-body);
+    font-style: normal;
+    color: var(--t-income);
+
+    &.is-behind {
+      color: var(--t-expense);
+    }
+  }
+
+  &:hover strong {
+    color: var(--t-accent);
+  }
+}
+
+#books-v2 .bk-goal-input {
+  box-sizing: border-box;
+  width: 72px;
+  padding: 2px 8px;
+  background: var(--t-field);
+  border: 1px solid var(--t-accent);
+  border-radius: 5px;
+  font: 700 14px/20px var(--f-body);
+  color: var(--t-strong);
+
+  &:focus {
+    outline: none;
+  }
+}
+
+// ── Goals: progress bars ────────────────────────────────────────────────────
+
+#goals-v2 .gl-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 12px;
+  min-width: 0;
+}
+
+#goals-v2 .gl-bar {
+  width: 90px;
+  height: 5px;
+  overflow: hidden;
+  background: var(--t-inner);
+  border: 1px solid var(--t-line);
+  border-radius: 5px;
+
+  i {
+    display: block;
+    height: 100%;
+    background: var(--t-accent);
+    border-radius: 5px;
+  }
+}
+
+#goals-v2 .gl-progress-num {
+  padding: 0;
+  background: none;
+  border: 0;
+  font: 400 11px/16px var(--f-body);
+  color: var(--t-muted);
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:disabled {
+    cursor: default;
+  }
+
+  &:not(:disabled):hover {
+    color: var(--t-accent);
+  }
+}
+
+#goals-v2 .gl-field.is-target {
+  width: 130px;
+}
+
+#goals-v2 .gl-field.is-tracker {
+  width: 200px;
+}
+
+#goals-v2 .gl-field.is-num {
+  width: 90px;
+}
+
+// ── Settings: google card bits ──────────────────────────────────────────────
+
+#settings-v2 .st-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+#settings-v2 .st-link {
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: var(--t-accent);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+#settings-v2 .st-steps {
+  margin: 0 0 12px 18px;
+  font: 400 12px/20px var(--f-body);
+  color: var(--t-text);
+
+  strong {
+    color: var(--t-strong);
   }
 }
 

@@ -1,6 +1,6 @@
 import type { QueryResult } from "@tauri-apps/plugin-sql";
 import { getDb } from "./connection";
-import type { Account, BudgetGroup, BudgetGroupWithCategories, Category, CategoryMonthTotal, MonthlyChartData, RecurringLogEntry, RecurringRule, RecurringRuleWithDetails, NewTransaction, NewTransfer, Transaction, TransactionWithDetails, Transfer, TransferWithDetails } from "../../types/IFinance";
+import type { Account, BudgetGroup, BudgetGroupWithCategories, Category, CategoryMonthTotal, MonthlyChartData, NetWorthSnapshot, RecurringLogEntry, RecurringRule, RecurringRuleWithDetails, NewTransaction, NewTransfer, Transaction, TransactionWithDetails, Transfer, TransferWithDetails } from "../../types/IFinance";
 
 /* ====================== ACCOUNTS ====================== */
 
@@ -410,6 +410,46 @@ export const logRecurringMonth = async (
     await db.execute(
         "INSERT OR REPLACE INTO recurring_log (rule_id, month, transaction_id) VALUES ($1, $2, $3)",
         [ruleId, month, transactionId],
+    );
+};
+
+/* ====================== NET WORTH HISTORY ====================== */
+
+export const upsertNetWorthSnapshot = async (
+    month: string,
+    assetsCents: number,
+    liabilitiesCents: number,
+): Promise<void> => {
+    const db = await getDb();
+    await db.execute(
+        `INSERT INTO net_worth_snapshots (month, assets_cents, liabilities_cents)
+         VALUES ($1, $2, $3)
+         ON CONFLICT(month) DO UPDATE SET
+             assets_cents = excluded.assets_cents,
+             liabilities_cents = excluded.liabilities_cents`,
+        [month, assetsCents, liabilitiesCents],
+    );
+};
+
+export const getNetWorthSnapshots = async (): Promise<NetWorthSnapshot[]> => {
+    const db = await getDb();
+    return db.select<NetWorthSnapshot[]>(
+        "SELECT * FROM net_worth_snapshots ORDER BY month ASC",
+    );
+};
+
+/* ====================== EXPORT ====================== */
+
+export const getAllTransactionsForExport = async (): Promise<
+    (TransactionWithDetails & { group_name: string })[]
+> => {
+    const db = await getDb();
+    return db.select<(TransactionWithDetails & { group_name: string })[]>(
+        `SELECT t.*, c.name AS category_name, c.group_name, a.name AS account_name
+         FROM transactions t
+         JOIN categories c ON t.category_id = c.id
+         JOIN accounts a ON t.account_id = a.id
+         ORDER BY t.date ASC, t.id ASC`,
     );
 };
 

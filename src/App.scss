@@ -141,3 +141,9 @@ input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner
   flex: 1;
   min-height: 0;
 }
+
+select optgroup {
+  background-color: #2C2C2C;
+  color: #B2B2B2;
+  font-style: normal;
+}

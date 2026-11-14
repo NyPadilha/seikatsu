@@ -11057,3 +11057,329 @@
     accent-color: var(--t-accent);
   }
 }
+
+// group heading rows inside the categories popup
+#daily-v2 .dy-cat-column li.is-group {
+  justify-content: flex-start;
+  margin-top: 8px;
+  padding: 2px 0;
+  background: none;
+  border: 0;
+  font: 700 9px/14px var(--f-body);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--t-muted);
+}
+
+// per-group subtotal rows in the cash-flow matrix
+#cashflow-v2 .cf2-table .cf2-sum.is-group {
+  background: rgba(44, 44, 44, 0.35);
+
+  td {
+    font-weight: 700;
+    color: var(--t-muted);
+  }
+
+  .cf2-name {
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--t-text);
+  }
+}
+
+// ── Daily: recurring transactions ───────────────────────────────────────────
+
+#daily-v2 .dy-pending {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 20px;
+
+  .dy-pending-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font: 700 10px/16px var(--f-body);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--t-muted);
+
+    svg {
+      color: var(--t-accent);
+    }
+  }
+
+  .dy-pending-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .dy-pending-name {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font: 600 12px/18px var(--f-body);
+      color: var(--t-strong);
+
+      em {
+        margin-left: 8px;
+        font: 400 11px/16px var(--f-body);
+        font-style: normal;
+        color: var(--t-muted);
+      }
+    }
+
+    input {
+      box-sizing: border-box;
+      padding: 5px 8px;
+      background: var(--t-field);
+      border: 1px solid var(--t-line);
+      border-radius: 5px;
+      font: 400 12px/16px var(--f-body);
+      color: var(--t-strong);
+
+      &:focus {
+        outline: none;
+        border-color: var(--t-accent);
+      }
+    }
+
+    input[type="date"] {
+      width: 130px;
+    }
+
+    input[type="number"] {
+      width: 100px;
+      text-align: right;
+    }
+
+    .is-add {
+      padding: 6px 14px;
+      background: var(--t-primary);
+      border: 1px solid var(--t-primary);
+      border-radius: 5px;
+      font: 700 11px/16px var(--f-body);
+      color: var(--t-on-primary);
+      cursor: pointer;
+    }
+
+    .is-skip {
+      padding: 6px 12px;
+      background: none;
+      border: 1px solid var(--t-line);
+      border-radius: 5px;
+      font: 400 11px/16px var(--f-body);
+      color: var(--t-muted);
+      cursor: pointer;
+
+      &:hover {
+        border-color: var(--t-accent-line);
+        color: var(--t-text);
+      }
+    }
+  }
+}
+
+#daily-v2 .dy-rec-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+
+  .dy-rec-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background: var(--t-inner);
+    border: 1px solid var(--t-line);
+    border-radius: 5px;
+    font: 400 12px/16px var(--f-body);
+    color: var(--t-text);
+
+    &.is-off {
+      opacity: 0.45;
+    }
+
+    .dy-rec-name {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 600;
+      color: var(--t-strong);
+
+      em {
+        margin-left: 6px;
+        font-style: normal;
+        font-weight: 400;
+        color: var(--t-muted);
+      }
+    }
+
+    .dy-rec-value {
+      font-weight: 700;
+
+      &.is-income {
+        color: var(--t-income);
+      }
+
+      &.is-expense {
+        color: var(--t-expense);
+      }
+    }
+
+    button {
+      display: flex;
+      padding: 3px;
+      background: none;
+      border: 0;
+      color: var(--t-muted);
+      cursor: pointer;
+
+      &:hover {
+        color: var(--t-strong);
+      }
+    }
+  }
+}
+
+#daily-v2 .dy-rec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+// ── Assets: taxes view (IRRF / DARF) ────────────────────────────────────────
+
+#assets .tx-wrap {
+  width: min(1660px, calc(100% - 104px));
+  margin: 0 auto;
+  padding: 24px 0 48px;
+
+  .tx-cards {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 18px;
+
+    .tx-card {
+      flex: 1;
+      padding: 14px 16px;
+      background: var(--t-surface);
+      border: 1px solid var(--t-line);
+      border-radius: 10px;
+
+      span {
+        display: block;
+        font: 700 9px/14px var(--f-body);
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        color: var(--t-muted);
+      }
+
+      strong {
+        font: 700 16px/24px var(--f-body);
+        color: var(--t-strong);
+      }
+
+      &.is-due strong {
+        color: var(--t-expense);
+      }
+    }
+  }
+
+  .tx-table-wrap {
+    overflow-x: auto;
+    background: var(--t-surface);
+    border: 1px solid var(--t-line);
+    border-radius: 10px;
+  }
+
+  table {
+    width: 100%;
+    min-width: 1100px;
+    border-collapse: collapse;
+
+    th,
+    td {
+      padding: 8px 12px;
+      font: 400 11px/16px var(--f-body);
+      white-space: nowrap;
+    }
+
+    thead th {
+      border-bottom: 1px solid var(--t-line);
+      font: 700 10px/16px var(--f-body);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      text-align: right;
+      color: var(--t-muted);
+
+      &:first-child {
+        text-align: left;
+      }
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--t-line-soft);
+    }
+
+    td {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: var(--t-text);
+
+      &:first-child {
+        text-align: left;
+        font-weight: 700;
+        color: var(--t-strong);
+      }
+    }
+
+    .is-pos {
+      color: var(--t-income);
+    }
+
+    .is-neg {
+      color: var(--t-expense);
+    }
+
+    .tx-status {
+      font-weight: 700;
+
+      &.is-exempt {
+        color: var(--t-income);
+      }
+
+      &.is-due {
+        color: var(--t-expense);
+      }
+
+      &.is-none {
+        color: var(--t-muted);
+        font-weight: 400;
+      }
+    }
+  }
+
+  .tx-note {
+    margin-top: 12px;
+    font: 400 11px/18px var(--f-body);
+    color: var(--t-muted);
+  }
+
+  .tx-empty {
+    padding: 48px;
+    background: var(--t-surface);
+    border: 1px dashed var(--t-line);
+    border-radius: 10px;
+    font: 400 13px/20px var(--f-body);
+    text-align: center;
+    color: var(--t-muted);
+  }
+}
+

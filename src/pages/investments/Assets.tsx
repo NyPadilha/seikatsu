@@ -45,6 +45,7 @@ import { COPY } from "../../services/copy";
 import Crypto from "./Crypto";
 import FixedIncome from "./FixedIncome";
 import MonthlyCashFlow from "./MonthlyCashFlow";
+import Taxes from "./Taxes";
 
 const nextEarningsMonth = (ym: string): string => {
 	const [y, m] = ym.split("-").map(Number);
@@ -77,6 +78,7 @@ type View =
 	| "fixed-income"
 	| "crypto"
 	| "trades"
+	| "taxes"
 	| "earnings"
 	| "cashflow"
 	| "papers";
@@ -88,6 +90,7 @@ const TABS: { key: View; label: string; icon?: React.ReactNode }[] = [
 	{ key: "fixed-income", label: "Fixed Income" },
 	{ key: "crypto", label: "Crypto" },
 	{ key: "trades", label: "Trades", icon: <List size={13} /> },
+	{ key: "taxes", label: "Taxes" },
 	{ key: "earnings", label: "Earnings" },
 	{ key: "papers", label: "Paper List" },
 ];
@@ -766,6 +769,7 @@ const Assets: React.FC = () => {
 					);
 				})()}
 
+			{view === "taxes" && <Taxes />}
 			{view === "fixed-income" && <FixedIncome />}
 			{view === "crypto" && <Crypto />}
 			{view === "cashflow" && <MonthlyCashFlow />}

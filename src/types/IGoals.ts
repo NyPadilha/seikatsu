@@ -6,12 +6,17 @@ export interface SetupItem {
     owned: 0 | 1;
 }
  
+export type GoalTracker = "manual" | "books" | "portfolio";
+
 export interface Goal {
     id: number;
     title: string;
     deadline: string | null;
     completed: 0 | 1;
     type: "short" | "annual";
+    target_value: number | null;  // a number makes the goal measurable
+    current_value: number;        // only used when tracker is "manual"
+    tracker: GoalTracker | null;
 }
  
 export interface BuyItem {

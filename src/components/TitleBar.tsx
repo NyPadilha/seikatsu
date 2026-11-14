@@ -1,5 +1,5 @@
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import { ChevronLeft, House, Minus, X } from "lucide-react";
+import { ChevronLeft, House, Minus, Settings, X } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -92,6 +92,14 @@ const TitleBar: React.FC = () => {
 			</div>
 
 			<div className="window-controls">
+				<button
+					type="button"
+					className="settings-btn"
+					onClick={() => navigate("/settings")}
+					aria-label="Settings"
+				>
+					<Settings size={13} />
+				</button>
 				<button type="button" onClick={minimize}>
 					<Minus size={13} />
 				</button>

@@ -3,6 +3,26 @@ import type { QueryResult } from "@tauri-apps/plugin-sql";
 import { getDb } from "./connection";
 import type { Anime, Values } from "../../types/IAnime";
 
+// manual watchlist entries: series and movies typed in by hand (no scraping)
+export const createMedia = async (media: {
+	title: string;
+	url: string;
+	image: string;
+	eps_to_watch: number;
+	tag: string;
+	kind: "series" | "movie";
+}): Promise<Anime> => {
+	const db = await getDb();
+	// the url column is UNIQUE, so entries without a link get a local one
+	const url = media.url.trim() || `local://media/${Date.now()}`;
+	const result: QueryResult = await db.execute(
+		`INSERT INTO animelist (title, url, image, eps_to_watch, description, tag, kind)
+     VALUES ($1, $2, $3, $4, '', $5, $6) RETURNING id`,
+		[media.title, url, media.image, media.eps_to_watch, media.tag, media.kind],
+	);
+	return { ...media, url, description: "", id: Number(result.lastInsertId) };
+};
+
 export const createAnime = async (anime: Omit<Anime, "id">): Promise<Anime> => {
 	const db = await getDb();
 
@@ -27,7 +47,7 @@ export const getAllAnimes = async (): Promise<Anime[]> => {
 	const db = await getDb();
 
 	const rows = await db.select(
-		`SELECT id, title, url, image, eps_to_watch, description, tag
+		`SELECT id, title, url, image, eps_to_watch, description, tag, kind
      FROM animelist
      ORDER BY id DESC`,
 	) as Anime[];
@@ -40,6 +60,7 @@ export const getAllAnimes = async (): Promise<Anime[]> => {
 		eps_to_watch: Number(row.eps_to_watch),
 		description: String(row.description ?? ""),
 		tag: String(row.tag ?? ""),
+		kind: (row.kind ?? "anime") as Anime["kind"],
 	}));
 };
 
@@ -89,7 +110,7 @@ export const addNewSeason = async (): Promise<Anime[]> => {
 	const inserted: Anime[] = [];
 	for (const a of scraped) {
 		try {
-			const created = await createAnime(a);
+			const created = await createAnime({ ...a, kind: "anime" });
 			inserted.push(created);
 		} catch {
 			// duplicate URL → ignore (UNIQUE constraint)

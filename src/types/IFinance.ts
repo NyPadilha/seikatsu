@@ -6,6 +6,8 @@ export interface Category {
     id: number;
     name: string;
     type: CategoryType;
+    group_name: string;     // section of the plano de contas, e.g. "Alimentação"
+    sort_order: number;
 }
 
 export interface Account {
@@ -64,6 +66,37 @@ export interface BudgetGroup {
 
 export interface BudgetGroupWithCategories extends BudgetGroup {
     category_ids: number[];
+}
+
+export interface NetWorthSnapshot {
+    month: string; // "YYYY-MM"
+    assets_cents: number;
+    liabilities_cents: number;
+}
+
+// a monthly bill or income the app offers to add each month
+export interface RecurringRule {
+    id: number;
+    type: TransactionType;
+    category_id: number;
+    account_id: number;
+    value_cents: number;
+    day_of_month: number;   // 1-31, clamped to the month's length
+    start_month: string;    // "YYYY-MM"
+    end_month: string | null;
+    obs?: string | null;
+    active: 0 | 1;
+}
+
+export interface RecurringRuleWithDetails extends RecurringRule {
+    category_name: string;
+    account_name: string;
+}
+
+export interface RecurringLogEntry {
+    rule_id: number;
+    month: string;
+    transaction_id: number | null; // null = skipped that month
 }
 
 // one cell of the budget-vs-actual year matrix, straight from SQL

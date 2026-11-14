@@ -1,6 +1,6 @@
 import type { QueryResult } from "@tauri-apps/plugin-sql";
 import { getDb } from "./connection";
-import type { Account, BudgetGroup, BudgetGroupWithCategories, Category, CategoryMonthTotal, MonthlyChartData, NewTransaction, NewTransfer, Transaction, TransactionWithDetails, Transfer, TransferWithDetails } from "../../types/IFinance";
+import type { Account, BudgetGroup, BudgetGroupWithCategories, Category, CategoryMonthTotal, MonthlyChartData, NetWorthSnapshot, RecurringLogEntry, RecurringRule, RecurringRuleWithDetails, NewTransaction, NewTransfer, Transaction, TransactionWithDetails, Transfer, TransferWithDetails } from "../../types/IFinance";
 
 /* ====================== ACCOUNTS ====================== */
 
@@ -67,18 +67,22 @@ export const deleteAccount = async (id: number): Promise<void> => {
 
 export const getAllCategories = async (): Promise<Category[]> => {
     const db = await getDb();
-    return db.select<Category[]>("SELECT * FROM categories ORDER BY type ASC, name ASC");
+    return db.select<Category[]>(
+        "SELECT * FROM categories ORDER BY sort_order ASC, name ASC",
+    );
 };
 
 export const createCategory = async (
-    category: Omit<Category, "id">
-): Promise<Category> => {
+    category: Omit<Category, "id" | "sort_order">,
+): Promise<void> => {
     const db = await getDb();
-    const res: QueryResult = await db.execute(
-        "INSERT INTO categories (name, type) VALUES ($1, $2) RETURNING id",
-        [category.name, category.type]
+    // the new category lands at the end of its group
+    await db.execute(
+        `INSERT INTO categories (name, type, group_name, sort_order)
+         VALUES ($1, $2, $3,
+             (SELECT COALESCE(MAX(sort_order), 9000) + 1 FROM categories WHERE group_name = $3))`,
+        [category.name, category.type, category.group_name],
     );
-    return { ...category, id: Number(res.lastInsertId) };
 };
 
 export const deleteCategory = async (id: number): Promise<void> => {
@@ -350,3 +354,102 @@ export const getAllManualValues = async (): Promise<Record<string, number>> => {
     for (const r of rows) map[r.key] = r.value_cents;
     return map;
 };
+
+/* ====================== RECURRING ====================== */
+
+export const getRecurringRules = async (): Promise<RecurringRuleWithDetails[]> => {
+    const db = await getDb();
+    return db.select<RecurringRuleWithDetails[]>(
+        `SELECT r.*, c.name AS category_name, a.name AS account_name
+         FROM recurring_rules r
+         JOIN categories c ON c.id = r.category_id
+         JOIN accounts a ON a.id = r.account_id
+         ORDER BY r.type, r.day_of_month, r.id`,
+    );
+};
+
+export const createRecurringRule = async (
+    rule: Omit<RecurringRule, "id" | "active">,
+): Promise<void> => {
+    const db = await getDb();
+    await db.execute(
+        `INSERT INTO recurring_rules
+             (type, category_id, account_id, value_cents, day_of_month, start_month, end_month, obs)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+        [rule.type, rule.category_id, rule.account_id, rule.value_cents,
+         rule.day_of_month, rule.start_month, rule.end_month, rule.obs ?? null],
+    );
+};
+
+export const setRecurringRuleActive = async (id: number, active: 0 | 1): Promise<void> => {
+    const db = await getDb();
+    await db.execute("UPDATE recurring_rules SET active = $1 WHERE id = $2", [active, id]);
+};
+
+export const deleteRecurringRule = async (id: number): Promise<void> => {
+    const db = await getDb();
+    await db.execute("DELETE FROM recurring_rules WHERE id = $1", [id]);
+};
+
+export const getRecurringLogForMonth = async (
+    month: string,
+): Promise<RecurringLogEntry[]> => {
+    const db = await getDb();
+    return db.select<RecurringLogEntry[]>(
+        "SELECT * FROM recurring_log WHERE month = $1",
+        [month],
+    );
+};
+
+export const logRecurringMonth = async (
+    ruleId: number,
+    month: string,
+    transactionId: number | null,
+): Promise<void> => {
+    const db = await getDb();
+    await db.execute(
+        "INSERT OR REPLACE INTO recurring_log (rule_id, month, transaction_id) VALUES ($1, $2, $3)",
+        [ruleId, month, transactionId],
+    );
+};
+
+/* ====================== NET WORTH HISTORY ====================== */
+
+export const upsertNetWorthSnapshot = async (
+    month: string,
+    assetsCents: number,
+    liabilitiesCents: number,
+): Promise<void> => {
+    const db = await getDb();
+    await db.execute(
+        `INSERT INTO net_worth_snapshots (month, assets_cents, liabilities_cents)
+         VALUES ($1, $2, $3)
+         ON CONFLICT(month) DO UPDATE SET
+             assets_cents = excluded.assets_cents,
+             liabilities_cents = excluded.liabilities_cents`,
+        [month, assetsCents, liabilitiesCents],
+    );
+};
+
+export const getNetWorthSnapshots = async (): Promise<NetWorthSnapshot[]> => {
+    const db = await getDb();
+    return db.select<NetWorthSnapshot[]>(
+        "SELECT * FROM net_worth_snapshots ORDER BY month ASC",
+    );
+};
+
+/* ====================== EXPORT ====================== */
+
+export const getAllTransactionsForExport = async (): Promise<
+    (TransactionWithDetails & { group_name: string })[]
+> => {
+    const db = await getDb();
+    return db.select<(TransactionWithDetails & { group_name: string })[]>(
+        `SELECT t.*, c.name AS category_name, c.group_name, a.name AS account_name
+         FROM transactions t
+         JOIN categories c ON t.category_id = c.id
+         JOIN accounts a ON t.account_id = a.id
+         ORDER BY t.date ASC, t.id ASC`,
+    );
+};
+

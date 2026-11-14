@@ -23,6 +23,11 @@ async fn main() {
                 .build(),
         )
         .invoke_handler(tauri::generate_handler![
+            commands::backup::db_info,
+            commands::backup::backup_db,
+            commands::backup::save_text_file,
+            commands::gcal::gcal_connect,
+            commands::gcal::gcal_sync,
             commands::animelist::add_new_season_scraper,
             commands::animelist::add_new_anime_scraper,
             commands::investments::brokerage_note_reader,

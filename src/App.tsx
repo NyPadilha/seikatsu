@@ -1,5 +1,5 @@
 import type React from "react";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Route, Routes } from "react-router-dom";
 import TitleBar from "./components/TitleBar";
 import Home from "./pages/Home";
@@ -20,6 +20,14 @@ const Travels = lazy(() => import("./pages/Travels"));
 const Settings = lazy(() => import("./pages/Settings"));
 
 const App: React.FC = () => {
+	// imported lazily so launch-time sync adds nothing to the home-screen chunk
+	useEffect(() => {
+		const t = setTimeout(() => {
+			import("./services/gcalSync").then((m) => m.autoSyncGcal());
+		}, 4000);
+		return () => clearTimeout(t);
+	}, []);
+
 	return (
 		<main>
 			<TitleBar />

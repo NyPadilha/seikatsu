@@ -40,6 +40,7 @@ const RecurringModal: React.FC<RecurringModalProps> = ({
 	const [day, setDay] = useState("1");
 	const [endMonth, setEndMonth] = useState("");
 	const [obs, setObs] = useState("");
+	const [error, setError] = useState("");
 
 	const load = async () => setRules(await getRecurringRules());
 
@@ -55,13 +56,21 @@ const RecurringModal: React.FC<RecurringModalProps> = ({
 	const handleCreate = async () => {
 		const cents = brlInputToCents(valueInput);
 		if (!cents || !selectedCategory || !accountId) return;
+		const startMonth = toYYYYMM(new Date());
+		if (endMonth && endMonth < startMonth) {
+			setError(
+				`"Until" is ${endMonth}, which is already in the past — did you mean ${endMonth.replace(/^\d{4}/, String(new Date().getFullYear() + 1))}?`,
+			);
+			return;
+		}
+		setError("");
 		await createRecurringRule({
 			type,
 			category_id: selectedCategory,
 			account_id: accountId,
 			value_cents: cents,
 			day_of_month: Math.min(31, Math.max(1, Number.parseInt(day, 10) || 1)),
-			start_month: toYYYYMM(new Date()),
+			start_month: startMonth,
 			end_month: endMonth || null,
 			obs: obs || null,
 		});
@@ -221,6 +230,7 @@ const RecurringModal: React.FC<RecurringModalProps> = ({
 						onKeyDown={(e) => e.key === "Enter" && handleCreate()}
 					/>
 				</label>
+				{error && <p className="dy-rec-error">{error}</p>}
 				<button type="button" className="dy-modal-save" onClick={handleCreate}>
 					<Plus size={13} />
 					Add Recurring

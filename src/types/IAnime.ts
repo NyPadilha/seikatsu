@@ -16,6 +16,8 @@ export type Tag =
   | "sat"
   | "finished_airing";
 
+export type MediaKind = "anime" | "series" | "movie";
+
 export type Anime = {
   id: number;
   title: string;
@@ -24,6 +26,7 @@ export type Anime = {
   eps_to_watch: number;
   description: string;
   tag: string;
+  kind: MediaKind;
 }
 
 export type Values = (string | number)[];

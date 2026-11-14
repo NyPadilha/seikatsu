@@ -70,9 +70,10 @@ export const getAllGoals = async (): Promise<Goal[]> => {
 export const createGoal = async (goal: Omit<Goal, "id">): Promise<Goal> => {
 	const db = await getDb();
 	const res: QueryResult = await db.execute(
-		`INSERT INTO goals (title, deadline, completed, type)
-         VALUES ($1, $2, $3, $4) RETURNING id`,
-		[goal.title, goal.deadline ?? null, goal.completed, goal.type],
+		`INSERT INTO goals (title, deadline, completed, type, target_value, current_value, tracker)
+         VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id`,
+		[goal.title, goal.deadline ?? null, goal.completed, goal.type,
+		 goal.target_value, goal.current_value, goal.tracker],
 	);
 	return { ...goal, id: Number(res.lastInsertId) };
 };
@@ -100,6 +101,18 @@ export const updateGoal = async (
 	if (updates.type !== undefined) {
 		fields.push(`type = $${idx++}`);
 		values.push(updates.type);
+	}
+	if (updates.target_value !== undefined) {
+		fields.push(`target_value = $${idx++}`);
+		values.push(updates.target_value);
+	}
+	if (updates.current_value !== undefined) {
+		fields.push(`current_value = $${idx++}`);
+		values.push(updates.current_value);
+	}
+	if (updates.tracker !== undefined) {
+		fields.push(`tracker = $${idx++}`);
+		values.push(updates.tracker);
 	}
 	if (fields.length === 0) return;
 	values.push(id);

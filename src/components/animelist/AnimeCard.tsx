@@ -116,16 +116,20 @@ const AnimeCard: React.FC<AnimeCardProps> = ({
 					</button>
 				</div>
 
+				{anime.kind !== "anime" && (
+					<span className="an-kind">{anime.kind}</span>
+				)}
+
 				<div className="an-tools">
 					<button
 						type="button"
 						onClick={() => setIsTagModalOpen(true)}
 						aria-label="Move to another day"
 					>
-						<Menu size={10} />
+						<Menu size={12} />
 					</button>
 					<button type="button" onClick={handleDelete} aria-label="Delete">
-						<X size={10} />
+						<X size={12} />
 					</button>
 				</div>
 

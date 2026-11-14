@@ -29,6 +29,7 @@ const AddAnimeModal: React.FC<AddAnimeModalProps> = ({ onAdd, close }) => {
 				eps_to_watch: 0,
 				description: "",
 				tag: "finished_airing",
+				kind: "anime",
 			});
 
 			onAdd(anime);

@@ -2,6 +2,7 @@ import { CheckCircle2, ChevronDown, ChevronUp, Sparkles } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
 import AddAnimeModal from "../components/animelist/AddAnimeModal";
+import AddMediaModal from "../components/animelist/AddMediaModal";
 import AnimeCard from "../components/animelist/AnimeCard";
 import AnimeHeader from "../components/animelist/AnimeHeader";
 import {
@@ -52,6 +53,7 @@ const Animelist: React.FC = () => {
 	const copy = COPY.anime;
 	const [animes, setAnimes] = useState<Anime[]>([]);
 	const [isAddAnimeModalOpen, setIsAddAnimeModalOpen] = useState(false);
+	const [isAddMediaModalOpen, setIsAddMediaModalOpen] = useState(false);
 	const [fetchingSeason, setFetchingSeason] = useState(false);
 	const [alone, setAlone] = useState<boolean>(
 		() => localStorage.getItem("alone") === "true",
@@ -134,11 +136,18 @@ const Animelist: React.FC = () => {
 					close={() => setIsAddAnimeModalOpen(false)}
 				/>
 			)}
+			{isAddMediaModalOpen && (
+				<AddMediaModal
+					onAdd={(media) => setAnimes((prev) => [...prev, media])}
+					close={() => setIsAddMediaModalOpen(false)}
+				/>
+			)}
 
 			<AnimeHeader
 				fetching={fetchingSeason}
 				onNewSeason={handleAddNewSeason}
 				onAdd={() => setIsAddAnimeModalOpen(true)}
+				onAddMedia={() => setIsAddMediaModalOpen(true)}
 			/>
 
 			<div className="an-content">

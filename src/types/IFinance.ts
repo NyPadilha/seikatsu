@@ -68,6 +68,12 @@ export interface BudgetGroupWithCategories extends BudgetGroup {
     category_ids: number[];
 }
 
+export interface NetWorthSnapshot {
+    month: string; // "YYYY-MM"
+    assets_cents: number;
+    liabilities_cents: number;
+}
+
 // a monthly bill or income the app offers to add each month
 export interface RecurringRule {
     id: number;

@@ -899,5 +899,34 @@ pub fn all_migrations() -> Vec<Migration> {
             "#,
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 21,
+            description: "net worth snapshots and watchlist kinds",
+            sql: r#"
+                CREATE TABLE IF NOT EXISTS net_worth_snapshots (
+                    month             TEXT PRIMARY KEY,
+                    assets_cents      INTEGER NOT NULL,
+                    liabilities_cents INTEGER NOT NULL
+                );
+
+                ALTER TABLE animelist ADD COLUMN kind TEXT NOT NULL DEFAULT 'anime';
+            "#,
+            kind: MigrationKind::Up,
+        },
+        Migration {
+            version: 22,
+            description: "measurable goals and app settings",
+            sql: r#"
+                ALTER TABLE goals ADD COLUMN target_value REAL;
+                ALTER TABLE goals ADD COLUMN current_value REAL NOT NULL DEFAULT 0;
+                ALTER TABLE goals ADD COLUMN tracker TEXT;
+
+                CREATE TABLE IF NOT EXISTS app_settings (
+                    key   TEXT PRIMARY KEY,
+                    value TEXT NOT NULL
+                );
+            "#,
+            kind: MigrationKind::Up,
+        },
     ]
 }

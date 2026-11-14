@@ -1,4 +1,4 @@
-import { CloudDownload, Plus, Tv } from "lucide-react";
+import { Clapperboard, CloudDownload, Plus, Tv } from "lucide-react";
 import type React from "react";
 import { COPY } from "../../services/copy";
 
@@ -6,12 +6,14 @@ interface AnimeHeaderProps {
 	fetching: boolean;
 	onNewSeason: () => void;
 	onAdd: () => void;
+	onAddMedia: () => void;
 }
 
 const AnimeHeader: React.FC<AnimeHeaderProps> = ({
 	fetching,
 	onNewSeason,
 	onAdd,
+	onAddMedia,
 }) => {
 	const copy = COPY.anime;
 
@@ -37,6 +39,10 @@ const AnimeHeader: React.FC<AnimeHeaderProps> = ({
 				>
 					<CloudDownload size={12} />
 					{fetching ? "Fetching..." : "Get New Season"}
+				</button>
+				<button type="button" className="an-btn" onClick={onAddMedia}>
+					<Clapperboard size={12} />
+					Add Series/Movie
 				</button>
 				<button type="button" className="an-btn is-primary" onClick={onAdd}>
 					<Plus size={12} />

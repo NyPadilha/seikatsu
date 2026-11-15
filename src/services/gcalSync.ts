@@ -13,19 +13,17 @@ import { computeTaxMonths, DARF_MINIMUM_CENTS } from "./taxHelper";
 import type { Book } from "../types/IBooks";
 import type { Medication } from "../types/IHealth";
 
-export interface GcalEvent {
+interface GcalEvent {
 	id: string;
 	title: string;
 	date: string; // "YYYY-MM-DD"
-	end_date: string; // exclusive for all-day events; end day for timed ones
+	end_date: string; // exclusive, "YYYY-MM-DD"
 	description: string;
-	time?: string; // "HH:MM" -> timed event; absent -> all-day
-	end_time?: string;
 	recurrence?: string; // RRULE; the event repeats until the app stops sending it
 }
 
 // a checkable Google Task (medicines, reading); tasks can be ticked off
-export interface GcalTask {
+interface GcalTask {
 	key: string; // stable marker, e.g. "med3:2026-11-14"
 	title: string;
 	due: string; // "YYYY-MM-DD"

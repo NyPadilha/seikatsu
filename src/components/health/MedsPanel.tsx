@@ -122,7 +122,6 @@ const MedsPanel: React.FC = () => {
 						/>
 						<input
 							type="text"
-							className="is-dose"
 							placeholder="Dose (optional)"
 							value={dose}
 							onChange={(e) => setDose(e.target.value)}

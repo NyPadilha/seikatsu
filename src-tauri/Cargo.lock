@@ -4153,13 +4153,16 @@ dependencies = [
 name = "seikatsu"
 version = "0.1.0"
 dependencies = [
+ "base64 0.22.1",
  "dirs 5.0.1",
  "pdf-extract",
+ "rand 0.8.6",
  "regex",
  "reqwest 0.12.28",
  "scraper",
  "serde",
  "serde_json",
+ "sha2",
  "tauri",
  "tauri-build",
  "tauri-plugin-dialog",

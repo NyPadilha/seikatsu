@@ -928,5 +928,21 @@ pub fn all_migrations() -> Vec<Migration> {
             "#,
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 23,
+            description: "medications and supplements",
+            sql: r#"
+                CREATE TABLE IF NOT EXISTS medications (
+                    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+                    name        TEXT NOT NULL,
+                    dose        TEXT,
+                    time        TEXT,
+                    frequency   TEXT NOT NULL DEFAULT 'daily',
+                    day_of_week INTEGER,
+                    active      INTEGER NOT NULL DEFAULT 1
+                );
+            "#,
+            kind: MigrationKind::Up,
+        },
     ]
 }

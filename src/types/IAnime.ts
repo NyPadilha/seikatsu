@@ -16,7 +16,7 @@ export type Tag =
   | "sat"
   | "finished_airing";
 
-export type MediaKind = "anime" | "series" | "movie";
+type MediaKind = "anime" | "series" | "movie";
 
 export type Anime = {
   id: number;

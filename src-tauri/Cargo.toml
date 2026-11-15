@@ -23,4 +23,7 @@ regex = "1.10.2"
 pdf-extract = "0.7.5"
 dirs = "5.0"
 tauri-plugin-dialog = "2"
+rand = "0.8"
+sha2 = "0.10"
+base64 = "0.22"
 

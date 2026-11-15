@@ -17,7 +17,7 @@
 
 import type { Paper, Trade } from "../types/IFinance";
 
-export const STOCK_EXEMPTION_CENTS = 2_000_000; // R$ 20.000,00 sold per month
+const STOCK_EXEMPTION_CENTS = 2_000_000; // R$ 20.000,00 sold per month
 export const DARF_MINIMUM_CENTS = 1_000; // R$ 10,00
 
 type Bucket = "stock" | "etf" | "fii";

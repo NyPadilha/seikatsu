@@ -6,7 +6,10 @@
 // frontend stores. `gcal_sync` upserts all-day events into a calendar named
 // "Seikatsu", using deterministic event ids so re-syncing never duplicates.
 
+use base64::Engine;
+use rand::RngCore;
 use serde::{Deserialize, Serialize};
+use sha2::{Digest, Sha256};
 use std::collections::{HashMap, HashSet};
 use std::io::{Read, Write};
 use std::net::TcpListener;
@@ -23,12 +26,8 @@ pub struct GcalEvent {
     pub id: String,          // stable app id, e.g. "travel3" or "darf202611"
     pub title: String,
     pub date: String,        // "YYYY-MM-DD"
-    pub end_date: String,    // exclusive for all-day; end day for timed events
+    pub end_date: String,    // exclusive, "YYYY-MM-DD"
     pub description: String,
-    #[serde(default)]
-    pub time: String,        // "HH:MM" start -> timed event; empty -> all-day
-    #[serde(default)]
-    pub end_time: String,    // "HH:MM" end, paired with end_date
     #[serde(default)]
     pub recurrence: String,  // RRULE, e.g. "RRULE:FREQ=DAILY"; empty -> one-off
 }
@@ -42,6 +41,13 @@ pub struct GcalTask {
 }
 
 const TOKEN_URL: &str = "https://oauth2.googleapis.com/token";
+
+// 32 random bytes as base64url (no padding): valid for PKCE verifiers and state
+fn random_b64() -> String {
+    let mut buf = [0u8; 32];
+    rand::thread_rng().fill_bytes(&mut buf);
+    base64::engine::general_purpose::URL_SAFE_NO_PAD.encode(buf)
+}
 
 // Google event ids only allow the base32hex alphabet (a-v, 0-9)
 fn event_id(raw: &str) -> String {
@@ -57,30 +63,13 @@ fn event_id(raw: &str) -> String {
 }
 
 fn event_body(ev: &GcalEvent, tz: &str, id: &str) -> serde_json::Value {
-    let (start, end) = if ev.time.is_empty() {
-        (
-            serde_json::json!({ "date": ev.date, "timeZone": tz }),
-            serde_json::json!({ "date": ev.end_date, "timeZone": tz }),
-        )
-    } else {
-        (
-            serde_json::json!({
-                "dateTime": format!("{}T{}:00", ev.date, ev.time),
-                "timeZone": tz,
-            }),
-            serde_json::json!({
-                "dateTime": format!("{}T{}:00", ev.end_date, ev.end_time),
-                "timeZone": tz,
-            }),
-        )
-    };
     let mut body = serde_json::json!({
         "id": id,
         "status": "confirmed",
         "summary": ev.title,
         "description": ev.description,
-        "start": start,
-        "end": end,
+        "start": { "date": ev.date, "timeZone": tz },
+        "end": { "date": ev.end_date, "timeZone": tz },
     });
     if !ev.recurrence.is_empty() {
         body["recurrence"] = serde_json::json!([ev.recurrence]);
@@ -91,9 +80,6 @@ fn event_body(ev: &GcalEvent, tz: &str, id: &str) -> serde_json::Value {
 // true when the calendar already holds exactly what we would write, so the
 // sync can skip the request entirely (keeps repeated launches nearly free)
 fn event_matches(item: &serde_json::Value, ev: &GcalEvent) -> bool {
-    if !ev.time.is_empty() {
-        return false; // timed events are rare: just rewrite them
-    }
     let rec_ok = if ev.recurrence.is_empty() {
         item["recurrence"].as_array().map_or(true, |a| a.is_empty())
     } else {
@@ -117,16 +103,25 @@ pub async fn gcal_connect(client_id: String, client_secret: String) -> Result<St
     let port = listener.local_addr().map_err(|e| e.to_string())?.port();
     let redirect = format!("http://127.0.0.1:{port}");
 
+    // PKCE + state: the code only works together with our secret verifier, and
+    // a forged request to the loopback port is rejected on the state check
+    let verifier = random_b64();
+    let challenge = base64::engine::general_purpose::URL_SAFE_NO_PAD
+        .encode(Sha256::digest(verifier.as_bytes()));
+    let state = random_b64();
+
     let auth_url = format!(
         "https://accounts.google.com/o/oauth2/v2/auth?client_id={client_id}\
          &redirect_uri=http%3A%2F%2F127.0.0.1%3A{port}\
          &response_type=code&access_type=offline&prompt=consent\
+         &state={state}&code_challenge={challenge}&code_challenge_method=S256\
          &scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar%20\
          https%3A%2F%2Fwww.googleapis.com%2Fauth%2Ftasks"
     );
     tauri_plugin_opener::open_url(&auth_url, None::<&str>).map_err(|e| e.to_string())?;
 
     // wait for Google to redirect the browser back to us
+    let expected_state = state;
     let code = tauri::async_runtime::spawn_blocking(move || -> Result<String, String> {
         let (mut stream, _) = listener.accept().map_err(|e| e.to_string())?;
         let mut buf = [0u8; 4096];
@@ -140,12 +135,18 @@ pub async fn gcal_connect(client_id: String, client_secret: String) -> Result<St
             .and_then(|path| path.split_once('?'))
             .map(|(_, q)| q)
             .unwrap_or_default();
-        let code = query
-            .split('&')
-            .find_map(|kv| kv.strip_prefix("code="))
-            .map(str::to_string);
+        let mut code = None;
+        let mut got_state = None;
+        for kv in query.split('&') {
+            if let Some(v) = kv.strip_prefix("code=") {
+                code = Some(v.to_string());
+            } else if let Some(v) = kv.strip_prefix("state=") {
+                got_state = Some(v.to_string());
+            }
+        }
+        let ok = code.is_some() && got_state.as_deref() == Some(expected_state.as_str());
 
-        let body = if code.is_some() {
+        let body = if ok {
             "Connected! You can close this tab and go back to Seikatsu."
         } else {
             "Authorization was denied. You can close this tab."
@@ -158,7 +159,10 @@ pub async fn gcal_connect(client_id: String, client_secret: String) -> Result<St
             )
             .as_bytes(),
         );
-        code.ok_or_else(|| "authorization denied".to_string())
+        if !ok {
+            return Err("authorization denied (or the redirect did not match this attempt)".to_string());
+        }
+        Ok(code.unwrap_or_default())
     })
     .await
     .map_err(|e| e.to_string())??;
@@ -168,6 +172,7 @@ pub async fn gcal_connect(client_id: String, client_secret: String) -> Result<St
         .post(TOKEN_URL)
         .form(&[
             ("code", code.as_str()),
+            ("code_verifier", verifier.as_str()),
             ("client_id", client_id.as_str()),
             ("client_secret", client_secret.as_str()),
             ("redirect_uri", redirect.as_str()),

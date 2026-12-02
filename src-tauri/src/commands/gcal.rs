@@ -32,10 +32,10 @@ pub struct GcalEvent {
     pub recurrence: String,  // RRULE, e.g. "RRULE:FREQ=DAILY"; empty -> one-off
 }
 
-// a checkable Google Task (medicines); tasks can be ticked off, events cannot
+// a checkable Google Task (reading pace); tasks can be ticked off, events cannot
 #[derive(Serialize, Deserialize, Clone)]
 pub struct GcalTask {
-    pub key: String,   // stable marker, e.g. "med3:2026-11-14"
+    pub key: String,   // stable marker, e.g. "book12:2026-11-14"
     pub title: String,
     pub due: String,   // "YYYY-MM-DD"
 }
@@ -301,7 +301,7 @@ struct ExistingTask {
     pending: bool,
 }
 
-// Medicines and reading sync as Google Tasks so they can be ticked off. A task
+// The reading pace syncs as Google Tasks so it can be ticked off. A task
 // is matched by the "sk:<key>" marker in its notes; completed or user-deleted
 // ones are never recreated, pending titles are refreshed when the app's text
 // changes (e.g. the reading pace), and pending ones the app no longer wants

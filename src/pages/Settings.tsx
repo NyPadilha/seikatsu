@@ -178,9 +178,9 @@ const Settings: React.FC = () => {
 				</h2>
 				<p>
 					Mirrors trips, goal deadlines, DARF due dates and the week planner
-					workouts into a "Seikatsu" calendar, and medicines &amp; supplements
-					plus your daily reading pace into a "Seikatsu" Google Tasks list you
-					can tick off right in Google Calendar. Money stays out of the
+					workouts into a "Seikatsu" calendar, and your daily reading pace into
+					a "Seikatsu" Google Tasks list you can tick off right in Google
+					Calendar. Money stays out of the
 					calendar. Re-syncing updates and removes entries so everything
 					always matches the app, and the app also syncs itself when it
 					opens.{" "}
@@ -197,7 +197,7 @@ const Settings: React.FC = () => {
 						<li>Open console.cloud.google.com and create a project (any name).</li>
 						<li>
 							APIs &amp; Services → Library → enable "Google Calendar API"
-							and "Google Tasks API" (medicines sync as checkable tasks).
+							and "Google Tasks API" (the reading pace syncs as checkable tasks).
 						</li>
 						<li>
 							APIs &amp; Services → OAuth consent screen → External → fill the

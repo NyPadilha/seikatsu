@@ -928,6 +928,8 @@ pub fn all_migrations() -> Vec<Migration> {
             "#,
             kind: MigrationKind::Up,
         },
+        // the medications feature was removed, but an applied migration can't be:
+        // the SQL plugin refuses to start when one goes missing
         Migration {
             version: 23,
             description: "medications and supplements",

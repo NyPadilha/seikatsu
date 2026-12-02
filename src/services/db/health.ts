@@ -1,5 +1,5 @@
 import { getDb } from "./connection";
-import type { BioAgeLog, BodyMetric, Medication } from "../../types/IHealth";
+import type { BioAgeLog, BodyMetric } from "../../types/IHealth";
 
 // ─── body metrics ─────────────────────────────────────────────────────────────
 
@@ -72,40 +72,4 @@ export const upsertBioAgeLog = async (
 export const deleteBioAgeLog = async (id: number): Promise<void> => {
 	const db = await getDb();
 	await db.execute("DELETE FROM bioage_logs WHERE id = $1", [id]);
-};
-
-// ─── medications & supplements ─────────────────────────────────────────────────
-
-export const getAllMedications = async (): Promise<Medication[]> => {
-	const db = await getDb();
-	return db.select<Medication[]>(
-		"SELECT * FROM medications ORDER BY active DESC, time IS NULL, time ASC, name ASC",
-	);
-};
-
-export const createMedication = async (
-	med: Omit<Medication, "id" | "active">,
-): Promise<void> => {
-	const db = await getDb();
-	await db.execute(
-		`INSERT INTO medications (name, dose, time, frequency, day_of_week)
-         VALUES ($1, $2, $3, $4, $5)`,
-		[med.name, med.dose, med.time, med.frequency, med.day_of_week],
-	);
-};
-
-export const setMedicationActive = async (
-	id: number,
-	active: boolean,
-): Promise<void> => {
-	const db = await getDb();
-	await db.execute("UPDATE medications SET active = $1 WHERE id = $2", [
-		active ? 1 : 0,
-		id,
-	]);
-};
-
-export const deleteMedication = async (id: number): Promise<void> => {
-	const db = await getDb();
-	await db.execute("DELETE FROM medications WHERE id = $1", [id]);
 };

@@ -16,15 +16,3 @@ export interface BioAgeLog {
     push_ups: number | null;
     estimated_age: number | null;
 }
-
-export type MedFrequency = "daily" | "weekly";
-
-export interface Medication {
-    id: number;
-    name: string;
-    dose: string | null;
-    time: string | null; // "HH:MM"; null = all-day
-    frequency: MedFrequency;
-    day_of_week: number | null; // 0 (Sunday) - 6, weekly only
-    active: number;
-}

@@ -4,14 +4,12 @@ import { toDateStr, WEEKDAYS_SHORT } from "./dates";
 import { getAppSetting, setAppSetting } from "./db/appSettings";
 import { getAllBooks } from "./db/books";
 import { getAllGoals } from "./db/goals";
-import { getAllMedications } from "./db/health";
 import { getAllPapers, getAllTrades } from "./db/investments";
 import { getAllWorkouts } from "./db/training";
 import { getAllTravels } from "./db/travels";
 import { centsToBrl } from "./formats";
 import { computeTaxMonths, DARF_MINIMUM_CENTS } from "./taxHelper";
 import type { Book } from "../types/IBooks";
-import type { Medication } from "../types/IHealth";
 
 interface GcalEvent {
 	id: string;
@@ -22,9 +20,9 @@ interface GcalEvent {
 	recurrence?: string; // RRULE; the event repeats until the app stops sending it
 }
 
-// a checkable Google Task (medicines, reading); tasks can be ticked off
+// a checkable Google Task (reading pace); tasks can be ticked off
 interface GcalTask {
-	key: string; // stable marker, e.g. "med3:2026-11-14"
+	key: string; // stable marker, e.g. "book12:2026-11-14"
 	title: string;
 	due: string; // "YYYY-MM-DD"
 }
@@ -70,26 +68,10 @@ const readWeekPlan = (): Record<string, string> => {
 	}
 };
 
-// one checkable task per dose / reading day for the coming days
-const buildTasks = (meds: Medication[], books: Book[]): GcalTask[] => {
+// one checkable task per reading day for the coming days
+const buildTasks = (books: Book[]): GcalTask[] => {
 	const tasks: GcalTask[] = [];
 	const today = toDateStr();
-
-	for (const med of meds) {
-		if (med.active !== 1) continue;
-		const title = [med.time, med.dose ? `${med.name} (${med.dose})` : med.name]
-			.filter(Boolean)
-			.join(" · ");
-		for (let i = 0; i < TASK_WINDOW_DAYS; i++) {
-			const date = addDays(today, i);
-			if (
-				med.frequency === "weekly" &&
-				new Date(`${date}T12:00:00`).getDay() !== (med.day_of_week ?? 0)
-			)
-				continue;
-			tasks.push({ key: `med${med.id}:${date}`, title, due: date });
-		}
-	}
 
 	// daily reading pace from the Books calculators; pending titles are
 	// refreshed on later syncs as the pace changes
@@ -123,13 +105,12 @@ const buildEvents = async (): Promise<{
 	events: GcalEvent[];
 	tasks: GcalTask[];
 }> => {
-	const [travels, goals, trades, papers, meds, workouts, books] =
+	const [travels, goals, trades, papers, workouts, books] =
 		await Promise.all([
 			getAllTravels(),
 			getAllGoals(),
 			getAllTrades(),
 			getAllPapers(),
-			getAllMedications(),
 			getAllWorkouts(),
 			getAllBooks(),
 		]);
@@ -192,7 +173,7 @@ const buildEvents = async (): Promise<{
 		});
 	});
 
-	return { events, tasks: buildTasks(meds, books) };
+	return { events, tasks: buildTasks(books) };
 };
 
 /** full sync; returns what was pushed, or null when not connected */

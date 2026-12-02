@@ -9,7 +9,6 @@ import {
 	MetricsTable,
 	ReferenceTable,
 } from "../components/health/HealthTables";
-import MedsPanel from "../components/health/MedsPanel";
 import MetricsModal from "../components/health/MetricsModal";
 import {
 	deleteBioAgeLog,
@@ -58,7 +57,6 @@ const Health: React.FC = () => {
 
 			<div className="hl-content">
 				<HealthStats latest={latest} latestBio={latestBio} />
-			<MedsPanel />
 				<HealthCharts metrics={metrics} bioLogs={bioLogs} />
 
 				<div className="hl-tables">

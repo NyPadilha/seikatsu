@@ -3,6 +3,8 @@ import { useState } from "react";
 
 interface EditableCellProps {
 	value: string;
+	// what the cell shows when it isn't being edited, if not the value itself
+	display?: string;
 	onSave: (val: string) => void;
 	className?: string;
 	placeholder?: string;
@@ -11,6 +13,7 @@ interface EditableCellProps {
 
 const EditableCell: React.FC<EditableCellProps> = ({
 	value,
+	display,
 	onSave,
 	className,
 	placeholder,
@@ -27,6 +30,7 @@ const EditableCell: React.FC<EditableCellProps> = ({
 	if (editing) {
 		return (
 			<input
+				autoFocus
 				type={type}
 				step={type === "number" ? "0.01" : undefined}
 				value={draft}
@@ -53,7 +57,7 @@ const EditableCell: React.FC<EditableCellProps> = ({
 				setEditing(true);
 			}}
 		>
-			{value || <span className="gl-placeholder">{placeholder}</span>}
+			{(display ?? value) || <span className="gl-placeholder">{placeholder}</span>}
 		</button>
 	);
 };

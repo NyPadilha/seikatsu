@@ -128,7 +128,7 @@ const AddMonthModal: React.FC<AddMonthModalProps> = ({ onSave, onClose }) => {
 	return (
 		<div className="dy-modal-backdrop" onClick={onClose}>
 			<div className="dy-modal is-wide" onClick={(e) => e.stopPropagation()}>
-				<button type="button" className="dy-modal-close" onClick={onClose}>
+				<button type="button" className="dy-modal-close" onClick={onClose} aria-label="Close">
 					<X size={14} />
 				</button>
 				<h2 className="dy-modal-title">Add Month</h2>

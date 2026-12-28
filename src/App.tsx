@@ -4,7 +4,7 @@ import { Route, Routes } from "react-router-dom";
 import TitleBar from "./components/TitleBar";
 import Home from "./pages/Home";
 
-// Each page (and heavy libraries like recharts / leaflet) is split into its own
+// Each page (and heavy libraries like leaflet) is split into its own
 // chunk, so starting the app only parses what the home screen needs.
 const Animelist = lazy(() => import("./pages/Animelist"));
 const Books = lazy(() => import("./pages/Books"));

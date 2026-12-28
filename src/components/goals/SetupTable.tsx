@@ -17,6 +17,9 @@ interface SetupTableProps {
 }
 
 const money = (cents: number) => (cents / 100).toFixed(2);
+// the column says R$; the figure is written the Brazilian way, 30.000,00
+const shown = (cents: number) =>
+	(cents / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 const SetupTable: React.FC<SetupTableProps> = ({ items, onChange }) => {
 	const copy = COPY.goals;
@@ -117,6 +120,7 @@ const SetupTable: React.FC<SetupTableProps> = ({ items, onChange }) => {
 								<td className="num">
 									<EditableCell
 										value={money(item.target_price_cents)}
+										display={shown(item.target_price_cents)}
 										onSave={(v) =>
 											update(item.id, {
 												target_price_cents: brlInputToCents(v) || 0,
@@ -128,6 +132,7 @@ const SetupTable: React.FC<SetupTableProps> = ({ items, onChange }) => {
 								<td className="num">
 									<EditableCell
 										value={money(item.paid_cents)}
+										display={shown(item.paid_cents)}
 										onSave={(v) =>
 											update(item.id, { paid_cents: brlInputToCents(v) || 0 })
 										}

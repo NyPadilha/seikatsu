@@ -1,4 +1,5 @@
 @use "kit" as *;
+@use "materials" as *;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Books, in both themes: the two pace calculators at the side; the reading
@@ -247,9 +248,21 @@
     display: block;
   }
 
-  // the library
+  // the library: its head and its column names stay under the title bar while
+  // the books run on beneath them (the page measures the head for the names)
   .bk-list-head {
+    position: sticky;
+    top: 36px;
+    z-index: 3;
     flex-wrap: wrap;
+    margin: -12px 0 0;
+    padding: 12px 0 14px;
+  }
+
+  .bk-table thead th {
+    position: sticky;
+    top: calc(36px + var(--bk-head-h, 0px));
+    z-index: 2;
   }
 
   .bk-filters {
@@ -623,6 +636,21 @@
     border-left: 1px solid var(--c-edge);
   }
 
+  .bk-list-head,
+  .bk-table thead th {
+    background-color: var(--c-stone-2);
+  }
+
+  .bk-table thead th {
+    box-shadow: inset 0 -1px 0 var(--c-edge);
+  }
+
+  .bk-list.is-stuck .bk-table thead th {
+    box-shadow:
+      inset 0 -1px 0 var(--c-edge),
+      0 12px 16px -12px rgba(0, 0, 0, 0.7);
+  }
+
   .bk-table {
     @include c-table;
 
@@ -946,6 +974,23 @@
   .bk-filter-group.is-dates {
     padding-left: 28px;
     border-left: 1px solid var(--s-red-line);
+  }
+
+  .bk-list-head,
+  .bk-table thead th {
+    background-color: var(--s-vellum);
+    background-image: $vellum-texture;
+    background-attachment: fixed;
+  }
+
+  .bk-table thead th {
+    box-shadow: inset 0 -1px 0 rgba(168, 48, 31, 0.55);
+  }
+
+  .bk-list.is-stuck .bk-table thead th {
+    box-shadow:
+      inset 0 -1px 0 rgba(168, 48, 31, 0.55),
+      0 10px 14px -12px rgba(60, 40, 20, 0.55);
   }
 
   .bk-table {

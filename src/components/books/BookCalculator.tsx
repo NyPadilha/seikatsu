@@ -68,7 +68,7 @@ const BookCalculator: React.FC<Props> = ({ id = "1", books = [] }) => {
 					/>
 				</label>
 				<label>
-					<span>{n === 1 ? "Pages a day (pace)" : "Pages a day"}</span>
+					<span>Pages a day</span>
 					<input
 						type="number"
 						value={state.pagesPerDay}

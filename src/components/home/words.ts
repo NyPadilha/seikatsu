@@ -60,5 +60,3 @@ export const ordinal = (n: number): string => {
 	return `${n}${s}`;
 };
 
-/** capitalise the first letter */
-export const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);

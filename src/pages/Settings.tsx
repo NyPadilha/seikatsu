@@ -1,20 +1,14 @@
-import { invoke } from "@tauri-apps/api/core";
 import { getVersion } from "@tauri-apps/api/app";
+import { invoke } from "@tauri-apps/api/core";
 import { save } from "@tauri-apps/plugin-dialog";
-import {
-	CalendarDays,
-	Database,
-	FileDown,
-	KeyRound,
-	Settings as Gear,
-} from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
+import PageTitle from "../components/art/PageTitle";
+import { MONTHS, toDateStr } from "../services/dates";
 import { getAppSetting, setAppSetting } from "../services/db/appSettings";
 import { getAllTransactionsForExport } from "../services/db/finance";
-import { getBrapiToken, setBrapiToken } from "../services/investmentsHelper";
 import { syncGcal } from "../services/gcalSync";
-import { toDateStr } from "../services/dates";
+import { getBrapiToken, setBrapiToken } from "../services/investmentsHelper";
 
 const mb = (bytes: number) => `${(bytes / 1_048_576).toFixed(2)} MB`;
 
@@ -23,13 +17,35 @@ const csvCell = (v: string | number | null) => {
 	return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
 
+/** "28 Dec 2026, 14:05", the same in any system language */
+const stamp = (d: Date) =>
+	`${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}, ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+
+type Note = { text: string; tone: "ok" | "warn" | "wait" };
+
+/** what the last action came to, said under the tools that started it */
+const Notice: React.FC<{ note: Note | null }> = ({ note }) =>
+	note ? (
+		<p className={`st-note is-${note.tone}`} role="status">
+			{note.text}
+		</p>
+	) : null;
+
+// what the calendar mirrors, and as what
+const MIRRORS: [string, string][] = [
+	["Trips", "events"],
+	["Goal deadlines", "events"],
+	["DARF due dates", "events"],
+	["Week planner workouts", "events"],
+	["Daily reading pace", "tasks to tick off"],
+];
+
 const Settings: React.FC = () => {
-	const [info, setInfo] = useState<{ path: string; size_bytes: number } | null>(
-		null,
-	);
+	const [info, setInfo] = useState<{ path: string; size_bytes: number } | null>(null);
 	const [version, setVersion] = useState("");
 	const [token, setToken] = useState(getBrapiToken());
-	const [status, setStatus] = useState("");
+	const [fileNote, setFileNote] = useState<Note | null>(null);
+	const [calNote, setCalNote] = useState<Note | null>(null);
 	const [gcalId, setGcalId] = useState("");
 	const [gcalSecret, setGcalSecret] = useState("");
 	const [gcalConnected, setGcalConnected] = useState(false);
@@ -47,9 +63,7 @@ const Settings: React.FC = () => {
 		getAppSetting("gcal_client_secret").then((v) => setGcalSecret(v ?? ""));
 		getAppSetting("gcal_refresh_token").then((v) => setGcalConnected(!!v));
 		getAppSetting("gcal_auto_sync").then((v) => setAutoSync(v !== "0"));
-		getAppSetting("gcal_last_sync").then(
-			(v) => v && setLastSync(new Date(v).toLocaleString()),
-		);
+		getAppSetting("gcal_last_sync").then((v) => v && setLastSync(stamp(new Date(v))));
 	}, []);
 
 	const backup = async () => {
@@ -60,9 +74,9 @@ const Settings: React.FC = () => {
 		if (!dest) return;
 		try {
 			const bytes = await invoke<number>("backup_db", { dest });
-			setStatus(`Backup saved (${mb(bytes)}).`);
+			setFileNote({ text: `Backup saved (${mb(bytes)}).`, tone: "ok" });
 		} catch (e) {
-			setStatus(`Backup failed: ${e}`);
+			setFileNote({ text: `Backup failed: ${e}`, tone: "warn" });
 		}
 	};
 
@@ -91,9 +105,9 @@ const Settings: React.FC = () => {
 				dest,
 				content: [header, ...body].join("\n"),
 			});
-			setStatus(`Exported ${rows.length} transactions.`);
+			setFileNote({ text: `Exported ${rows.length} transactions.`, tone: "ok" });
 		} catch (e) {
-			setStatus(`Export failed: ${e}`);
+			setFileNote({ text: `Export failed: ${e}`, tone: "warn" });
 		}
 	};
 
@@ -104,11 +118,11 @@ const Settings: React.FC = () => {
 
 	const connect = async () => {
 		if (!gcalId.trim() || !gcalSecret.trim()) {
-			setStatus("Fill in the OAuth client id and secret first.");
+			setCalNote({ text: "Fill in the OAuth client ID and secret first.", tone: "warn" });
 			return;
 		}
 		setBusy(true);
-		setStatus("Waiting for Google in your browser…");
+		setCalNote({ text: "Waiting for Google in your browser…", tone: "wait" });
 		try {
 			await saveGcalCreds(gcalId, gcalSecret);
 			const refresh = await invoke<string>("gcal_connect", {
@@ -117,9 +131,9 @@ const Settings: React.FC = () => {
 			});
 			await setAppSetting("gcal_refresh_token", refresh);
 			setGcalConnected(true);
-			setStatus("Google Calendar connected.");
+			setCalNote({ text: "Google Calendar connected.", tone: "ok" });
 		} catch (e) {
-			setStatus(`Connection failed: ${e}`);
+			setCalNote({ text: `Connection failed: ${e}`, tone: "warn" });
 		} finally {
 			setBusy(false);
 		}
@@ -127,16 +141,17 @@ const Settings: React.FC = () => {
 
 	const sync = async () => {
 		setBusy(true);
-		setStatus("Building and syncing events…");
+		setCalNote({ text: "Building and syncing events…", tone: "wait" });
 		try {
 			const r = await syncGcal();
 			if (r === null) throw new Error("not connected");
-			setLastSync(new Date().toLocaleString());
-			setStatus(
-				`Synced ${r.events} events and ${r.tasks} tasks. If you don't see them, tick "Seikatsu" and "Tasks" in Google Calendar's sidebar.`,
-			);
+			setLastSync(stamp(new Date()));
+			setCalNote({
+				text: `Synced ${r.events} events and ${r.tasks} tasks. If you don't see them, tick "Seikatsu" and "Tasks" in Google Calendar's sidebar.`,
+				tone: "ok",
+			});
 		} catch (e) {
-			setStatus(`Sync failed: ${e}`);
+			setCalNote({ text: `Sync failed: ${e}`, tone: "warn" });
 		} finally {
 			setBusy(false);
 		}
@@ -144,159 +159,172 @@ const Settings: React.FC = () => {
 
 	return (
 		<main id="settings-v2">
-			<h1>
-				<Gear size={16} />
-				Settings
-			</h1>
-
-			<section className="st-card">
-				<h2>
-					<Database size={13} />
-					Backup
-				</h2>
-				<p>
-					Everything lives in one SQLite file
-					{info ? ` (${mb(info.size_bytes)})` : ""}. Copy it somewhere safe
-					regularly — there is no cloud behind it.
-				</p>
-				{info && <code>{info.path}</code>}
-				<div className="st-actions">
-					<button type="button" className="is-primary" onClick={backup}>
-						Backup database…
-					</button>
-					<button type="button" onClick={exportCsv}>
-						<FileDown size={12} />
-						Export transactions CSV…
-					</button>
+			<header className="st-header">
+				<PageTitle title="Settings" />
+				<div className="st-stats">
+					<div>
+						<span>Database</span>
+						<strong>{info ? mb(info.size_bytes) : "—"}</strong>
+					</div>
+					<div>
+						<span>Version</span>
+						<strong>{version ? `v${version}` : "—"}</strong>
+					</div>
 				</div>
-			</section>
+			</header>
 
-			<section className="st-card">
-				<h2>
-					<CalendarDays size={13} />
-					Google Calendar
-				</h2>
-				<p>
-					Mirrors trips, goal deadlines, DARF due dates and the week planner
-					workouts into a "Seikatsu" calendar, and your daily reading pace into
-					a "Seikatsu" Google Tasks list you can tick off right in Google
-					Calendar. Money stays out of the
-					calendar. Re-syncing updates and removes entries so everything
-					always matches the app, and the app also syncs itself when it
-					opens.{" "}
-					<button
-						type="button"
-						className="st-link"
-						onClick={() => setShowHowTo(!showHowTo)}
-					>
-						{showHowTo ? "Hide setup" : "How do I set this up?"}
-					</button>
-				</p>
-				{showHowTo && (
-					<ol className="st-steps">
-						<li>Open console.cloud.google.com and create a project (any name).</li>
-						<li>
-							APIs &amp; Services → Library → enable "Google Calendar API"
-							and "Google Tasks API" (the reading pace syncs as checkable tasks).
-						</li>
-						<li>
-							APIs &amp; Services → OAuth consent screen → External → fill the
-							app name and your email → add yourself under Test users.
-						</li>
-						<li>
-							Credentials → Create credentials → OAuth client ID → type{" "}
-							<strong>Desktop app</strong> → copy the Client ID and Client
-							Secret below.
-						</li>
-						<li>
-							Got "Access blocked / app not verified"? Your Gmail is missing
-							from the testers: OAuth consent screen (or Audience) →{" "}
-							<strong>Test users → Add users</strong> → add your own Gmail,
-							then Connect again.
-						</li>
-						<li>
-							In Testing mode Google expires the connection every 7 days. To
-							stop that, set Publishing status to{" "}
-							<strong>In production</strong> (Audience page) — on the next
-							Connect, click "Advanced → Go to Seikatsu (unsafe)" once. It's
-							your own app, there is nothing unsafe about it.
-						</li>
-					</ol>
-				)}
-				<div className="st-grid">
-					<input
-						type="text"
-						placeholder="OAuth Client ID (…apps.googleusercontent.com)"
-						value={gcalId}
-						onChange={(e) => setGcalId(e.target.value)}
-						onBlur={() => saveGcalCreds(gcalId, gcalSecret)}
-					/>
-					<input
-						type="password"
-						placeholder="OAuth Client Secret"
-						value={gcalSecret}
-						onChange={(e) => setGcalSecret(e.target.value)}
-						onBlur={() => saveGcalCreds(gcalId, gcalSecret)}
-					/>
+			<div className="st-columns">
+				<div className="st-column">
+					<section className="st-card">
+						<h2 className="st-heading">Backup</h2>
+						<p className="st-lede">
+							Everything lives in one SQLite file. Copy it somewhere safe now and then: there is no
+							cloud behind it.
+						</p>
+						<p className="st-path" title={info?.path}>
+							{info ? info.path : "Reading where the file is…"}
+						</p>
+						<div className="st-actions">
+							<button type="button" className="st-btn is-primary" onClick={backup}>
+								Back up the database…
+							</button>
+							<button type="button" className="st-btn" onClick={exportCsv}>
+								Export transactions as CSV…
+							</button>
+						</div>
+						<Notice note={fileNote} />
+					</section>
+
+					<section className="st-card">
+						<h2 className="st-heading">Live prices</h2>
+						<p className="st-lede">
+							The investment pages take their prices from brapi.dev, where a token is free.
+						</p>
+						<label className="st-field">
+							<span>Token</span>
+							<input
+								type="password"
+								placeholder="paste your token"
+								value={token}
+								onChange={(e) => {
+									setToken(e.target.value);
+									setBrapiToken(e.target.value.trim());
+								}}
+							/>
+						</label>
+						<p className="st-hint">{token.trim() ? "Saved as you type." : "No token saved yet."}</p>
+					</section>
 				</div>
-				<div className="st-actions">
-					<button
-						type="button"
-						className={gcalConnected ? "" : "is-primary"}
-						onClick={connect}
-						disabled={busy}
-					>
-						{gcalConnected ? "Reconnect…" : "Connect Google Calendar…"}
-					</button>
-					{gcalConnected && (
+
+				<section className="st-card st-calendar">
+					<div className="st-card-head">
+						<h2 className="st-heading">Google Calendar</h2>
+						<span className={`st-seal${gcalConnected ? " is-on" : ""}`}>
+							{gcalConnected ? "Connected" : "Not connected"}
+						</span>
+					</div>
+					<p className="st-lede">
+						Mirrors the app into a “Seikatsu” calendar and a “Seikatsu” task list. Money stays out
+						of it. Every sync updates and removes entries, so the calendar always matches the app.
+					</p>
+					<ul className="st-mirrors">
+						{MIRRORS.map(([what, as]) => (
+							<li key={what}>
+								<span>{what}</span>
+								<em>{as}</em>
+							</li>
+						))}
+					</ul>
+					<div className="st-grid">
+						<label className="st-field">
+							<span>OAuth client ID</span>
+							<input
+								type="text"
+								placeholder="…apps.googleusercontent.com"
+								value={gcalId}
+								onChange={(e) => setGcalId(e.target.value)}
+								onBlur={() => saveGcalCreds(gcalId, gcalSecret)}
+							/>
+						</label>
+						<label className="st-field">
+							<span>OAuth client secret</span>
+							<input
+								type="password"
+								placeholder="the client secret"
+								value={gcalSecret}
+								onChange={(e) => setGcalSecret(e.target.value)}
+								onBlur={() => saveGcalCreds(gcalId, gcalSecret)}
+							/>
+						</label>
+					</div>
+					<div className="st-actions">
 						<button
 							type="button"
-							className="is-primary"
-							onClick={sync}
+							className={`st-btn${gcalConnected ? "" : " is-primary"}`}
+							onClick={connect}
 							disabled={busy}
 						>
-							Sync now
+							{gcalConnected ? "Reconnect…" : "Connect Google Calendar…"}
 						</button>
+						{gcalConnected && (
+							<button type="button" className="st-btn is-primary" onClick={sync} disabled={busy}>
+								Sync now
+							</button>
+						)}
+						<button
+							type="button"
+							className="st-link"
+							onClick={() => setShowHowTo(!showHowTo)}
+							aria-expanded={showHowTo}
+						>
+							{showHowTo ? "Hide the setup" : "How do I set this up?"}
+						</button>
+					</div>
+					{gcalConnected && (
+						<label className="st-check">
+							<input
+								type="checkbox"
+								checked={autoSync}
+								onChange={(e) => {
+									setAutoSync(e.target.checked);
+									setAppSetting("gcal_auto_sync", e.target.checked ? "1" : "0");
+								}}
+							/>
+							<span>Sync by itself when the app opens</span>
+						</label>
 					)}
-				</div>
-				{gcalConnected && (
-					<label className="st-check">
-						<input
-							type="checkbox"
-							checked={autoSync}
-							onChange={(e) => {
-								setAutoSync(e.target.checked);
-								setAppSetting("gcal_auto_sync", e.target.checked ? "1" : "0");
-							}}
-						/>
-						Sync automatically when the app opens
-					</label>
-				)}
-				{lastSync && <p className="st-last">Last synced {lastSync}</p>}
-			</section>
-
-			<section className="st-card">
-				<h2>
-					<KeyRound size={13} />
-					brapi token
-				</h2>
-				<p>
-					Used for live prices on the investment pages. Get one free at
-					brapi.dev.
-				</p>
-				<input
-					type="password"
-					placeholder="paste your token"
-					value={token}
-					onChange={(e) => {
-						setToken(e.target.value);
-						setBrapiToken(e.target.value.trim());
-					}}
-				/>
-			</section>
-
-			{status && <p className="st-status">{status}</p>}
-			<p className="st-version">seikatsu v{version}</p>
+					{lastSync && <p className="st-last">Last synced {lastSync}</p>}
+					<Notice note={calNote} />
+					{showHowTo && (
+						<ol className="st-steps">
+							<li>Open console.cloud.google.com and create a project (any name).</li>
+							<li>
+								APIs &amp; Services → Library → enable "Google Calendar API" and "Google Tasks
+								API" (the reading pace syncs as checkable tasks).
+							</li>
+							<li>
+								APIs &amp; Services → OAuth consent screen → External → fill the app name and your
+								email → add yourself under Test users.
+							</li>
+							<li>
+								Credentials → Create credentials → OAuth client ID → type <strong>Desktop app</strong>{" "}
+								→ copy the Client ID and Client Secret above.
+							</li>
+							<li>
+								Got "Access blocked / app not verified"? Your Gmail is missing from the testers: OAuth
+								consent screen (or Audience) → <strong>Test users → Add users</strong> → add your own
+								Gmail, then Connect again.
+							</li>
+							<li>
+								In Testing mode Google expires the connection every 7 days. To stop that, set
+								Publishing status to <strong>In production</strong> (Audience page). On the next
+								Connect, click "Advanced → Go to Seikatsu (unsafe)" once. It's your own app, there is
+								nothing unsafe about it.
+							</li>
+						</ol>
+					)}
+				</section>
+			</div>
 		</main>
 	);
 };

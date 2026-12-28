@@ -14,6 +14,10 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 const fmt = (cents: number): string =>
 	cents === 0 ? "–" : Math.round(cents / 100).toLocaleString("pt-BR");
 
+// a whole sum for the year's figures, its sign before the R$
+const whole = (cents: number): string =>
+	`${cents < 0 ? "−" : ""}R$ ${Math.abs(Math.round(cents / 100)).toLocaleString("pt-BR")}`;
+
 const CashFlow: React.FC = () => {
 	const now = new Date();
 	const [year, setYear] = useState(now.getFullYear());
@@ -57,6 +61,11 @@ const CashFlow: React.FC = () => {
 
 	const monthSum = (rows: Category[], month: number) =>
 		rows.reduce((s, c) => s + (cells[c.id]?.[month] ?? 0), 0);
+
+	const yearSum = (rows: Category[]) => MONTHS.reduce((s, _, i) => s + monthSum(rows, i + 1), 0);
+	const yearIn = yearSum(incomeRows);
+	const yearOut = yearSum(expenseRows);
+	const yearRate = yearIn > 0 ? Math.round(((yearIn - yearOut) / yearIn) * 100) : null;
 
 	// fixed vs variable, expenses only
 	const fixedSplit = useMemo(() => {
@@ -125,6 +134,26 @@ const CashFlow: React.FC = () => {
 		<main id="cashflow-v2">
 			<div className="cf2-head">
 				<h1>Cash flow</h1>
+				{(incomeRows.length > 0 || expenseRows.length > 0) && (
+					<div className="cf2-figures">
+						<div className="is-income">
+							<span>Income</span>
+							<strong>{whole(yearIn)}</strong>
+						</div>
+						<div className="is-expense">
+							<span>Expenses</span>
+							<strong>{whole(yearOut)}</strong>
+						</div>
+						<div className={yearIn - yearOut < 0 ? "is-over" : ""}>
+							<span>Balance</span>
+							<strong>{whole(yearIn - yearOut)}</strong>
+						</div>
+						<div className={yearRate !== null && yearRate < 0 ? "is-over" : ""}>
+							<span>Saved</span>
+							<strong>{yearRate === null ? "—" : `${yearRate}%`}</strong>
+						</div>
+					</div>
+				)}
 				<div className="cf2-year">
 					<button type="button" onClick={() => setYear(year - 1)} aria-label="Previous year">
 						<ChevronLeft size={14} />

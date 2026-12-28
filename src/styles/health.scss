@@ -1,4 +1,5 @@
 @use "kit" as *;
+@use "charts" as *;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Health, in both themes: the latest measures, their course, the record.
@@ -66,22 +67,52 @@
     min-width: 0;
   }
 
-  .hl-legend {
-    display: flex;
-    gap: 18px;
-    font-size: 15px;
-    font-style: italic;
+  // the course of the weight
+  @include lines-base;
 
-    span {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+  .hl-plot {
+    position: relative;
+    height: 300px;
+
+    &.is-empty {
+      height: auto;
     }
 
-    span::before {
-      content: "";
+    svg {
       display: block;
+      overflow: visible;
     }
+  }
+
+  .hl-chart-note {
+    font-style: italic;
+    white-space: nowrap;
+  }
+
+  .hl-wash {
+    fill: var(--band);
+    pointer-events: none;
+  }
+
+  .hl-limit {
+    stroke: var(--band);
+  }
+
+  .hl-limit-label {
+    fill: var(--band);
+  }
+
+  .hl-latest {
+    text-anchor: middle;
+    pointer-events: none;
+
+    &.is-end {
+      text-anchor: end;
+    }
+  }
+
+  .hl-today-label {
+    text-anchor: end;
   }
 
   .hl-table td.is-del {
@@ -187,25 +218,29 @@
   // what the BMI says, in the glass that suits it
   .hl-stat > .is-normal,
   .hl-table .is-value.is-normal,
-  .bmi-preview .is-normal {
+  .bmi-preview .is-normal,
+  .yr-note .is-normal {
     color: var(--c-good);
   }
 
   .hl-stat > .is-underweight,
   .hl-table .is-value.is-underweight,
-  .bmi-preview .is-underweight {
+  .bmi-preview .is-underweight,
+  .yr-note .is-underweight {
     color: #74a8e0;
   }
 
   .hl-stat > .is-overweight,
   .hl-table .is-value.is-overweight,
-  .bmi-preview .is-overweight {
+  .bmi-preview .is-overweight,
+  .yr-note .is-overweight {
     color: #e5925a;
   }
 
   .hl-stat > .is-obese,
   .hl-table .is-value.is-obese,
-  .bmi-preview .is-obese {
+  .bmi-preview .is-obese,
+  .yr-note .is-obese {
     color: var(--c-warn);
   }
 
@@ -224,23 +259,80 @@
     color: var(--c-muted);
   }
 
-  .hl-legend {
+  // the weight in gold over the joints of the stone; a band's limit in its own glass
+  @include c-lines;
+
+  .hl-chart-note {
+    font-size: 15px;
     color: var(--c-muted);
+  }
 
-    span::before {
-      width: 9px;
-      height: 9px;
-      transform: rotate(45deg);
-      box-shadow: 0 0 0 1px #0b0b0d;
+  .hl-plot {
+    .is-underweight {
+      --band: #74a8e0;
     }
 
-    .is-weight::before {
-      background: var(--c-gold);
+    .is-overweight {
+      --band: #e5925a;
     }
 
-    .is-bmi::before {
-      background: #d672a6;
+    .is-obese {
+      --band: var(--c-warn);
     }
+  }
+
+  .yr-scale.is-unit {
+    font: 700 11px var(--f-display);
+    letter-spacing: 3px;
+  }
+
+  .yr-line.is-weight {
+    stroke: var(--c-gold);
+  }
+
+  .yr-point.is-weight {
+    fill: var(--c-gold);
+
+    &.is-latest {
+      fill: var(--c-gold-hi);
+    }
+  }
+
+  .hl-latest {
+    font: 600 18px var(--f-display);
+    fill: var(--c-bright);
+  }
+
+  .hl-bmi-tick {
+    stroke: var(--c-edge);
+  }
+
+  .hl-wash {
+    opacity: 0.07;
+  }
+
+  .hl-limit {
+    stroke-width: 1;
+    stroke-dasharray: 5 4;
+    opacity: 0.8;
+  }
+
+  .hl-limit-label {
+    font: italic 400 14px var(--f-book);
+  }
+
+  .hl-today {
+    stroke: var(--c-edge);
+    stroke-dasharray: 2 4;
+  }
+
+  .hl-today-label {
+    font: italic 400 13px var(--f-book);
+    fill: var(--c-faint);
+  }
+
+  .yr-note .is-change {
+    color: var(--c-muted);
   }
 
   .hl-table {
@@ -355,25 +447,29 @@
 
   .hl-stat > .is-normal,
   .hl-table .is-value.is-normal,
-  .bmi-preview .is-normal {
+  .bmi-preview .is-normal,
+  .yr-note .is-normal {
     color: var(--s-verdigris);
   }
 
   .hl-stat > .is-underweight,
   .hl-table .is-value.is-underweight,
-  .bmi-preview .is-underweight {
+  .bmi-preview .is-underweight,
+  .yr-note .is-underweight {
     color: #2b4a8b;
   }
 
   .hl-stat > .is-overweight,
   .hl-table .is-value.is-overweight,
-  .bmi-preview .is-overweight {
+  .bmi-preview .is-overweight,
+  .yr-note .is-overweight {
     color: #a0601a;
   }
 
   .hl-stat > .is-obese,
   .hl-table .is-value.is-obese,
-  .bmi-preview .is-obese {
+  .bmi-preview .is-obese,
+  .yr-note .is-obese {
     color: var(--s-vermilion);
   }
 
@@ -403,21 +499,81 @@
     color: var(--s-faded);
   }
 
-  .hl-legend {
+  // the weight in ink; a band's limit dotted in its pigment, the band lightly washed
+  @include s-lines;
+
+  .hl-chart-note {
+    font-size: 16px;
     color: var(--s-faded);
+  }
 
-    span::before {
-      width: 20px;
-      height: 0;
+  .hl-plot {
+    .is-underweight {
+      --band: #2b4a8b;
     }
 
-    .is-weight::before {
-      border-top: 2px solid var(--s-ink);
+    .is-overweight {
+      --band: #a0601a;
     }
 
-    .is-bmi::before {
-      border-top: 2px dashed #a33a55;
+    .is-obese {
+      --band: var(--s-vermilion);
     }
+  }
+
+  .yr-scale.is-unit {
+    font: 400 15px var(--f-fell-sc);
+    letter-spacing: 2px;
+    fill: var(--s-vermilion);
+  }
+
+  .yr-line.is-weight {
+    stroke: var(--s-ink);
+  }
+
+  .yr-point.is-weight {
+    stroke: var(--s-ink);
+
+    &.is-latest {
+      fill: var(--s-vermilion);
+      stroke: var(--s-vermilion);
+    }
+  }
+
+  .hl-latest {
+    font: 400 20px var(--f-fell);
+    fill: var(--s-ink);
+  }
+
+  .hl-bmi-tick {
+    stroke: var(--s-rule);
+  }
+
+  .hl-wash {
+    opacity: 0.09;
+  }
+
+  .hl-limit {
+    stroke-width: 1.2;
+    stroke-dasharray: 1.5 3;
+  }
+
+  .hl-limit-label {
+    font: italic 400 16px var(--f-fell);
+  }
+
+  .hl-today {
+    stroke: var(--s-rule);
+    stroke-dasharray: 1.5 3;
+  }
+
+  .hl-today-label {
+    font: italic 400 15px var(--f-fell);
+    fill: var(--s-faded);
+  }
+
+  .yr-note .is-change {
+    color: var(--s-faded);
   }
 
   .hl-table {
@@ -461,5 +617,16 @@
   .hl-modal-save {
     @include s-btn;
     @include s-btn-primary;
+  }
+}
+
+// the BMI scale reads from the plot's right edge; a band's limit is named at its end
+[data-theme] #health-v2 {
+  .yr-scale.is-bmi {
+    text-anchor: start;
+  }
+
+  .hl-limit-label {
+    text-anchor: end;
   }
 }

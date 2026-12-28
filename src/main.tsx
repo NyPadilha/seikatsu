@@ -4,10 +4,8 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import { loadSettings } from "./services/settings";
 import { initTheme } from "./services/theme";
-import "@fontsource-variable/inter";
 import "./fonts";
 import "./App.scss";
-import "./Theme.scss";
 import "./styles/themes.scss";
 import "./styles/home.scss";
 import "./styles/health.scss";
@@ -18,6 +16,7 @@ import "./styles/books.scss";
 import "./styles/watchlist.scss";
 import "./styles/finance.scss";
 import "./styles/investments.scss";
+import "./styles/settings.scss";
 
 // Links to other sites (anime covers, YouTube, travel tools...) open in the
 // default browser instead of replacing the app or opening a bare popup window.
@@ -32,6 +31,14 @@ const openExternal = (e: MouseEvent) => {
 };
 document.addEventListener("click", openExternal);
 document.addEventListener("auxclick", openExternal);
+
+// Escape closes the dialog on top, as a click on the dark around it does (every
+// dialog closes from its backdrop); an editor that uses Escape itself prevents it
+document.addEventListener("keydown", (e) => {
+	if (e.key !== "Escape" || e.defaultPrevented) return;
+	const backdrops = document.querySelectorAll<HTMLElement>('[class*="modal-backdrop"]');
+	backdrops[backdrops.length - 1]?.click();
+});
 
 const root = ReactDOM.createRoot(
 	document.getElementById("root") as HTMLElement,

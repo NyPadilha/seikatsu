@@ -355,5 +355,8 @@ export const buildSections = (
 		reveal: healthReveal,
 	};
 
-	return [finance, investments, booksCard, watchlist, training, goalsCard, travels, health];
+	// the most used first; after that the order keeps neighbouring windows apart in
+	// colour, in a row of eight and in two rows of four alike (blue, crimson,
+	// green, gold over rose, teal, orange, violet)
+	return [watchlist, booksCard, finance, investments, health, travels, training, goalsCard];
 };

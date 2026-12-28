@@ -109,7 +109,7 @@ const BrokerageNoteModal: React.FC<BrokerageNoteModalProps> = ({
 				className="dy-modal is-xwide"
 				onClick={(e) => e.stopPropagation()}
 			>
-				<button type="button" className="dy-modal-close" onClick={onClose}>
+				<button type="button" className="dy-modal-close" onClick={onClose} aria-label="Close">
 					<X size={14} />
 				</button>
 				<h2 className="dy-modal-title">Upload Brokerage Note</h2>

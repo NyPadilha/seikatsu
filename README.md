@@ -47,36 +47,27 @@ The app goes online only for these, each when you use the feature:
 | [Nominatim](https://nominatim.org) and Esri | place search and map tiles on Travels |
 | Google Calendar and Tasks | optional. Mirrors trips, goal deadlines, DARF due dates, workouts and the daily reading pace into a "Seikatsu" calendar; money stays out of it. You bring your own OAuth client, and the steps are in Settings. |
 
-## Running it
+## Installing
 
-You need:
+Download the installer from [Releases](https://github.com/NyPadilha/seikatsu/releases): `seikatsu_<version>_x64-setup.exe` for Windows (an `.msi` is there too). Some releases also carry a build for Apple-silicon Macs, which isn't tested.
 
-- [Node.js](https://nodejs.org) 20.19+ or 22.12+
-- [Rust](https://rustup.rs), stable
-- Tauri's [prerequisites](https://v2.tauri.app/start/prerequisites/) for your system. On Windows that is the Microsoft C++ Build Tools, plus WebView2, which current Windows already has.
-- Optional: [qpdf](https://qpdf.sourceforge.io) on your `PATH`, to read password-protected brokerage notes.
+The installer isn't code-signed, so Windows may say "Windows protected your PC". Choose **More info → Run anyway**.
+
+Reading password-protected brokerage notes needs [qpdf](https://qpdf.sourceforge.io) installed and on your `PATH`.
+
+## Working on it
+
+You need [Node.js](https://nodejs.org) 20.19+ or 22.12+, [Rust](https://rustup.rs) stable, and Tauri's [prerequisites](https://v2.tauri.app/start/prerequisites/) for your system (on Windows, the Microsoft C++ Build Tools).
 
 ```sh
 npm install
-npm run start
+npm run start          # the app with hot reload; the first run compiles Rust for a few minutes
+npm run tauri build    # an installer, in src-tauri/target/release/bundle/
 ```
 
-`npm run start` opens the app with hot reload. The first run compiles the Rust side and takes a few minutes; after that it starts in seconds.
+`npm run dev` starts only the Vite server, and in a plain browser the pages can't reach the database.
 
-To build an installer:
-
-```sh
-npm run tauri build
-```
-
-It ends up in `src-tauri/target/release/bundle/`.
-
-| Script | Does |
-| --- | --- |
-| `npm run start` | the app, with hot reload (`tauri dev`) |
-| `npm run tauri build` | an installer |
-| `npm run build` | type-checks and builds the front end only |
-| `npm run dev` | the Vite server only. In a plain browser the pages can't reach the database, so use `start`. |
+Pushing the `release` branch makes GitHub Actions build the installers and attach them to a draft release, which goes public once it's published by hand.
 
 ## Checks
 

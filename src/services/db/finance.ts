@@ -48,6 +48,16 @@ export const setAccountBalance = async (id: number, balanceCents: number): Promi
     await db.execute("UPDATE accounts SET balance_cents = $1 WHERE id = $2", [balanceCents, id]);
 };
 
+// Moves a balance by `deltaCents` inside the database, so a screen holding an
+// older copy of the account can't overwrite changes made since it loaded.
+export const adjustAccountBalance = async (id: number, deltaCents: number): Promise<void> => {
+    const db = await getDb();
+    await db.execute(
+        "UPDATE accounts SET balance_cents = balance_cents + $1 WHERE id = $2",
+        [deltaCents, id]
+    );
+};
+
 export const archiveAccount = async (id: number): Promise<void> => {
     const db = await getDb();
     await db.execute("UPDATE accounts SET archived = 1 WHERE id = $1", [id]);
@@ -116,30 +126,6 @@ export const setTransactionFixed = async (
     await db.execute("UPDATE transactions SET fixed = $1 WHERE id = $2", [fixed, id]);
 };
 
-/* ── budget vs actual (Cash Flow matrix) ── */
-
-export const getCategoryBudgets = async (): Promise<Record<number, number>> => {
-    const db = await getDb();
-    const rows = await db.select<{ category_id: number; monthly_cents: number }[]>(
-        "SELECT category_id, monthly_cents FROM category_budgets",
-    );
-    const map: Record<number, number> = {};
-    for (const r of rows) map[r.category_id] = r.monthly_cents;
-    return map;
-};
-
-export const setCategoryBudget = async (
-    categoryId: number,
-    monthlyCents: number,
-): Promise<void> => {
-    const db = await getDb();
-    await db.execute(
-        `INSERT INTO category_budgets (category_id, monthly_cents) VALUES ($1, $2)
-         ON CONFLICT(category_id) DO UPDATE SET monthly_cents = excluded.monthly_cents`,
-        [categoryId, monthlyCents],
-    );
-};
-
 export const getYearCategoryTotals = async (
     year: number,
 ): Promise<CategoryMonthTotal[]> => {
@@ -183,6 +169,24 @@ export const deleteTransaction = async (id: number): Promise<void> => {
     );
 };
 
+// an edit moves the balances by the difference: the old entry comes off its
+// account and the new one goes on (which may be another account)
+export const updateTransaction = async (id: number, tx: NewTransaction): Promise<void> => {
+    const db = await getDb();
+    const rows = await db.select<{ value_cents: number; type: string; account_id: number }[]>(
+        "SELECT value_cents, type, account_id FROM transactions WHERE id = $1", [id]
+    );
+    const old = rows[0];
+    await db.execute(
+        `UPDATE transactions SET date = $1, value_cents = $2, type = $3, category_id = $4,
+                obs = $5, account_id = $6, fixed = $7
+         WHERE id = $8`,
+        [tx.date, tx.value_cents, tx.type, tx.category_id, tx.obs ?? null, tx.account_id, tx.fixed, id]
+    );
+    await adjustAccountBalance(old.account_id, old.type === 'income' ? -old.value_cents : old.value_cents);
+    await adjustAccountBalance(tx.account_id, tx.type === 'income' ? tx.value_cents : -tx.value_cents);
+};
+
 /* ====================== TRANSFERS ====================== */
 
 export const getTransfersInRange = async (
@@ -219,6 +223,25 @@ export const createTransfer = async (tf: NewTransfer): Promise<Transfer> => {
         [tf.value_cents, tf.to_account_id]
     );
     return { ...tf, id: Number(res.lastInsertId) };
+};
+
+// like a transaction edit: undo the old transfer's moves, then make the new ones
+export const updateTransfer = async (id: number, tf: NewTransfer): Promise<void> => {
+    const db = await getDb();
+    const rows = await db.select<{ value_cents: number; from_account_id: number; to_account_id: number }[]>(
+        "SELECT value_cents, from_account_id, to_account_id FROM transfers WHERE id = $1", [id]
+    );
+    const old = rows[0];
+    await db.execute(
+        `UPDATE transfers SET date = $1, from_account_id = $2, to_account_id = $3,
+                value_cents = $4, obs = $5
+         WHERE id = $6`,
+        [tf.date, tf.from_account_id, tf.to_account_id, tf.value_cents, tf.obs ?? null, id]
+    );
+    await adjustAccountBalance(old.from_account_id, old.value_cents);
+    await adjustAccountBalance(old.to_account_id, -old.value_cents);
+    await adjustAccountBalance(tf.from_account_id, -tf.value_cents);
+    await adjustAccountBalance(tf.to_account_id, tf.value_cents);
 };
 
 export const deleteTransfer = async (id: number): Promise<void> => {
@@ -324,25 +347,6 @@ export const setManualValue = async (key: string, value_cents: number): Promise<
          ON CONFLICT(key) DO UPDATE SET value_cents = excluded.value_cents`,
         [key, value_cents]
     );
-};
-
-/** Returns the total income (cents) for the most recent month that has income transactions, or null if none exist. */
-export const getLatestMonthIncome = async (): Promise<number | null> => {
-    const db = await getDb();
-    const rows = await db.select<{ total: number }[]>(
-        `SELECT SUM(value_cents) as total
-         FROM transactions
-         WHERE type = 'income'
-           AND SUBSTR(date, 1, 7) = (
-               SELECT SUBSTR(date, 1, 7)
-               FROM transactions
-               WHERE type = 'income'
-               ORDER BY date DESC
-               LIMIT 1
-           )`
-    );
-    const total = rows[0]?.total ?? null;
-    return total && total > 0 ? total : null;
 };
 
 export const getAllManualValues = async (): Promise<Record<string, number>> => {

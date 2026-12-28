@@ -1,6 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import type { AssetCategory, Paper } from "../types/IFinance";
 import { toDateStr } from "./dates";
+import { getJsonSetting, getSetting, setSetting } from "./settings";
 
 export const CATEGORIES: AssetCategory[] = [
 	"BR Stocks",
@@ -12,22 +13,34 @@ export const CATEGORIES: AssetCategory[] = [
 
 // ─── price fetching ──────────────────────────────────────────────────────────
 
-const BRAPI_TOKEN_KEY = "brapi-token";
+export const getBrapiToken = () => getSetting("brapi_token") ?? "";
+export const setBrapiToken = (t: string) => setSetting("brapi_token", t);
 
-export const getBrapiToken = () => localStorage.getItem(BRAPI_TOKEN_KEY) ?? "";
-export const setBrapiToken = (t: string) =>
-	localStorage.setItem(BRAPI_TOKEN_KEY, t);
+// Quotes are kept for 12 hours (in app_settings, so they outlive a restart):
+// "live" only needs to be recent, and the brapi quota goes a lot further. Only
+// tickers with no fresh quote are asked for, so a new asset gets one at once.
+const PRICE_TTL_MS = 12 * 60 * 60 * 1000;
+
+type PriceCache = Record<string, { cents: number; at: number }>;
 
 export const fetchPrices = async (
 	tickers: string[],
 ): Promise<Record<string, number>> => {
-	if (tickers.length === 0) return {};
-	const token = getBrapiToken();
-	if (!token) return {};
-
+	const now = Date.now();
+	const cache = getJsonSetting<PriceCache>("price_cache", {});
 	const map: Record<string, number> = {};
+	const missing: string[] = [];
+	for (const ticker of new Set(tickers)) {
+		const hit = cache[ticker];
+		if (hit && now - hit.at < PRICE_TTL_MS) map[ticker] = hit.cents;
+		else missing.push(ticker);
+	}
 
-	for (const ticker of tickers) {
+	const token = getBrapiToken();
+	if (missing.length === 0 || !token) return map;
+
+	let fetched = false;
+	for (const ticker of missing) {
 		try {
 			const res = await fetch(`https://brapi.dev/api/quote/${ticker}`, {
 				headers: { Authorization: `Bearer ${token}` },
@@ -36,13 +49,23 @@ export const fetchPrices = async (
 			const data = await res.json();
 			const item = data?.results?.[0];
 			if (item?.regularMarketPrice) {
-				map[item.symbol] = Math.round(item.regularMarketPrice * 100);
+				const cents = Math.round(item.regularMarketPrice * 100);
+				map[ticker] = cents;
+				cache[ticker] = { cents, at: now };
+				fetched = true;
 			}
 		} catch {
-			// skip failed tickers silently
+			// a failed ticker falls back to its average price
 		}
 	}
 
+	if (fetched) {
+		// expired quotes of tickers no longer held are dropped on the way
+		const fresh = Object.fromEntries(
+			Object.entries(cache).filter(([, q]) => now - q.at < PRICE_TTL_MS),
+		);
+		await setSetting("price_cache", JSON.stringify(fresh));
+	}
 	return map;
 };
 
@@ -201,14 +224,7 @@ export const formatQty = (q: number) => {
 	return q.toFixed(8);
 };
 
-const TARGET_KEY = "investments-targets";
-
-export const getTargets = (): Record<string, number> => {
-	try {
-		return JSON.parse(localStorage.getItem(TARGET_KEY) ?? "{}");
-	} catch {
-		return {};
-	}
-};
+export const getTargets = (): Record<string, number> =>
+	getJsonSetting("investment_targets", {});
 export const saveTargets = (t: Record<string, number>) =>
-	localStorage.setItem(TARGET_KEY, JSON.stringify(t));
+	setSetting("investment_targets", JSON.stringify(t));

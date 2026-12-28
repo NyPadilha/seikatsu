@@ -4,23 +4,22 @@ import {
 	ChevronLeft,
 	ChevronRight,
 	FileUp,
-	List,
 	ListChecks,
 	Settings,
-	TrendingUp,
 	X,
 } from "lucide-react";
 import type React from "react";
 import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import papersData from "../../assets/papers.json";
 import AddEarningModal from "../../components/investments/AddEarningModal";
 import AddPaperModal from "../../components/investments/AddPaperModal";
 import BrokerageNoteModal from "../../components/investments/BrokerageNoteModal";
-import TokenModal from "../../components/investments/TokenModal";
 import {
+	adjustAccountBalance,
 	getActiveAccounts,
-	setAccountBalance,
 } from "../../services/db/finance";
+import { getJsonSetting, setSetting } from "../../services/settings";
 import {
 	createPaper,
 	deleteEarning,
@@ -52,17 +51,11 @@ const nextEarningsMonth = (ym: string): string => {
 	return toYYYYMM(new Date(y, m, 1));
 };
 
-const TICKER_TARGET_KEY = "assets-ticker-targets";
 const CASH_KEY = "__CASH__";
-const loadTickerTargets = (): Record<string, number> => {
-	try {
-		return JSON.parse(localStorage.getItem(TICKER_TARGET_KEY) ?? "{}");
-	} catch {
-		return {};
-	}
-};
+const loadTickerTargets = (): Record<string, number> =>
+	getJsonSetting("ticker_targets", {});
 const saveTickerTargets = (t: Record<string, number>) =>
-	localStorage.setItem(TICKER_TARGET_KEY, JSON.stringify(t));
+	setSetting("ticker_targets", JSON.stringify(t));
 import type {
 	Account,
 	AssetCategory,
@@ -73,7 +66,7 @@ import type {
 } from "../../types/IFinance";
 import { formatMonthLong } from "../../services/dates";
 
-type View =
+export type AssetsView =
 	| "assets"
 	| "fixed-income"
 	| "crypto"
@@ -83,21 +76,12 @@ type View =
 	| "cashflow"
 	| "papers";
 
-// overview -> holdings -> activity -> registry
-const TABS: { key: View; label: string; icon?: React.ReactNode }[] = [
-	{ key: "cashflow", label: "Monthly Cash Flow" },
-	{ key: "assets", label: "Assets" },
-	{ key: "fixed-income", label: "Fixed Income" },
-	{ key: "crypto", label: "Crypto" },
-	{ key: "trades", label: "Trades", icon: <List size={13} /> },
-	{ key: "taxes", label: "Taxes" },
-	{ key: "earnings", label: "Earnings" },
-	{ key: "papers", label: "Paper List" },
-];
 
-const Assets: React.FC = () => {
+// how many search results the Paper List shows at once
+const PAPER_RESULTS = 50;
+
+const Assets: React.FC<{ view: AssetsView }> = ({ view }) => {
 	const copy = { ...COPY.invAssets, trades: COPY.trades };
-	const [view, setView] = useState<View>("assets");
 	const [assets, setAssets] = useState<AssetWithPaper[]>([]);
 	const [trades, setTrades] = useState<Trade[]>([]);
 	const [papers, setPapers] = useState<Paper[]>([]);
@@ -105,8 +89,9 @@ const Assets: React.FC = () => {
 	const [showBrokerageModal, setShowBrokerageModal] = useState(false);
 	const [showAddPaper, setShowAddPaper] = useState(false);
 	const [investmentAccounts, setInvestmentAccounts] = useState<Account[]>([]);
-	const [showTokenModal, setShowTokenModal] = useState(false);
+	const [noToken, setNoToken] = useState(false);
 	const [earnings, setEarnings] = useState<Earning[]>([]);
+	const [paperQuery, setPaperQuery] = useState("");
 	const [showAddEarning, setShowAddEarning] = useState(false);
 	const [earningsMonth, setEarningsMonth] = useState(toYYYYMM(new Date()));
 	const [tickerTargets, setTickerTargets] = useState<Record<string, number>>(loadTickerTargets);
@@ -128,7 +113,7 @@ const Assets: React.FC = () => {
 		if (a.length > 0) {
 			const token = getBrapiToken();
 			if (!token) {
-				setShowTokenModal(true); // no token → prompt
+				setNoToken(true); // live prices need the token set in Settings
 			} else {
 				const tickers = a.map((x) => x.ticker);
 				const priceMap = await fetchPrices(tickers);
@@ -198,13 +183,21 @@ const Assets: React.FC = () => {
 		const account = investmentAccounts.find((a) => a.name === earning.broker);
 		await deleteEarning(earning.id);
 		if (account) {
-			await setAccountBalance(
-				account.id,
-				account.balance_cents - earning.total_cents,
-			);
+			await adjustAccountBalance(account.id, -earning.total_cents);
 		}
 		fetchAll();
 	};
+
+	// 1,022 papers are too many to scroll: the Paper List shows what the search finds
+	const paperQ = paperQuery.trim().toLowerCase();
+	const foundPapers = paperQ
+		? papers.filter(
+				(p) =>
+					p.ticker.toLowerCase().includes(paperQ) ||
+					p.name.toLowerCase().includes(paperQ),
+			)
+		: [];
+	const shownPapers = foundPapers.slice(0, PAPER_RESULTS);
 
 	return (
 		<main id="assets">
@@ -230,47 +223,23 @@ const Assets: React.FC = () => {
 				/>
 			)}
 
-			{/* ── nav ── */}
-			<div className="as-nav">
-				<div className="as-nav-left">
-					{TABS.map((tab) => (
-						<button
-							key={tab.key}
-							type="button"
-							className={view === tab.key ? "is-active" : ""}
-							onClick={() => setView(tab.key)}
-						>
-							{tab.key === "assets" ? <TrendingUp size={13} /> : tab.icon}
-							{tab.label}
+			{/* ── stock actions: brokerage notes and live prices ── */}
+			{(view === "assets" || view === "trades") && (
+				<div className="as-nav">
+					<div className="as-nav-left">
+						<button type="button" onClick={() => setShowBrokerageModal(true)}>
+							<FileUp size={13} /> Upload Note
 						</button>
-					))}
-					<button type="button" onClick={() => setShowBrokerageModal(true)}>
-						<FileUp size={13} /> Upload Note
-					</button>
-					<button
-						type="button"
-						className="is-icon"
-						onClick={() => setShowTokenModal(true)}
-						title="API Token"
-					>
-						<Settings size={13} />
-					</button>
+						{noToken && (
+							<Link to="/settings" className="as-token-hint">
+								<Settings size={13} /> Add brapi token for live prices
+							</Link>
+						)}
+					</div>
+					<span className="as-portfolio">
+						Assets Value: <strong>{centsToBrl(totalValue)}</strong>
+					</span>
 				</div>
-				<span className="as-portfolio">
-					Portfolio Value: <strong>{centsToBrl(totalValue)}</strong>
-				</span>
-			</div>
-			{showTokenModal && (
-				<TokenModal
-					onSave={async () => {
-						const current = await getAllAssets();
-						if (current.length > 0) {
-							const priceMap = await fetchPrices(current.map((a) => a.ticker));
-							setPrices(priceMap);
-						}
-					}}
-					onClose={() => setShowTokenModal(false)}
-				/>
 			)}
 
 			{/* ── assets view ── */}
@@ -597,8 +566,16 @@ const Assets: React.FC = () => {
 							onClick={() => setShowAddPaper(true)}
 						>
 							+ Add Paper
-						</button>
-						<span className="pp-count">
+							</button>
+							<input
+								type="search"
+								className="pp-search"
+								placeholder="Search a ticker or name"
+								value={paperQuery}
+								onChange={(e) => setPaperQuery(e.target.value)}
+								autoFocus
+							/>
+							<span className="pp-count">
 							{copy.papers.count(papers.length)}
 						</span>
 					</div>
@@ -616,7 +593,7 @@ const Assets: React.FC = () => {
 								</tr>
 							</thead>
 							<tbody>
-								{papers.map((p) => (
+								{shownPapers.map((p) => (
 									<tr key={p.ticker}>
 										<td className="is-ticker">{p.ticker}</td>
 										<td className="is-name">{p.name}</td>
@@ -652,10 +629,20 @@ const Assets: React.FC = () => {
 										</td>
 									</tr>
 								))}
-								{papers.length === 0 && (
+								{shownPapers.length === 0 && (
 									<tr>
 										<td colSpan={6} className="is-empty">
-											No papers registered yet.
+											{paperQ
+												? `No paper matches "${paperQuery.trim()}".`
+												: "Search a ticker or name to see its paper."}
+										</td>
+									</tr>
+								)}
+								{foundPapers.length > shownPapers.length && (
+									<tr>
+										<td colSpan={6} className="is-empty">
+											Showing {shownPapers.length} of {foundPapers.length}: type more to
+											narrow it down.
 										</td>
 									</tr>
 								)}

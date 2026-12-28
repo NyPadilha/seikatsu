@@ -2,6 +2,7 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
+import { loadSettings } from "./services/settings";
 import "@fontsource-variable/inter";
 import "./App.scss";
 import "./Theme.scss";
@@ -20,8 +21,17 @@ const openExternal = (e: MouseEvent) => {
 document.addEventListener("click", openExternal);
 document.addEventListener("auxclick", openExternal);
 
-ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
-	<BrowserRouter>
-		<App />
-	</BrowserRouter>,
+const root = ReactDOM.createRoot(
+	document.getElementById("root") as HTMLElement,
 );
+
+// settings are read before the first render, so every page has them at once
+loadSettings()
+	.catch((e) => console.error("Failed to load settings:", e))
+	.finally(() =>
+		root.render(
+			<BrowserRouter>
+				<App />
+			</BrowserRouter>,
+		),
+	);

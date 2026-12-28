@@ -8,6 +8,7 @@ import { getAllPapers, getAllTrades } from "./db/investments";
 import { getAllWorkouts } from "./db/training";
 import { getAllTravels } from "./db/travels";
 import { centsToBrl } from "./formats";
+import { getWeekPlan } from "./settings";
 import { computeTaxMonths, DARF_MINIMUM_CENTS } from "./taxHelper";
 import type { Book } from "../types/IBooks";
 
@@ -56,16 +57,6 @@ const nextYm = (ym: string, add: number) => {
 	const [y, m] = ym.split("-").map(Number);
 	const d = new Date(y, m - 1 + add, 1);
 	return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-};
-
-// the week planner edited on Home: day short-name -> workout id | "rest" | ""
-const readWeekPlan = (): Record<string, string> => {
-	try {
-		const raw = localStorage.getItem("week-planner");
-		return raw ? JSON.parse(raw) : {};
-	} catch {
-		return {};
-	}
 };
 
 // one checkable task per reading day for the coming days
@@ -156,7 +147,7 @@ const buildEvents = async (): Promise<{
 	}
 
 	// week planner workouts: one weekly repeating all-day event per training day
-	const plan = readWeekPlan();
+	const plan = getWeekPlan();
 	WEEKDAYS_SHORT.forEach((key, i) => {
 		const v = plan[key];
 		if (!v || v === "rest") return;

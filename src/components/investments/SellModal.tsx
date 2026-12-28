@@ -1,7 +1,7 @@
 import { X } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
-import { setAccountBalance } from "../../services/db/finance";
+import { adjustAccountBalance } from "../../services/db/finance";
 import {
 	deleteFixedIncome,
 	updateFixedIncome,
@@ -46,7 +46,7 @@ const SellModal: React.FC<SellModalProps> = ({
 		if (!received || sellQty < 1) return;
 
 		if (account) {
-			await setAccountBalance(account.id, account.balance_cents + received);
+			await adjustAccountBalance(account.id, received);
 		}
 
 		if (sellQty >= asset.quantity) {

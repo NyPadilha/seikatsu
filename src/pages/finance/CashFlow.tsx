@@ -4,11 +4,8 @@ import { Fragment, useEffect, useMemo, useState } from "react";
 import { groupCategories } from "../../services/categories";
 import {
 	getAllCategories,
-	getCategoryBudgets,
 	getYearCategoryTotals,
-	setCategoryBudget,
 } from "../../services/db/finance";
-import { brlInputToCents } from "../../services/formats";
 import type { Category, CategoryMonthTotal } from "../../types/IFinance";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -22,17 +19,14 @@ const CashFlow: React.FC = () => {
 	const [year, setYear] = useState(now.getFullYear());
 	const [totals, setTotals] = useState<CategoryMonthTotal[]>([]);
 	const [categories, setCategories] = useState<Category[]>([]);
-	const [budgets, setBudgets] = useState<Record<number, number>>({});
 
 	const load = async (y: number) => {
-		const [t, cats, b] = await Promise.all([
+		const [t, cats] = await Promise.all([
 			getYearCategoryTotals(y),
 			getAllCategories(),
-			getCategoryBudgets(),
 		]);
 		setTotals(t);
 		setCategories(cats);
-		setBudgets(b);
 	};
 
 	useEffect(() => {
@@ -55,13 +49,11 @@ const CashFlow: React.FC = () => {
 
 	const rowsFor = (type: "income" | "expense") =>
 		categories.filter(
-			(c) =>
-				c.type === type &&
-				((budgets[c.id] ?? 0) > 0 || cells[c.id]?.some((v) => v > 0)),
+			(c) => c.type === type && cells[c.id]?.some((v) => v > 0),
 		);
 
-	const incomeRows = useMemo(() => rowsFor("income"), [categories, budgets, cells]);
-	const expenseRows = useMemo(() => rowsFor("expense"), [categories, budgets, cells]);
+	const incomeRows = useMemo(() => rowsFor("income"), [categories, cells]);
+	const expenseRows = useMemo(() => rowsFor("expense"), [categories, cells]);
 
 	const monthSum = (rows: Category[], month: number) =>
 		rows.reduce((s, c) => s + (cells[c.id]?.[month] ?? 0), 0);
@@ -80,48 +72,22 @@ const CashFlow: React.FC = () => {
 		return { fixed, variable };
 	}, [totals, categories]);
 
-	const saveBudget = async (categoryId: number, raw: string) => {
-		const cents = raw.trim() === "" ? 0 : brlInputToCents(raw) || 0;
-		await setCategoryBudget(categoryId, cents);
-		setBudgets((prev) => ({ ...prev, [categoryId]: cents }));
-	};
-
-	const budgetInput = (c: Category) => (
-		<input
-			type="number"
-			step="1"
-			min="0"
-			placeholder="–"
-			defaultValue={budgets[c.id] ? Math.round(budgets[c.id] / 100) : ""}
-			onBlur={(e) => saveBudget(c.id, e.target.value)}
-			onKeyDown={(e) => {
-				if (e.key === "Enter") (e.target as HTMLInputElement).blur();
-			}}
-		/>
-	);
-
 	const categoryRow = (c: Category) => {
 		const row = cells[c.id] ?? Array(13).fill(0);
 		const total = row.reduce((a, v) => a + v, 0);
-		const budget = budgets[c.id] ?? 0;
 		return (
 			<tr key={c.id}>
 				<td className="cf2-name">{c.name}</td>
-				{MONTHS.map((m, i) => {
-					const v = row[i + 1];
-					const over = c.type === "expense" && budget > 0 && v > budget;
-					return (
-						<td
-							key={m}
-							className={`num${over ? " is-over" : ""}${i + 1 === currentMonth ? " is-now" : ""}`}
-						>
-							{fmt(v)}
-						</td>
-					);
-				})}
+				{MONTHS.map((m, i) => (
+					<td
+						key={m}
+						className={`num${i + 1 === currentMonth ? " is-now" : ""}`}
+					>
+						{fmt(row[i + 1])}
+					</td>
+				))}
 				<td className="num is-strong">{fmt(total)}</td>
 				<td className="num">{fmt(Math.round(total / elapsed))}</td>
-				<td className="num is-input">{budgetInput(c)}</td>
 			</tr>
 		);
 	};
@@ -130,7 +96,6 @@ const CashFlow: React.FC = () => {
 		label: string,
 		valueAt: (month: number) => number,
 		cls = "",
-		budgetSum = 0,
 	) => {
 		const total = MONTHS.reduce((s, _, i) => s + valueAt(i + 1), 0);
 		return (
@@ -143,7 +108,6 @@ const CashFlow: React.FC = () => {
 				))}
 				<td className="num is-strong">{fmt(total)}</td>
 				<td className="num">{fmt(Math.round(total / elapsed))}</td>
-				<td className="num">{fmt(budgetSum)}</td>
 			</tr>
 		);
 	};
@@ -152,12 +116,7 @@ const CashFlow: React.FC = () => {
 	const typeBlock = (type: "income" | "expense", rows: Category[]) =>
 		groupCategories(rows).map(([group, list]) => (
 			<Fragment key={`${type}-${group}`}>
-				{summaryRow(
-					group,
-					(m) => monthSum(list, m),
-					"is-group",
-					list.reduce((s, c) => s + (budgets[c.id] ?? 0), 0),
-				)}
+				{summaryRow(group, (m) => monthSum(list, m), "is-group")}
 				{list.map(categoryRow)}
 			</Fragment>
 		));
@@ -195,18 +154,17 @@ const CashFlow: React.FC = () => {
 								))}
 								<th className="num">Total</th>
 								<th className="num">Avg/mo</th>
-								<th className="num">Budget/mo</th>
 							</tr>
 						</thead>
 						<tbody>
 							<tr className="cf2-section is-income">
-								<td colSpan={16}>Income</td>
+								<td colSpan={15}>Income</td>
 							</tr>
 							{typeBlock("income", incomeRows)}
 							{summaryRow("Total Income", (m) => monthSum(incomeRows, m), "is-income")}
 
 							<tr className="cf2-section is-expense">
-								<td colSpan={16}>Expenses</td>
+								<td colSpan={15}>Expenses</td>
 							</tr>
 							{typeBlock("expense", expenseRows)}
 							{summaryRow("Total Expenses", (m) => monthSum(expenseRows, m), "is-expense")}
@@ -249,7 +207,7 @@ const CashFlow: React.FC = () => {
 									const rate =
 										inc > 0 ? Math.round(((inc - exp) / inc) * 100) : null;
 									return (
-										<td className="num is-strong" colSpan={3}>
+										<td className="num is-strong" colSpan={2}>
 											{rate === null ? "–" : `${rate}% of income saved`}
 										</td>
 									);
@@ -261,9 +219,8 @@ const CashFlow: React.FC = () => {
 			)}
 
 			<p className="cf2-note">
-				Spent per category per month, in R$. A red cell went past that
-				category's monthly budget. Mark transactions as fixed or variable on
-				the Daily tab.
+				Spent per category per month, in R$. Mark transactions as fixed or
+				variable on the Daily tab.
 			</p>
 		</main>
 	);

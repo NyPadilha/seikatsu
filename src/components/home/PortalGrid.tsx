@@ -6,6 +6,7 @@ import {
 	type LucideIcon,
 	Map as MapIcon,
 	Target,
+	TrendingUp,
 	Tv,
 } from "lucide-react";
 import type React from "react";
@@ -22,6 +23,7 @@ const PORTALS: {
 	{ key: "anime", to: "/animelist", label: "Watchlist", Icon: Tv, color: "#D9D9D9" },
 	{ key: "books", to: "/books", label: "Books", Icon: BookOpen, color: "#3b82f6" },
 	{ key: "finance", to: "/finance", label: "Finance", Icon: DollarSign, color: "#14ae5c" },
+	{ key: "investments", to: "/investments", label: "Investments", Icon: TrendingUp, color: "#eab308" },
 	{ key: "travels", to: "/travels", label: "Travels", Icon: MapIcon, color: "#06b6d4" },
 	{ key: "training", to: "/training", label: "Training", Icon: Dumbbell, color: "#f97316" },
 	{ key: "goals", to: "/goals", label: "Goals", Icon: Target, color: "#a855f7" },

@@ -17,7 +17,11 @@ const AddAnimeModal: React.FC<AddAnimeModalProps> = ({ onAdd, close }) => {
 		if (!url.trim()) return;
 		setLoading(true);
 		try {
-			const scraped = await invoke<{ title: string; image: string }>(
+			const scraped = await invoke<{
+				title: string;
+				image: string;
+				media_type: string;
+			}>(
 				"add_new_anime_scraper",
 				{ url },
 			);
@@ -27,7 +31,8 @@ const AddAnimeModal: React.FC<AddAnimeModalProps> = ({ onAdd, close }) => {
 				url,
 				image: scraped.image,
 				eps_to_watch: 0,
-				description: "",
+				// a MyAnimeList movie is marked as one, like movies added by hand
+				description: scraped.media_type === "Movie" ? "Movie" : "",
 				tag: "finished_airing",
 				kind: "anime",
 			});

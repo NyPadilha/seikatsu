@@ -1,4 +1,5 @@
 import type React from "react";
+import { readCalc } from "../../services/bookCalc";
 import { COPY } from "../../services/copy";
 import type { Book } from "../../types/IBooks";
 
@@ -8,17 +9,10 @@ const CALCULATORS = ["1", "2"];
 const pagesFor = (
 	bookId: number,
 ): { current: number; total: number } | null => {
-	try {
-		for (const id of CALCULATORS) {
-			if (Number(localStorage.getItem(`calc-${id}-bookId`)) !== bookId) continue;
-			const total = Number(localStorage.getItem(`calc-${id}-totalPages`) ?? 0);
-			const current = Number(
-				localStorage.getItem(`calc-${id}-currentPage`) ?? 0,
-			);
-			return total > 0 ? { current, total } : null;
-		}
-	} catch {
-		// storage unavailable: show books without page progress
+	for (const id of CALCULATORS) {
+		const c = readCalc(id);
+		if (c.bookId !== bookId) continue;
+		return c.totalPages > 0 ? { current: c.currentPage, total: c.totalPages } : null;
 	}
 	return null;
 };

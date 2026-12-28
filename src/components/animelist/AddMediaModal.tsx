@@ -20,6 +20,7 @@ const AddMediaModal: React.FC<AddMediaModalProps> = ({ onAdd, close }) => {
 	const [mode, setMode] = useState<Mode>("weekly");
 	const [day, setDay] = useState<string>(ALONE_TAGS[new Date().getDay()]);
 	const [eps, setEps] = useState("1");
+	const [note, setNote] = useState("");
 	const [image, setImage] = useState("");
 	const [url, setUrl] = useState("");
 	const [saving, setSaving] = useState(false);
@@ -32,7 +33,11 @@ const AddMediaModal: React.FC<AddMediaModalProps> = ({ onAdd, close }) => {
 				title: title.trim(),
 				url: url.trim(),
 				image: image.trim(),
-				eps_to_watch: Math.max(0, Number.parseInt(eps, 10) || 0),
+				// only weekly series count episodes; the others keep a note instead
+				eps_to_watch:
+					mode === "weekly" ? Math.max(0, Number.parseInt(eps, 10) || 0) : 0,
+				description:
+					mode === "movie" ? "Movie" : mode === "finished" ? note.trim() : "",
 				tag: mode === "weekly" ? day : "finished_airing",
 				kind: mode === "movie" ? "movie" : "series",
 			});
@@ -91,9 +96,21 @@ const AddMediaModal: React.FC<AddMediaModalProps> = ({ onAdd, close }) => {
 					</label>
 				)}
 
-				{mode !== "movie" && (
+				{mode === "finished" && (
 					<label>
-						<span>Episodes to watch</span>
+						<span>Episode you're on (optional)</span>
+						<input
+							type="text"
+							placeholder="e.g. Ep 1"
+							value={note}
+							onChange={(e) => setNote(e.target.value)}
+						/>
+					</label>
+				)}
+
+				{mode === "weekly" && (
+				<label>
+				<span>Episodes to watch</span>
 						<input
 							type="number"
 							min="0"

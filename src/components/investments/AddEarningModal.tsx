@@ -1,7 +1,7 @@
 import { X } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
-import { setAccountBalance } from "../../services/db/finance";
+import { adjustAccountBalance } from "../../services/db/finance";
 import { createEarning } from "../../services/db/investments";
 import { brlInputToCents, centsToBrl } from "../../services/formats";
 import type { Account, EarningType } from "../../types/IFinance";
@@ -55,7 +55,7 @@ const AddEarningModal: React.FC<AddEarningModalProps> = ({
 		});
 
 		// Add total to investment account
-		await setAccountBalance(account.id, account.balance_cents + total_cents);
+		await adjustAccountBalance(account.id, total_cents);
 
 		onSave();
 		onClose();

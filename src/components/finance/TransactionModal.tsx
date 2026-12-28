@@ -1,16 +1,26 @@
 import { X } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
-import { createTransaction } from "../../services/db/finance";
+import {
+	createTransaction,
+	updateTransaction,
+} from "../../services/db/finance";
 import { groupCategories } from "../../services/categories";
 import { brlInputToCents } from "../../services/formats";
-import type { Account, Category } from "../../types/IFinance";
+import type {
+	Account,
+	Category,
+	NewTransaction,
+	Transaction,
+} from "../../types/IFinance";
 import { toDateStr } from "../../services/dates";
 
 interface TransactionModalProps {
 	type: "income" | "expense";
 	accounts: Account[];
 	categories: Category[];
+	// a logged entry to change, instead of adding a new one
+	editing?: Transaction;
 	onSave: () => void;
 	onClose: () => void;
 }
@@ -19,24 +29,29 @@ const TransactionModal: React.FC<TransactionModalProps> = ({
 	type,
 	accounts,
 	categories,
+	editing,
 	onSave,
 	onClose,
 }) => {
-	const [date, setDate] = useState(toDateStr());
-	const [valueInput, setValueInput] = useState("");
-	const [categoryId, setCategoryId] = useState<number>(
-		categories.find((c) => c.type === type)?.id ?? 0,
+	const [date, setDate] = useState(editing?.date ?? toDateStr());
+	const [valueInput, setValueInput] = useState(
+		editing ? (editing.value_cents / 100).toFixed(2) : "",
 	);
-	const [accountId, setAccountId] = useState<number>(accounts[0]?.id ?? 0);
-	const [obs, setObs] = useState("");
-	const [fixed, setFixed] = useState(false);
+	const [categoryId, setCategoryId] = useState<number>(
+		editing?.category_id ?? categories.find((c) => c.type === type)?.id ?? 0,
+	);
+	const [accountId, setAccountId] = useState<number>(
+		editing?.account_id ?? accounts[0]?.id ?? 0,
+	);
+	const [obs, setObs] = useState(editing?.obs ?? "");
+	const [fixed, setFixed] = useState(editing?.fixed === 1);
 
 	const filtered = categories.filter((c) => c.type === type);
 
 	const handleSave = async () => {
 		const cents = brlInputToCents(valueInput);
 		if (!cents || !categoryId || !accountId) return;
-		await createTransaction({
+		const tx: NewTransaction = {
 			date,
 			value_cents: cents,
 			type,
@@ -44,7 +59,9 @@ const TransactionModal: React.FC<TransactionModalProps> = ({
 			obs: obs || null,
 			account_id: accountId,
 			fixed: fixed ? 1 : 0,
-		});
+		};
+		if (editing) await updateTransaction(editing.id, tx);
+		else await createTransaction(tx);
 		onSave();
 		onClose();
 	};
@@ -56,7 +73,7 @@ const TransactionModal: React.FC<TransactionModalProps> = ({
 					<X size={14} />
 				</button>
 				<h2 className={`dy-modal-title is-${type}`}>
-					{type === "income" ? "Add Income" : "Add Expense"}
+					{editing ? "Edit" : "Add"} {type === "income" ? "Income" : "Expense"}
 				</h2>
 				<label>
 					<span>Date</span>
@@ -130,7 +147,9 @@ const TransactionModal: React.FC<TransactionModalProps> = ({
 					className={`dy-modal-save is-${type}`}
 					onClick={handleSave}
 				>
-					Add {type === "income" ? "Income" : "Expense"}
+					{editing
+						? "Save Changes"
+						: `Add ${type === "income" ? "Income" : "Expense"}`}
 				</button>
 			</div>
 		</div>

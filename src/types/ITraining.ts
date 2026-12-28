@@ -20,8 +20,3 @@ export interface Workout {
 export interface WorkoutWithExercises extends Workout {
     exercises: Exercise[];
 }
- 
-export interface SensitivitySettings {
-    valorant_sens: number;
-    dpi: number;
-}

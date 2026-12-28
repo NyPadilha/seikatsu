@@ -9,6 +9,7 @@ export const createMedia = async (media: {
 	url: string;
 	image: string;
 	eps_to_watch: number;
+	description: string;
 	tag: string;
 	kind: "series" | "movie";
 }): Promise<Anime> => {
@@ -17,10 +18,18 @@ export const createMedia = async (media: {
 	const url = media.url.trim() || `local://media/${Date.now()}`;
 	const result: QueryResult = await db.execute(
 		`INSERT INTO animelist (title, url, image, eps_to_watch, description, tag, kind)
-     VALUES ($1, $2, $3, $4, '', $5, $6) RETURNING id`,
-		[media.title, url, media.image, media.eps_to_watch, media.tag, media.kind],
+     VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id`,
+		[
+			media.title,
+			url,
+			media.image,
+			media.eps_to_watch,
+			media.description,
+			media.tag,
+			media.kind,
+		],
 	);
-	return { ...media, url, description: "", id: Number(result.lastInsertId) };
+	return { ...media, url, id: Number(result.lastInsertId) };
 };
 
 export const createAnime = async (anime: Omit<Anime, "id">): Promise<Anime> => {

@@ -6,6 +6,8 @@ import type { BudgetGroupWithCategories, Category } from "../../types/IFinance";
 interface AssignModalProps {
 	group: BudgetGroupWithCategories;
 	allCategories: Category[];
+	/** categories already in another group: not offered here */
+	taken: Set<number>;
 	onSave: (categoryIds: number[]) => void;
 	onClose: () => void;
 }
@@ -13,11 +15,15 @@ interface AssignModalProps {
 const AssignModal: React.FC<AssignModalProps> = ({
 	group,
 	allCategories,
+	taken,
 	onSave,
 	onClose,
 }) => {
 	const [selected, setSelected] = useState<number[]>(group.category_ids);
-	const expense = allCategories.filter((c) => c.type === "expense");
+	const expense = allCategories.filter(
+		(c) => c.type === "expense" && !taken.has(c.id),
+	);
+	const left = expense.filter((c) => !selected.includes(c.id)).length;
 
 	const toggle = (id: number) =>
 		setSelected((prev) =>
@@ -31,6 +37,9 @@ const AssignModal: React.FC<AssignModalProps> = ({
 					<X size={14} />
 				</button>
 				<h2>Assign Categories — {group.name}</h2>
+				<p className="fn-assign-left">
+					{left === 0 ? "Every category has a group" : `${left} without a group`}
+				</p>
 				<div className="fn-assign-list">
 					{expense.map((c) => (
 						<div

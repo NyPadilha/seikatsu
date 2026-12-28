@@ -1,7 +1,6 @@
 import type { MonthlyFlow } from "../types/IFinance";
 import { centsToBrl } from "./formats";
-
-const INITIAL_KEY = "cashflow-initial";
+import { getJsonSetting, setSetting } from "./settings";
 
 export interface InitialValues {
 	investments_cents: number;
@@ -9,16 +8,12 @@ export interface InitialValues {
 	ifix: number;
 }
 
-export const getInitial = (): InitialValues => {
-	try {
-		return JSON.parse(localStorage.getItem(INITIAL_KEY) ?? "{}");
-	} catch {
-		return { investments_cents: 0, ibov: 0, ifix: 0 };
-	}
-};
+// unset fields stay undefined: the table then starts from the first month
+export const getInitial = (): InitialValues =>
+	getJsonSetting("cashflow_initial", {} as InitialValues);
 
 export const setInitial = (v: InitialValues) =>
-	localStorage.setItem(INITIAL_KEY, JSON.stringify(v));
+	setSetting("cashflow_initial", JSON.stringify(v));
 
 export const prevMonth = (ym: string): string => {
 	const [y, m] = ym.split("-").map(Number);
@@ -72,10 +67,13 @@ export const computeRows = (
 		const prev = i === 0 ? null : flows[i - 1];
 		const prevRow = i === 0 ? null : rows[i - 1];
 
-		// profitability: (investments / prev_investments - 1) * 100
+		// this month's deposit is not return: it counts as made at month end,
+		// the same assumption the "w/ inj." benchmark columns use
 		const prevInv = prev?.investments_cents ?? initial.investments_cents ?? 0;
 		const profitability =
-			prevInv > 0 ? ((f.investments_cents - prevInv) / prevInv) * 100 : 0;
+			prevInv > 0
+				? ((f.investments_cents - f.invested_cents) / prevInv - 1) * 100
+				: 0;
 
 		accInj += f.invested_cents;
 
@@ -108,8 +106,7 @@ export const computeRows = (
 			((1 + profitability / 100) / (1 + f.ipca / 100) - 1) * 100;
 
 		// Liquid wallet: the portfolio deflated by accumulated IPCA, i.e. in the
-		// money of the initial month. Profitability already includes this month's
-		// deposit, so deposits must not be added again on top of real_profit.
+		// money of the initial month.
 		cumulativeIpca *= 1 + f.ipca / 100;
 		const liquid_wallet = f.investments_cents / cumulativeIpca;
 

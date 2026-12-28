@@ -928,8 +928,8 @@ pub fn all_migrations() -> Vec<Migration> {
             "#,
             kind: MigrationKind::Up,
         },
-        // the medications feature was removed, but an applied migration can't be:
-        // the SQL plugin refuses to start when one goes missing
+        // the medications feature was removed (24 drops its table), but an applied
+        // migration can't be: the SQL plugin refuses to start when one goes missing
         Migration {
             version: 23,
             description: "medications and supplements",
@@ -943,6 +943,32 @@ pub fn all_migrations() -> Vec<Migration> {
                     day_of_week INTEGER,
                     active      INTEGER NOT NULL DEFAULT 1
                 );
+            "#,
+            kind: MigrationKind::Up,
+        },
+        // v1.0 cleanup: tables of features that were removed, or never used
+        Migration {
+            version: 24,
+            description: "drop tables of removed features",
+            sql: r#"
+                DROP TABLE IF EXISTS credit_payments;
+                DROP TABLE IF EXISTS credit_bills;
+                DROP TABLE IF EXISTS daily_planner;
+                DROP TABLE IF EXISTS medications;
+                DROP TABLE IF EXISTS travel_roadmap;
+                DROP TABLE IF EXISTS skills;
+                DROP TABLE IF EXISTS sensitivity_settings;
+                DROP TABLE IF EXISTS bioage_logs;
+                DROP TABLE IF EXISTS category_budgets;
+            "#,
+            kind: MigrationKind::Up,
+        },
+        // travels became a map of past trips: their checklists go
+        Migration {
+            version: 25,
+            description: "drop travel checklist",
+            sql: r#"
+                DROP TABLE IF EXISTS travel_checklist;
             "#,
             kind: MigrationKind::Up,
         },

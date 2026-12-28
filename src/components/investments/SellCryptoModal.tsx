@@ -1,7 +1,7 @@
 import { X } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
-import { setAccountBalance } from "../../services/db/finance";
+import { adjustAccountBalance } from "../../services/db/finance";
 import { deleteCrypto, updateCrypto } from "../../services/db/investments";
 import { brlInputToCents, centsToBrl } from "../../services/formats";
 import { formatQty } from "../../services/investmentsHelper";
@@ -44,7 +44,7 @@ const SellCryptoModal: React.FC<SellCryptoModalProps> = ({
 		if (sellQty <= 0 || !received) return;
 		const account = accounts.find((a) => a.id === accountId);
 		if (account) {
-			await setAccountBalance(account.id, account.balance_cents + received);
+			await adjustAccountBalance(account.id, received);
 		}
 
 		const remaining = asset.quantity - sellQty;

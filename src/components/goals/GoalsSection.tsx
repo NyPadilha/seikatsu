@@ -1,18 +1,16 @@
 import type React from "react";
 import { useEffect, useState } from "react";
 import { getAllBooks } from "../../services/db/books";
+import { getNetWorthSnapshots } from "../../services/db/finance";
 import {
 	createGoal,
 	deleteGoal,
 	getAllGoals,
 	updateGoal,
 } from "../../services/db/goals";
-import {
-	getAllAssets,
-	getAllCrypto,
-	getAllFixedIncome,
-} from "../../services/db/investments";
+import { getAllMonthlyFlow } from "../../services/db/investments";
 import { formatDate } from "../../services/investmentsHelper";
+import { loadPortfolioTotals } from "../../services/portfolio";
 import { icon } from "../../services/icons";
 import { COPY } from "../../services/copy";
 import type { Goal, GoalTracker } from "../../types/IGoals";
@@ -33,22 +31,34 @@ const autoValues = async (goals: Goal[]) => {
 			.reduce((s, b) => s + (b.type === "magazine" ? 0.5 : 1), 0);
 	}
 	if (goals.some((g) => g.tracker === "portfolio")) {
-		const [assets, fixed, crypto] = await Promise.all([
-			getAllAssets(),
-			getAllFixedIncome(),
-			getAllCrypto(),
-		]);
-		out.portfolio =
-			(assets.reduce((s, a) => s + a.total_paid_cents, 0) +
-				fixed.reduce((s, f) => s + f.net_cents, 0) +
-				crypto.reduce((s, c) => s + Math.round(c.quantity * c.avg_price_cents), 0)) /
-			100;
+		// same value as the Investments page: live prices, plus the broker cash
+		out.portfolio = (await loadPortfolioTotals()).total / 100;
+	}
+	if (goals.some((g) => g.tracker === "net_worth")) {
+		// the latest snapshot, which the Net Worth tab refreshes whenever it opens
+		const snapshots = await getNetWorthSnapshots();
+		const last = snapshots[snapshots.length - 1];
+		out.net_worth = last ? (last.assets_cents - last.liabilities_cents) / 100 : 0;
+	}
+	if (goals.some((g) => g.tracker === "invested_year")) {
+		const year = String(new Date().getFullYear());
+		const flows = await getAllMonthlyFlow();
+		out.invested_year =
+			flows
+				.filter((f) => f.date.startsWith(year))
+				.reduce((s, f) => s + f.invested_cents, 0) / 100;
 	}
 	return out;
 };
 
+const MONEY_TRACKERS = new Set<GoalTracker | null>([
+	"portfolio",
+	"net_worth",
+	"invested_year",
+]);
+
 const fmtValue = (v: number, tracker: GoalTracker | null) =>
-	tracker === "portfolio"
+	MONEY_TRACKERS.has(tracker)
 		? `R$ ${Math.round(v).toLocaleString("pt-BR")}`
 		: String(Math.round(v * 10) / 10);
 
@@ -310,6 +320,10 @@ const GoalsSection: React.FC<GoalsSectionProps> = ({ type }) => {
 								<option value="manual">Tracked by hand</option>
 								<option value="books">Auto: books read this year</option>
 								<option value="portfolio">Auto: portfolio total (R$)</option>
+								<option value="net_worth">Auto: net worth (R$)</option>
+								<option value="invested_year">
+									Auto: invested this year (R$, Monthly Results)
+								</option>
 							</select>
 						)}
 						<button type="button" className="gl-save" onClick={handleAdd}>

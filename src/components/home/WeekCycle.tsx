@@ -4,19 +4,7 @@ import { icon } from "../../services/icons";
 import { COPY } from "../../services/copy";
 import type { Workout } from "../../types/ITraining";
 import { WEEKDAYS_SHORT } from "../../services/dates";
-
-const STORAGE_KEY = "week-planner";
-
-type DayPlan = Record<string, string>; // day -> workout id | "rest" | ""
-
-const loadPlan = (): DayPlan => {
-	try {
-		const raw = localStorage.getItem(STORAGE_KEY);
-		return raw ? JSON.parse(raw) : {};
-	} catch {
-		return {};
-	}
-};
+import { getWeekPlan, setWeekPlan, type WeekPlan } from "../../services/settings";
 
 interface WeekCycleProps {
 	workouts: Workout[];
@@ -24,17 +12,13 @@ interface WeekCycleProps {
 
 const WeekCycle: React.FC<WeekCycleProps> = ({ workouts }) => {
 	const copy = COPY;
-	const [plan, setPlan] = useState<DayPlan>(loadPlan);
+	const [plan, setPlan] = useState<WeekPlan>(getWeekPlan);
 	const todayIdx = new Date().getDay();
 
 	const change = (day: string, value: string) => {
 		const next = { ...plan, [day]: value };
 		setPlan(next);
-		try {
-			localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-		} catch {
-			// plan stays for this session
-		}
+		setWeekPlan(next);
 	};
 
 	return (

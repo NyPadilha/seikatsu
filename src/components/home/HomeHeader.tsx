@@ -3,6 +3,7 @@ import type React from "react";
 import { useNow } from "../../hooks/useNow";
 import { centsToBrl } from "../../services/formats";
 import { COPY } from "../../services/copy";
+import type { Book } from "../../types/IBooks";
 
 const dayOfYear = (d: Date) =>
 	Math.round(
@@ -17,15 +18,21 @@ const daysInYear = (year: number) =>
 interface HomeHeaderProps {
 	income: number;
 	expense: number;
+	books: Book[];
 }
 
-const HomeHeader: React.FC<HomeHeaderProps> = ({ income, expense }) => {
+const HomeHeader: React.FC<HomeHeaderProps> = ({ income, expense, books }) => {
 	const copy = COPY;
 	const now = useNow(60_000);
 
 	const day = dayOfYear(now);
 	const total = daysInYear(now.getFullYear());
 	const balance = income - expense;
+	const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+	// a magazine counts as half a book, like on the Books page
+	const booksDone = books
+		.filter((b) => b.read_date?.slice(0, 7) === ym)
+		.reduce((s, b) => s + (b.type === "magazine" ? 0.5 : 1), 0);
 
 	return (
 		<header className="hm-header">
@@ -49,6 +56,10 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({ income, expense }) => {
 					<div className="hm-year-bar">
 						<div style={{ width: `${(day / total) * 100}%` }} />
 					</div>
+				</div>
+				<div className="hm-books">
+					<span className="hm-meta">{copy.booksMonth}</span>
+					<strong>{booksDone}</strong>
 				</div>
 				<div className="hm-money">
 					<div>

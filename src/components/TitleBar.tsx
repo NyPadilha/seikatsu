@@ -1,5 +1,12 @@
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import { ChevronLeft, House, Minus, Settings, X } from "lucide-react";
+import {
+	ChevronLeft,
+	ChevronRight,
+	House,
+	Minus,
+	Settings,
+	X,
+} from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -80,14 +87,31 @@ const TitleBar: React.FC = () => {
 		navigate(-1);
 	};
 
+	const goForward = () => {
+		navigate(1);
+	};
+
 	return (
 		<div id="titlebar">
 			<div className="nav">
 				<Link className="home-btn" to="/">
 					<House size={16} />
 				</Link>
-				<button type="button" onClick={goBack} className="back">
+				<button
+					type="button"
+					onClick={goBack}
+					className="back"
+					aria-label="Back"
+				>
 					<ChevronLeft size={16} strokeWidth={3} />
+				</button>
+				<button
+					type="button"
+					onClick={goForward}
+					className="back is-forward"
+					aria-label="Forward"
+				>
+					<ChevronRight size={16} strokeWidth={3} />
 				</button>
 			</div>
 

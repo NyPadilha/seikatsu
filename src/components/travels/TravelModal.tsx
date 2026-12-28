@@ -1,19 +1,8 @@
-import { Plus, Trash2, X } from "lucide-react";
+import { Trash2, X } from "lucide-react";
 import type React from "react";
-import { useEffect, useRef, useState } from "react";
-import {
-	createChecklistItem,
-	deleteChecklistItem,
-	deleteTravel,
-	getChecklistItems,
-	toggleChecklistItem,
-	updateTravel,
-} from "../../services/db/travels";
-import type {
-	Travel,
-	TravelChecklistItem,
-	TravelStatus,
-} from "../../types/ITravel";
+import { useState } from "react";
+import { deleteTravel, updateTravel } from "../../services/db/travels";
+import type { Travel, TravelStatus } from "../../types/ITravel";
 
 const STATUS_OPTS: { value: TravelStatus; label: string; color: string }[] = [
 	{ value: "planning", label: "Planning", color: "#6b7280" },
@@ -42,25 +31,6 @@ const TravelModal: React.FC<Props> = ({ travel, onSave, onClose }) => {
 	const [destinations, setDests] = useState(travel.destinations);
 	const [notes, setNotes] = useState(travel.notes);
 
-	// ── checklist ─────────────────────────────────────────────────────────────
-	const [checklist, setChecklist] = useState<TravelChecklistItem[]>([]);
-	const [newCheck, setNewCheck] = useState("");
-	const [showCheckAdd, setShowCheckAdd] = useState(false);
-
-	const checkInputRef = useRef<HTMLInputElement>(null);
-
-	const loadAll = async () => {
-		setChecklist(await getChecklistItems(travel.id));
-	};
-
-	useEffect(() => {
-		loadAll();
-	}, [travel.id]);
-
-	useEffect(() => {
-		if (showCheckAdd) setTimeout(() => checkInputRef.current?.focus(), 50);
-	}, [showCheckAdd]);
-
 	// ── handlers ──────────────────────────────────────────────────────────────
 
 	const handleSave = async () => {
@@ -82,31 +52,6 @@ const TravelModal: React.FC<Props> = ({ travel, onSave, onClose }) => {
 		onSave();
 		onClose();
 	};
-
-	const handleAddCheck = async () => {
-		if (!newCheck.trim()) return;
-		await createChecklistItem({
-			travel_id: travel.id,
-			text: newCheck.trim(),
-			checked: 0,
-			sort_order: checklist.length,
-		});
-		setNewCheck("");
-		setShowCheckAdd(false);
-		loadAll();
-	};
-
-	const handleToggleCheck = async (item: TravelChecklistItem) => {
-		await toggleChecklistItem(item.id, item.checked ? 0 : 1);
-		loadAll();
-	};
-
-	const handleDeleteCheck = async (id: number) => {
-		await deleteChecklistItem(id);
-		loadAll();
-	};
-
-	const checkedCount = checklist.filter((c) => c.checked).length;
 
 	return (
 		<div className="dy-modal-backdrop" onClick={onClose}>
@@ -205,71 +150,6 @@ const TravelModal: React.FC<Props> = ({ travel, onSave, onClose }) => {
 				<button type="button" className="dy-modal-save" onClick={handleSave}>
 					Save Details
 				</button>
-
-				{/* ── checklist ── */}
-				<div className="travel-section">
-					<div className="travel-section-header">
-						<div className="travel-section-title">
-							Checklist
-							{checklist.length > 0 && (
-								<span className="travel-section-count">
-									{checkedCount}/{checklist.length}
-								</span>
-							)}
-						</div>
-						<button
-							type="button"
-							className="tv-icon-btn"
-							onClick={() => setShowCheckAdd((v) => !v)}
-						>
-							<Plus size={12} />
-						</button>
-					</div>
-
-					{showCheckAdd && (
-						<div className="travel-add-form">
-							<input
-								ref={checkInputRef}
-								type="text"
-								placeholder="e.g. Book flights"
-								value={newCheck}
-								onChange={(e) => setNewCheck(e.target.value)}
-								onKeyDown={(e) => e.key === "Enter" && handleAddCheck()}
-							/>
-							<button
-								type="button"
-								className="tv-save"
-								onClick={handleAddCheck}
-								disabled={!newCheck.trim()}
-							>
-								Add
-							</button>
-						</div>
-					)}
-
-					<div className="travel-checklist">
-						{checklist.map((item) => (
-							<div
-								key={item.id}
-								className={`travel-check-item${item.checked ? " checked" : ""}`}
-							>
-								<input
-									type="checkbox"
-									checked={!!item.checked}
-									onChange={() => handleToggleCheck(item)}
-								/>
-								<span>{item.text}</span>
-								<button
-									type="button"
-									className="tv-del"
-									onClick={() => handleDeleteCheck(item.id)}
-								>
-									<X size={11} />
-								</button>
-							</div>
-						))}
-					</div>
-				</div>
 			</div>
 		</div>
 	);

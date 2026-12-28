@@ -15,11 +15,3 @@ export interface Travel {
 	destinations: string;      // comma-separated place names
 	notes: string;
 }
-
-export interface TravelChecklistItem {
-	id: number;
-	travel_id: number;
-	text: string;
-	checked: number;   // 0 | 1
-	sort_order: number;
-}

@@ -2,7 +2,6 @@ import type { QueryResult } from "@tauri-apps/plugin-sql";
 import { getDb } from "./connection";
 import type {
 	Travel,
-	TravelChecklistItem,
 } from "../../types/ITravel";
 
 // ─── Travels ──────────────────────────────────────────────────────────────────
@@ -57,41 +56,4 @@ export const updateTravel = async (
 export const deleteTravel = async (id: number): Promise<void> => {
 	const db = await getDb();
 	await db.execute("DELETE FROM travels WHERE id = $1", [id]);
-};
-
-// ─── Checklist ────────────────────────────────────────────────────────────────
-
-export const getChecklistItems = async (
-	travel_id: number,
-): Promise<TravelChecklistItem[]> => {
-	const db = await getDb();
-	return db.select<TravelChecklistItem[]>(
-		"SELECT * FROM travel_checklist WHERE travel_id = $1 ORDER BY sort_order ASC, id ASC",
-		[travel_id],
-	);
-};
-
-export const createChecklistItem = async (
-	item: Omit<TravelChecklistItem, "id">,
-): Promise<TravelChecklistItem> => {
-	const db = await getDb();
-	const res: QueryResult = await db.execute(
-		`INSERT INTO travel_checklist (travel_id, text, checked, sort_order)
-		 VALUES ($1, $2, $3, $4)`,
-		[item.travel_id, item.text, item.checked, item.sort_order],
-	);
-	return { ...item, id: Number(res.lastInsertId) };
-};
-
-export const toggleChecklistItem = async (
-	id: number,
-	checked: number,
-): Promise<void> => {
-	const db = await getDb();
-	await db.execute("UPDATE travel_checklist SET checked = $1 WHERE id = $2", [checked, id]);
-};
-
-export const deleteChecklistItem = async (id: number): Promise<void> => {
-	const db = await getDb();
-	await db.execute("DELETE FROM travel_checklist WHERE id = $1", [id]);
 };

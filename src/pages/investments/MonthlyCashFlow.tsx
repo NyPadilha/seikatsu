@@ -102,7 +102,7 @@ const MonthlyCashFlow: React.FC = () => {
 			{/* ── header ── */}
 			<div className="cf-head">
 				<div className="cf-title">
-					<h1>Monthly Cash Flow</h1>
+					<h1>Monthly Results</h1>
 				</div>
 				<div className="cf-actions">
 					<button type="button" onClick={() => setShowInitial(true)}>

@@ -6,6 +6,7 @@ export type PortalKey =
 	| "anime"
 	| "books"
 	| "finance"
+	| "investments"
 	| "travels"
 	| "training"
 	| "goals"
@@ -119,7 +120,9 @@ export const COPY = {
 	},
 	investments: {
 		desk: "Investments",
-		globalTotal: "Total:",
+		termsTitle: "Term Targets",
+		termsHint: "Set the term targets to split your cash",
+		cashToInvest: "Cash to invest",
 		chartsTitle: "Charts",
 	},
 	invAssets: {

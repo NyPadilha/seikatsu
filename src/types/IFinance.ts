@@ -230,6 +230,7 @@ export interface AllocRow {
 	idealValue: number;
 	diff: number;
 	diffPct: number;
+	put: number; // the part of the cash this row should get
 }
 
 // ─── Debts ───────────────────────────────────────────────────────────────────

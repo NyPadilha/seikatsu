@@ -172,7 +172,7 @@ const TodayStrip: React.FC<TodayStripProps> = ({ workouts, books }) => {
 			)}
 
 			{pendingBills > 0 && (
-				<Link to="/personal-finance?tab=daily" className="hm-today-item is-alert">
+				<Link to="/finance?tab=daily" className="hm-today-item is-alert">
 					<Repeat size={14} />
 					<div>
 						<span>Recurring</span>

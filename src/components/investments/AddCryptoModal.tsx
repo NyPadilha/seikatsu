@@ -1,7 +1,7 @@
 import { X } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
-import { setAccountBalance } from "../../services/db/finance";
+import { adjustAccountBalance } from "../../services/db/finance";
 import { createCrypto } from "../../services/db/investments";
 import { brlInputToCents, centsToBrl } from "../../services/formats";
 import type { Account } from "../../types/IFinance";
@@ -50,7 +50,7 @@ const AddCryptoModal: React.FC<AddCryptoModalProps> = ({
 			total_paid_cents: totalPaid,
 			exchange: account?.name ?? "",
 		});
-		await setAccountBalance(account.id, account.balance_cents - totalPaid);
+		await adjustAccountBalance(account.id, -totalPaid);
 		onSave();
 		onClose();
 		setLoading(false);

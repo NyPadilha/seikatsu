@@ -13,11 +13,10 @@ import {
 	markOwedAsPaid,
 	updateMyDebt,
 } from "../../services/db/debts";
-import {
-	getActiveAccounts,
-	getLatestMonthIncome,
-} from "../../services/db/finance";
-import { brlInputToCents, centsToBrl } from "../../services/formats";
+import { Link } from "react-router-dom";
+import { getActiveAccounts } from "../../services/db/finance";
+import { centsToBrl } from "../../services/formats";
+import { getMonthlyIncome } from "../../services/settings";
 import { COPY } from "../../services/copy";
 import type {
 	Account,
@@ -28,8 +27,6 @@ import type {
 } from "../../types/IFinance";
 import { toDateStr } from "../../services/dates";
 
-const MONTHLY_INCOME_KEY = "debts-monthly-income";
-const DEFAULT_INCOME_CENTS = 200000; // R$ 2 000,00 fallback
 
 const diagnosisLabel = (pct: number) => {
 	if (pct < 30) return { text: "Under Control", cls: "positive" };
@@ -57,9 +54,6 @@ const Debts: React.FC = () => {
 	const [payingId, setPayingId] = useState<number | null>(null);
 	const [payingAccountId, setPayingAccountId] = useState<number>(0);
 
-	const [monthlyIncomeInput, setMonthlyIncomeInput] = useState(
-		(Number(localStorage.getItem(MONTHLY_INCOME_KEY) ?? 0) / 100).toFixed(2),
-	);
 
 	const fetchAll = async () => {
 		const [debts, owed, accs] = await Promise.all([
@@ -72,16 +66,8 @@ const Debts: React.FC = () => {
 		setAccounts(accs);
 	};
 
-	// Seed monthly income from DB on first load if nothing is saved yet
 	useEffect(() => {
 		fetchAll();
-		if (!localStorage.getItem(MONTHLY_INCOME_KEY)) {
-			getLatestMonthIncome().then((income) => {
-				const cents = income ?? DEFAULT_INCOME_CENTS;
-				localStorage.setItem(MONTHLY_INCOME_KEY, String(cents));
-				setMonthlyIncomeInput((cents / 100).toFixed(2));
-			});
-		}
 	}, []);
 
 	// ── My Debts summary ──────────────────────────────────────────────────────
@@ -100,10 +86,8 @@ const Debts: React.FC = () => {
 		[myDebts],
 	);
 
-	const monthlyIncomeCents = useMemo(
-		() => Math.round(Number(monthlyIncomeInput.replace(",", ".")) * 100),
-		[monthlyIncomeInput],
-	);
+	// the app's one monthly income, set on the Budget tab
+	const monthlyIncomeCents = getMonthlyIncome();
 
 	const commitmentPct = useMemo(
 		() =>
@@ -154,16 +138,6 @@ const Debts: React.FC = () => {
 		fetchAll();
 	};
 
-	const handleIncomeBlur = (val: string) => {
-		const cents = brlInputToCents(val);
-		const safe = Number.isNaN(cents) ? 0 : cents;
-		try {
-			localStorage.setItem(MONTHLY_INCOME_KEY, String(safe));
-		} catch {
-			// kept for this session only
-		}
-		setMonthlyIncomeInput((safe / 100).toFixed(2));
-	};
 
 	const openAdd = () => {
 		if (tab === "my-debts") {
@@ -308,17 +282,14 @@ const Debts: React.FC = () => {
 							<hr />
 
 							<div>
-								<span>Avg Monthly Income</span>
-								<label className="db-income">
-									<em>R$</em>
-									<input
-										type="number"
-										step="0.01"
-										value={monthlyIncomeInput}
-										onChange={(e) => setMonthlyIncomeInput(e.target.value)}
-										onBlur={(e) => handleIncomeBlur(e.target.value)}
-									/>
-								</label>
+								<span>Monthly Income</span>
+								<Link
+									to="/finance?tab=budget"
+									className="db-income"
+									title="Change it on the Budget tab"
+								>
+									{centsToBrl(monthlyIncomeCents)}
+								</Link>
 							</div>
 							<div>
 								<span>% Income Committed</span>

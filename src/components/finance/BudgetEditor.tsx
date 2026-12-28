@@ -65,6 +65,13 @@ const BudgetEditor: React.FC<BudgetEditorProps> = ({
 				<AssignModal
 					group={assigningGroup}
 					allCategories={allCategories}
+					taken={
+						new Set(
+							groups
+								.filter((g) => g.id !== assigningGroup.id)
+								.flatMap((g) => g.category_ids),
+						)
+					}
 					onSave={(ids) => handleAssignSave(assigningGroup.id, ids)}
 					onClose={() => setAssigningGroup(null)}
 				/>

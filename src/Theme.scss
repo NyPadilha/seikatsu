@@ -422,10 +422,6 @@
       border-color 0.15s ease,
       box-shadow 0.15s ease;
 
-    &:nth-child(n + 5) {
-      grid-column: span 4;
-    }
-
     &:hover,
     &:focus-visible {
       border-color: var(--t-accent-line);
@@ -4151,6 +4147,10 @@
     font: var(--an-desc);
     color: var(--t-muted);
     cursor: text;
+
+    &.is-hint {
+      opacity: 0.5;
+    }
   }
 
   .an-card.is-shelf .an-desc {
@@ -4362,38 +4362,13 @@
     box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
   }
 
-  // ── navigation + salary ──
+  // ── monthly income ──
   .fn-nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
     padding: 20px 24px;
-  }
-
-  .fn-nav-links {
-    display: flex;
-    gap: 12px;
-
-    a {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 16px;
-      background: var(--t-inner);
-      border: 1px solid var(--t-line);
-      border-radius: 5px;
-      font: 600 11px/16px var(--f-body);
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      color: var(--t-strong);
-      text-decoration: none;
-
-      &:hover {
-        border-color: var(--t-accent-line);
-        color: var(--t-accent);
-      }
-    }
   }
 
   .fn-nav-salary {
@@ -4475,37 +4450,6 @@
 
     strong {
       font-weight: 700;
-    }
-  }
-
-  .fn-rate {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 14px;
-    background: var(--t-inner);
-    border: 1px solid var(--t-line);
-    border-radius: 5px;
-    font: 400 11px/16px var(--f-body);
-    color: var(--t-strong);
-
-    svg {
-      color: var(--t-accent);
-    }
-
-    strong {
-      font-weight: 700;
-      color: var(--t-accent);
-    }
-
-    em {
-      font-style: normal;
-      font-size: 9px;
-      color: var(--t-muted);
-    }
-
-    &.is-off strong {
-      color: var(--t-muted);
     }
   }
 
@@ -4914,6 +4858,12 @@
     }
   }
 
+  .fn-assign-left {
+    margin: -6px 0 10px;
+    font: 400 11px/16px var(--f-body);
+    color: var(--t-muted);
+  }
+
   .fn-assign-list {
     display: flex;
     flex-direction: column;
@@ -4954,8 +4904,9 @@
 
 // ── Personal finance tabs + Accounts ─────────────────────────────────────────
 
-#personal-finance {
+#section-page {
   background: var(--t-page);
+  color: var(--t-text);
 
   .pf-tabs {
     position: sticky;
@@ -4979,19 +4930,24 @@
 
   .pf-tab-list {
     display: flex;
-    gap: 10px;
+    gap: 8px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
 
     button {
       display: flex;
+      flex-shrink: 0;
       align-items: center;
       gap: 8px;
-      padding: 8px 16px;
+      padding: 8px 14px;
       background: var(--t-inner);
       border: 1px solid var(--t-line);
       border-radius: 5px;
       font: 600 11px/16px var(--f-body);
       letter-spacing: 0.6px;
       text-transform: uppercase;
+      white-space: nowrap;
       color: var(--t-strong);
       cursor: pointer;
 
@@ -5010,8 +4966,10 @@
 
   .pf-back {
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     gap: 8px;
+    margin-left: 16px;
     font: 400 11px/16px var(--f-body);
     color: var(--t-muted);
     text-decoration: none;
@@ -5591,6 +5549,7 @@
 #fixed-income-v2,
 #crypto-v2,
 #assets,
+#investments-v2,
 #travels-v2 {
   @include dy-modal-skin;
 }
@@ -5640,6 +5599,40 @@
     gap: 24px;
     padding: 20px 24px;
     border-color: var(--t-accent-soft);
+  }
+
+  // ── account balances ──
+  .dy-balances {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+
+    > div {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      background: var(--t-inner);
+      border: 1px solid var(--t-line);
+      border-radius: 5px;
+    }
+
+    span {
+      font: 400 9px/14px var(--f-body);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--t-muted);
+    }
+
+    strong {
+      font: 700 12px/18px var(--f-body);
+      color: var(--t-strong);
+
+      &.is-expense {
+        color: var(--dy-red);
+      }
+    }
   }
 
   .dy-month {
@@ -6956,35 +6949,14 @@
   }
 
   .db-income {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 3px 10px;
-    background: var(--t-field);
-    border: 1px solid var(--t-line);
-    border-radius: 5px;
+    font: 700 12px/18px var(--f-body);
+    color: var(--t-strong);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--t-line);
 
-    &:focus-within {
-      border-color: var(--t-accent);
-    }
-
-    em {
-      font: normal 400 10px/16px var(--f-body);
+    &:hover {
       color: var(--t-accent);
-    }
-
-    input {
-      width: 90px;
-      padding: 0;
-      background: none;
-      border: 0;
-      font: 700 12px/18px var(--f-body);
-      text-align: right;
-      color: var(--t-strong);
-
-      &:focus {
-        outline: none;
-      }
+      border-color: var(--t-accent);
     }
   }
 
@@ -7537,9 +7509,10 @@
 
   .iv-nav {
     display: flex;
+    align-items: center;
     gap: 10px;
 
-    a {
+    button {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -7551,12 +7524,37 @@
       letter-spacing: 0.6px;
       text-transform: uppercase;
       color: var(--t-strong);
-      text-decoration: none;
+      cursor: pointer;
 
       &:hover {
         border-color: var(--t-accent-line);
         color: var(--t-accent);
       }
+    }
+  }
+
+  .iv-rate {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: var(--t-inner);
+    border: 1px solid var(--t-line);
+    border-radius: 5px;
+    font: 400 11px/16px var(--f-body);
+    color: var(--t-strong);
+
+    svg {
+      color: var(--t-accent);
+    }
+
+    strong {
+      font-weight: 700;
+      color: var(--t-accent);
+    }
+
+    &.is-off strong {
+      color: var(--t-muted);
     }
   }
 
@@ -7746,24 +7744,84 @@
     }
   }
 
-  // ── global total ──
-  .iv-global {
+  // ── term targets ──
+  .iv-terms {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 14px 20px;
-    border-color: var(--t-accent-soft);
+    gap: 18px;
+    padding: 12px 20px;
 
-    span {
-      font: 700 11px/16px var(--f-body);
-      letter-spacing: 0.8px;
+    h2 {
+      font: 700 13px/18px var(--f-body);
+      letter-spacing: 1px;
       text-transform: uppercase;
-      color: var(--t-muted);
+      color: var(--t-text);
     }
 
+    label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      span {
+        font: 400 9px/14px var(--f-body);
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        color: var(--t-muted);
+      }
+
+      em {
+        margin-left: -4px;
+        font: normal 400 11px/16px var(--f-body);
+        color: var(--t-muted);
+      }
+    }
+
+    input {
+      box-sizing: border-box;
+      width: 52px;
+      padding: 3px 8px;
+      background: var(--t-field);
+      border: 1px solid var(--t-line);
+      border-radius: 5px;
+      font: 700 11px/16px var(--f-body);
+      text-align: center;
+      color: var(--t-strong);
+
+      &:focus {
+        outline: none;
+        border-color: var(--t-accent);
+      }
+    }
+
+    p {
+      margin-left: auto;
+      font: 400 10px/16px var(--f-body);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--t-muted);
+
+      strong {
+        margin-left: 8px;
+        font: 700 14px/20px var(--f-body);
+        color: var(--t-accent);
+      }
+    }
+  }
+
+  .iv-alloc-side {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .iv-term {
+    font: 400 11px/16px var(--f-body);
+    color: var(--t-muted);
+
     strong {
-      font: 700 15px/22px var(--f-body);
-      color: var(--t-accent);
+      font-weight: 700;
+      color: var(--t-strong);
     }
   }
 
@@ -9446,7 +9504,8 @@
 
 // ── Assets hub: popups (add earning, upload note, API token) ────────────────
 
-#assets {
+#assets,
+#investments-v2 {
   --dy-green: #14ae5c;
   --dy-red: #ec221f;
 
@@ -9600,6 +9659,23 @@
 
     &:hover {
       filter: brightness(1.1);
+    }
+  }
+
+  .pp-search {
+    flex: 1;
+    max-width: 360px;
+    margin: 0 16px;
+    padding: 7px 12px;
+    background: var(--t-field);
+    border: 1px solid var(--t-line);
+    border-radius: 5px;
+    font: 400 12px/16px var(--f-body);
+    color: var(--t-strong);
+
+    &:focus {
+      outline: none;
+      border-color: var(--t-accent);
     }
   }
 
@@ -10053,150 +10129,6 @@
     }
   }
 
-  .travel-section {
-    padding-top: 14px;
-    border-top: 1px solid var(--t-line);
-  }
-
-  .travel-section-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 10px;
-  }
-
-  .travel-section-title {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font: 700 11px/16px var(--f-body);
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    color: var(--t-text);
-  }
-
-  .travel-section-count {
-    padding: 0 8px;
-    background: var(--t-inner);
-    border: 1px solid var(--t-line);
-    border-radius: 9999px;
-    font: 400 10px/16px var(--f-body);
-    color: var(--t-muted);
-  }
-
-  .tv-icon-btn {
-    display: flex;
-    padding: 5px;
-    background: var(--t-inner);
-    border: 1px solid var(--t-line);
-    border-radius: 5px;
-    color: var(--t-accent);
-    cursor: pointer;
-
-    &:hover {
-      border-color: var(--t-accent-line);
-    }
-  }
-
-  .travel-add-form {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-bottom: 12px;
-    padding: 12px;
-    background: var(--t-inner);
-    border: 1px solid var(--t-line);
-    border-radius: 8px;
-
-    input[type="text"] {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 6px 10px;
-      background: var(--t-field);
-      border: 1px solid var(--t-line);
-      border-radius: 5px;
-      font: 400 12px/16px var(--f-body);
-      color: var(--t-strong);
-
-      &:focus {
-        outline: none;
-        border-color: var(--t-accent);
-      }
-    }
-  }
-
-  .tv-save {
-    align-self: flex-end;
-    padding: 6px 18px;
-    background: var(--t-primary);
-    border: 1px solid var(--t-primary);
-    border-radius: 5px;
-    font: 700 11px/16px var(--f-body);
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
-    color: var(--t-on-primary);
-    cursor: pointer;
-
-    &:disabled {
-      opacity: 0.45;
-      cursor: default;
-    }
-  }
-
-  .travel-checklist {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .travel-check-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 6px 10px;
-    background: var(--t-inner);
-    border: 1px solid var(--t-line);
-    border-radius: 5px;
-    font: 400 12px/18px var(--f-body);
-    color: var(--t-text);
-
-    span {
-      flex: 1;
-      min-width: 0;
-      overflow-wrap: anywhere;
-    }
-
-    &.checked span {
-      opacity: 0.5;
-      text-decoration: line-through;
-    }
-  }
-
-  .tv-del {
-    display: flex;
-    padding: 3px;
-    background: none;
-    border: 0;
-    border-radius: 5px;
-    color: var(--t-muted);
-    opacity: 0.4;
-    cursor: pointer;
-
-    &:hover {
-      background: rgba(236, 34, 31, 0.15);
-      color: var(--dy-red);
-      opacity: 1;
-    }
-  }
-
-  .dy-modal input[type="checkbox"] {
-    flex: none;
-    width: 14px;
-    height: 14px;
-    margin: 0;
-    padding: 0;
-    accent-color: var(--t-accent);
-  }
 }
 
 // group heading rows inside the categories popup

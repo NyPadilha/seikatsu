@@ -3,7 +3,7 @@ import { open } from "@tauri-apps/plugin-dialog";
 import { X } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
-import { setAccountBalance } from "../../services/db/finance";
+import { adjustAccountBalance } from "../../services/db/finance";
 import { createTrade } from "../../services/db/investments";
 import { centsToBrl } from "../../services/formats";
 import { matchAssetToTicker } from "../../services/investmentsHelper";
@@ -90,7 +90,7 @@ const BrokerageNoteModal: React.FC<BrokerageNoteModalProps> = ({
 		}
 
 		if (account) {
-			await setAccountBalance(account.id, account.balance_cents + netCents);
+			await adjustAccountBalance(account.id, netCents);
 		}
 
 		onImport();

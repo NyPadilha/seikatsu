@@ -299,6 +299,22 @@ const Daily: React.FC = () => {
 				</div>
 			</section>
 
+			{/* ── balances: every account holding money, updated as you log ── */}
+			{accounts.some((a) => a.balance_cents !== 0) && (
+				<div className="dy-balances">
+					{accounts
+						.filter((a) => a.balance_cents !== 0)
+						.map((a) => (
+							<div key={a.id}>
+								<span>{a.name}</span>
+								<strong className={a.balance_cents < 0 ? "is-expense" : ""}>
+									{centsToBrl(a.balance_cents)}
+								</strong>
+							</div>
+						))}
+				</div>
+			)}
+
 			{/* ── recurring still unconfirmed this month ── */}
 			<RecurringPending
 				month={month}

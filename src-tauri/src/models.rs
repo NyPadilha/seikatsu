@@ -14,4 +14,6 @@ pub struct Anime {
 pub struct A {
     pub title: String,
     pub image: String,
+    // MyAnimeList's "Type:" (TV, Movie, OVA...), empty when the page has none
+    pub media_type: String,
 }

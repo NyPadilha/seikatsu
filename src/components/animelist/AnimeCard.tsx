@@ -69,7 +69,10 @@ const AnimeCard: React.FC<AnimeCardProps> = ({
 		onDelete();
 	};
 
-	const watching = epsToWatch > 0;
+	// finished shows are binged at your own pace: the description says where
+	// you are ("Ep 3", "Movie"), so they get no episode counter or highlight
+	const finished = anime.tag === "finished_airing";
+	const watching = !finished && epsToWatch > 0;
 
 	return (
 		<>
@@ -98,23 +101,25 @@ const AnimeCard: React.FC<AnimeCardProps> = ({
 					)}
 				</a>
 
-				<div className="an-chip">
-					<button
-						type="button"
-						onClick={() => changeEps(-1)}
-						aria-label="One episode less"
-					>
-						-
-					</button>
-					<span>{epsToWatch} eps</span>
-					<button
-						type="button"
-						onClick={() => changeEps(1)}
-						aria-label="One episode more"
-					>
-						+
-					</button>
-				</div>
+				{!finished && (
+					<div className="an-chip">
+						<button
+							type="button"
+							onClick={() => changeEps(-1)}
+							aria-label="One episode less"
+						>
+							-
+						</button>
+						<span>{epsToWatch} eps</span>
+						<button
+							type="button"
+							onClick={() => changeEps(1)}
+							aria-label="One episode more"
+						>
+							+
+						</button>
+					</div>
+				)}
 
 				{anime.kind !== "anime" && (
 					<span className="an-kind">{anime.kind}</span>
@@ -154,16 +159,18 @@ const AnimeCard: React.FC<AnimeCardProps> = ({
 							className="an-edit"
 							value={description}
 							onChange={({ target }) => setDescription(target.value)}
+							placeholder={finished ? "Ep 3, Movie..." : ""}
 							onBlur={saveDescription}
 							onKeyDown={({ key }) => key === "Enter" && saveDescription()}
 							autoFocus
 						/>
 					) : (
 						<p
-							className="an-desc"
+							className={`an-desc${finished && !description ? " is-hint" : ""}`}
 							onDoubleClick={() => setEditingDescription(true)}
 						>
-							{description || " "}
+							{description ||
+								(finished ? "Double-click to note your episode" : " ")}
 						</p>
 					)}
 

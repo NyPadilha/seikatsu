@@ -1,7 +1,7 @@
 import { X } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
-import { setAccountBalance } from "../../services/db/finance";
+import { adjustAccountBalance } from "../../services/db/finance";
 import { createFixedIncome } from "../../services/db/investments";
 import { brlInputToCents, centsToBrl } from "../../services/formats";
 import { INDEXERS } from "../../services/investmentsHelper";
@@ -51,7 +51,7 @@ const BuyModal: React.FC<BuyModalProps> = ({ accounts, onSave, onClose }) => {
 			broker: account.name,
 		});
 
-		await setAccountBalance(account.id, account.balance_cents - applied);
+		await adjustAccountBalance(account.id, -applied);
 
 		onSave();
 		onClose();

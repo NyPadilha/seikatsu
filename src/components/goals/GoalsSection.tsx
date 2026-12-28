@@ -7,12 +7,8 @@ import {
 	getAllGoals,
 	updateGoal,
 } from "../../services/db/goals";
-import {
-	getAllAssets,
-	getAllCrypto,
-	getAllFixedIncome,
-} from "../../services/db/investments";
 import { formatDate } from "../../services/investmentsHelper";
+import { loadPortfolioTotals } from "../../services/portfolio";
 import { icon } from "../../services/icons";
 import { COPY } from "../../services/copy";
 import type { Goal, GoalTracker } from "../../types/IGoals";
@@ -33,16 +29,8 @@ const autoValues = async (goals: Goal[]) => {
 			.reduce((s, b) => s + (b.type === "magazine" ? 0.5 : 1), 0);
 	}
 	if (goals.some((g) => g.tracker === "portfolio")) {
-		const [assets, fixed, crypto] = await Promise.all([
-			getAllAssets(),
-			getAllFixedIncome(),
-			getAllCrypto(),
-		]);
-		out.portfolio =
-			(assets.reduce((s, a) => s + a.total_paid_cents, 0) +
-				fixed.reduce((s, f) => s + f.net_cents, 0) +
-				crypto.reduce((s, c) => s + Math.round(c.quantity * c.avg_price_cents), 0)) /
-			100;
+		// same value as the Investments page: live prices, plus the broker cash
+		out.portfolio = (await loadPortfolioTotals()).total / 100;
 	}
 	return out;
 };

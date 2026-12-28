@@ -1,6 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import type { AssetCategory, Paper } from "../types/IFinance";
 import { toDateStr } from "./dates";
+import { getJsonSetting, getSetting, setSetting } from "./settings";
 
 export const CATEGORIES: AssetCategory[] = [
 	"BR Stocks",
@@ -12,11 +13,8 @@ export const CATEGORIES: AssetCategory[] = [
 
 // ─── price fetching ──────────────────────────────────────────────────────────
 
-const BRAPI_TOKEN_KEY = "brapi-token";
-
-export const getBrapiToken = () => localStorage.getItem(BRAPI_TOKEN_KEY) ?? "";
-export const setBrapiToken = (t: string) =>
-	localStorage.setItem(BRAPI_TOKEN_KEY, t);
+export const getBrapiToken = () => getSetting("brapi_token") ?? "";
+export const setBrapiToken = (t: string) => setSetting("brapi_token", t);
 
 export const fetchPrices = async (
 	tickers: string[],
@@ -201,14 +199,7 @@ export const formatQty = (q: number) => {
 	return q.toFixed(8);
 };
 
-const TARGET_KEY = "investments-targets";
-
-export const getTargets = (): Record<string, number> => {
-	try {
-		return JSON.parse(localStorage.getItem(TARGET_KEY) ?? "{}");
-	} catch {
-		return {};
-	}
-};
+export const getTargets = (): Record<string, number> =>
+	getJsonSetting("investment_targets", {});
 export const saveTargets = (t: Record<string, number>) =>
-	localStorage.setItem(TARGET_KEY, JSON.stringify(t));
+	setSetting("investment_targets", JSON.stringify(t));

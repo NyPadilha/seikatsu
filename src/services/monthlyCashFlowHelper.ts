@@ -1,7 +1,6 @@
 import type { MonthlyFlow } from "../types/IFinance";
 import { centsToBrl } from "./formats";
-
-const INITIAL_KEY = "cashflow-initial";
+import { getJsonSetting, setSetting } from "./settings";
 
 export interface InitialValues {
 	investments_cents: number;
@@ -9,16 +8,12 @@ export interface InitialValues {
 	ifix: number;
 }
 
-export const getInitial = (): InitialValues => {
-	try {
-		return JSON.parse(localStorage.getItem(INITIAL_KEY) ?? "{}");
-	} catch {
-		return { investments_cents: 0, ibov: 0, ifix: 0 };
-	}
-};
+// unset fields stay undefined: the table then starts from the first month
+export const getInitial = (): InitialValues =>
+	getJsonSetting("cashflow_initial", {} as InitialValues);
 
 export const setInitial = (v: InitialValues) =>
-	localStorage.setItem(INITIAL_KEY, JSON.stringify(v));
+	setSetting("cashflow_initial", JSON.stringify(v));
 
 export const prevMonth = (ym: string): string => {
 	const [y, m] = ym.split("-").map(Number);

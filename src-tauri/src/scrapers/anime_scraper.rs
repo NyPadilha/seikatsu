@@ -34,5 +34,21 @@ pub async fn get_new_anime(url: &str) -> Result<A, Box<dyn std::error::Error>> {
         .ok_or("Image content not found")?
         .to_string();
 
-    Ok(A { title, image })
+    // the info column: <div class="spaceit_pad"><span>Type:</span> <a>Movie</a></div>
+    let info_selector = Selector::parse("div.spaceit_pad").unwrap();
+    let media_type = document
+        .select(&info_selector)
+        .map(|el| el.text().collect::<String>())
+        .find_map(|text| {
+            text.trim()
+                .strip_prefix("Type:")
+                .map(|t| t.trim().to_string())
+        })
+        .unwrap_or_default();
+
+    Ok(A {
+        title,
+        image,
+        media_type,
+    })
 }

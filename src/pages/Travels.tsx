@@ -3,7 +3,7 @@ import type React from "react";
 import { useEffect, useState } from "react";
 import TravelMap from "../components/travels/TravelMap";
 import TravelModal from "../components/travels/TravelModal";
-import { createChecklistItem, createTravel, getAllTravels } from "../services/db/travels";
+import { createTravel, getAllTravels } from "../services/db/travels";
 import type { Travel, TravelStatus } from "../types/ITravel";
 
 // ── Status config ─────────────────────────────────────────────────────────────
@@ -44,22 +44,6 @@ const Travels: React.FC = () => {
 			destinations: "",
 			notes: "",
 		});
-
-		const defaults = [
-			"PASSAPORTE e DOCUMENTOS",
-			"SEGURO VIAGEM: https://bit.ly/3qdtBZB",
-			"CHIP INTERNACIONAL: https://bit.ly/3ko2A2C",
-			"ACESSÓRIOS: Cabos de carregadores",
-			"Botar os itens mais pesados na mochila",
-			"Sala Vip",
-			"FlightAware pra ver onde ta o Aviao",
-			"Mapa do Aeroporto e do Pais",
-			"Print da Passagem",
-			"Cartao de Debito internacional",
-		];
-		for (let i = 0; i < defaults.length; i++) {
-			await createChecklistItem({ travel_id: t.id, text: defaults[i], checked: 0, sort_order: i });
-		}
 
 		await load();
 		setSelected(t);

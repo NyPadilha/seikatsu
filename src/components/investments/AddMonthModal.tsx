@@ -1,7 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { X } from "lucide-react";
 import type React from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
 	getActiveAccounts,
 	getTransactionsInRange,
@@ -14,13 +14,14 @@ import {
 	upsertMonthlyFlow,
 } from "../../services/db/investments";
 import { brlInputToCents } from "../../services/formats";
-import { getBrapiToken } from "../../services/investmentsHelper";
+import { fetchPrices, getBrapiToken } from "../../services/investmentsHelper";
 import {
 	fmtBrl,
 	monthRange,
 	prevMonth,
 	toYYYYMM,
 } from "../../services/monthlyCashFlowHelper";
+import { portfolioTotals } from "../../services/portfolio";
 
 interface AddMonthModalProps {
 	onSave: () => void;
@@ -44,6 +45,9 @@ const AddMonthModal: React.FC<AddMonthModalProps> = ({ onSave, onClose }) => {
 	const [ifix, setIfix] = useState("");
 	const [cdi, setCdi] = useState("");
 	const [ipca, setIpca] = useState("");
+
+	// today's prices, fetched once per opening rather than on every month change
+	const prices = useRef<Record<string, number> | null>(null);
 
 	// Auto-fetch DB data when date changes
 	useEffect(() => {
@@ -70,14 +74,15 @@ const AddMonthModal: React.FC<AddMonthModalProps> = ({ onSave, onClose }) => {
 				.filter((t) => investmentAccountIds.has(t.to_account_id))
 				.reduce((s, t) => s + t.value_cents, 0);
 
-			// Sum all investment portfolio values
-			const portfolioValue =
-				assets.reduce((s, a) => s + a.avg_price_cents * a.quantity, 0) +
-				fixedIncome.reduce((s, f) => s + f.net_cents, 0) +
-				crypto.reduce((s, c) => s + c.total_paid_cents, 0) +
-				accs
-					.filter((a) => a.type === "investment")
-					.reduce((s, a) => s + a.balance_cents, 0);
+			// the app's one portfolio value: live prices, plus the broker cash
+			prices.current ??= await fetchPrices(assets.map((a) => a.ticker));
+			const portfolioValue = portfolioTotals(
+				assets,
+				fixedIncome,
+				crypto,
+				accs,
+				prices.current,
+			).total;
 
 			setReceivedCents(received);
 			setInvestedCents(invested);

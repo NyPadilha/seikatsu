@@ -108,7 +108,7 @@ main main {
   color: #FFFFFF;
 }
 
-#personal-finance {
+#section-page {
   --pf-nav-h: 54px;
   display: flex;
   flex-direction: column;
@@ -117,7 +117,7 @@ main main {
   width: 100%;
   min-height: calc(100vh - 36px);
 }
-#personal-finance > main {
+#section-page > main {
   flex: 1;
   min-height: 0;
 }

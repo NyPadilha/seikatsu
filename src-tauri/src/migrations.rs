@@ -963,5 +963,14 @@ pub fn all_migrations() -> Vec<Migration> {
             "#,
             kind: MigrationKind::Up,
         },
+        // travels became a map of past trips: their checklists go
+        Migration {
+            version: 25,
+            description: "drop travel checklist",
+            sql: r#"
+                DROP TABLE IF EXISTS travel_checklist;
+            "#,
+            kind: MigrationKind::Up,
+        },
     ]
 }

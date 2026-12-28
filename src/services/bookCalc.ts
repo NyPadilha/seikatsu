@@ -1,5 +1,7 @@
-// Reading-pace calculators. Their values live in localStorage (also read by the
-// Home reading list) and the calendar projects their finish dates.
+import { getJsonSetting, setSetting } from "./settings";
+
+// Reading-pace calculators. Their values are kept in app_settings (the Home
+// reading list reads them too) and the calendar projects their finish dates.
 
 export const CALC_EVENT = "book-calc-changed";
 
@@ -19,31 +21,24 @@ const DEFAULTS: CalcState = {
 	days: 14,
 };
 
-const key = (id: string, field: keyof CalcState) => `calc-${id}-${field}`;
+// both calculators in one setting: id -> the fields that were edited
+type CalcStore = Record<string, Partial<CalcState>>;
 
-export const readCalc = (id: string): CalcState => {
-	const out = { ...DEFAULTS };
-	try {
-		for (const field of Object.keys(DEFAULTS) as (keyof CalcState)[]) {
-			const raw = localStorage.getItem(key(id, field));
-			if (raw !== null) out[field] = Number(raw);
-		}
-	} catch {
-		// defaults
-	}
-	return out;
-};
+const readStore = (): CalcStore => getJsonSetting<CalcStore>("reading_calcs", {});
+
+export const readCalc = (id: string): CalcState => ({
+	...DEFAULTS,
+	...readStore()[id],
+});
 
 export const writeCalc = (
 	id: string,
 	field: keyof CalcState,
 	value: number,
 ): void => {
-	try {
-		localStorage.setItem(key(id, field), String(value));
-	} catch {
-		// value stays in memory only
-	}
+	const store = readStore();
+	store[id] = { ...store[id], [field]: value };
+	setSetting("reading_calcs", JSON.stringify(store));
 	window.dispatchEvent(new Event(CALC_EVENT));
 };
 

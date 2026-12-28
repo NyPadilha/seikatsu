@@ -21,7 +21,7 @@ import {
 	prevMonth,
 	toYYYYMM,
 } from "../../services/monthlyCashFlowHelper";
-import { portfolioTotals } from "../../services/portfolio";
+import { netInvested, portfolioTotals } from "../../services/portfolio";
 
 interface AddMonthModalProps {
 	onSave: () => void;
@@ -62,17 +62,13 @@ const AddMonthModal: React.FC<AddMonthModalProps> = ({ onSave, onClose }) => {
 				getAllCrypto(),
 			]);
 
-			const investmentAccountIds = new Set(
-				accs.filter((a) => a.type === "investment").map((a) => a.id),
-			);
-
 			const received = txs
 				.filter((t) => t.type === "income")
 				.reduce((s, t) => s + t.value_cents, 0);
 
-			const invested = tfs
-				.filter((t) => investmentAccountIds.has(t.to_account_id))
-				.reduce((s, t) => s + t.value_cents, 0);
+			// deposits minus withdrawals, so a month that took money out shows it
+			// and profitability doesn't count the withdrawal as a loss
+			const invested = netInvested(tfs, accs);
 
 			// the app's one portfolio value: live prices, plus the broker cash
 			prices.current ??= await fetchPrices(assets.map((a) => a.ticker));

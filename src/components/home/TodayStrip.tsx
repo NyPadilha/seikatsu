@@ -4,6 +4,7 @@ import {
 	Plane,
 	Repeat,
 	BookOpen,
+	TrendingUp,
 	Tv,
 } from "lucide-react";
 import type React from "react";
@@ -18,10 +19,12 @@ import {
 	getAllPlannerBlocks,
 	type PlannerBlock,
 } from "../../services/db/planner";
+import { getAllMonthlyFlow } from "../../services/db/investments";
 import { getAllTravels } from "../../services/db/travels";
 import { readCalc } from "../../services/bookCalc";
-import { toYYYYMM } from "../../services/monthlyCashFlowHelper";
-import { WEEKDAYS_SHORT, toDateStr } from "../../services/dates";
+import { prevMonth, toYYYYMM } from "../../services/monthlyCashFlowHelper";
+import { MONTHS, WEEKDAYS_SHORT, toDateStr } from "../../services/dates";
+import { getWeekPlan } from "../../services/settings";
 import { ALONE_TAGS, type Anime, TOGETHER_TAGS } from "../../types/IAnime";
 import type { Book } from "../../types/IBooks";
 import type { Workout } from "../../types/ITraining";
@@ -52,6 +55,8 @@ const TodayStrip: React.FC<TodayStripProps> = ({ workouts, books }) => {
 	const [animes, setAnimes] = useState<Anime[]>([]);
 	const [pendingBills, setPendingBills] = useState(0);
 	const [trip, setTrip] = useState<{ name: string; days: number } | null>(null);
+	// last month, while Monthly Results has no entry for it
+	const [resultsDue, setResultsDue] = useState<string | null>(null);
 
 	const now = new Date();
 	const day = now.getDay();
@@ -75,6 +80,11 @@ const TodayStrip: React.FC<TodayStripProps> = ({ workouts, books }) => {
 				);
 			},
 		);
+		getAllMonthlyFlow().then((flows) => {
+			const last = prevMonth(toYYYYMM(new Date()));
+			if (flows.length > 0 && !flows.some((f) => f.date === last))
+				setResultsDue(last);
+		});
 		getAllTravels().then((travels) => {
 			const today = toDateStr();
 			const next = travels
@@ -106,17 +116,11 @@ const TodayStrip: React.FC<TodayStripProps> = ({ workouts, books }) => {
 	const next = sorted.find((b) => b.start_minutes > nowMin);
 
 	// workout from the week planner
-	let workoutLabel = "—";
-	try {
-		const plan = JSON.parse(localStorage.getItem("week-planner") ?? "{}");
-		const v = plan[WEEKDAYS_SHORT[day]] ?? "";
-		workoutLabel =
-			v === "rest"
-				? "Rest"
-				: (workouts.find((w) => String(w.id) === v)?.name ?? "—");
-	} catch {
-		// keep the dash
-	}
+	const planned = getWeekPlan()[WEEKDAYS_SHORT[day]] ?? "";
+	const workoutLabel =
+		planned === "rest"
+			? "Rest"
+			: (workouts.find((w) => String(w.id) === planned)?.name ?? "—");
 
 	// series airing today + their waiting episodes
 	const todayTags = new Set([ALONE_TAGS[day], TOGETHER_TAGS[day]]);
@@ -179,6 +183,16 @@ const TodayStrip: React.FC<TodayStripProps> = ({ workouts, books }) => {
 						<strong>
 							{pendingBills} to confirm
 						</strong>
+					</div>
+				</Link>
+			)}
+
+			{resultsDue && (
+				<Link to="/investments?tab=monthly" className="hm-today-item is-alert">
+					<TrendingUp size={14} />
+					<div>
+						<span>Monthly Results</span>
+						<strong>Add {MONTHS[Number(resultsDue.slice(5)) - 1]}</strong>
 					</div>
 				</Link>
 			)}

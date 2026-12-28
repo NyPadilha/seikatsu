@@ -6,7 +6,12 @@ export interface SetupItem {
     owned: 0 | 1;
 }
  
-export type GoalTracker = "manual" | "books" | "portfolio";
+export type GoalTracker =
+	| "manual"
+	| "books"
+	| "portfolio"
+	| "net_worth"
+	| "invested_year";
 
 export interface Goal {
     id: number;

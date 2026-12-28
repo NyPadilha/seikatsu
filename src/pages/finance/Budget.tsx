@@ -16,6 +16,7 @@ import {
 } from "../../services/db/finance";
 import { centsToBrl } from "../../services/formats";
 import { monthRange, toYYYYMM } from "../../services/monthlyCashFlowHelper";
+import { budgetByGroup } from "../../services/budget";
 import { COPY } from "../../services/copy";
 import { getMonthlyIncome, setMonthlyIncome } from "../../services/settings";
 import type {
@@ -72,40 +73,25 @@ const Budget: React.FC = () => {
 	);
 	const salaryBase = monthIncome > 0 ? monthIncome : defaultSalary;
 
+	const budget = useMemo(
+		() => budgetByGroup(groups, transactions, transfers, accounts, salaryBase),
+		[groups, transactions, transfers, accounts, salaryBase],
+	);
+
 	// ── ideal pie data ──
 	const idealPieData: PieDatum[] = useMemo(
 		() =>
-			groups.map((g) => ({
-				name: g.name,
-				value: Math.round((g.percentage / 100) * salaryBase),
-				color: g.color,
-			})),
-		[groups, salaryBase],
+			budget.map((g) => ({ name: g.name, value: g.planned, color: g.color })),
+		[budget],
 	);
 
 	// ── actual pie data ──
 	const actualPieData: PieDatum[] = useMemo(() => {
-		const investmentAccountIds = new Set(
-			accounts.filter((a) => a.type === "investment").map((a) => a.id),
-		);
-
-		// sum transfers TO investment accounts this month
-		const investedThisMonth = transfers
-			.filter((t) => investmentAccountIds.has(t.to_account_id))
-			.reduce((s, t) => s + t.value_cents, 0);
-
-		const groupSpend = groups.map((g) => {
-			if (g.name === "Investments") {
-				// use transfers to investment accounts instead of transactions
-				return { name: g.name, value: investedThisMonth, color: g.color };
-			}
-			const spent = transactions
-				.filter(
-					(t) => t.type === "expense" && g.category_ids.includes(t.category_id),
-				)
-				.reduce((s, t) => s + t.value_cents, 0);
-			return { name: g.name, value: spent, color: g.color };
-		});
+		const groupSpend = budget.map((g) => ({
+			name: g.name,
+			value: g.spent,
+			color: g.color,
+		}));
 		const totalSpent = groupSpend.reduce((s, g) => s + g.value, 0);
 		const unspent = Math.max(salaryBase - totalSpent, 0);
 		return [
@@ -114,7 +100,7 @@ const Budget: React.FC = () => {
 				? [{ name: "Unspent", value: unspent, color: "#6b7280" }]
 				: []),
 		];
-	}, [groups, transactions, transfers, accounts, salaryBase]);
+	}, [budget, salaryBase]);
 
 	// ── income input ──
 	const handleSalaryChange = (val: string) => {

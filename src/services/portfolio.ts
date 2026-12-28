@@ -6,7 +6,24 @@ import type {
 	AssetWithPaper,
 	CryptoAsset,
 	FixedIncomeAsset,
+	Transfer,
 } from "../types/IFinance";
+
+// The money put into investments over some transfers: deposits into investment
+// accounts minus withdrawals out of them. A move between two investment
+// accounts is neither. Negative when more came out than went in.
+export const netInvested = (transfers: Transfer[], accounts: Account[]): number => {
+	const investment = new Set(
+		accounts.filter((a) => a.type === "investment").map((a) => a.id),
+	);
+	return transfers.reduce((s, t) => {
+		const into = investment.has(t.to_account_id);
+		const out = investment.has(t.from_account_id);
+		if (into && !out) return s + t.value_cents;
+		if (out && !into) return s - t.value_cents;
+		return s;
+	}, 0);
+};
 
 // ETFs/papers whose sector is crypto (e.g. BTC ETFs) count as Crypto, not as their paper category
 export const isCryptoAsset = (a: AssetWithPaper) =>

@@ -7,6 +7,7 @@ import {
 	CreditCard,
 	Landmark,
 	Minus,
+	Pencil,
 	Plus,
 	Repeat,
 	Tags,
@@ -25,12 +26,14 @@ import {
 	deleteTransfer,
 	getActiveAccounts,
 	getAllCategories,
+	getBudgetGroupsWithCategories,
 	getRecurringLogForMonth,
 	getRecurringRules,
 	getTransactionsInRange,
 	getTransfersInRange,
 	setTransactionFixed,
 } from "../../services/db/finance";
+import { budgetBase, budgetByGroup } from "../../services/budget";
 import { centsToBrl } from "../../services/formats";
 import {
 	monthRange,
@@ -41,6 +44,7 @@ import { COPY } from "../../services/copy";
 import { groupCategories } from "../../services/categories";
 import type {
 	Account,
+	BudgetGroupWithCategories,
 	Category,
 	DailyEntry,
 	RecurringRuleWithDetails,
@@ -92,6 +96,9 @@ const Daily: React.FC = () => {
 	const [transfers, setTransfers] = useState<TransferWithDetails[]>([]);
 	const [accounts, setAccounts] = useState<Account[]>([]);
 	const [categories, setCategories] = useState<Category[]>([]);
+	const [groups, setGroups] = useState<BudgetGroupWithCategories[]>([]);
+	const [editTx, setEditTx] = useState<TransactionWithDetails | null>(null);
+	const [editTf, setEditTf] = useState<TransferWithDetails | null>(null);
 
 	const [filterAccount, setFilterAccount] = useState<number | null>(null);
 	const [filterCategory, setFilterCategory] = useState<number | null>(null);
@@ -105,14 +112,16 @@ const Daily: React.FC = () => {
 
 	const fetchData = async () => {
 		const [start, end] = monthRange(month);
-		const [txs, tfs, accs, cats, recRules, recLog] = await Promise.all([
+		const [txs, tfs, accs, cats, recRules, recLog, grps] = await Promise.all([
 			getTransactionsInRange(start, end),
 			getTransfersInRange(start, end),
 			getActiveAccounts(),
 			getAllCategories(),
 			getRecurringRules(),
 			getRecurringLogForMonth(month),
+			getBudgetGroupsWithCategories(),
 		]);
+		setGroups(grps);
 		setTransactions(txs);
 		setTransfers(tfs);
 		setAccounts(accs);
@@ -165,6 +174,19 @@ const Daily: React.FC = () => {
 		.reduce((s, t) => s + t.value_cents, 0);
 	const balance = totalIncome - totalExpense;
 
+	// what each budget group has left this month, the Budget tab's numbers
+	const budget = useMemo(
+		() =>
+			budgetByGroup(
+				groups,
+				transactions,
+				transfers,
+				accounts,
+				budgetBase(transactions),
+			),
+		[groups, transactions, transfers, accounts],
+	);
+
 	const handleDeleteTransaction = async (id: number) => {
 		await deleteTransaction(id);
 		fetchData();
@@ -195,6 +217,24 @@ const Daily: React.FC = () => {
 					categories={categories}
 					onSave={fetchData}
 					onClose={close}
+				/>
+			)}
+			{editTx && (
+				<TransactionModal
+					type={editTx.type}
+					accounts={accounts}
+					categories={categories}
+					editing={editTx}
+					onSave={fetchData}
+					onClose={() => setEditTx(null)}
+				/>
+			)}
+			{editTf && (
+				<TransferModal
+					accounts={accounts}
+					editing={editTf}
+					onSave={fetchData}
+					onClose={() => setEditTf(null)}
 				/>
 			)}
 			{modal === "transfer" && (
@@ -312,6 +352,29 @@ const Daily: React.FC = () => {
 								</strong>
 							</div>
 						))}
+				</div>
+			)}
+
+			{/* ── budget: what each group has left this month ── */}
+			{budget.length > 0 && (
+				<div className="dy-balances dy-budget">
+					{budget.map((g) => {
+						const left = g.planned - g.spent;
+						return (
+							<div
+								key={g.id}
+								title={`${centsToBrl(g.spent)} of ${centsToBrl(g.planned)}`}
+							>
+								<i style={{ backgroundColor: g.color }} />
+								<span>{g.name}</span>
+								<strong className={left < 0 ? "is-expense" : ""}>
+									{left < 0
+										? `${centsToBrl(-left)} over`
+										: `${centsToBrl(left)} ${g.name === "Investments" ? "to invest" : "left"}`}
+								</strong>
+							</div>
+						);
+					})}
 				</div>
 			)}
 
@@ -436,14 +499,24 @@ const Daily: React.FC = () => {
 									<Landmark size={12} />
 									{t.account_name}
 								</span>
-								<button
-									type="button"
-									className="dy-delete"
-									onClick={() => handleDeleteTransaction(t.id)}
-									aria-label="Delete transaction"
-								>
-									<X size={12} />
-								</button>
+								<span className="dy-tools">
+									<button
+										type="button"
+										className="dy-edit"
+										onClick={() => setEditTx(t)}
+										aria-label="Edit transaction"
+									>
+										<Pencil size={12} />
+									</button>
+									<button
+										type="button"
+										className="dy-delete"
+										onClick={() => handleDeleteTransaction(t.id)}
+										aria-label="Delete transaction"
+									>
+										<X size={12} />
+									</button>
+								</span>
 							</div>
 						);
 					}
@@ -468,14 +541,24 @@ const Daily: React.FC = () => {
 								<ArrowRight size={12} />
 								<em>{tf.to_account_name}</em>
 							</span>
-							<button
-								type="button"
-								className="dy-delete"
-								onClick={() => handleDeleteTransfer(tf.id)}
-								aria-label="Delete transfer"
-							>
-								<X size={12} />
-							</button>
+							<span className="dy-tools">
+								<button
+									type="button"
+									className="dy-edit"
+									onClick={() => setEditTf(tf)}
+									aria-label="Edit transfer"
+								>
+									<Pencil size={12} />
+								</button>
+								<button
+									type="button"
+									className="dy-delete"
+									onClick={() => handleDeleteTransfer(tf.id)}
+									aria-label="Delete transfer"
+								>
+									<X size={12} />
+								</button>
+							</span>
 						</div>
 					);
 				})}

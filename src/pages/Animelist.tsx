@@ -11,6 +11,7 @@ import {
 	getAllAnimes,
 } from "../services/db/anime";
 import { COPY } from "../services/copy";
+import { getJsonSetting, getSetting, setSetting } from "../services/settings";
 import { ALONE_TAGS, type Anime, TOGETHER_TAGS } from "../types/IAnime";
 
 const DAY_KEYS = ALONE_TAGS; // keys of the stored "open" state
@@ -30,17 +31,24 @@ const allOpen = () =>
 		boolean
 	>;
 
-const openKey = (alone: boolean) =>
-	alone ? "openDays-alone" : "openDays-together";
+// which weekdays are expanded, kept apart for the alone and together lists
+type OpenDays = Record<string, boolean>;
 
-const readOpenDays = (alone: boolean): Record<string, boolean> => {
-	try {
-		const stored = localStorage.getItem(openKey(alone));
-		return stored ? JSON.parse(stored) : allOpen();
-	} catch {
-		return allOpen();
-	}
-};
+const readOpenDays = (alone: boolean): OpenDays =>
+	getJsonSetting<Record<string, OpenDays>>("watchlist_open_days", {})[
+		alone ? "alone" : "together"
+	] ?? allOpen();
+
+const saveOpenDays = (alone: boolean, days: OpenDays) =>
+	setSetting(
+		"watchlist_open_days",
+		JSON.stringify({
+			...getJsonSetting<Record<string, OpenDays>>("watchlist_open_days", {}),
+			[alone ? "alone" : "together"]: days,
+		}),
+	);
+
+const isAlone = () => getSetting("watchlist_alone") === "true";
 
 // Northern-hemisphere anime seasons: Winter Jan-Mar, Spring Apr-Jun, ...
 const currentSeason = (): string => {
@@ -55,11 +63,9 @@ const Animelist: React.FC = () => {
 	const [isAddAnimeModalOpen, setIsAddAnimeModalOpen] = useState(false);
 	const [isAddMediaModalOpen, setIsAddMediaModalOpen] = useState(false);
 	const [fetchingSeason, setFetchingSeason] = useState(false);
-	const [alone, setAlone] = useState<boolean>(
-		() => localStorage.getItem("alone") === "true",
-	);
-	const [openDays, setOpenDays] = useState<Record<string, boolean>>(() =>
-		readOpenDays(localStorage.getItem("alone") === "true"),
+	const [alone, setAlone] = useState<boolean>(isAlone);
+	const [openDays, setOpenDays] = useState<OpenDays>(() =>
+		readOpenDays(isAlone()),
 	);
 
 	useEffect(() => {
@@ -83,19 +89,11 @@ const Animelist: React.FC = () => {
 	const toggleDay = (day: string) => {
 		const updated = { ...openDays, [day]: !openDays[day] };
 		setOpenDays(updated);
-		try {
-			localStorage.setItem(openKey(alone), JSON.stringify(updated));
-		} catch {
-			// kept for this session only
-		}
+		saveOpenDays(alone, updated);
 	};
 
 	const chooseTab = (value: boolean) => {
-		try {
-			localStorage.setItem("alone", String(value));
-		} catch {
-			// kept for this session only
-		}
+		setSetting("watchlist_alone", String(value));
 		setOpenDays(readOpenDays(value));
 		setAlone(value);
 	};

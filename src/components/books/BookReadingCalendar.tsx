@@ -5,26 +5,16 @@ import { CALC_EVENT, project, readCalc } from "../../services/bookCalc";
 import { COPY } from "../../services/copy";
 import type { Book } from "../../types/IBooks";
 import { MONTHS, toDateStr, WEEKDAYS_SHORT } from "../../services/dates";
+import { getJsonSetting, setSetting } from "../../services/settings";
 
-const CALENDAR_KEY = "books-reading-calendar";
-
+// the book read on each day, one per slot: date -> [book id, book id]
 type DayEntry = [number, number];
 
-const loadCalendar = (): Record<string, DayEntry> => {
-	try {
-		return JSON.parse(localStorage.getItem(CALENDAR_KEY) ?? "{}");
-	} catch {
-		return {};
-	}
-};
+const loadCalendar = (): Record<string, DayEntry> =>
+	getJsonSetting<Record<string, DayEntry>>("reading_calendar", {});
 
-const saveCalendar = (data: Record<string, DayEntry>) => {
-	try {
-		localStorage.setItem(CALENDAR_KEY, JSON.stringify(data));
-	} catch {
-		// kept for this session only
-	}
-};
+const saveCalendar = (data: Record<string, DayEntry>) =>
+	setSetting("reading_calendar", JSON.stringify(data));
 
 const MONTHS_SHORT = MONTHS.map((m) => m.slice(0, 3));
 

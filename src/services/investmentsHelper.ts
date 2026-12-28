@@ -16,16 +16,31 @@ export const CATEGORIES: AssetCategory[] = [
 export const getBrapiToken = () => getSetting("brapi_token") ?? "";
 export const setBrapiToken = (t: string) => setSetting("brapi_token", t);
 
+// Quotes are kept for 12 hours (in app_settings, so they outlive a restart):
+// "live" only needs to be recent, and the brapi quota goes a lot further. Only
+// tickers with no fresh quote are asked for, so a new asset gets one at once.
+const PRICE_TTL_MS = 12 * 60 * 60 * 1000;
+
+type PriceCache = Record<string, { cents: number; at: number }>;
+
 export const fetchPrices = async (
 	tickers: string[],
 ): Promise<Record<string, number>> => {
-	if (tickers.length === 0) return {};
-	const token = getBrapiToken();
-	if (!token) return {};
-
+	const now = Date.now();
+	const cache = getJsonSetting<PriceCache>("price_cache", {});
 	const map: Record<string, number> = {};
+	const missing: string[] = [];
+	for (const ticker of new Set(tickers)) {
+		const hit = cache[ticker];
+		if (hit && now - hit.at < PRICE_TTL_MS) map[ticker] = hit.cents;
+		else missing.push(ticker);
+	}
 
-	for (const ticker of tickers) {
+	const token = getBrapiToken();
+	if (missing.length === 0 || !token) return map;
+
+	let fetched = false;
+	for (const ticker of missing) {
 		try {
 			const res = await fetch(`https://brapi.dev/api/quote/${ticker}`, {
 				headers: { Authorization: `Bearer ${token}` },
@@ -34,13 +49,23 @@ export const fetchPrices = async (
 			const data = await res.json();
 			const item = data?.results?.[0];
 			if (item?.regularMarketPrice) {
-				map[item.symbol] = Math.round(item.regularMarketPrice * 100);
+				const cents = Math.round(item.regularMarketPrice * 100);
+				map[ticker] = cents;
+				cache[ticker] = { cents, at: now };
+				fetched = true;
 			}
 		} catch {
-			// skip failed tickers silently
+			// a failed ticker falls back to its average price
 		}
 	}
 
+	if (fetched) {
+		// expired quotes of tickers no longer held are dropped on the way
+		const fresh = Object.fromEntries(
+			Object.entries(cache).filter(([, q]) => now - q.at < PRICE_TTL_MS),
+		);
+		await setSetting("price_cache", JSON.stringify(fresh));
+	}
 	return map;
 };
 

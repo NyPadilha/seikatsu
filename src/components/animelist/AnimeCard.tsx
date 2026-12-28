@@ -122,7 +122,9 @@ const AnimeCard: React.FC<AnimeCardProps> = ({
 				)}
 
 				{anime.kind !== "anime" && (
-					<span className="an-kind">{anime.kind}</span>
+					<span className={`an-kind${finished ? " is-top" : ""}`}>
+						{anime.kind}
+					</span>
 				)}
 
 				<div className="an-tools">

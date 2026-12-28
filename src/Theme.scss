@@ -4090,6 +4090,11 @@
     letter-spacing: 0.8px;
     text-transform: uppercase;
     color: var(--t-muted);
+
+    // finished cards have no episode counter, so the label sits in its corner
+    &.is-top {
+      top: 8px;
+    }
   }
 
   .an-card.is-watch .an-chip {
@@ -5558,7 +5563,7 @@
   --dy-green: #14ae5c;
   --dy-red: #ec221f;
   --dy-highlight: #ededed;
-  --dy-row-cols: 90px 190px 220px minmax(0, 1fr) 300px 32px;
+  --dy-row-cols: 90px 190px 220px minmax(0, 1fr) 300px 48px;
 
   display: block;
   box-sizing: border-box;
@@ -5632,6 +5637,23 @@
       &.is-expense {
         color: var(--dy-red);
       }
+    }
+  }
+
+  // the budget strip reuses the balance chips, with each group's color dot
+  // a card after the strips keeps the strips' own gap
+  .dy-balances + .dy-card {
+    margin-top: 10px;
+  }
+
+  .dy-budget {
+    margin-top: 10px;
+
+    i {
+      width: 8px;
+      height: 8px;
+      margin-right: -4px;
+      border-radius: 50%;
     }
   }
 
@@ -5859,7 +5881,8 @@
     &:not(.is-head):hover {
       background: var(--t-accent-faint);
 
-      .dy-delete {
+      .dy-delete,
+      .dy-edit {
         opacity: 0.8;
       }
     }
@@ -5973,7 +5996,14 @@
     }
   }
 
-  .dy-delete {
+  .dy-tools {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+  }
+
+  .dy-delete,
+  .dy-edit {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -5986,12 +6016,18 @@
     color: var(--t-muted);
     opacity: 0.35;
     cursor: pointer;
+  }
 
-    &:hover {
-      background: rgba(236, 34, 31, 0.15);
-      color: var(--dy-red);
-      opacity: 1 !important;
-    }
+  .dy-delete:hover {
+    background: rgba(236, 34, 31, 0.15);
+    color: var(--dy-red);
+    opacity: 1 !important;
+  }
+
+  .dy-edit:hover {
+    background: var(--t-accent-faint);
+    color: var(--t-accent);
+    opacity: 1 !important;
   }
 
   .dy-empty {

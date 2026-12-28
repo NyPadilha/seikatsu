@@ -59,3 +59,13 @@ export const getMonthlyIncome = (): number =>
 
 export const setMonthlyIncome = (cents: number): Promise<void> =>
 	setSetting("monthly_income", String(cents));
+
+// ─── the week planner on Home ───
+// day short-name -> workout id | "rest" | ""; Today and the calendar sync read it
+
+export type WeekPlan = Record<string, string>;
+
+export const getWeekPlan = (): WeekPlan => getJsonSetting<WeekPlan>("week_plan", {});
+
+export const setWeekPlan = (plan: WeekPlan): Promise<void> =>
+	setSetting("week_plan", JSON.stringify(plan));

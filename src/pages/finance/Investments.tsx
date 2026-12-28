@@ -1,6 +1,6 @@
 import type React from "react";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { CircleDot, SlidersHorizontal, Wallet } from "lucide-react";
+import { CircleDot, Wallet } from "lucide-react";
 import { Link } from "react-router-dom";
 import AllocTable from "../../components/investments/AllocTable";
 import PieCard from "../../components/investments/PieCard";
@@ -336,10 +336,6 @@ const Investments: React.FC = () => {
 						<Link to="/assets">
 							<Wallet size={12} />
 							Assets
-						</Link>
-						<Link to="/first-allocation">
-							<SlidersHorizontal size={12} />
-							First Allocation
 						</Link>
 					</div>
 

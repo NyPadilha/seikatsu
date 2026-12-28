@@ -2,7 +2,6 @@ import type { QueryResult } from "@tauri-apps/plugin-sql";
 import { getDb } from "./connection";
 import type {
 	Exercise,
-	SensitivitySettings,
 	Workout,
 	WorkoutWithExercises,
 } from "../../types/ITraining";
@@ -132,25 +131,4 @@ export const updateExercise = async (
 export const deleteExercise = async (id: number): Promise<void> => {
 	const db = await getDb();
 	await db.execute("DELETE FROM workout_exercises WHERE id = $1", [id]);
-};
-
-// ─── sensitivity ──────────────────────────────────────────────────────────────
-
-export const getSensitivity = async (): Promise<SensitivitySettings> => {
-	const db = await getDb();
-	const rows = await db.select<SensitivitySettings[]>(
-		"SELECT valorant_sens, dpi FROM sensitivity_settings WHERE id = 1",
-	);
-	return rows[0] ?? { valorant_sens: 0.4, dpi: 800 };
-};
-
-export const saveSensitivity = async (
-	s: SensitivitySettings,
-): Promise<void> => {
-	const db = await getDb();
-	await db.execute(
-		`INSERT INTO sensitivity_settings (id, valorant_sens, dpi) VALUES (1, $1, $2)
-         ON CONFLICT(id) DO UPDATE SET valorant_sens = excluded.valorant_sens, dpi = excluded.dpi`,
-		[s.valorant_sens, s.dpi],
-	);
 };

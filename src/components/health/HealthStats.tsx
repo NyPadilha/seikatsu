@@ -1,17 +1,16 @@
 import type React from "react";
 import { bmiCategory, formatDate } from "../../services/healthHelper";
 import { COPY } from "../../services/copy";
-import type { BioAgeLog, BodyMetric } from "../../types/IHealth";
+import type { BodyMetric } from "../../types/IHealth";
 
 interface HealthStatsProps {
 	latest: BodyMetric | null;
-	latestBio: BioAgeLog | null;
 }
 
 const num = (v: number | null | undefined) =>
 	v === null || v === undefined ? "—" : String(v);
 
-const HealthStats: React.FC<HealthStatsProps> = ({ latest, latestBio }) => {
+const HealthStats: React.FC<HealthStatsProps> = ({ latest }) => {
 	const copy = COPY.health;
 	const category = latest?.bmi ? bmiCategory(latest.bmi) : null;
 	const whRatio =
@@ -50,14 +49,6 @@ const HealthStats: React.FC<HealthStatsProps> = ({ latest, latestBio }) => {
 				<em className={`is-${category?.label.toLowerCase() ?? "none"}`}>
 					{category ? copy.bmiNote(category.label) : ""}
 				</em>
-			</div>
-			<div className="hl-stat is-bio">
-				<span>Biological Age</span>
-				<strong>
-					{latestBio?.estimated_age ? latestBio.estimated_age : "—"}
-					{latestBio?.estimated_age ? <small>y</small> : null}
-				</strong>
-				<em>{latestBio?.date ? formatDate(latestBio.date) : ""}</em>
 			</div>
 		</div>
 	);

@@ -1,5 +1,5 @@
 import { getDb } from "./connection";
-import type { BioAgeLog, BodyMetric } from "../../types/IHealth";
+import type { BodyMetric } from "../../types/IHealth";
 
 // ─── body metrics ─────────────────────────────────────────────────────────────
 
@@ -35,41 +35,4 @@ export const upsertBodyMetric = async (
 export const deleteBodyMetric = async (id: number): Promise<void> => {
 	const db = await getDb();
 	await db.execute("DELETE FROM body_metrics WHERE id = $1", [id]);
-};
-
-// ─── bioage ───────────────────────────────────────────────────────────────────
-
-export const getAllBioAgeLogs = async (): Promise<BioAgeLog[]> => {
-	const db = await getDb();
-	return db.select<BioAgeLog[]>("SELECT * FROM bioage_logs ORDER BY date DESC");
-};
-
-export const upsertBioAgeLog = async (
-	log: Omit<BioAgeLog, "id">,
-): Promise<void> => {
-	const db = await getDb();
-	await db.execute(
-		`INSERT INTO bioage_logs
-         (date, wh_ratio, sit_reach_cm, reaction_ms, push_ups, estimated_age)
-         VALUES ($1, $2, $3, $4, $5, $6)
-         ON CONFLICT(date) DO UPDATE SET
-             wh_ratio = excluded.wh_ratio,
-             sit_reach_cm = excluded.sit_reach_cm,
-             reaction_ms = excluded.reaction_ms,
-             push_ups = excluded.push_ups,
-             estimated_age = excluded.estimated_age`,
-		[
-			log.date,
-			log.wh_ratio,
-			log.sit_reach_cm,
-			log.reaction_ms,
-			log.push_ups,
-			log.estimated_age,
-		],
-	);
-};
-
-export const deleteBioAgeLog = async (id: number): Promise<void> => {
-	const db = await getDb();
-	await db.execute("DELETE FROM bioage_logs WHERE id = $1", [id]);
 };

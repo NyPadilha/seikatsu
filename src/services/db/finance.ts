@@ -116,30 +116,6 @@ export const setTransactionFixed = async (
     await db.execute("UPDATE transactions SET fixed = $1 WHERE id = $2", [fixed, id]);
 };
 
-/* ── budget vs actual (Cash Flow matrix) ── */
-
-export const getCategoryBudgets = async (): Promise<Record<number, number>> => {
-    const db = await getDb();
-    const rows = await db.select<{ category_id: number; monthly_cents: number }[]>(
-        "SELECT category_id, monthly_cents FROM category_budgets",
-    );
-    const map: Record<number, number> = {};
-    for (const r of rows) map[r.category_id] = r.monthly_cents;
-    return map;
-};
-
-export const setCategoryBudget = async (
-    categoryId: number,
-    monthlyCents: number,
-): Promise<void> => {
-    const db = await getDb();
-    await db.execute(
-        `INSERT INTO category_budgets (category_id, monthly_cents) VALUES ($1, $2)
-         ON CONFLICT(category_id) DO UPDATE SET monthly_cents = excluded.monthly_cents`,
-        [categoryId, monthlyCents],
-    );
-};
-
 export const getYearCategoryTotals = async (
     year: number,
 ): Promise<CategoryMonthTotal[]> => {

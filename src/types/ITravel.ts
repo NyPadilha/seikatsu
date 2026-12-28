@@ -16,16 +16,6 @@ export interface Travel {
 	notes: string;
 }
 
-export interface TravelRoadmapItem {
-	id: number;
-	travel_id: number;
-	day: string;       // free text, e.g. "Day 1" or "July 2"
-	title: string;
-	description: string;
-	done: number;      // 0 | 1
-	sort_order: number;
-}
-
 export interface TravelChecklistItem {
 	id: number;
 	travel_id: number;

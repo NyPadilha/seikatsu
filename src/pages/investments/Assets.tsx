@@ -12,11 +12,11 @@ import {
 } from "lucide-react";
 import type React from "react";
 import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import papersData from "../../assets/papers.json";
 import AddEarningModal from "../../components/investments/AddEarningModal";
 import AddPaperModal from "../../components/investments/AddPaperModal";
 import BrokerageNoteModal from "../../components/investments/BrokerageNoteModal";
-import TokenModal from "../../components/investments/TokenModal";
 import {
 	getActiveAccounts,
 	setAccountBalance,
@@ -105,7 +105,7 @@ const Assets: React.FC = () => {
 	const [showBrokerageModal, setShowBrokerageModal] = useState(false);
 	const [showAddPaper, setShowAddPaper] = useState(false);
 	const [investmentAccounts, setInvestmentAccounts] = useState<Account[]>([]);
-	const [showTokenModal, setShowTokenModal] = useState(false);
+	const [noToken, setNoToken] = useState(false);
 	const [earnings, setEarnings] = useState<Earning[]>([]);
 	const [showAddEarning, setShowAddEarning] = useState(false);
 	const [earningsMonth, setEarningsMonth] = useState(toYYYYMM(new Date()));
@@ -128,7 +128,7 @@ const Assets: React.FC = () => {
 		if (a.length > 0) {
 			const token = getBrapiToken();
 			if (!token) {
-				setShowTokenModal(true); // no token → prompt
+				setNoToken(true); // live prices need the token set in Settings
 			} else {
 				const tickers = a.map((x) => x.ticker);
 				const priceMap = await fetchPrices(tickers);
@@ -247,31 +247,16 @@ const Assets: React.FC = () => {
 					<button type="button" onClick={() => setShowBrokerageModal(true)}>
 						<FileUp size={13} /> Upload Note
 					</button>
-					<button
-						type="button"
-						className="is-icon"
-						onClick={() => setShowTokenModal(true)}
-						title="API Token"
-					>
-						<Settings size={13} />
-					</button>
+					{noToken && (
+						<Link to="/settings" className="as-token-hint">
+							<Settings size={13} /> Add brapi token for live prices
+						</Link>
+					)}
 				</div>
 				<span className="as-portfolio">
 					Portfolio Value: <strong>{centsToBrl(totalValue)}</strong>
 				</span>
 			</div>
-			{showTokenModal && (
-				<TokenModal
-					onSave={async () => {
-						const current = await getAllAssets();
-						if (current.length > 0) {
-							const priceMap = await fetchPrices(current.map((a) => a.ticker));
-							setPrices(priceMap);
-						}
-					}}
-					onClose={() => setShowTokenModal(false)}
-				/>
-			)}
 
 			{/* ── assets view ── */}
 			{view === "assets" && (

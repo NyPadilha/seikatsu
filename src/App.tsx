@@ -14,7 +14,6 @@ const PersonalFinance = lazy(() => import("./pages/finance/PersonalFinance"));
 const Goals = lazy(() => import("./pages/Goals"));
 const Health = lazy(() => import("./pages/Health"));
 const Assets = lazy(() => import("./pages/investments/Assets"));
-const FirstAllocation = lazy(() => import("./pages/investments/FirstAllocation"));
 const Trainings = lazy(() => import("./pages/Trainings"));
 const Travels = lazy(() => import("./pages/Travels"));
 const Settings = lazy(() => import("./pages/Settings"));
@@ -40,7 +39,6 @@ const App: React.FC = () => {
 					<Route path="/investments" element={<Investments />} />
 					<Route path="/personal-finance" element={<PersonalFinance />} />
 					<Route path="/assets" element={<Assets />} />
-					<Route path="/first-allocation" element={<FirstAllocation />} />
 					<Route path="/goals" element={<Goals />} />
 					<Route path="/training" element={<Trainings />} />
 					<Route path="/travels" element={<Travels />} />

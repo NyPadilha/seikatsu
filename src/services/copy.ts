@@ -11,36 +11,6 @@ export type PortalKey =
 	| "goals"
 	| "health";
 
-export interface TimeMetrics {
-	hours: number;
-	dayPct: number;
-	weekDay: number;
-	weekPct: number;
-	monthDay: number;
-	monthDays: number;
-	monthPct: number;
-}
-
-interface HorizonRow {
-	key: string;
-	label: string;
-	value: string;
-	pct: number;
-	tone: "accent" | "muted";
-}
-
-interface PanelFacts {
-	sessions: number;
-	restDays: number[];
-	today: number;
-}
-
-interface PanelStat {
-	label: string;
-	value: string;
-	tone: "accent" | "plain";
-}
-
 const plural = (n: number, one: string, many: string) =>
 	`${n} ${n === 1 ? one : many}`;
 
@@ -51,44 +21,8 @@ export const COPY = {
 	income: "Income",
 	expense: "Expenses",
 	balance: "Balance",
-	virtues: {
-		title: "Skills",
-		labels: {
-			soul: "Soul",
-			body: "Body",
-			mind: "Mind",
-			intellect: "Intellect",
-			logic: "Logic",
-			aim: "Aim",
-		} as Record<string, string>,
-	},
+	booksMonth: "Books this month",
 	reading: { title: "Reading", empty: "No book in progress" },
-	horizons: {
-		title: "Progress",
-		rows: (m: TimeMetrics): HorizonRow[] => [
-			{
-				key: "day",
-				label: "Day",
-				value: `${m.hours} / 24`,
-				pct: m.dayPct,
-				tone: "accent",
-			},
-			{
-				key: "week",
-				label: "Week",
-				value: `${m.weekDay} / 7`,
-				pct: m.weekPct,
-				tone: "muted",
-			},
-			{
-				key: "month",
-				label: "Month",
-				value: `${m.monthDay} / ${m.monthDays}`,
-				pct: m.monthPct,
-				tone: "accent",
-			},
-		],
-	},
 	portals: {
 		title: "Navigate",
 		anime: (n: number) => `${n} in season`,
@@ -120,35 +54,7 @@ export const COPY = {
 		buy: "Buy List",
 		sell: "Sell List",
 	},
-	training: {
-		title: "Training",
-		panel: {
-			title: "This Week",
-			stats: ({ sessions, restDays }: PanelFacts): PanelStat[] => [
-				{
-					label: "Weekly Target",
-					value: plural(sessions, "Session", "Sessions"),
-					tone: "accent",
-				},
-				{
-					label: "Rest Days",
-					value: restDays.length
-						? restDays.map((d) => WEEKDAYS[d]).join(", ")
-						: "None",
-					tone: "plain",
-				},
-			],
-		},
-		sens: {
-			title: "Sensitivity Calculator",
-			ratio: "Ratio",
-			valorant: "Valorant Sensitivity",
-			dpi: "Mouse DPI",
-			edpi: "Valorant eDPI",
-			cs2: "CS2 Sensitivity",
-			cs2Edpi: "CS2 eDPI",
-		},
-	},
+	training: { title: "Training" },
 	books: {
 		title: "Books",
 		calc: {
@@ -162,13 +68,8 @@ export const COPY = {
 		title: "Health",
 		bmiNote: (category: string) => category,
 		weightTitle: "Weight & BMI",
-		bioTitle: "BioAge",
-		bioLegend: "Biological Age",
 		metricsTitle: "Body Metrics",
 		metricsCount: (n: number) => plural(n, "entry", "entries"),
-		bioHistoryTitle: "BioAge History",
-		bioHistoryCount: (n: number) => plural(n, "test", "tests"),
-		refTitle: "BioAge Reference",
 	},
 	anime: {
 		title: "Watchlist",
@@ -220,11 +121,6 @@ export const COPY = {
 		desk: "Investments",
 		globalTotal: "Total:",
 		chartsTitle: "Charts",
-	},
-	firstAllocation: {
-		desk: "First Allocation",
-		params: "Settings",
-		leftover: "Leftover:",
 	},
 	invAssets: {
 		desk: "Assets",

@@ -1,93 +1,45 @@
 import type React from "react";
-import {
-	CartesianGrid,
-	Line,
-	LineChart,
-	ResponsiveContainer,
-	Tooltip,
-	XAxis,
-	YAxis,
-} from "recharts";
-import { brlShort, centsToBrl } from "../../services/formats";
+import { useTheme } from "../../hooks/useTheme";
 import type { NetWorthSnapshot } from "../../types/IFinance";
-
-const monthLabel = (ym: string) => {
-	const [y, m] = ym.split("-").map(Number);
-	return new Date(y, m - 1, 1).toLocaleDateString("en-US", {
-		month: "short",
-		year: "2-digit",
-	});
-};
+import TrendChart from "../investments/TrendChart";
+import { LINE, monthOrdinal, shortMonth } from "../investments/tones";
 
 interface NetWorthChartProps {
 	history: NetWorthSnapshot[];
 }
 
-// one point per month, written automatically whenever this page is opened
+// one point per month, written automatically whenever this page is opened; the
+// ground between what is owned and what is owed is the net worth itself
 const NetWorthChart: React.FC<NetWorthChartProps> = ({ history }) => {
+	const theme = useTheme();
 	if (history.length < 2) return null;
-
-	const data = history.map((s) => ({
-		month: monthLabel(s.month),
-		assets: s.assets_cents,
-		liabilities: s.liabilities_cents,
-		net: s.assets_cents - s.liabilities_cents,
-	}));
+	const ink = LINE[theme];
 
 	return (
-		<section className="fa-chart">
-			<h2>Net Worth History</h2>
-			<div className="fa-chart-box">
-				<ResponsiveContainer width="100%" height={240}>
-					<LineChart data={data} margin={{ top: 8, right: 16, bottom: 0, left: 8 }}>
-						<CartesianGrid stroke="#444444" strokeDasharray="3 3" vertical={false} />
-						<XAxis
-							dataKey="month"
-							tick={{ fill: "#b2b2b2", fontSize: 10 }}
-							axisLine={false}
-							tickLine={false}
-						/>
-						<YAxis
-							tickFormatter={brlShort}
-							tick={{ fill: "#b2b2b2", fontSize: 10 }}
-							axisLine={false}
-							tickLine={false}
-						/>
-						<Tooltip
-							formatter={(v) => centsToBrl(Number(v ?? 0))}
-							contentStyle={{
-								background: "#1e1e1e",
-								border: "1px solid #444444",
-								borderRadius: 5,
-								fontSize: 11,
-							}}
-							labelStyle={{ color: "#cdcdcd" }}
-						/>
-						<Line
-							dataKey="net"
-							name="Net Worth"
-							stroke="#d9d9d9"
-							strokeWidth={2}
-							dot={{ r: 2 }}
-						/>
-						<Line
-							dataKey="assets"
-							name="Assets"
-							stroke="#14ae5c"
-							strokeWidth={1}
-							dot={false}
-						/>
-						<Line
-							dataKey="liabilities"
-							name="Liabilities"
-							stroke="#ec221f"
-							strokeWidth={1}
-							dot={false}
-						/>
-					</LineChart>
-				</ResponsiveContainer>
-			</div>
-		</section>
+		<TrendChart
+			className="fa-chart"
+			title="Net worth history"
+			aside={`${shortMonth(history[0].month)} – ${shortMonth(history[history.length - 1].month)}`}
+			labels={history.map((s) => shortMonth(s.month))}
+			at={history.map((s) => monthOrdinal(s.month))}
+			series={[
+				{
+					key: "net",
+					name: "Net worth",
+					values: history.map((s) => s.assets_cents - s.liabilities_cents),
+					tone: ink.gold,
+					strong: true,
+				},
+				{ key: "assets", name: "Assets", values: history.map((s) => s.assets_cents), tone: ink.in },
+				{
+					key: "liabilities",
+					name: "Liabilities",
+					values: history.map((s) => s.liabilities_cents),
+					tone: ink.out,
+				},
+			]}
+			band={{ over: "assets", under: "liabilities" }}
+		/>
 	);
 };
 

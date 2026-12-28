@@ -34,10 +34,10 @@ const PayBillModal: React.FC<PayBillModalProps> = ({
 		return (
 			<div className="dy-modal-backdrop" onClick={onClose}>
 				<div className="dy-modal" onClick={(e) => e.stopPropagation()}>
-					<button type="button" className="dy-modal-close" onClick={onClose}>
+					<button type="button" className="dy-modal-close" onClick={onClose} aria-label="Close">
 						<X size={14} />
 					</button>
-					<h2 className="dy-modal-title is-credit">Pay Bill</h2>
+					<h2 className="dy-modal-title is-credit">Pay bill</h2>
 					<p className="dy-no-bills">No credit accounts with balance due.</p>
 				</div>
 			</div>
@@ -62,13 +62,13 @@ const PayBillModal: React.FC<PayBillModalProps> = ({
 	return (
 		<div className="dy-modal-backdrop" onClick={onClose}>
 			<div className="dy-modal" onClick={(e) => e.stopPropagation()}>
-				<button type="button" className="dy-modal-close" onClick={onClose}>
+				<button type="button" className="dy-modal-close" onClick={onClose} aria-label="Close">
 					<X size={14} />
 				</button>
-				<h2 className="dy-modal-title is-credit">Pay Credit Card</h2>
+				<h2 className="dy-modal-title is-credit">Pay a credit card</h2>
 
 				<label>
-					<span>Credit Card</span>
+					<span>Credit card</span>
 					<select
 						value={creditId}
 						onChange={(e) => setCreditId(Number(e.target.value))}
@@ -91,7 +91,7 @@ const PayBillModal: React.FC<PayBillModalProps> = ({
 				)}
 
 				<label>
-					<span>Pay From</span>
+					<span>Pay from</span>
 					<select
 						value={fromId}
 						onChange={(e) => setFromId(Number(e.target.value))}

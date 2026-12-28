@@ -23,109 +23,104 @@ interface AllocTableProps {
 
 const signed = (v: number) => `${v > 0 ? "+" : ""}${fmtBrl(v)}`;
 
-const AllocTable: React.FC<AllocTableProps> = ({
-	title,
-	subtitle,
-	rows,
-	total,
-	term,
-	tableKey,
-	onTargetChange,
-}) => {
-	const totalTarget = rows.reduce((s, r) => s + r.targetPct, 0);
-	const state =
-		totalTarget > 100 ? "over" : totalTarget === 100 ? "ok" : "under";
-	const sum = (pick: (r: AllocRow) => number) =>
-		rows.reduce((s, r) => s + pick(r), 0);
+// a share against its target: the share as a filled channel, the target a mark on it
+const Gauge: React.FC<{ actual: number; target: number }> = ({ actual, target }) => (
+	<span
+		className="iv-gauge"
+		style={
+			{
+				"--a": Math.min(actual, 100) / 100,
+				"--t": Math.min(target, 100) / 100,
+			} as React.CSSProperties
+		}
+	>
+		<i />
+		{target > 0 && <b />}
+	</span>
+);
 
-	const tone = (v: number) => (v > 0 ? "is-positive" : v < 0 ? "is-negative" : "");
+const AllocTable: React.FC<AllocTableProps> = ({ title, subtitle, rows, total, term, tableKey, onTargetChange }) => {
+	const totalTarget = rows.reduce((s, r) => s + r.targetPct, 0);
+	const state = totalTarget > 100 ? "over" : totalTarget === 100 ? "ok" : "under";
+	const sum = (pick: (r: AllocRow) => number) => rows.reduce((s, r) => s + pick(r), 0);
+
+	const tone = (v: number) => (v > 0 ? "is-positive" : v < 0 ? "is-negative" : "is-zero");
 
 	return (
-		<section className="iv-card iv-alloc">
-			<div className="iv-alloc-head">
-				<div>
-					<h2>{title}</h2>
+		<section className="iv-panel iv-alloc">
+			<header className="iv-alloc-head">
+				<div className="iv-alloc-title">
+					<h2 className="iv-heading">{title}</h2>
 					<p>{subtitle}</p>
 				</div>
 				<div className="iv-alloc-side">
 					{term && (
 						<span className="iv-term">
-							Target {term.pct}% · <strong>{fmtBrl(term.ideal)}</strong> (
-							{signed(term.ideal - term.current)}) · From cash{" "}
+							Target <strong>{term.pct}%</strong> · {fmtBrl(term.ideal)}{" "}
+							<em className={tone(term.ideal - term.current)}>({signed(term.ideal - term.current)})</em> · from cash{" "}
 							<strong>{fmtBrl(term.put)}</strong>
 						</span>
 					)}
 					<span className={`iv-badge is-${state}`}>
-						{totalTarget}%{" "}
-						{state === "ok" ? (
-							<Check size={11} />
-						) : state === "over" ? (
-							"⚠"
-						) : null}
+						{totalTarget}% {state === "ok" ? <Check size={13} /> : state === "over" ? "⚠" : null}
 					</span>
 				</div>
-			</div>
+			</header>
 
 			<table className="iv-table">
 				<thead>
 					<tr>
-						<th>Asset Allocation</th>
-						<th>Current Value</th>
-						<th>Target %</th>
-						<th>Actual %</th>
-						<th>Ideal Value</th>
-						<th>Difference</th>
-						<th>% Δ</th>
-						<th>From Cash</th>
+						<th>Asset allocation</th>
+						<th className="num">Current value</th>
+						<th className="mid">Target %</th>
+						<th className="num">Actual %</th>
+						<th className="num">Ideal value</th>
+						<th className="num">Difference</th>
+						<th className="num">% Δ</th>
+						<th className="num">From cash</th>
 					</tr>
 				</thead>
 				<tbody>
 					{rows.map((r) => (
-						<tr key={r.label}>
+						<tr key={r.label} className={r.value > 0 || r.targetPct > 0 ? undefined : "is-idle"}>
 							<td className="iv-label">{r.label}</td>
-							<td className={r.value > 0 ? "is-strong" : "is-zero"}>
-								{fmtBrl(r.value)}
-							</td>
-							<td className="is-center">
+							<td className={`num${r.value > 0 ? " is-strong" : " is-zero"}`}>{fmtBrl(r.value)}</td>
+							<td className="mid">
 								<input
 									type="number"
 									value={r.targetPct}
 									min={0}
 									max={100}
 									step={1}
-									onChange={(e) =>
-										onTargetChange(tableKey, r.label, Number(e.target.value))
-									}
+									aria-label={`${r.label} target %`}
+									onChange={(e) => onTargetChange(tableKey, r.label, Number(e.target.value))}
 								/>
 							</td>
-							<td className={r.actualPct > 0 ? "is-strong" : "is-zero"}>
+							<td className={`num iv-share${r.actualPct > 0 ? "" : " is-zero"}`}>
+								<Gauge actual={r.actualPct} target={r.targetPct} />
 								{fmtPct(r.actualPct)}
 							</td>
-							<td className={r.idealValue > 0 ? "is-strong" : "is-zero"}>
-								{fmtBrl(r.idealValue)}
+							<td className={`num${r.idealValue > 0 ? " is-strong" : " is-zero"}`}>{fmtBrl(r.idealValue)}</td>
+							<td className={`num ${tone(r.diff)}`}>{signed(r.diff)}</td>
+							<td className={`num ${tone(r.diffPct)}`}>
+								{Number.isFinite(r.diffPct) ? `${r.diffPct > 0 ? "+" : ""}${r.diffPct.toFixed(0)}%` : "—"}
 							</td>
-							<td className={tone(r.diff)}>{signed(r.diff)}</td>
-							<td className={tone(r.diffPct)}>
-								{Number.isFinite(r.diffPct)
-									? `${r.diffPct > 0 ? "+" : ""}${r.diffPct.toFixed(0)}%`
-									: "—"}
-							</td>
-							<td className={r.put > 0 ? "is-positive" : "is-zero"}>
-								{r.put > 0 ? fmtBrl(r.put) : "—"}
-							</td>
+							<td className={`num${r.put > 0 ? " is-positive" : " is-zero"}`}>{r.put > 0 ? fmtBrl(r.put) : "—"}</td>
 						</tr>
 					))}
-					<tr className="iv-total">
-						<td>Total</td>
-						<td>{fmtBrl(total)}</td>
-						<td className="is-center">{totalTarget}%</td>
-						<td>100%</td>
-						<td>{fmtBrl(sum((r) => r.idealValue))}</td>
-						<td>{signed(sum((r) => r.diff))}</td>
-						<td>-</td>
-						<td>{fmtBrl(sum((r) => r.put))}</td>
-					</tr>
 				</tbody>
+				<tfoot>
+					<tr>
+						<td>Total</td>
+						<td className="num">{fmtBrl(total)}</td>
+						<td className="mid">{totalTarget}%</td>
+						<td className="num">100%</td>
+						<td className="num">{fmtBrl(sum((r) => r.idealValue))}</td>
+						<td className="num">{signed(sum((r) => r.diff))}</td>
+						<td className="num">—</td>
+						<td className="num">{fmtBrl(sum((r) => r.put))}</td>
+					</tr>
+				</tfoot>
 			</table>
 		</section>
 	);

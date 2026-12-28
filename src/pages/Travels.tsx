@@ -1,19 +1,13 @@
-import { ExternalLink, Globe, Plus, ShieldCheck } from "lucide-react";
+import { ExternalLink, Globe, ShieldCheck } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
+import PageTitle from "../components/art/PageTitle";
+import { isPastTravel, STATUS_LABEL, STATUS_TONE } from "../components/travels/status";
 import TravelMap from "../components/travels/TravelMap";
 import TravelModal from "../components/travels/TravelModal";
 import { createTravel, getAllTravels } from "../services/db/travels";
-import type { Travel, TravelStatus } from "../types/ITravel";
-
-// ── Status config ─────────────────────────────────────────────────────────────
-const STATUS_META: Record<TravelStatus, { label: string; color: string }> = {
-	planning:  { label: "Planning",  color: "#6b7280" },
-	confirmed: { label: "Confirmed", color: "#3b82f6" },
-	upcoming:  { label: "Upcoming",  color: "#a855f7" },
-	completed: { label: "Completed", color: "#008043" },
-	cancelled: { label: "Cancelled", color: "#ef4444" },
-};
+import { useTheme } from "../hooks/useTheme";
+import type { Travel } from "../types/ITravel";
 
 const fmtDate = (d: string | null) =>
 	d
@@ -29,6 +23,7 @@ const fmtDate = (d: string | null) =>
 const Travels: React.FC = () => {
 	const [travels, setTravels]   = useState<Travel[]>([]);
 	const [selected, setSelected] = useState<Travel | null>(null);
+	const theme = useTheme();
 
 	const load = async () => setTravels(await getAllTravels());
 
@@ -61,9 +56,7 @@ const Travels: React.FC = () => {
 
 			{/* ── header ── */}
 			<header className="tv-header">
-				<div className="tv-title">
-					<h1>Travels</h1>
-				</div>
+				<PageTitle section="travels" title="Travels" />
 				<div className="tv-ext">
 					<a
 						href="https://www.passportindex.org/"
@@ -95,12 +88,9 @@ const Travels: React.FC = () => {
 				{/* ── travels table ── */}
 				<section className="tv-plans">
 					<div className="tv-plans-head">
-						<h2>
-							Plans
-						</h2>
+						<h2>Plans</h2>
 						<button type="button" className="tv-new" onClick={handleNew}>
-							<Plus size={13} />
-							New Travel
+							New travel
 						</button>
 					</div>
 
@@ -116,20 +106,19 @@ const Travels: React.FC = () => {
 						</thead>
 						<tbody>
 							{travels.map((t) => {
-								const meta = STATUS_META[t.status];
 								return (
-									<tr key={t.id} onClick={() => setSelected(t)}>
+									<tr
+										key={t.id}
+										className={isPastTravel(t.status) ? "is-past" : undefined}
+										onClick={() => setSelected(t)}
+									>
 										<td className="is-name">{t.name}</td>
 										<td>
 											<span
 												className="tv-status"
-												style={{
-													background: `${meta.color}22`,
-													color: meta.color,
-													borderColor: `${meta.color}66`,
-												}}
+												style={{ "--tone": STATUS_TONE[theme][t.status] } as React.CSSProperties}
 											>
-												{meta.label}
+												{STATUS_LABEL[t.status]}
 											</span>
 										</td>
 										<td className="is-dates">
@@ -162,7 +151,7 @@ const Travels: React.FC = () => {
 							{travels.length === 0 && (
 								<tr>
 									<td colSpan={5} className="is-empty">
-										No travels yet — click <strong>New Travel</strong> to start
+										No travels yet — click <strong>New travel</strong> to start
 										planning.
 									</td>
 								</tr>

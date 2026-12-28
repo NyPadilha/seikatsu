@@ -1,8 +1,8 @@
 import type React from "react";
-import { centsToBrl } from "../../services/formats";
-import { icon } from "../../services/icons";
 import { COPY } from "../../services/copy";
+import { centsToBrl } from "../../services/formats";
 import type { SetupItem } from "../../types/IGoals";
+import PageTitle from "../art/PageTitle";
 
 interface GoalsHeaderProps {
 	items: SetupItem[];
@@ -13,24 +13,12 @@ const GoalsHeader: React.FC<GoalsHeaderProps> = ({ items }) => {
 
 	const want = items.reduce((s, i) => s + i.target_price_cents, 0);
 	const have = items.reduce((s, i) => s + i.paid_cents, 0);
-	const deficit = items.reduce(
-		(s, i) => s + Math.max(0, i.target_price_cents - i.paid_cents),
-		0,
-	);
+	const deficit = items.reduce((s, i) => s + Math.max(0, i.target_price_cents - i.paid_cents), 0);
 	const owned = items.filter((i) => i.owned).length;
 
 	return (
 		<header className="gl-header">
-			<div className="gl-brand">
-				<div className="gl-logo">
-					<img src={icon("goals-header")} alt="" />
-				</div>
-				<div className="gl-brand-text">
-					<div className="gl-brand-row">
-						<h1>{copy.title}</h1>
-					</div>
-				</div>
-			</div>
+			<PageTitle section="goals" title={copy.title} />
 
 			<div className="gl-stats">
 				<div>
@@ -48,10 +36,10 @@ const GoalsHeader: React.FC<GoalsHeaderProps> = ({ items }) => {
 						{centsToBrl(deficit)}
 					</strong>
 				</div>
-				<div className="gl-stat-last">
+				<div>
 					<span>{copy.stats.achieved}</span>
 					<strong className="is-achieved">
-						{owned} / {items.length} Items
+						{owned} of {items.length}
 					</strong>
 				</div>
 			</div>

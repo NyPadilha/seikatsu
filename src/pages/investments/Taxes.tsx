@@ -41,11 +41,13 @@ const status = (m: TaxMonth) => {
 const Taxes: React.FC = () => {
 	const [trades, setTrades] = useState<Trade[]>([]);
 	const [papers, setPapers] = useState<Paper[]>([]);
+	const [loaded, setLoaded] = useState(false);
 
 	useEffect(() => {
 		Promise.all([getAllTrades(), getAllPapers()]).then(([t, p]) => {
 			setTrades(t);
 			setPapers(p);
+			setLoaded(true);
 		});
 	}, []);
 
@@ -57,78 +59,75 @@ const Taxes: React.FC = () => {
 
 	return (
 		<div className="tx-wrap">
-			{rows.length === 0 ? (
-				<div className="tx-empty">
-					No sells in the trade log yet — tax only exists when something is
-					sold.
-				</div>
+			{!loaded ? (
+				<div className="iv-empty">Reading the trade log…</div>
+			) : rows.length === 0 ? (
+				<div className="iv-empty">No sells in the trade log yet — tax only exists when something is sold.</div>
 			) : (
 				<>
-					<div className="tx-cards">
-						<div className="tx-card">
-							<span>Loss to compensate — stocks / ETFs (15%)</span>
-							<strong>{centsToBrl(latest.carry15)}</strong>
+					<aside className="tx-side">
+						<div className="iv-panel tx-tablet">
+							<span>Loss carried · 15%</span>
+							<em>stocks, ETFs and BDRs</em>
+							<strong className={latest.carry15 > 0 ? "is-negative" : undefined}>{centsToBrl(latest.carry15)}</strong>
 						</div>
-						<div className="tx-card">
-							<span>Loss to compensate — FIIs (20%)</span>
-							<strong>{centsToBrl(latest.carry20)}</strong>
+						<div className="iv-panel tx-tablet">
+							<span>Loss carried · 20%</span>
+							<em>FIIs</em>
+							<strong className={latest.carry20 > 0 ? "is-negative" : undefined}>{centsToBrl(latest.carry20)}</strong>
 						</div>
-						<div
-							className={`tx-card${latest.due >= DARF_MINIMUM_CENTS ? " is-due" : ""}`}
-						>
-							<span>Latest month ({formatMonthLong(latest.month)})</span>
+						<div className={`iv-panel tx-tablet${latest.due >= DARF_MINIMUM_CENTS ? " is-due" : ""}`}>
+							<span>{formatMonthLong(latest.month)}</span>
+							<em>the latest month with a sale</em>
 							<strong>
-								{latest.due >= DARF_MINIMUM_CENTS
-									? `DARF ${centsToBrl(latest.due)}`
-									: "No DARF to pay"}
+								{latest.due >= DARF_MINIMUM_CENTS ? `DARF ${centsToBrl(latest.due)}` : "No DARF to pay"}
 							</strong>
 						</div>
-					</div>
+						<p className="tx-note">
+							<Landmark size={14} /> A DARF (code 6015) is due by the last business day of the month after
+							the sale. ✓ marks stock sales under R$ 20.000 in the month, so that profit is exempt. Stocks,
+							ETFs and BDRs share the 15% bucket; FIIs pay 20% with no exemption. Losses reduce the next
+							taxable months; the broker's withheld IRRF is already subtracted. Estimates from the trade log
+							— not tax advice.
+						</p>
+					</aside>
 
-					<div className="tx-table-wrap">
-						<table>
+					<section className="iv-panel tx-ledger">
+						<h2 className="iv-heading">Month by month</h2>
+						<table className="iv-table">
 							<thead>
 								<tr>
 									<th>Month</th>
-									<th>Stocks Sold</th>
-									<th>Stocks P/L</th>
-									<th>ETFs/BDRs P/L</th>
-									<th>FIIs P/L</th>
-									<th>IRRF Withheld</th>
-									<th>Loss Carry 15%</th>
-									<th>Loss Carry 20%</th>
-									<th>Result</th>
+									<th className="num">Stocks sold</th>
+									<th className="num">Stocks P/L</th>
+									<th className="num">ETFs / BDRs P/L</th>
+									<th className="num">FIIs P/L</th>
+									<th className="num">IRRF withheld</th>
+									<th className="num">Loss carry 15%</th>
+									<th className="num">Loss carry 20%</th>
+									<th className="num">Result</th>
 								</tr>
 							</thead>
 							<tbody>
 								{rows.map((m) => (
 									<tr key={m.month}>
-										<td>{formatMonthLong(m.month)}</td>
-										<td>
+										<td className="iv-label">{formatMonthLong(m.month)}</td>
+										<td className="num">
 											{m.stockSales > 0 ? centsToBrl(m.stockSales) : "–"}
 											{m.stockSales > 0 && m.stockExempt && " ✓"}
 										</td>
-										<td>{pl(m.stockPL)}</td>
-										<td>{pl(m.etfPL)}</td>
-										<td>{pl(m.fiiPL)}</td>
-										<td>{m.irrf > 0 ? centsToBrl(m.irrf) : "–"}</td>
-										<td>{m.carry15 > 0 ? centsToBrl(m.carry15) : "–"}</td>
-										<td>{m.carry20 > 0 ? centsToBrl(m.carry20) : "–"}</td>
-										<td>{status(m)}</td>
+										<td className="num">{pl(m.stockPL)}</td>
+										<td className="num">{pl(m.etfPL)}</td>
+										<td className="num">{pl(m.fiiPL)}</td>
+										<td className="num is-quiet">{m.irrf > 0 ? centsToBrl(m.irrf) : "–"}</td>
+										<td className="num is-quiet">{m.carry15 > 0 ? centsToBrl(m.carry15) : "–"}</td>
+										<td className="num is-quiet">{m.carry20 > 0 ? centsToBrl(m.carry20) : "–"}</td>
+										<td className="num">{status(m)}</td>
 									</tr>
 								))}
 							</tbody>
 						</table>
-					</div>
-
-					<p className="tx-note">
-						<Landmark size={11} /> A DARF (code 6015) is due by the last
-						business day of the month after the sale. ✓ = stock sales under R$
-						20.000 in the month, so that profit is exempt. Stocks, ETFs and
-						BDRs share the 15% bucket; FIIs pay 20% with no exemption. Losses
-						reduce the next taxable months; the broker's withheld IRRF is
-						already subtracted. Estimates from the trade log — not tax advice.
-					</p>
+					</section>
 				</>
 			)}
 		</div>

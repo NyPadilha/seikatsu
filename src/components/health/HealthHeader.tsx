@@ -1,34 +1,21 @@
-import { ClipboardList, ShieldPlus } from "lucide-react";
 import type React from "react";
 import { COPY } from "../../services/copy";
+import PageTitle from "../art/PageTitle";
 
 interface HealthHeaderProps {
 	onMetrics: () => void;
 }
 
-const HealthHeader: React.FC<HealthHeaderProps> = ({ onMetrics }) => {
-	const copy = COPY.health;
+const HealthHeader: React.FC<HealthHeaderProps> = ({ onMetrics }) => (
+	<header className="hl-header">
+		<PageTitle section="health" title={COPY.health.title} />
 
-	return (
-		<header className="hl-header">
-			<div className="hl-brand">
-				<div className="hl-logo">
-					<ShieldPlus size={20} />
-				</div>
-				<div className="hl-brand-text">
-					<div className="hl-brand-row">
-						<h1>{copy.title}</h1>
-					</div>
-				</div>
-			</div>
-
-			<div className="hl-actions">
-				<button type="button" className="hl-btn is-primary" onClick={onMetrics}>
-					<ClipboardList size={12} />+ Log Metrics
-				</button>
-			</div>
-		</header>
-	);
-};
+		<div className="hl-actions">
+			<button type="button" className="hl-btn is-primary" onClick={onMetrics}>
+				Log metrics
+			</button>
+		</div>
+	</header>
+);
 
 export default HealthHeader;

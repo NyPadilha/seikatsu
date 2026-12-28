@@ -50,10 +50,10 @@ const AccountModal: React.FC<AccountModalProps> = ({
 	return (
 		<div className="ac-modal-backdrop" onClick={onClose}>
 			<div className="ac-modal" onClick={(e) => e.stopPropagation()}>
-				<button type="button" className="ac-modal-close" onClick={onClose}>
+				<button type="button" className="ac-modal-close" onClick={onClose} aria-label="Close">
 					<X size={14} />
 				</button>
-				<h2>{account ? "Edit Account" : "New Account"}</h2>
+				<h2>{account ? "Edit account" : "New account"}</h2>
 				<label>
 					<span>Name</span>
 					<input
@@ -86,7 +86,7 @@ const AccountModal: React.FC<AccountModalProps> = ({
 					/>
 				</label>
 				<button type="button" className="ac-modal-save" onClick={handleSave}>
-					{account ? "Save Changes" : "Create Account"}
+					{account ? "Save changes" : "Add account"}
 				</button>
 			</div>
 		</div>

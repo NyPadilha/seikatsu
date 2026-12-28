@@ -1,19 +1,10 @@
 import { Trash2, X } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
+import { useTheme } from "../../hooks/useTheme";
 import { deleteTravel, updateTravel } from "../../services/db/travels";
 import type { Travel, TravelStatus } from "../../types/ITravel";
-
-const STATUS_OPTS: { value: TravelStatus; label: string; color: string }[] = [
-	{ value: "planning", label: "Planning", color: "#6b7280" },
-	{ value: "confirmed", label: "Confirmed", color: "#3b82f6" },
-	{ value: "upcoming", label: "Upcoming", color: "#a855f7" },
-	{ value: "completed", label: "Completed", color: "#008043" },
-	{ value: "cancelled", label: "Cancelled", color: "#ef4444" },
-];
-
-const statusColor = (s: TravelStatus) =>
-	STATUS_OPTS.find((o) => o.value === s)?.color ?? "#6b7280";
+import { STATUSES, STATUS_LABEL, STATUS_TONE } from "./status";
 
 interface Props {
 	travel: Travel;
@@ -25,6 +16,7 @@ const TravelModal: React.FC<Props> = ({ travel, onSave, onClose }) => {
 	// ── details form state ────────────────────────────────────────────────────
 	const [name, setName] = useState(travel.name);
 	const [status, setStatus] = useState<TravelStatus>(travel.status);
+	const theme = useTheme();
 	const [startDate, setStartDate] = useState(travel.start_date ?? "");
 	const [endDate, setEndDate] = useState(travel.end_date ?? "");
 	const [people, setPeople] = useState(travel.people);
@@ -71,11 +63,12 @@ const TravelModal: React.FC<Props> = ({ travel, onSave, onClose }) => {
 						<button
 							type="button"
 							className="travel-del-btn"
+							aria-label="Delete travel"
 							onClick={handleDelete}
 						>
 							<Trash2 size={14} />
 						</button>
-						<button type="button" className="dy-modal-close" onClick={onClose}>
+						<button type="button" className="dy-modal-close" onClick={onClose} aria-label="Close">
 							<X size={14} />
 						</button>
 					</div>
@@ -89,15 +82,11 @@ const TravelModal: React.FC<Props> = ({ travel, onSave, onClose }) => {
 							className="travel-status-select"
 							value={status}
 							onChange={(e) => setStatus(e.target.value as TravelStatus)}
-							style={{ color: statusColor(status) }}
+							style={{ color: STATUS_TONE[theme][status] }}
 						>
-							{STATUS_OPTS.map((o) => (
-								<option
-									key={o.value}
-									value={o.value}
-									style={{ color: o.color }}
-								>
-									{o.label}
+							{STATUSES.map((s) => (
+								<option key={s} value={s} style={{ color: STATUS_TONE[theme][s] }}>
+									{STATUS_LABEL[s]}
 								</option>
 							))}
 						</select>

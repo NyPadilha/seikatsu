@@ -33,10 +33,10 @@ const AddBookModal: React.FC<AddBookModalProps> = ({ onAdd, close }) => {
 	return (
 		<div className="bk-modal-backdrop" onClick={close}>
 			<div className="bk-modal" onClick={(e) => e.stopPropagation()}>
-				<button type="button" className="bk-modal-close" onClick={close}>
+				<button type="button" className="bk-modal-close" onClick={close} aria-label="Close">
 					<X size={14} />
 				</button>
-				<h2>Add Book</h2>
+				<h2>Add a book</h2>
 				<label>
 					<span>Title</span>
 					<input
@@ -73,7 +73,7 @@ const AddBookModal: React.FC<AddBookModalProps> = ({ onAdd, close }) => {
 						value={status}
 						onChange={(e) => setStatus(e.target.value as Status)}
 					>
-						<option value="want-to-read">Want to Read</option>
+						<option value="want-to-read">Want to read</option>
 						<option value="reading">Reading</option>
 						<option value="on-hold">On Hold</option>
 						<option value="read">Read</option>
@@ -81,7 +81,7 @@ const AddBookModal: React.FC<AddBookModalProps> = ({ onAdd, close }) => {
 					</select>
 				</label>
 				<button type="button" className="bk-modal-save" onClick={handleAdd}>
-					Add Book
+					Add book
 				</button>
 			</div>
 		</div>

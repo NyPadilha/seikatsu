@@ -108,7 +108,7 @@ const AnimeCard: React.FC<AnimeCardProps> = ({
 							onClick={() => changeEps(-1)}
 							aria-label="One episode less"
 						>
-							-
+							−
 						</button>
 						<span>{epsToWatch} eps</span>
 						<button
@@ -179,7 +179,7 @@ const AnimeCard: React.FC<AnimeCardProps> = ({
 					{variant === "day" && (
 						<div className="an-meta">
 							<span>{watching ? `${epsToWatch} to watch` : "Up to date"}</span>
-							{airsToday(anime.tag) && <strong>Airing Today</strong>}
+							{airsToday(anime.tag) && <strong>Airing today</strong>}
 						</div>
 					)}
 				</div>

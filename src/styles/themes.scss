@@ -1,0 +1,223 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// The two themes, set on <html data-theme="…">.
+//   Cathedral   — dark dressed stone, stained glass, gold.
+//   Scriptorium — a vellum page, pigments, gold leaf, red rubrics.
+// This file holds what every page shares: the materials, the title bar and
+// the frames that drawings sit behind. Each page styles itself after that.
+// ─────────────────────────────────────────────────────────────────────────────
+
+@use "materials" as *;
+
+:root {
+  --f-display: "Cormorant Garamond", "EB Garamond", Georgia, serif;
+  --f-book: "EB Garamond", Georgia, serif;
+  --f-black: "UnifrakturMaguntia", "Cormorant Garamond", serif;
+  --f-fell: "IM Fell English", "EB Garamond", Georgia, serif;
+  --f-fell-sc: "IM Fell English SC", "IM Fell English", Georgia, serif;
+}
+
+[data-theme="cathedral"] {
+  --c-stone: #15161a;
+  --c-stone-2: #1c1d21;
+  --c-stone-3: #25262b;
+  --c-joint: #2c2d33;
+  --c-edge: #4a4b52;
+  --c-edge-hi: #6a6b72;
+  --c-text: #e4dfd3;
+  --c-bright: #f1e6c8;
+  --c-muted: #8f8b82;
+  --c-faint: #5f5c56;
+  --c-gold: #c9a34a;
+  --c-gold-hi: #e2b64a;
+  --c-warn: #e2687f;
+  --c-good: #6cc496;
+}
+
+[data-theme="scriptorium"] {
+  --s-vellum: #eee2c4;
+  --s-ink: #2a1f16;
+  --s-faded: #a08c6c;
+  --s-rule: #bca57c;
+  --s-vermilion: #a8301f;
+  --s-pale-red: #c98a7e;
+  --s-red-line: rgba(168, 48, 31, 0.4);
+  --s-gold: #9a7420;
+  --s-verdigris: #3a7458;
+}
+
+// ── frames: an SVG drawn behind a box at its exact size ─────────────────────
+
+.frame {
+  position: relative;
+}
+
+.frame-art {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.frame-body {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+}
+
+.manicule {
+  font-family: "Segoe UI Symbol", var(--f-book);
+  font-size: 0.95em;
+  font-style: normal;
+}
+
+// ── page titles: a lancet of the page's glass, or an illuminated initial ────
+
+.page-title {
+  display: flex;
+  align-items: flex-end;
+  margin: 0;
+  white-space: nowrap;
+}
+
+[data-theme="cathedral"] .page-title {
+  gap: 14px;
+  font: 600 40px/0.9 var(--f-display);
+  letter-spacing: 0.5px;
+  color: var(--c-bright);
+
+  .page-lancet {
+    flex: none;
+    margin-bottom: 1px;
+  }
+
+  .lead {
+    fill: none;
+    stroke: #0b0b0d;
+    stroke-width: 1.2;
+  }
+
+  .glass-dim {
+    fill: #000;
+    opacity: 0.12;
+  }
+
+  .page-lancet-frame {
+    fill: none;
+    stroke: var(--c-gold);
+    stroke-width: 1.5;
+  }
+}
+
+[data-theme="scriptorium"] .page-title {
+  gap: 3px;
+  font: 400 52px/0.8 var(--f-fell);
+  color: var(--s-ink);
+
+  .initial {
+    flex: none;
+  }
+}
+
+// ── title bar ────────────────────────────────────────────────────────────────
+
+#titlebar {
+  box-sizing: border-box;
+
+  .home-btn {
+    padding-left: 0;
+    margin-left: 12px;
+    width: auto;
+    height: auto;
+  }
+
+  .crumb {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .window-controls .theme-btn {
+    margin-right: 2px;
+  }
+}
+
+// Cathedral: a stone lintel with a gold hairline under it
+[data-theme="cathedral"] #titlebar {
+  background-color: #0d0e10;
+  border-bottom: 1px solid var(--c-joint);
+  box-shadow: 0 1px 0 rgba(201, 163, 74, 0.18);
+
+  .home-btn {
+    color: var(--c-gold);
+  }
+
+  .nav .back,
+  .window-controls button {
+    background: transparent;
+    color: var(--c-muted);
+  }
+
+  .nav .back:hover,
+  .home-btn:hover {
+    color: var(--c-gold-hi);
+  }
+
+  .window-controls button:hover {
+    background: var(--c-stone-2);
+    color: var(--c-text);
+  }
+
+  .window-controls .close:hover {
+    background: #8e1a2e;
+    color: var(--c-bright);
+  }
+
+  .crumb {
+    font: 700 13px/1 var(--f-display);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--c-text);
+  }
+}
+
+// Scriptorium: a band of the page ruled off in red
+[data-theme="scriptorium"] #titlebar {
+  background-color: #e3d5b6;
+  background-image: $vellum-texture;
+  border-bottom: 3px double var(--s-vermilion);
+
+  .home-btn {
+    display: flex;
+  }
+
+  .nav .back,
+  .window-controls button {
+    background: transparent;
+    color: var(--s-ink);
+  }
+
+  .nav .back:hover {
+    color: var(--s-vermilion);
+  }
+
+  .home-btn:hover {
+    filter: brightness(1.08);
+  }
+
+  .window-controls button:hover {
+    background: rgba(120, 85, 40, 0.14);
+  }
+
+  .window-controls .close:hover {
+    background: var(--s-vermilion);
+    color: var(--s-vellum);
+  }
+
+  .crumb {
+    font: 400 17px/1 var(--f-fell-sc);
+    letter-spacing: 5px;
+    color: var(--s-vermilion);
+  }
+}

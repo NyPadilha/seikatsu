@@ -51,11 +51,11 @@ const TransferModal: React.FC<TransferModalProps> = ({
 	return (
 		<div className="dy-modal-backdrop" onClick={onClose}>
 			<div className="dy-modal" onClick={(e) => e.stopPropagation()}>
-				<button type="button" className="dy-modal-close" onClick={onClose}>
+				<button type="button" className="dy-modal-close" onClick={onClose} aria-label="Close">
 					<X size={14} />
 				</button>
 				<h2 className="dy-modal-title is-transfer">
-					{editing ? "Edit Transfer" : "Transfer"}
+					{editing ? "Edit transfer" : "Transfer"}
 				</h2>
 				<label>
 					<span>Date</span>
@@ -117,7 +117,7 @@ const TransferModal: React.FC<TransferModalProps> = ({
 					className="dy-modal-save is-transfer"
 					onClick={handleSave}
 					>
-						{editing ? "Save Changes" : "Transfer"}
+						{editing ? "Save changes" : "Transfer"}
 					</button>
 			</div>
 		</div>

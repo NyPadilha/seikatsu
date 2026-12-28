@@ -77,6 +77,9 @@ main main {
   cursor: pointer;
   margin-left: 10px;
 }
+#titlebar .nav .back.is-forward {
+  margin-left: 6px;
+}
 #titlebar .nav .back:hover,
 #titlebar .nav .home-btn:hover {
   color: #757575;

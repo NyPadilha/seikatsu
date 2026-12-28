@@ -33,10 +33,10 @@ const AssignModal: React.FC<AssignModalProps> = ({
 	return (
 		<div className="fn-modal-backdrop" onClick={onClose}>
 			<div className="fn-modal" onClick={(e) => e.stopPropagation()}>
-				<button type="button" className="fn-modal-close" onClick={onClose}>
+				<button type="button" className="fn-modal-close" onClick={onClose} aria-label="Close">
 					<X size={14} />
 				</button>
-				<h2>Assign Categories — {group.name}</h2>
+				<h2>Categories for {group.name}</h2>
 				<p className="fn-assign-left">
 					{left === 0 ? "Every category has a group" : `${left} without a group`}
 				</p>

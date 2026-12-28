@@ -35,7 +35,7 @@ const AddWorkoutModal: React.FC<AddWorkoutModalProps> = ({
 	return (
 		<div className="tn-modal-backdrop" onClick={onClose}>
 			<div className="tn-modal" onClick={(e) => e.stopPropagation()}>
-				<button type="button" className="tn-modal-close" onClick={onClose}>
+				<button type="button" className="tn-modal-close" onClick={onClose} aria-label="Close">
 					<X size={14} />
 				</button>
 				<h2>New Workout</h2>

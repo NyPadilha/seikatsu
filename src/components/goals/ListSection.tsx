@@ -1,3 +1,4 @@
+import { X } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
 import {
@@ -9,7 +10,6 @@ import {
 	getAllSellItems,
 } from "../../services/db/goals";
 import { brlInputToCents, centsToBrl } from "../../services/formats";
-import { icon } from "../../services/icons";
 import { COPY } from "../../services/copy";
 import type { BuyItem, ListType, SellItem } from "../../types/IGoals";
 
@@ -73,7 +73,6 @@ const ListSection: React.FC<ListSectionProps> = ({ type }) => {
 		<section className="gl-card gl-list">
 			<div className="gl-card-head">
 				<div className="gl-section-title">
-					<img src={icon(`goals-${type}`)} alt="" />
 					<h3>{title}</h3>
 				</div>
 				<button
@@ -115,7 +114,7 @@ const ListSection: React.FC<ListSectionProps> = ({ type }) => {
 									onClick={() => handleDelete(item.id)}
 									aria-label={`Delete ${item.item}`}
 								>
-									<img src={icon("close")} alt="" />
+									<X size={14} />
 								</button>
 							</td>
 						</tr>
@@ -157,7 +156,7 @@ const ListSection: React.FC<ListSectionProps> = ({ type }) => {
 							</td>
 							<td className="gl-del is-visible">
 								<button type="button" onClick={resetAdd} aria-label="Cancel">
-									<img src={icon("close")} alt="" />
+									<X size={14} />
 								</button>
 							</td>
 						</tr>

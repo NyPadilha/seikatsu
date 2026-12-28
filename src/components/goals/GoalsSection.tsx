@@ -1,3 +1,4 @@
+import { Check, X } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
 import { getAllBooks } from "../../services/db/books";
@@ -11,7 +12,6 @@ import {
 import { getAllMonthlyFlow } from "../../services/db/investments";
 import { formatDate } from "../../services/investmentsHelper";
 import { loadPortfolioTotals } from "../../services/portfolio";
-import { icon } from "../../services/icons";
 import { COPY } from "../../services/copy";
 import type { Goal, GoalTracker } from "../../types/IGoals";
 
@@ -163,7 +163,6 @@ const GoalsSection: React.FC<GoalsSectionProps> = ({ type }) => {
 		<section className="gl-card gl-goals">
 			<div className="gl-card-head">
 				<div className="gl-section-title">
-					<img src={icon(`goals-${type}`)} alt="" />
 					<h3>{copy.title}</h3>
 				</div>
 				<div className="gl-head-right">
@@ -208,7 +207,7 @@ const GoalsSection: React.FC<GoalsSectionProps> = ({ type }) => {
 									aria-pressed={!!goal.completed}
 								>
 									{goal.completed ? (
-										<img src={icon("goals-done")} alt="" />
+										<Check size={16} strokeWidth={2.5} />
 									) : (
 										<span className="gl-box" />
 									)}
@@ -273,7 +272,7 @@ const GoalsSection: React.FC<GoalsSectionProps> = ({ type }) => {
 										onClick={() => handleDelete(goal.id)}
 										aria-label={`Delete ${goal.title}`}
 									>
-										<img src={icon("close")} alt="" />
+										<X size={14} />
 									</button>
 								</span>
 							</div>
@@ -331,7 +330,7 @@ const GoalsSection: React.FC<GoalsSectionProps> = ({ type }) => {
 						</button>
 						<span className="gl-del is-visible">
 							<button type="button" onClick={resetAdd} aria-label="Cancel">
-								<img src={icon("close")} alt="" />
+								<X size={14} />
 							</button>
 						</span>
 					</div>

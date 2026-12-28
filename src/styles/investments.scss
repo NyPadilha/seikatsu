@@ -1,0 +1,4217 @@
+@use "kit" as *;
+@use "materials" as *;
+@use "charts" as *;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Investments, in both themes: the portfolio, the hub of holdings and logs
+// (assets, fixed income, crypto, trades, earnings, taxes, monthly results,
+// papers), net worth, and the retirement plan.
+//
+// In the Cathedral each part is a slab of stone and the wheels are rose
+// windows; in the Scriptorium the pages are ruled in red, the figures stand at
+// the end of dotted leaders and the wheels are volvelles. The section's own
+// colour is gold: --glass and --tint come from SectionTabs.
+// ─────────────────────────────────────────────────────────────────────────────
+
+$pages: "#investments-v2, #assets, #financial-assets-v2, #retire-v2";
+
+// ── what every page shares ──────────────────────────────────────────────────
+
+:is(#{$pages}) {
+  @include page-reset;
+
+  flex: 1;
+  gap: 24px;
+  min-height: 0;
+
+  .is-positive,
+  .is-pos {
+    --tone: var(--in);
+  }
+
+  .is-negative,
+  .is-neg {
+    --tone: var(--out);
+  }
+
+  // the hub's views that are pages of their own
+  > main {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    width: 100%;
+    margin: 0;
+  }
+
+  .iv-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    min-height: 40px;
+  }
+
+  .iv-sum,
+  .iv-rate {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 12px;
+    white-space: nowrap;
+  }
+
+  .iv-sum {
+    margin-right: auto;
+  }
+
+  .iv-btn svg {
+    flex-shrink: 0;
+  }
+
+  .iv-heading {
+    flex: none;
+  }
+
+  .iv-leader {
+    flex: 1;
+    min-width: 16px;
+  }
+
+  .iv-empty {
+    padding: 64px 0;
+    text-align: center;
+  }
+
+  .iv-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .is-spinning {
+    animation: spin 1s linear infinite;
+  }
+
+  .iv-table {
+    .num {
+      white-space: nowrap;
+    }
+
+    .mid {
+      text-align: center;
+    }
+
+    td.is-positive,
+    td.is-negative,
+    .is-pos,
+    .is-neg {
+      color: var(--tone);
+    }
+
+    td.mid input {
+      width: 76px;
+      text-align: center;
+    }
+
+    .iv-tools {
+      width: 36px;
+      text-align: right;
+
+      button {
+        @include hidden-tool;
+
+        vertical-align: middle;
+      }
+    }
+
+    tr:hover .iv-tools button {
+      opacity: 1;
+    }
+
+    .is-empty {
+      height: 72px;
+      text-align: center;
+      font-style: italic;
+    }
+  }
+
+  // popups: the same frame on every page
+  .dy-modal-backdrop {
+    @include modal-backdrop;
+  }
+
+  .dy-modal-close {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+    display: inline-flex;
+  }
+
+  .dy-modal-save {
+    align-self: flex-end;
+  }
+
+  .dy-modal-title {
+    padding-right: 30px;
+  }
+
+  .hd-row,
+  .as-row,
+  .cf-modal-row {
+    display: flex;
+    gap: 14px;
+  }
+
+  .cf-auto-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .cf-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .hd-info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 3px 0;
+  }
+
+  .as-pending {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 340px;
+    overflow-y: auto;
+  }
+
+  .as-pending-row {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr) 60px 110px 120px;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 12px;
+
+    .is-asset {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .is-qty {
+      text-align: center;
+    }
+
+    .is-price {
+      text-align: right;
+    }
+
+    input {
+      padding: 4px 8px;
+      text-transform: uppercase;
+    }
+  }
+
+  .as-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+
+    .dy-modal-save {
+      align-self: auto;
+    }
+  }
+}
+
+// ── the Cathedral: slabs of stone, gold for the section ─────────────────────
+
+[data-theme="cathedral"] :is(#{$pages}) {
+  @include c-page;
+
+  --in: var(--c-good);
+  --out: var(--c-warn);
+  --caution: #e5925a;
+
+  padding-top: 30px;
+  background-attachment: fixed;
+
+  .iv-panel {
+    @include c-panel(16px);
+
+    padding: 22px 26px;
+  }
+
+  .iv-heading {
+    @include c-heading;
+
+    flex: none;
+    font-size: 14px;
+    letter-spacing: 4px;
+    color: var(--tint);
+  }
+
+  .iv-btn {
+    @include c-btn;
+
+    &.is-primary {
+      @include c-btn-primary;
+    }
+  }
+
+  .iv-sum,
+  .iv-rate {
+    font: 700 12px/1 var(--f-display);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--c-muted);
+
+    strong {
+      font: 600 22px/1 var(--f-display);
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--c-bright);
+    }
+
+    &.is-off strong {
+      font: italic 400 17px/1 var(--f-book);
+      color: var(--c-faint);
+    }
+  }
+
+  .iv-leader {
+    align-self: center;
+    height: 1px;
+    background: var(--c-joint);
+  }
+
+  .iv-empty {
+    font-size: 19px;
+    font-style: italic;
+    color: var(--c-muted);
+  }
+
+  .iv-badge {
+    font: 700 13px/1 var(--f-display);
+    letter-spacing: 3px;
+    color: var(--c-muted);
+
+    &.is-ok {
+      color: var(--c-good);
+    }
+
+    &.is-over {
+      color: var(--c-warn);
+    }
+  }
+
+  .iv-table {
+    @include c-table;
+
+    font-size: 17px;
+
+    td.iv-label {
+      font: 600 18px/1 var(--f-display);
+      letter-spacing: 1px;
+      color: var(--c-text);
+    }
+
+    .is-strong {
+      color: var(--c-bright);
+    }
+
+    .is-zero,
+    .is-quiet {
+      color: var(--c-faint);
+    }
+
+    tbody tr:hover td {
+      background: rgba(201, 163, 74, 0.05);
+    }
+
+    tfoot td {
+      font: 700 18px/1 var(--f-display);
+      color: var(--c-gold);
+    }
+
+    input {
+      @include c-field;
+
+      height: 32px;
+      padding: 0 8px;
+      font: 400 17px/1 var(--f-book);
+    }
+
+    .iv-tools button {
+      @include c-tool;
+
+      &:hover {
+        color: var(--c-warn);
+      }
+    }
+
+    .is-empty {
+      color: var(--c-muted);
+    }
+  }
+
+  // popups
+  .dy-modal-backdrop {
+    @include c-backdrop;
+  }
+
+  .dy-modal {
+    @include c-modal(440px);
+
+    &.is-wide {
+      width: 540px;
+    }
+
+    &.is-xwide {
+      width: min(780px, calc(100vw - 96px));
+    }
+  }
+
+  .dy-modal-close {
+    @include c-tool;
+  }
+
+  .dy-modal-save,
+  .as-ghost,
+  .cf-fetch-btn {
+    @include c-btn;
+  }
+
+  .dy-modal-save {
+    @include c-btn-primary;
+  }
+
+  .cf-fetch-btn {
+    height: 30px;
+    padding: 0 12px;
+    letter-spacing: 2px;
+  }
+
+  .hd-note,
+  .hd-sub,
+  .as-note,
+  .cf-modal-desc {
+    font-size: 16px;
+    font-style: italic;
+    color: var(--c-muted);
+
+    strong,
+    a {
+      font-style: normal;
+      color: var(--c-gold-hi);
+    }
+  }
+
+  .as-error {
+    font-size: 16px;
+    color: var(--c-warn);
+  }
+
+  .hd-info,
+  .cf-auto-item,
+  .as-pending-row {
+    background: rgba(12, 13, 15, 0.5);
+    border: 1px solid var(--c-joint);
+  }
+
+  .hd-info {
+    padding: 10px 14px;
+  }
+
+  .hd-info-row {
+    font-size: 16px;
+    color: var(--c-muted);
+
+    strong {
+      font-weight: 400;
+      color: var(--c-text);
+    }
+  }
+
+  .cf-section-title {
+    @include c-label;
+
+    padding-top: 14px;
+    border-top: 1px solid var(--c-joint);
+  }
+
+  .cf-auto-item {
+    padding: 8px 12px;
+
+    span {
+      @include c-label;
+
+      display: block;
+      font-size: 11px;
+    }
+
+    strong {
+      font: 600 18px/1.4 var(--f-display);
+      color: var(--c-gold-hi);
+    }
+  }
+
+  .as-pending-row {
+    font-size: 16px;
+
+    &.is-warn {
+      border-color: rgba(229, 146, 90, 0.6);
+    }
+
+    .is-date {
+      color: var(--c-muted);
+    }
+
+    .is-asset {
+      color: var(--c-bright);
+    }
+
+    .is-qty {
+      font: 600 18px/1 var(--f-display);
+      color: var(--c-gold-hi);
+    }
+
+    input {
+      font-size: 15px;
+
+      &.is-ok {
+        border-color: rgba(108, 196, 150, 0.5);
+      }
+
+      &.is-warn {
+        border-color: rgba(229, 146, 90, 0.7);
+      }
+    }
+  }
+}
+
+// ── the Scriptorium: one page ruled in red, figures on dotted leaders ───────
+
+[data-theme="scriptorium"] :is(#{$pages}) {
+  @include s-page;
+
+  --in: var(--s-verdigris);
+  --out: var(--s-vermilion);
+  --caution: #a0601a;
+
+  padding-top: 30px;
+  background-attachment: fixed;
+
+  .iv-heading {
+    @include s-heading;
+
+    flex: none;
+  }
+
+  .iv-btn {
+    @include s-btn;
+
+    &.is-primary {
+      @include s-btn-primary;
+    }
+  }
+
+  .iv-sum,
+  .iv-rate {
+    font: 400 16px/1 var(--f-fell-sc);
+    letter-spacing: 2px;
+    color: var(--s-faded);
+
+    strong {
+      font: 400 24px/1 var(--f-fell);
+      letter-spacing: 0;
+      color: var(--s-ink);
+    }
+
+    &.is-off strong {
+      font-size: 18px;
+      font-style: italic;
+      color: var(--s-faded);
+    }
+  }
+
+  // a figure stands at the end of a dotted leader, as in an account book
+  .iv-leader {
+    border-bottom: 2px dotted #b49c72;
+    transform: translateY(-6px);
+  }
+
+  .iv-empty {
+    font-size: 21px;
+    font-style: italic;
+    color: var(--s-faded);
+  }
+
+  .iv-badge {
+    font: 400 16px/1 var(--f-fell-sc);
+    letter-spacing: 2px;
+    color: var(--s-faded);
+
+    &.is-ok {
+      color: var(--s-verdigris);
+    }
+
+    &.is-over {
+      color: var(--s-vermilion);
+    }
+  }
+
+  .iv-table {
+    @include s-table;
+
+    font-size: 18px;
+
+    td.iv-label {
+      font: 400 18px/1 var(--f-fell-sc);
+      letter-spacing: 2px;
+      color: var(--s-ink);
+    }
+
+    .is-strong {
+      font-family: var(--f-fell);
+    }
+
+    .is-zero,
+    .is-quiet {
+      color: var(--s-faded);
+    }
+
+    tbody tr:hover td {
+      background: rgba(255, 250, 235, 0.35);
+    }
+
+    tfoot td {
+      font: 400 19px/1 var(--f-fell);
+      color: var(--s-ink);
+    }
+
+    input {
+      @include s-field;
+
+      height: 30px;
+      padding: 0 6px;
+      font: 400 18px/1 var(--f-book);
+    }
+
+    .iv-tools button {
+      @include s-tool;
+    }
+
+    .is-empty {
+      color: var(--s-faded);
+    }
+  }
+
+  // popups
+  .dy-modal-backdrop {
+    @include s-backdrop;
+  }
+
+  .dy-modal {
+    @include s-modal(440px);
+
+    &.is-wide {
+      width: 540px;
+    }
+
+    &.is-xwide {
+      width: min(780px, calc(100vw - 96px));
+    }
+  }
+
+  .dy-modal-close {
+    @include s-tool;
+  }
+
+  .dy-modal-save,
+  .as-ghost,
+  .cf-fetch-btn {
+    @include s-btn;
+  }
+
+  .dy-modal-save {
+    @include s-btn-primary;
+  }
+
+  .cf-fetch-btn {
+    height: 30px;
+    padding: 0 12px;
+    font-size: 15px;
+  }
+
+  .hd-note,
+  .hd-sub,
+  .as-note,
+  .cf-modal-desc {
+    font-size: 17px;
+    font-style: italic;
+    color: var(--s-faded);
+
+    strong,
+    a {
+      font-style: normal;
+      color: var(--s-ink);
+    }
+  }
+
+  .as-error {
+    font-size: 17px;
+    font-style: italic;
+    color: var(--s-vermilion);
+  }
+
+  .hd-info {
+    padding: 4px 0 4px 16px;
+    border-left: 2px solid var(--s-vermilion);
+  }
+
+  .hd-info-row {
+    font-size: 17px;
+    color: var(--s-faded);
+
+    strong {
+      font-weight: 400;
+      color: var(--s-ink);
+    }
+  }
+
+  .cf-section-title {
+    @include s-label;
+
+    padding-top: 12px;
+    color: var(--s-vermilion);
+    border-top: 1px solid var(--s-red-line);
+  }
+
+  .cf-auto-item {
+    padding: 4px 0;
+    border-bottom: 1px dotted var(--s-rule);
+
+    span {
+      @include s-label;
+
+      display: block;
+      font-size: 13px;
+    }
+
+    strong {
+      font: 400 20px/1.4 var(--f-fell);
+      color: var(--s-ink);
+    }
+  }
+
+  .as-pending-row {
+    padding: 4px 0;
+    font-size: 17px;
+    border-bottom: 1px dotted var(--s-rule);
+
+    &.is-warn {
+      border-bottom-color: var(--s-vermilion);
+    }
+
+    .is-date {
+      color: var(--s-faded);
+    }
+
+    .is-qty {
+      font: 400 19px/1 var(--f-fell);
+      color: var(--s-vermilion);
+    }
+
+    input {
+      font-size: 16px;
+
+      &.is-ok {
+        border-bottom-color: var(--s-verdigris);
+      }
+
+      &.is-warn {
+        border-bottom-color: var(--s-vermilion);
+      }
+    }
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Portfolio: the wallet's wheel beside its reckoning and the term targets,
+// the three tables that plan each term, and the other wheels in a row
+// ─────────────────────────────────────────────────────────────────────────────
+
+#investments-v2 {
+  @include pie-base;
+
+  .iv-treasury {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr) minmax(0, 420px);
+    align-items: center;
+    gap: 44px;
+  }
+
+  .iv-reckoning,
+  .iv-terms {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    ul {
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+  }
+
+  .iv-reck-row,
+  .iv-reck-total {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .iv-reck-row {
+    height: 46px;
+    padding: 0 10px;
+    line-height: 46px;
+    cursor: default;
+
+    i {
+      flex: none;
+      align-self: center;
+      width: 10px;
+      height: 10px;
+      transform: rotate(45deg);
+    }
+
+    em {
+      width: 46px;
+      text-align: right;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    strong {
+      min-width: 150px;
+      text-align: right;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+  }
+
+  .iv-reck-total {
+    margin-top: 10px;
+    padding: 14px 10px 0;
+  }
+
+  .iv-terms {
+    gap: 12px;
+    align-self: stretch;
+    justify-content: center;
+    padding-left: 40px;
+  }
+
+  .iv-term-row {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr) 64px 14px;
+    align-items: center;
+    gap: 12px;
+
+    span {
+      white-space: nowrap;
+    }
+
+    input {
+      width: 100%;
+      height: 34px;
+      padding: 0 8px;
+      text-align: right;
+    }
+  }
+
+  .iv-term-bar {
+    height: 10px;
+  }
+
+  .iv-terms-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 16px;
+    margin-top: 6px;
+  }
+
+  .iv-alloc-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 16px;
+  }
+
+  .iv-alloc-title {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .iv-alloc-side {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    white-space: nowrap;
+  }
+
+  .iv-table th:first-child {
+    width: 22%;
+  }
+
+  // a share against its target: the share fills the channel, the target is a mark on it
+  .iv-gauge {
+    position: relative;
+    display: inline-block;
+    width: 64px;
+    height: 8px;
+    margin-right: 12px;
+    vertical-align: 1px;
+
+    i {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: calc(var(--a) * 100%);
+    }
+
+    b {
+      position: absolute;
+      top: -4px;
+      bottom: -4px;
+      left: calc(var(--t) * 100% - 1px);
+      width: 2px;
+    }
+  }
+
+  .iv-pies {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 20px;
+  }
+
+  .iv-pie {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .fn-pie figcaption small {
+    display: block;
+    margin-top: 6px;
+  }
+
+  .iv-key {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 30px;
+      padding: 0 6px;
+      cursor: default;
+    }
+
+    i {
+      flex: none;
+      width: 9px;
+      height: 9px;
+    }
+
+    span {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    em {
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+  }
+
+  .iv-pie-empty {
+    text-align: center;
+    font-style: italic;
+  }
+}
+
+[data-theme="cathedral"] #investments-v2 {
+  @include c-rose;
+
+  .iv-bar {
+    margin-bottom: -6px;
+  }
+
+  .fn-pie figcaption {
+    margin-bottom: 8px;
+    font: 700 14px/1 var(--f-display);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--c-muted);
+
+    small {
+      font: italic 400 15px/1 var(--f-book);
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--c-faint);
+    }
+  }
+
+  .iv-treasury .fn-pie figcaption {
+    color: var(--tint);
+  }
+
+  .iv-reck-row {
+    font-size: 19px;
+    border-bottom: 1px solid var(--c-joint);
+
+    i {
+      background: var(--tone);
+      border: 1px solid #0b0b0d;
+    }
+
+    &.is-blank i {
+      background: #9a9ea0;
+    }
+
+    em {
+      font-size: 16px;
+      font-style: italic;
+      color: var(--c-muted);
+    }
+
+    strong {
+      font: 600 23px/46px var(--f-display);
+      color: var(--c-bright);
+    }
+
+    &.is-lit {
+      background: rgba(201, 163, 74, 0.08);
+    }
+
+    &.is-zero {
+      color: var(--c-faint);
+
+      strong {
+        color: var(--c-faint);
+      }
+    }
+  }
+
+  .iv-reck-total {
+    border-top: 1px solid var(--c-edge);
+    box-shadow: inset 0 1px 0 rgba(201, 163, 74, 0.16);
+
+    span {
+      @include c-label;
+    }
+
+    strong {
+      font: 600 36px/1 var(--f-display);
+      color: var(--c-gold-hi);
+    }
+  }
+
+  .iv-terms {
+    border-left: 1px solid var(--c-joint);
+  }
+
+  .iv-term-row {
+    span {
+      @include c-label;
+
+      color: var(--c-text);
+    }
+
+    input {
+      @include c-field;
+
+      font: 600 20px/1 var(--f-display);
+    }
+
+    em {
+      font-style: normal;
+      color: var(--c-muted);
+    }
+  }
+
+  // a channel of lead, filled with the gold glass to the term's share
+  .iv-term-bar {
+    box-sizing: border-box;
+    background:
+      linear-gradient(var(--glass), var(--glass)) no-repeat 2px 50% / max(0px, calc((100% - 4px) * var(--p))) 4px,
+      #0b0b0d;
+    border: 1px solid #3a3b40;
+  }
+
+  .iv-terms-foot p {
+    font-size: 16px;
+    font-style: italic;
+    color: var(--c-muted);
+
+    strong {
+      font: 600 19px/1 var(--f-display);
+      font-style: normal;
+      color: var(--c-gold-hi);
+    }
+  }
+
+  .iv-alloc-title p {
+    font-size: 16px;
+    font-style: italic;
+    color: var(--c-muted);
+  }
+
+  .iv-term {
+    font-size: 16px;
+    color: var(--c-muted);
+
+    strong {
+      font: 600 18px/1 var(--f-display);
+      color: var(--c-text);
+    }
+
+    em {
+      font-style: normal;
+      color: var(--tone, var(--c-muted));
+    }
+  }
+
+  .iv-gauge {
+    background: #0b0b0d;
+    box-shadow: inset 0 0 0 1px #3a3b40;
+
+    i {
+      background: var(--glass);
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5);
+    }
+
+    b {
+      background: var(--c-gold-hi);
+    }
+  }
+
+  tr.is-idle td.iv-label {
+    color: var(--c-muted);
+  }
+
+  .iv-key {
+    font-size: 16px;
+    color: var(--c-muted);
+
+    i {
+      transform: rotate(45deg);
+      background: var(--tone);
+      border: 1px solid #0b0b0d;
+    }
+
+    em {
+      font: 600 16px/1 var(--f-display);
+      color: var(--c-text);
+    }
+
+    li.is-lit {
+      color: var(--c-bright);
+      background: rgba(201, 163, 74, 0.08);
+    }
+  }
+
+  .iv-pie-empty {
+    font-size: 16px;
+    color: var(--c-faint);
+  }
+}
+
+[data-theme="scriptorium"] #investments-v2 {
+  @include s-volvelle;
+
+  .fn-pie figcaption {
+    margin-bottom: 4px;
+    font: 400 18px/1 var(--f-fell-sc);
+    letter-spacing: 3px;
+    color: var(--s-vermilion);
+
+    small {
+      font: italic 400 16px/1 var(--f-fell);
+      letter-spacing: 0;
+      color: var(--s-faded);
+    }
+  }
+
+  .iv-treasury {
+    padding-bottom: 22px;
+    border-bottom: 3px double var(--s-vermilion);
+  }
+
+  .iv-reck-row {
+    font-size: 20px;
+
+    i {
+      width: 12px;
+      height: 9px;
+      transform: none;
+      background: var(--tone);
+      border: 1px solid var(--s-ink);
+    }
+
+    &.is-blank i {
+      background:
+        repeating-linear-gradient(35deg, rgba(42, 31, 22, 0.55) 0 0.7px, transparent 0.7px 4px),
+        var(--s-vellum);
+    }
+
+    em {
+      font-size: 17px;
+      font-style: italic;
+      color: var(--s-faded);
+    }
+
+    strong {
+      font: 400 25px/46px var(--f-fell);
+    }
+
+    &.is-lit {
+      background: rgba(255, 250, 235, 0.45);
+    }
+
+    &.is-zero {
+      color: var(--s-faded);
+    }
+  }
+
+  .iv-reck-total {
+    border-top: 1px solid var(--s-red-line);
+
+    span {
+      font: 400 18px/1 var(--f-fell-sc);
+      letter-spacing: 3px;
+      color: var(--s-vermilion);
+    }
+
+    strong {
+      font: 400 38px/1 var(--f-fell);
+      color: var(--s-ink);
+    }
+  }
+
+  .iv-terms {
+    border-left: 1px solid var(--s-red-line);
+  }
+
+  .iv-term-row {
+    span {
+      font: 400 17px/1 var(--f-fell-sc);
+      letter-spacing: 2px;
+    }
+
+    input {
+      @include s-field;
+
+      font: 400 22px/1 var(--f-fell);
+    }
+
+    em {
+      font-style: normal;
+      color: var(--s-faded);
+    }
+  }
+
+  // an inked line, the share laid on it in gold
+  .iv-term-bar {
+    height: 8px;
+    background:
+      linear-gradient(var(--s-gold), var(--s-gold)) no-repeat 0 50% / calc(100% * var(--p)) 6px,
+      linear-gradient(var(--s-ink), var(--s-ink)) no-repeat 0 50% / 100% 1px;
+  }
+
+  .iv-terms-foot p {
+    font-size: 17px;
+    font-style: italic;
+    color: var(--s-faded);
+
+    strong {
+      font: 400 21px/1 var(--f-fell);
+      font-style: normal;
+      color: var(--s-ink);
+    }
+  }
+
+  .iv-alloc {
+    padding-top: 4px;
+  }
+
+  .iv-alloc-title p {
+    font-size: 17px;
+    font-style: italic;
+    color: var(--s-faded);
+  }
+
+  .iv-term {
+    font-size: 17px;
+    font-style: italic;
+    color: var(--s-faded);
+
+    strong {
+      font: 400 19px/1 var(--f-fell);
+      font-style: normal;
+      color: var(--s-ink);
+    }
+
+    em {
+      color: var(--tone, var(--s-faded));
+    }
+  }
+
+  .iv-gauge {
+    height: 6px;
+    background: linear-gradient(var(--s-ink), var(--s-ink)) no-repeat 0 50% / 100% 1px;
+
+    i {
+      background: var(--s-gold);
+      opacity: 0.85;
+    }
+
+    b {
+      background: var(--s-vermilion);
+    }
+  }
+
+  tr.is-idle td.iv-label {
+    color: var(--s-faded);
+  }
+
+  .iv-windows {
+    padding-top: 6px;
+  }
+
+  .iv-key {
+    font-size: 17px;
+    color: var(--s-faded);
+
+    i {
+      width: 12px;
+      background: var(--tone);
+      border: 1px solid var(--s-ink);
+    }
+
+    span {
+      color: var(--s-ink);
+    }
+
+    em {
+      font: 400 18px/1 var(--f-fell);
+    }
+
+    li {
+      border-bottom: 1px dotted var(--s-rule);
+    }
+
+    li.is-lit {
+      background: rgba(255, 250, 235, 0.45);
+    }
+  }
+
+  .iv-pie-empty {
+    font-size: 17px;
+    color: var(--s-faded);
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// The hub: holdings by category, the reallocation, the trade log, earnings
+// month by month, and the register of papers
+// ─────────────────────────────────────────────────────────────────────────────
+
+#assets {
+  .as-content,
+  .pp-content,
+  .ea-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .as-token-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-style: italic;
+    color: var(--caution);
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  // each category a column of its holdings
+  .as-board {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    align-items: start;
+    gap: 24px;
+  }
+
+  .as-category-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 6px;
+
+    .iv-heading {
+      flex: 1;
+    }
+  }
+
+  .as-holding {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 0;
+
+    &:last-child {
+      padding-bottom: 2px;
+    }
+  }
+
+  .as-holding-top,
+  .as-holding-mid,
+  .as-stats {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .as-holding-top h3 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    i {
+      flex: none;
+      width: 9px;
+      height: 9px;
+    }
+  }
+
+  .as-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .as-profit,
+  .as-holding-top strong {
+    flex: none;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .as-stats {
+    margin-top: 4px;
+    font-variant-numeric: lining-nums tabular-nums;
+
+    em {
+      font-style: italic;
+    }
+  }
+
+  .is-up {
+    --tone: var(--in);
+  }
+
+  .is-down {
+    --tone: var(--out);
+  }
+
+  .as-realloc-head,
+  .tl-head {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    margin-bottom: 12px;
+
+    .iv-heading {
+      flex: 1;
+    }
+  }
+
+  .as-move {
+    font-weight: 600;
+  }
+
+  tr.is-cash .iv-label em {
+    margin-left: 8px;
+    font-style: italic;
+  }
+
+  // the trade log, a month at a time
+  .tl-table {
+    .tl-day {
+      width: 64px;
+    }
+
+    tr.tl-month td {
+      height: auto;
+      padding: 26px 0 10px;
+
+      span {
+        margin-right: 18px;
+      }
+    }
+
+    tbody:first-of-type tr.tl-month td {
+      padding-top: 6px;
+    }
+
+    td.iv-label i {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin-right: 12px;
+      vertical-align: 2px;
+    }
+
+    .is-buy {
+      --tone: var(--in);
+    }
+
+    .is-sell {
+      --tone: var(--out);
+    }
+
+    td.tl-qty {
+      color: var(--tone);
+    }
+  }
+
+  // the register of papers
+  .pp-head {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .pp-find {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 12px;
+    max-width: 660px;
+    height: 50px;
+    padding: 0 16px;
+
+    svg {
+      flex: none;
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      padding: 0;
+      background: none;
+      border: 0;
+      outline: none;
+    }
+  }
+
+  .pp-count {
+    margin-right: auto;
+    font-style: italic;
+  }
+
+  .pp-edit input {
+    width: 100%;
+    height: 32px;
+    padding: 0 8px;
+    background: transparent;
+    border: 1px solid transparent;
+    box-shadow: none;
+  }
+
+  // earnings: the month, its total, and the year of months around it
+  .ea-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 24px;
+
+    .ea-total {
+      justify-self: start;
+    }
+
+    .iv-btn {
+      justify-self: end;
+    }
+  }
+
+  .ea-month {
+    display: flex;
+    grid-column: 2;
+    grid-row: 1;
+    align-items: center;
+    gap: 18px;
+
+    h2 {
+      min-width: 260px;
+      text-align: center;
+    }
+
+    button {
+      display: inline-flex;
+    }
+  }
+
+  .ea-total {
+    display: inline-flex;
+    grid-column: 1;
+    grid-row: 1;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .ea-year {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr)) auto;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .ea-ym {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 64px;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .ea-year-total {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding-left: 18px;
+    white-space: nowrap;
+  }
+
+  .ea-type {
+    display: inline-block;
+    padding: 3px 10px;
+    font-style: normal;
+    white-space: nowrap;
+  }
+}
+
+[data-theme="cathedral"] #assets {
+  .as-token-hint {
+    font-size: 16px;
+  }
+
+  .as-category-head {
+    strong {
+      font: 600 22px/1 var(--f-display);
+      color: var(--c-bright);
+    }
+
+    em {
+      font-size: 15px;
+      color: var(--c-faint);
+    }
+  }
+
+  .as-holding {
+    border-top: 1px solid var(--c-joint);
+  }
+
+  .as-holding-top {
+    h3 {
+      font: 700 24px/1 var(--f-display);
+      letter-spacing: 2px;
+      color: var(--c-bright);
+
+      i {
+        transform: rotate(45deg);
+        background: var(--tone, var(--c-faint));
+        border: 1px solid #0b0b0d;
+      }
+    }
+
+    strong {
+      font: 600 24px/1 var(--f-display);
+      color: var(--c-gold-hi);
+    }
+  }
+
+  .as-name {
+    font-size: 16px;
+    font-style: italic;
+    color: var(--c-muted);
+  }
+
+  .as-profit {
+    font-size: 16px;
+    color: var(--tone, var(--c-faint));
+  }
+
+  .is-unpriced .as-profit {
+    font-style: italic;
+  }
+
+  .as-stats {
+    font-size: 15px;
+    color: var(--c-text);
+
+    em {
+      color: var(--c-faint);
+    }
+  }
+
+  .as-sector {
+    @include c-label;
+
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--c-faint);
+  }
+
+  .as-ok {
+    font-style: italic;
+    color: var(--c-muted);
+  }
+
+  tr.is-cash .iv-label em {
+    font: italic 400 15px/1 var(--f-book);
+    letter-spacing: 0;
+    color: var(--c-muted);
+  }
+
+  .tl-count,
+  .pp-count {
+    font-size: 16px;
+    font-style: italic;
+    color: var(--c-muted);
+  }
+
+  .tl-table {
+    tr.tl-month td {
+      border-bottom: 1px solid var(--c-edge);
+      box-shadow: inset 0 -1px 0 rgba(201, 163, 74, 0.14);
+
+      span {
+        font: 700 16px/1 var(--f-display);
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--tint);
+      }
+
+      em {
+        font-size: 15px;
+        font-style: italic;
+        color: var(--c-muted);
+      }
+
+      b {
+        font-weight: inherit;
+        font-style: normal;
+        color: var(--tone);
+      }
+    }
+
+    tbody tr.tl-month:hover td {
+      background: none;
+    }
+
+    td.tl-day {
+      font: 600 18px/1 var(--f-display);
+      color: var(--c-muted);
+    }
+
+    td.iv-label i {
+      transform: rotate(45deg);
+      background: var(--tone);
+      border: 1px solid #0b0b0d;
+    }
+
+    td.tl-qty {
+      font: 600 18px/1 var(--f-display);
+    }
+
+    tr.is-sell td.iv-label {
+      color: var(--c-warn);
+    }
+  }
+
+  .pp-find {
+    @include c-field;
+
+    color: var(--c-muted);
+    background-color: #111215;
+
+    &:focus-within {
+      border-color: var(--c-gold);
+      color: var(--c-gold);
+    }
+
+    input {
+      font: 400 20px/1 var(--f-book);
+      color: var(--c-text);
+      background: none;
+      border: 0;
+      box-shadow: none;
+    }
+  }
+
+  .pp-name {
+    font-style: italic;
+    color: var(--c-muted);
+  }
+
+  .pp-category {
+    @include c-label;
+
+    font-size: 11px;
+  }
+
+  .pp-edit input {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+
+    &:hover {
+      border-color: var(--c-joint);
+    }
+
+    &:focus {
+      background: #111215;
+      border-color: var(--c-gold);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+    }
+  }
+
+  .ea-month {
+    h2 {
+      font: 700 26px/1 var(--f-display);
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--c-bright);
+    }
+
+    button {
+      @include c-tool;
+    }
+  }
+
+  .ea-total {
+    font: 700 12px/1 var(--f-display);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--c-muted);
+
+    strong {
+      font: 600 28px/1 var(--f-display);
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--c-gold-hi);
+    }
+  }
+
+  // twelve small panes; a month that paid is lit with the gold glass
+  .ea-ym {
+    background: #111215;
+    border: 1px solid var(--c-joint);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+
+    span {
+      font: 700 13px/1 var(--f-display);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--c-muted);
+    }
+
+    em {
+      font: 600 15px/1 var(--f-display);
+      font-style: normal;
+      color: var(--c-faint);
+    }
+
+    &.has-some {
+      background: color-mix(in srgb, var(--glass) 28%, #111215);
+
+      em {
+        color: var(--c-gold-hi);
+      }
+    }
+
+    &:hover {
+      border-color: var(--c-edge-hi);
+    }
+
+    &.is-active {
+      border-color: var(--c-gold);
+      box-shadow:
+        inset 0 0 0 1px var(--c-gold),
+        inset 0 2px 5px rgba(0, 0, 0, 0.5);
+
+      span {
+        color: var(--c-gold-hi);
+      }
+    }
+  }
+
+  .ea-year-total {
+    font: 700 13px/1 var(--f-display);
+    letter-spacing: 3px;
+    color: var(--c-muted);
+
+    strong {
+      font: 600 20px/1 var(--f-display);
+      letter-spacing: 0;
+      color: var(--c-text);
+    }
+  }
+
+  .ea-type {
+    font: 700 11px/1.3 var(--f-display);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--c-gold-hi);
+    border: 1px solid color-mix(in srgb, var(--c-gold) 50%, transparent);
+
+    &.dividends {
+      color: var(--c-good);
+      border-color: rgba(108, 196, 150, 0.45);
+    }
+
+    &.reit-income {
+      color: #74a8e0;
+      border-color: rgba(116, 168, 224, 0.45);
+    }
+
+    &.amortization {
+      color: var(--c-muted);
+      border-color: var(--c-edge);
+    }
+  }
+}
+
+[data-theme="scriptorium"] #assets {
+  .as-token-hint {
+    font-size: 17px;
+  }
+
+  .as-category-head {
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--s-red-line);
+
+    strong {
+      font: 400 24px/1 var(--f-fell);
+    }
+
+    em {
+      font-size: 16px;
+      color: var(--s-faded);
+    }
+  }
+
+  .as-holding + .as-holding {
+    border-top: 1px dotted var(--s-rule);
+  }
+
+  .as-holding-top {
+    h3 {
+      font: 400 23px/1 var(--f-fell-sc);
+      letter-spacing: 3px;
+
+      i {
+        border-radius: 50%;
+        background: var(--tone, var(--s-faded));
+      }
+    }
+
+    strong {
+      font: 400 25px/1 var(--f-fell);
+    }
+  }
+
+  .as-name {
+    font-size: 17px;
+    font-style: italic;
+    color: var(--s-faded);
+  }
+
+  .as-profit {
+    font: italic 400 18px/1 var(--f-fell);
+    color: var(--tone, var(--s-faded));
+  }
+
+  .as-stats {
+    font: 400 17px/1.3 var(--f-fell);
+
+    em {
+      color: var(--s-faded);
+    }
+  }
+
+  .as-sector {
+    @include s-label;
+
+    margin-top: 4px;
+    font-size: 14px;
+  }
+
+  .as-ok {
+    font-style: italic;
+    color: var(--s-faded);
+  }
+
+  tr.is-cash .iv-label em {
+    font: italic 400 16px/1 var(--f-fell);
+    letter-spacing: 0;
+    color: var(--s-faded);
+  }
+
+  .tl-count,
+  .pp-count {
+    font-size: 17px;
+    font-style: italic;
+    color: var(--s-faded);
+  }
+
+  .tl-table {
+    tr.tl-month td {
+      border-bottom: 1px solid var(--s-red-line);
+
+      span {
+        font: 400 21px/1 var(--f-fell-sc);
+        letter-spacing: 3px;
+        color: var(--s-vermilion);
+
+        &::before {
+          content: "¶ ";
+        }
+      }
+
+      em {
+        font-size: 17px;
+        font-style: italic;
+        color: var(--s-faded);
+      }
+
+      b {
+        font-weight: inherit;
+        color: var(--tone);
+      }
+    }
+
+    tbody tr.tl-month:hover td {
+      background: none;
+    }
+
+    td.tl-day {
+      font: 400 19px/1 var(--f-fell);
+      color: var(--s-faded);
+    }
+
+    td.iv-label i {
+      border-radius: 50%;
+      background: var(--tone);
+    }
+
+    td.tl-qty {
+      font-family: var(--f-fell);
+    }
+
+    tr.is-sell td.iv-label {
+      color: var(--s-vermilion);
+    }
+  }
+
+  .pp-find {
+    color: var(--s-faded);
+    border-bottom: 1px solid var(--s-ink);
+
+    &:focus-within {
+      color: var(--s-vermilion);
+      border-bottom-color: var(--s-vermilion);
+    }
+
+    input {
+      font: italic 400 22px/1 var(--f-fell);
+      color: var(--s-ink);
+    }
+  }
+
+  .pp-name {
+    font-style: italic;
+    color: var(--s-faded);
+  }
+
+  .pp-category {
+    @include s-label;
+
+    font-size: 14px;
+  }
+
+  .pp-edit input {
+    border: 0;
+    border-bottom: 1px solid transparent;
+    background: transparent;
+
+    &:hover {
+      border-bottom-color: var(--s-rule);
+    }
+
+    &:focus {
+      background: rgba(255, 250, 235, 0.5);
+      border-bottom-color: var(--s-vermilion);
+    }
+  }
+
+  .ea-month {
+    h2 {
+      font: 400 30px/1 var(--f-fell-sc);
+      letter-spacing: 4px;
+      color: var(--s-vermilion);
+    }
+
+    button {
+      @include s-tool;
+    }
+  }
+
+  .ea-total {
+    font: 400 17px/1 var(--f-fell-sc);
+    letter-spacing: 2px;
+    color: var(--s-faded);
+
+    strong {
+      font: 400 30px/1 var(--f-fell);
+      letter-spacing: 0;
+      color: var(--s-ink);
+    }
+  }
+
+  // the year as a line of months; a month that paid has its figure in ink
+  .ea-year {
+    gap: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--s-red-line);
+  }
+
+  .ea-ym {
+    border-bottom: 3px double transparent;
+
+    span {
+      font: 400 17px/1 var(--f-fell-sc);
+      letter-spacing: 2px;
+      color: var(--s-faded);
+    }
+
+    em {
+      font: 400 16px/1 var(--f-fell);
+      font-style: normal;
+      color: var(--s-rule);
+    }
+
+    &.has-some em {
+      color: var(--s-ink);
+    }
+
+    &.has-some span::after {
+      content: " ✦";
+      color: var(--s-gold);
+    }
+
+    &:hover span {
+      color: var(--s-ink);
+    }
+
+    &.is-active {
+      border-bottom-color: var(--s-vermilion);
+
+      span {
+        color: var(--s-vermilion);
+      }
+    }
+  }
+
+  .ea-year-total {
+    font: 400 16px/1 var(--f-fell-sc);
+    letter-spacing: 2px;
+    color: var(--s-faded);
+    border-left: 1px solid var(--s-red-line);
+
+    strong {
+      font: 400 21px/1 var(--f-fell);
+      letter-spacing: 0;
+      color: var(--s-ink);
+    }
+  }
+
+  .ea-type {
+    font: 400 15px/1.2 var(--f-fell-sc);
+    letter-spacing: 2px;
+    color: var(--s-gold);
+
+    &.dividends {
+      color: var(--s-verdigris);
+    }
+
+    &.reit-income {
+      color: #2b4a8b;
+    }
+
+    &.amortization {
+      color: var(--s-faded);
+    }
+  }
+}
+
+// ── taxes: three tablets and the gloss beside the month-by-month ledger ─────
+
+#assets .tx-wrap {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+
+  > .iv-empty {
+    grid-column: 1 / -1;
+  }
+
+  .tx-side {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .tx-tablet {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .tx-ledger .iv-heading {
+    margin-bottom: 14px;
+  }
+
+  .tx-ledger td:last-child {
+    white-space: normal;
+  }
+
+  .tx-status.is-due {
+    font-weight: 600;
+  }
+
+  .tx-note svg {
+    vertical-align: -2px;
+  }
+}
+
+[data-theme="cathedral"] #assets .tx-wrap {
+  .tx-tablet {
+    padding: 18px 22px;
+
+    span {
+      @include c-label;
+
+      color: var(--c-text);
+    }
+
+    em {
+      font-size: 15px;
+      color: var(--c-faint);
+    }
+
+    strong {
+      margin-top: 6px;
+      font: 600 30px/1 var(--f-display);
+      color: var(--tone, var(--c-bright));
+    }
+
+    &.is-due {
+      border-color: var(--c-warn);
+
+      strong {
+        color: var(--c-warn);
+      }
+    }
+  }
+
+  .tx-note {
+    padding: 0 4px;
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--c-muted);
+
+    svg {
+      color: var(--c-gold);
+    }
+  }
+
+  .tx-status {
+    &.is-due {
+      color: var(--c-warn);
+    }
+
+    &.is-none {
+      font-style: italic;
+      color: var(--c-muted);
+    }
+
+    &.is-exempt {
+      color: var(--c-good);
+    }
+  }
+}
+
+[data-theme="scriptorium"] #assets .tx-wrap {
+  .tx-tablet {
+    padding: 14px 18px;
+    background: rgba(255, 250, 235, 0.28);
+    border: 1px solid rgba(42, 31, 22, 0.45);
+    box-shadow:
+      inset 0 0 0 3px rgba(241, 230, 203, 0.6),
+      inset 0 0 0 4px var(--s-red-line);
+
+    span {
+      font: 400 17px/1 var(--f-fell-sc);
+      letter-spacing: 2px;
+      color: var(--s-vermilion);
+    }
+
+    em {
+      font-size: 16px;
+      color: var(--s-faded);
+    }
+
+    strong {
+      margin-top: 6px;
+      font: 400 32px/1 var(--f-fell);
+      color: var(--tone, var(--s-ink));
+    }
+
+    &.is-due strong {
+      color: var(--s-vermilion);
+    }
+  }
+
+  .tx-note {
+    padding-left: 14px;
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--s-faded);
+    border-left: 2px solid var(--s-vermilion);
+
+    svg {
+      color: var(--s-vermilion);
+    }
+  }
+
+  .tx-status {
+    &.is-due {
+      color: var(--s-vermilion);
+    }
+
+    &.is-none {
+      font-style: italic;
+      color: var(--s-faded);
+    }
+
+    &.is-exempt {
+      color: var(--s-verdigris);
+    }
+  }
+}
+
+// ── fixed income and crypto: what each holding is, and how far its term has run ──
+
+#assets .hd-page {
+  .hd-head {
+    justify-content: space-between;
+  }
+
+  .hd-totals {
+    display: flex;
+    gap: 48px;
+
+    div {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    strong {
+      white-space: nowrap;
+      color: var(--tone, inherit);
+    }
+
+    small {
+      margin-left: 6px;
+    }
+  }
+
+  .hd-actions {
+    display: flex;
+    gap: 12px;
+  }
+
+  .hd-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 24px;
+  }
+
+  .hd-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .hd-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+
+    > div {
+      min-width: 0;
+    }
+
+    h3 {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    p {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 14px;
+      margin-top: 6px;
+    }
+  }
+
+  .hd-badge {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .hd-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+
+    div {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    strong {
+      white-space: nowrap;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+  }
+
+  .hd-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    div {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+  }
+
+  .hd-track {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .hd-track-bar {
+    position: relative;
+    display: block;
+    height: 12px;
+
+    i {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: calc(var(--run) * 100%);
+    }
+
+    b {
+      position: absolute;
+      top: 50%;
+      left: calc(var(--run) * 100%);
+      width: 14px;
+      height: 14px;
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+  }
+
+  .hd-track-dates {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-variant-numeric: lining-nums tabular-nums;
+
+    em {
+      text-align: center;
+    }
+  }
+
+  .hd-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+
+    > span {
+      color: var(--tone, inherit);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    small {
+      margin-left: 6px;
+    }
+  }
+
+  .hd-sell {
+    opacity: 0.6;
+    transition: opacity 0.15s;
+  }
+
+  .hd-card:hover .hd-sell,
+  .hd-sell:focus-visible {
+    opacity: 1;
+  }
+
+  .is-profit {
+    --tone: var(--in);
+  }
+
+  .is-loss {
+    --tone: var(--out);
+  }
+}
+
+#crypto-v2 .hd-grid {
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+}
+
+[data-theme="cathedral"] #assets .hd-page {
+  .hd-totals {
+    span {
+      @include c-label;
+    }
+
+    strong {
+      font: 600 28px/1 var(--f-display);
+      color: var(--tone, var(--c-bright));
+    }
+
+    small {
+      font: italic 400 16px/1 var(--f-book);
+    }
+  }
+
+  .hd-card {
+    padding: 22px 24px 20px;
+  }
+
+  .hd-card-top {
+    h3 {
+      font: 700 20px/1.2 var(--f-display);
+      letter-spacing: 1px;
+      color: var(--c-bright);
+    }
+
+    p {
+      font-size: 16px;
+      font-style: italic;
+      color: var(--c-muted);
+    }
+
+    em {
+      font-style: normal;
+      color: var(--c-text);
+    }
+  }
+
+  .hd-chips {
+    font: 700 12px/1 var(--f-display);
+    font-style: normal;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--tint);
+  }
+
+  .hd-badge {
+    padding: 7px 10px;
+    font: 700 12px/1 var(--f-display);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--c-muted);
+    border: 1px solid var(--c-joint);
+  }
+
+  .is-soon .hd-badge {
+    color: var(--caution);
+    border-color: rgba(229, 146, 90, 0.6);
+  }
+
+  .is-matured .hd-badge {
+    color: var(--c-gold-hi);
+    border-color: var(--c-gold);
+  }
+
+  .hd-stats {
+    padding: 12px 0;
+    border-top: 1px solid var(--c-joint);
+    border-bottom: 1px solid var(--c-joint);
+
+    span {
+      @include c-label;
+
+      font-size: 11px;
+      color: var(--c-faint);
+    }
+
+    strong {
+      font: 600 20px/1 var(--f-display);
+      color: var(--c-text);
+    }
+
+    div:last-child strong {
+      color: var(--c-gold-hi);
+    }
+  }
+
+  .hd-rows div {
+    font-size: 16px;
+    color: var(--c-muted);
+
+    strong {
+      font: 600 19px/1.6 var(--f-display);
+      color: var(--c-text);
+    }
+  }
+
+  // the term as a channel of lead: what has run is lit glass, a gold mark is today
+  .hd-track-bar {
+    background: #0b0b0d;
+    border: 1px solid #3a3b40;
+
+    i {
+      background:
+        repeating-linear-gradient(90deg, transparent 0 15px, rgba(11, 11, 13, 0.7) 15px 17px),
+        linear-gradient(90deg, color-mix(in srgb, var(--glass) 55%, #0b0b0d), var(--glass));
+    }
+
+    b {
+      background: var(--c-gold-hi);
+      border: 1px solid #0b0b0d;
+    }
+  }
+
+  .is-matured .hd-track-bar b {
+    display: none;
+  }
+
+  .hd-track-dates {
+    font-size: 15px;
+    color: var(--c-muted);
+
+    em {
+      color: var(--c-faint);
+    }
+  }
+
+  .hd-foot > span {
+    font: 600 21px/1 var(--f-display);
+
+    small {
+      font: italic 400 15px/1 var(--f-book);
+    }
+
+    &.is-quiet {
+      font: italic 400 16px/1 var(--f-book);
+      color: var(--c-faint);
+    }
+  }
+
+  .hd-sell {
+    @include c-btn;
+
+    height: 32px;
+    padding: 0 14px;
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+}
+
+[data-theme="scriptorium"] #assets .hd-page {
+  .hd-head {
+    padding-bottom: 14px;
+    border-bottom: 3px double var(--s-vermilion);
+  }
+
+  .hd-totals {
+    span {
+      @include s-label;
+    }
+
+    strong {
+      font: 400 30px/1 var(--f-fell);
+      color: var(--tone, var(--s-ink));
+    }
+
+    small {
+      font: italic 400 17px/1 var(--f-fell);
+    }
+  }
+
+  .hd-card {
+    padding: 18px 22px;
+    background: rgba(255, 250, 235, 0.28);
+    border: 1px solid rgba(42, 31, 22, 0.45);
+    box-shadow:
+      inset 0 0 0 3px rgba(241, 230, 203, 0.6),
+      inset 0 0 0 4px var(--s-red-line);
+  }
+
+  .hd-card-top {
+    h3 {
+      font: 400 22px/1.2 var(--f-fell);
+    }
+
+    p {
+      font-size: 17px;
+      font-style: italic;
+      color: var(--s-faded);
+    }
+
+    em {
+      font-style: normal;
+      color: var(--s-ink);
+    }
+  }
+
+  .hd-chips {
+    font: 400 15px/1 var(--f-fell-sc);
+    font-style: normal;
+    letter-spacing: 2px;
+    color: var(--s-gold);
+  }
+
+  .hd-badge {
+    padding-bottom: 2px;
+    font: 400 15px/1 var(--f-fell-sc);
+    letter-spacing: 2px;
+    color: var(--s-faded);
+    border-bottom: 1px solid var(--s-rule);
+  }
+
+  .is-soon .hd-badge {
+    color: var(--caution);
+    border-bottom-color: var(--caution);
+  }
+
+  .is-matured .hd-badge {
+    color: var(--s-vermilion);
+    border-bottom-color: var(--s-vermilion);
+  }
+
+  .hd-stats {
+    span {
+      @include s-label;
+
+      font-size: 13px;
+    }
+
+    strong {
+      font: 400 21px/1 var(--f-fell);
+    }
+  }
+
+  .hd-rows div {
+    font-size: 17px;
+    color: var(--s-faded);
+
+    strong {
+      font: 400 20px/1.6 var(--f-fell);
+      color: var(--s-ink);
+    }
+  }
+
+  // the term as an inked line, hatched as far as it has run; a red mark is today
+  .hd-track-bar {
+    height: 10px;
+    background: linear-gradient(var(--s-ink), var(--s-ink)) no-repeat 0 50% / 100% 1px;
+
+    i {
+      background:
+        repeating-linear-gradient(35deg, rgba(154, 116, 32, 0.85) 0 1px, transparent 1px 4px);
+      border-top: 1px solid var(--s-ink);
+      border-bottom: 1px solid var(--s-ink);
+    }
+
+    b {
+      width: 11px;
+      height: 11px;
+      background: var(--s-vermilion);
+    }
+  }
+
+  .is-matured .hd-track-bar b {
+    display: none;
+  }
+
+  .hd-track-dates {
+    font: 400 16px/1 var(--f-fell);
+    color: var(--s-faded);
+
+    em {
+      font-style: italic;
+    }
+  }
+
+  .hd-foot > span {
+    font: 400 23px/1 var(--f-fell);
+
+    small {
+      font-size: 16px;
+      font-style: italic;
+    }
+
+    &.is-quiet {
+      font-size: 17px;
+      font-style: italic;
+      color: var(--s-faded);
+    }
+  }
+
+  .hd-sell {
+    @include s-btn;
+
+    height: 32px;
+    padding: 0 14px;
+    font-size: 15px;
+  }
+}
+
+// ── the line charts: Monthly results and the net worth history ──────────────
+
+:is(#monthly-cashflow-v2, #financial-assets-v2) {
+  @include lines-base;
+
+  .tc-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px 22px;
+  }
+
+  .tc-keys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    margin: 0 0 0 auto;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    i {
+      width: 20px;
+      border-top: 2px solid var(--tone);
+    }
+
+    .is-strong i {
+      border-top-width: 3px;
+    }
+
+    .is-dashed i {
+      border-top-style: dashed;
+    }
+  }
+
+  .tc-plot {
+    position: relative;
+    height: 320px;
+    margin-top: 10px;
+
+    svg {
+      position: absolute;
+      inset: 0;
+      display: block;
+      overflow: visible;
+    }
+
+    text {
+      pointer-events: none;
+    }
+  }
+
+  .tc-line {
+    stroke: var(--tone);
+    stroke-width: 1.4;
+
+    &.is-strong {
+      stroke-width: 2.6;
+    }
+
+    &.is-dashed {
+      stroke-dasharray: 5 4;
+    }
+  }
+
+  .tc-end {
+    text-anchor: middle;
+  }
+
+  .tc-note {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    transform: none;
+
+    &.is-left {
+      transform: translateX(-100%);
+    }
+
+    span {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      color: inherit;
+    }
+
+    i {
+      align-self: center;
+      width: 14px;
+      border-top: 2px solid var(--tone);
+    }
+
+    strong {
+      margin-left: auto;
+      padding-left: 16px;
+      font-weight: inherit;
+      color: var(--tone);
+    }
+  }
+}
+
+[data-theme="cathedral"] :is(#monthly-cashflow-v2, #financial-assets-v2) {
+  @include c-lines;
+
+  .tc-aside {
+    font-size: 16px;
+    color: var(--c-faint);
+  }
+
+  .tc-keys {
+    font-size: 15px;
+    color: var(--c-muted);
+  }
+
+  .tc-glass {
+    opacity: 0.5;
+  }
+
+  .tc-tick {
+    stroke: var(--c-edge);
+  }
+
+  .tc-point {
+    fill: var(--tone);
+    stroke: #0b0b0d;
+    stroke-width: 1.5;
+  }
+
+  .tc-end {
+    font: 600 17px var(--f-display);
+    fill: var(--c-gold-hi);
+    stroke: #15161a;
+    stroke-width: 4;
+    paint-order: stroke;
+  }
+
+  .tc-note {
+    padding: 10px 14px;
+
+    span {
+      font-size: 15px;
+      color: var(--c-muted);
+    }
+
+    strong {
+      font: 600 17px/1.4 var(--f-display);
+    }
+  }
+}
+
+[data-theme="scriptorium"] :is(#monthly-cashflow-v2, #financial-assets-v2) {
+  @include s-lines;
+
+  .tc-chart {
+    padding-top: 2px;
+  }
+
+  .tc-aside {
+    font-size: 17px;
+    color: var(--s-faded);
+  }
+
+  .tc-keys {
+    font-size: 16px;
+    font-style: italic;
+    color: var(--s-ink);
+  }
+
+  .tc-line {
+    stroke-width: 1.2;
+
+    &.is-strong {
+      stroke-width: 2.2;
+    }
+  }
+
+  .tc-tick {
+    stroke: var(--s-rule);
+  }
+
+  .tc-point {
+    fill: var(--s-vellum);
+    stroke: var(--tone);
+    stroke-width: 1.6;
+  }
+
+  .tc-end {
+    font: 400 19px var(--f-fell);
+    fill: var(--s-ink);
+    stroke: var(--s-vellum);
+    stroke-width: 4;
+    paint-order: stroke;
+  }
+
+  .tc-note {
+    padding: 8px 14px;
+
+    span {
+      font-size: 16px;
+      color: var(--s-faded);
+    }
+
+    strong {
+      font: 400 18px/1.4 var(--f-fell);
+    }
+  }
+}
+
+// ── Monthly results: the chart over the ledger of months ────────────────────
+
+#monthly-cashflow-v2 {
+  .cf-ledger {
+    overflow-x: auto;
+  }
+
+  .cf-table {
+    min-width: 1300px;
+    font-size: 15px;
+
+    th,
+    td {
+      padding: 0 8px;
+    }
+
+    th:first-child,
+    td:first-child {
+      padding-left: 0;
+    }
+
+    .cf-groups th {
+      padding-bottom: 6px;
+      text-align: center;
+    }
+
+    .cf-open {
+      padding-left: 14px;
+    }
+  }
+}
+
+[data-theme="cathedral"] #monthly-cashflow-v2 {
+  .cf-table {
+    font-size: 16px;
+
+    th {
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .cf-groups th {
+      font-size: 13px;
+      letter-spacing: 4px;
+      color: var(--tint);
+      border-bottom: 0;
+
+      &[colspan] {
+        border-bottom: 1px solid var(--c-joint);
+      }
+    }
+
+    .cf-open {
+      border-left: 1px solid var(--c-joint);
+    }
+  }
+}
+
+[data-theme="scriptorium"] #monthly-cashflow-v2 {
+  .cf-table {
+    font-size: 17px;
+
+    th {
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    .cf-groups th {
+      font-size: 17px;
+      letter-spacing: 3px;
+      border-bottom: 0;
+
+      &[colspan] {
+        border-bottom: 1px solid var(--s-red-line);
+      }
+    }
+
+    .cf-open {
+      border-left: 1px solid var(--s-red-line);
+    }
+  }
+}
+
+// ── Net worth: the balance, the two sides of it, and its history ────────────
+
+#financial-assets-v2 {
+  .fa-balance {
+    display: grid;
+    grid-template-columns: auto auto auto auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 32px;
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    strong {
+      white-space: nowrap;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+  }
+
+  .fa-account {
+    align-self: end;
+    text-align: right;
+  }
+
+  .fa-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 24px;
+  }
+
+  .fa-column {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .fa-table {
+    font-variant-numeric: lining-nums tabular-nums;
+
+    td {
+      height: 40px;
+      padding: 0 8px;
+    }
+
+    td:first-child {
+      padding-left: 0;
+    }
+
+    .fa-indent {
+      padding-left: 24px;
+    }
+
+    .fa-currency {
+      width: 40px;
+      text-align: right;
+    }
+
+    .fa-value {
+      width: 160px;
+      padding-right: 0;
+      text-align: right;
+    }
+
+    .fa-section-row td {
+      height: 54px;
+      padding-top: 16px;
+    }
+
+    tbody .fa-section-row:first-child td {
+      height: 40px;
+      padding-top: 0;
+    }
+
+    .editable-row {
+      cursor: pointer;
+    }
+
+    // a figure that is kept by hand shows its pen when pointed at
+    .editable-row .fa-label::after {
+      content: "✎";
+      margin-left: 10px;
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+
+    .editable-row:hover .fa-label::after {
+      opacity: 1;
+    }
+
+    .fa-inline-input {
+      width: 140px;
+      height: 32px;
+      padding: 0 8px;
+      text-align: right;
+    }
+
+    tfoot td {
+      height: 54px;
+    }
+  }
+
+  .fa-solvency {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 14px;
+    padding: 14px 18px;
+
+    svg {
+      flex: none;
+    }
+  }
+}
+
+[data-theme="cathedral"] #financial-assets-v2 {
+  .fa-balance {
+    padding: 24px 32px;
+
+    span {
+      @include c-label;
+    }
+
+    .fa-side strong {
+      font: 600 28px/1 var(--f-display);
+      color: var(--c-bright);
+    }
+
+    .fa-net strong {
+      font: 600 44px/1 var(--f-display);
+      color: var(--c-gold-hi);
+    }
+
+    .fa-net.is-negative strong {
+      color: var(--c-warn);
+    }
+
+    .fa-account {
+      span {
+        font-size: 11px;
+        color: var(--c-muted);
+      }
+
+      strong {
+        font: 600 20px/1 var(--f-display);
+        color: var(--c-text);
+      }
+    }
+  }
+
+  .fa-balance .fa-op {
+    font: 400 36px/1 var(--f-display);
+    letter-spacing: 0;
+    color: var(--c-muted);
+  }
+
+  .fa-table {
+    font-size: 17px;
+
+    td {
+      border-bottom: 1px solid var(--c-joint);
+    }
+
+    .fa-row .fa-label {
+      color: var(--c-text);
+    }
+
+    .fa-currency {
+      font-size: 14px;
+      color: var(--c-faint);
+    }
+
+    .fa-zero {
+      color: var(--c-faint);
+    }
+
+    .fa-section-row {
+      td {
+        font: 600 19px/1 var(--f-display);
+        color: var(--c-bright);
+        border-bottom-color: var(--c-edge);
+      }
+
+      .fa-label {
+        font: 700 13px/1 var(--f-display);
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--tint);
+      }
+    }
+
+    .editable-row {
+      &:hover td {
+        background: rgba(201, 163, 74, 0.06);
+      }
+
+      .fa-label::after {
+        color: var(--c-gold);
+      }
+    }
+
+    .fa-inline-input {
+      @include c-field;
+
+      font: 400 17px/1 var(--f-book);
+    }
+
+    tfoot td {
+      font: 600 22px/1 var(--f-display);
+      color: var(--c-gold-hi);
+      border-top: 1px solid var(--c-edge);
+      border-bottom: 0;
+    }
+
+    tfoot .fa-label {
+      font: 700 13px/1 var(--f-display);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--c-muted);
+    }
+  }
+
+  .fa-solvency {
+    color: var(--c-good);
+    background: color-mix(in srgb, #1f6b45 16%, transparent);
+    border: 1px solid rgba(108, 196, 150, 0.35);
+
+    h3 {
+      font: 700 14px/1 var(--f-display);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    p {
+      margin-top: 6px;
+      font-size: 16px;
+      font-style: italic;
+      color: var(--c-muted);
+    }
+  }
+}
+
+[data-theme="scriptorium"] #financial-assets-v2 {
+  .fa-balance {
+    padding: 4px 0 20px;
+    border-bottom: 3px double var(--s-vermilion);
+
+    span {
+      @include s-label;
+    }
+
+    .fa-side strong {
+      font: 400 30px/1 var(--f-fell);
+    }
+
+    .fa-net span {
+      color: var(--s-vermilion);
+    }
+
+    .fa-net strong {
+      font: 400 46px/1 var(--f-fell);
+    }
+
+    .fa-net.is-negative strong {
+      color: var(--s-vermilion);
+    }
+
+    .fa-account strong {
+      font: 400 21px/1 var(--f-fell);
+      color: var(--s-faded);
+    }
+  }
+
+  .fa-balance .fa-op {
+    font: 400 38px/1 var(--f-fell);
+    letter-spacing: 0;
+    color: var(--s-vermilion);
+  }
+
+  // the two sides of the account face each other across a red rule
+  .fa-grid {
+    gap: 0;
+  }
+
+  .fa-column.is-assets {
+    padding-right: 36px;
+  }
+
+  .fa-column.is-liabilities {
+    padding-left: 36px;
+    border-left: 1px solid var(--s-red-line);
+  }
+
+  .fa-table {
+    font-size: 18px;
+
+    td {
+      border-bottom: 1px dotted var(--s-rule);
+    }
+
+    .fa-currency {
+      font-size: 15px;
+      color: var(--s-faded);
+    }
+
+    .fa-value {
+      font-family: var(--f-fell);
+    }
+
+    .fa-zero {
+      color: var(--s-faded);
+    }
+
+    .fa-section-row {
+      td {
+        font: 400 20px/1 var(--f-fell);
+        border-bottom: 1px solid var(--s-red-line);
+      }
+
+      .fa-label {
+        font: 400 18px/1 var(--f-fell-sc);
+        letter-spacing: 2px;
+        color: var(--s-vermilion);
+      }
+    }
+
+    .editable-row {
+      &:hover td {
+        background: rgba(255, 250, 235, 0.4);
+      }
+
+      .fa-label::after {
+        color: var(--s-vermilion);
+      }
+    }
+
+    .fa-inline-input {
+      @include s-field;
+
+      font: 400 18px/1 var(--f-book);
+    }
+
+    tfoot td {
+      font: 400 24px/1 var(--f-fell);
+      border-top: 1px solid var(--s-vermilion);
+      border-bottom: 0;
+    }
+
+    tfoot .fa-label {
+      font: 400 18px/1 var(--f-fell-sc);
+      letter-spacing: 3px;
+      color: var(--s-vermilion);
+    }
+  }
+
+  .fa-solvency {
+    padding: 4px 0 4px 16px;
+    color: var(--s-verdigris);
+    border-left: 2px solid var(--s-verdigris);
+
+    h3 {
+      font: 400 19px/1 var(--f-fell-sc);
+      letter-spacing: 3px;
+    }
+
+    p {
+      margin-top: 6px;
+      font-size: 17px;
+      font-style: italic;
+      color: var(--s-faded);
+    }
+  }
+}
+
+// ── Retire: the life it should hold, what that needs, and the years to it ───
+
+#retire-v2 {
+  .rt-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 24px;
+  }
+
+  .rt-goals {
+    display: flex;
+    grid-row: span 2;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .rt-side {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .rt-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .rt-part {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    white-space: nowrap;
+
+    em {
+      font-style: normal;
+    }
+  }
+
+  .rt-goal-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .rt-goal {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    min-height: 46px;
+    line-height: 46px;
+
+    strong {
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+  }
+
+  .rt-tools {
+    display: flex;
+    gap: 10px;
+    align-self: center;
+
+    button {
+      @include hidden-tool;
+
+      display: inline-flex;
+    }
+  }
+
+  .rt-goal:hover .rt-tools button {
+    opacity: 1;
+  }
+
+  .rt-summary {
+    display: flex;
+    flex-direction: column;
+    margin-top: auto;
+    padding-top: 10px;
+  }
+
+  .rt-summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 48px;
+
+    strong {
+      white-space: nowrap;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+  }
+
+  .rt-money {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    input {
+      width: 160px;
+      height: 36px;
+      padding: 0 10px;
+      text-align: right;
+    }
+  }
+
+  .rt-figure {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 0;
+
+    strong {
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+  }
+
+  .rt-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .rt-progress-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .rt-progress-info {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+
+    strong {
+      margin-left: auto;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    em {
+      width: 70px;
+      text-align: right;
+      font-style: normal;
+    }
+  }
+
+  // how far along: the share filled, a mark where it stands
+  .rt-bar {
+    position: relative;
+    height: 14px;
+
+    i {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: calc(var(--p) * 100%);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: calc(var(--p) * 100%);
+      width: 14px;
+      height: 14px;
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+  }
+
+  .rt-progress-eta {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .rt-years {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 24px;
+  }
+
+  .rt-year-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px 18px;
+    margin-bottom: 14px;
+
+    em {
+      margin-left: 8px;
+      font-style: normal;
+    }
+  }
+
+  .rt-settings {
+    display: flex;
+    gap: 14px;
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input {
+      width: 110px;
+      height: 32px;
+      padding: 0 8px;
+      text-align: right;
+    }
+  }
+
+  .rt-table {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .rt-trow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 170px 170px;
+    align-items: center;
+    min-height: 40px;
+    font-variant-numeric: lining-nums tabular-nums;
+
+    span:not(:first-child) {
+      text-align: right;
+    }
+  }
+}
+
+[data-theme="cathedral"] #retire-v2 {
+  .rt-part {
+    font: 600 24px/1 var(--f-display);
+    color: var(--c-bright);
+
+    em {
+      font: 700 13px/1 var(--f-display);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--tint);
+    }
+  }
+
+  .rt-empty {
+    font-style: italic;
+    color: var(--c-muted);
+  }
+
+  .rt-goal {
+    font-size: 19px;
+    border-bottom: 1px solid var(--c-joint);
+
+    strong {
+      font: 600 22px/46px var(--f-display);
+      color: var(--c-bright);
+    }
+
+    em {
+      font-size: 15px;
+      color: var(--c-faint);
+    }
+  }
+
+  .rt-tools button {
+    @include c-tool;
+
+    &.is-danger:hover {
+      color: var(--c-warn);
+    }
+  }
+
+  .rt-summary-row {
+    font-size: 17px;
+    color: var(--c-muted);
+    border-bottom: 1px solid var(--c-joint);
+
+    strong {
+      font: 600 22px/1 var(--f-display);
+      color: var(--c-text);
+    }
+
+    &.is-total {
+      border-top: 1px solid var(--c-edge);
+      border-bottom: 0;
+
+      span {
+        @include c-label;
+
+        color: var(--c-text);
+      }
+
+      strong {
+        font-size: 30px;
+        color: var(--c-gold-hi);
+      }
+    }
+  }
+
+  .rt-money {
+    em {
+      font-style: normal;
+      color: var(--c-muted);
+    }
+
+    input {
+      @include c-field;
+
+      font: 600 20px/1 var(--f-display);
+    }
+  }
+
+  .rt-figure {
+    span {
+      @include c-label;
+
+      color: var(--c-muted);
+
+      em {
+        margin-left: 8px;
+        font: italic 400 14px/1 var(--f-book);
+        letter-spacing: 0;
+        text-transform: none;
+        color: var(--c-faint);
+      }
+    }
+
+    strong {
+      font: 600 32px/1 var(--f-display);
+      color: var(--c-gold-hi);
+    }
+  }
+
+  .rt-note {
+    font-size: 16px;
+    font-style: italic;
+    color: var(--c-muted);
+  }
+
+  .rt-progress-info {
+    span {
+      @include c-label;
+
+      color: var(--c-text);
+    }
+
+    strong {
+      font: 600 20px/1 var(--f-display);
+      color: var(--c-bright);
+
+      small {
+        font: italic 400 15px/1 var(--f-book);
+        color: var(--c-faint);
+      }
+    }
+
+    em {
+      font: 600 22px/1 var(--f-display);
+      color: var(--c-gold-hi);
+    }
+  }
+
+  // a long channel of lead, the gold glass filled to the share
+  .rt-bar {
+    background: #0b0b0d;
+    border: 1px solid #3a3b40;
+
+    i {
+      background:
+        repeating-linear-gradient(90deg, transparent 0 22px, rgba(11, 11, 13, 0.7) 22px 24px),
+        linear-gradient(90deg, color-mix(in srgb, var(--glass) 55%, #0b0b0d), var(--glass));
+    }
+
+    &::after {
+      background: var(--c-gold-hi);
+      border: 1px solid #0b0b0d;
+    }
+  }
+
+  .rt-progress-eta {
+    font-size: 16px;
+    font-style: italic;
+    color: var(--c-muted);
+
+    strong {
+      font: 600 18px/1 var(--f-display);
+      font-style: normal;
+      color: var(--c-text);
+    }
+  }
+
+  .rt-year-head {
+    h3 {
+      font: 700 15px/1 var(--f-display);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--tint);
+    }
+
+    em {
+      color: var(--c-bright);
+    }
+  }
+
+  .rt-settings {
+    span {
+      @include c-label;
+
+      font-size: 11px;
+    }
+
+    input {
+      @include c-field;
+
+      font: 400 17px/1 var(--f-book);
+    }
+  }
+
+  .rt-trow {
+    font-size: 17px;
+    border-bottom: 1px solid var(--c-joint);
+
+    span:first-child {
+      font: 700 13px/1 var(--f-display);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--c-muted);
+    }
+
+    &.is-head {
+      min-height: 32px;
+      border-bottom-color: var(--c-edge);
+
+      span {
+        font: 700 12px/1 var(--f-display);
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--c-faint);
+      }
+    }
+
+    &.is-now span {
+      color: var(--c-gold-hi);
+    }
+
+    &.is-total {
+      min-height: 50px;
+      border-top: 1px solid var(--c-edge);
+      border-bottom: 0;
+
+      span {
+        font: 600 20px/1 var(--f-display);
+        color: var(--c-gold-hi);
+      }
+
+      span:first-child {
+        font-size: 13px;
+        color: var(--c-gold);
+      }
+    }
+  }
+}
+
+[data-theme="scriptorium"] #retire-v2 {
+  .rt-top {
+    padding-bottom: 22px;
+    border-bottom: 3px double var(--s-vermilion);
+  }
+
+  .rt-side + .rt-side {
+    padding-top: 14px;
+    border-top: 1px solid var(--s-red-line);
+  }
+
+  .rt-goals {
+    padding-right: 32px;
+    border-right: 1px solid var(--s-red-line);
+  }
+
+  .rt-part {
+    font: 400 26px/1 var(--f-fell);
+
+    em {
+      font: 400 17px/1 var(--f-fell-sc);
+      letter-spacing: 3px;
+      color: var(--s-vermilion);
+    }
+  }
+
+  .rt-empty {
+    font-size: 18px;
+    font-style: italic;
+    color: var(--s-faded);
+  }
+
+  .rt-goal {
+    font-size: 20px;
+
+    strong {
+      font: 400 24px/46px var(--f-fell);
+    }
+
+    em {
+      font-size: 16px;
+      color: var(--s-faded);
+    }
+  }
+
+  .rt-tools button {
+    @include s-tool;
+  }
+
+  .rt-summary-row {
+    font-size: 18px;
+    color: var(--s-faded);
+    border-bottom: 1px dotted var(--s-rule);
+
+    strong {
+      font: 400 24px/1 var(--f-fell);
+      color: var(--s-ink);
+    }
+
+    &.is-total {
+      border-top: 1px solid var(--s-vermilion);
+      border-bottom: 0;
+
+      span {
+        font: 400 18px/1 var(--f-fell-sc);
+        letter-spacing: 2px;
+        color: var(--s-vermilion);
+      }
+
+      strong {
+        font-size: 32px;
+      }
+    }
+  }
+
+  .rt-money {
+    em {
+      font-style: normal;
+      color: var(--s-faded);
+    }
+
+    input {
+      @include s-field;
+
+      font: 400 22px/1 var(--f-fell);
+    }
+  }
+
+  .rt-figure {
+    span {
+      @include s-label;
+
+      em {
+        margin-left: 8px;
+        font: italic 400 16px/1 var(--f-fell);
+        letter-spacing: 0;
+      }
+    }
+
+    strong {
+      font: 400 34px/1 var(--f-fell);
+    }
+  }
+
+  .rt-note {
+    font-size: 17px;
+    font-style: italic;
+    color: var(--s-faded);
+  }
+
+  .rt-progress-info {
+    span {
+      font: 400 18px/1 var(--f-fell-sc);
+      letter-spacing: 2px;
+    }
+
+    strong {
+      font: 400 22px/1 var(--f-fell);
+
+      small {
+        font-size: 16px;
+        font-style: italic;
+        color: var(--s-faded);
+      }
+    }
+
+    em {
+      font: 400 24px/1 var(--f-fell);
+      color: var(--s-vermilion);
+    }
+  }
+
+  // an inked line, hatched in gold as far as the patrimony has come
+  .rt-bar {
+    height: 12px;
+    background: linear-gradient(var(--s-ink), var(--s-ink)) no-repeat 0 50% / 100% 1px;
+
+    i {
+      background: repeating-linear-gradient(35deg, rgba(154, 116, 32, 0.85) 0 1px, transparent 1px 4px);
+      border-top: 1px solid var(--s-ink);
+      border-bottom: 1px solid var(--s-ink);
+    }
+
+    &::after {
+      width: 11px;
+      height: 11px;
+      background: var(--s-vermilion);
+    }
+  }
+
+  .rt-progress-eta {
+    font-size: 17px;
+    font-style: italic;
+    color: var(--s-faded);
+
+    strong {
+      font: 400 20px/1 var(--f-fell);
+      font-style: normal;
+      color: var(--s-ink);
+    }
+  }
+
+  .rt-years {
+    gap: 0;
+  }
+
+  .rt-year:first-child {
+    padding-right: 32px;
+  }
+
+  .rt-year + .rt-year {
+    padding-left: 32px;
+    border-left: 1px solid var(--s-red-line);
+  }
+
+  .rt-year-head {
+    h3 {
+      font: 400 21px/1 var(--f-fell-sc);
+      letter-spacing: 3px;
+      color: var(--s-vermilion);
+    }
+
+    em {
+      font-family: var(--f-fell);
+      color: var(--s-ink);
+    }
+  }
+
+  .rt-settings {
+    span {
+      @include s-label;
+
+      font-size: 14px;
+    }
+
+    input {
+      @include s-field;
+
+      font: 400 18px/1 var(--f-book);
+    }
+  }
+
+  .rt-trow {
+    font: 400 19px/1 var(--f-fell);
+    border-bottom: 1px dotted var(--s-rule);
+
+    span:first-child {
+      font: 400 17px/1 var(--f-fell-sc);
+      letter-spacing: 2px;
+      color: var(--s-faded);
+    }
+
+    &.is-head {
+      min-height: 32px;
+      border-bottom: 1px solid rgba(168, 48, 31, 0.55);
+
+      span,
+      span:first-child {
+        font: 400 15px/1 var(--f-fell-sc);
+        letter-spacing: 2px;
+        color: var(--s-vermilion);
+      }
+    }
+
+    &.is-now span {
+      color: var(--s-gold);
+    }
+
+    &.is-total {
+      min-height: 50px;
+      border-top: 1px solid var(--s-vermilion);
+      border-bottom: 0;
+
+      span {
+        font-size: 23px;
+      }
+
+      span:first-child {
+        font-size: 18px;
+        color: var(--s-vermilion);
+      }
+    }
+  }
+}

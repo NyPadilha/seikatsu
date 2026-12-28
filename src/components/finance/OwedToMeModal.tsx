@@ -42,13 +42,13 @@ const OwedToMeModal: React.FC<OwedToMeModalProps> = ({
 	return (
 		<div className="dy-modal-backdrop" onClick={onClose}>
 			<div className="dy-modal" onClick={(e) => e.stopPropagation()}>
-				<button type="button" className="dy-modal-close" onClick={onClose}>
+				<button type="button" className="dy-modal-close" onClick={onClose} aria-label="Close">
 					<X size={14} />
 				</button>
-				<h2 className="dy-modal-title is-income">Owed to Me</h2>
+				<h2 className="dy-modal-title is-income">Owed to me</h2>
 
 				<label>
-					<span>Person Name</span>
+					<span>Person</span>
 					<input
 						type="text"
 						placeholder="Who owes you?"
@@ -80,7 +80,7 @@ const OwedToMeModal: React.FC<OwedToMeModalProps> = ({
 				</label>
 
 				<label>
-					<span>Deduct From</span>
+					<span>Paid from</span>
 					<select
 						value={fromAccountId}
 						onChange={(e) => setFromAccountId(Number(e.target.value))}

@@ -1,0 +1,472 @@
+@use "kit" as *;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Training, in both themes: one card per workout, its exercises inside.
+// ─────────────────────────────────────────────────────────────────────────────
+
+#training-v2 {
+  @include page-reset;
+
+  .tn-header {
+    @include page-head;
+  }
+
+  .tn-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .tn-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .tn-card-body {
+    flex: 1;
+    padding: 22px 26px 10px;
+  }
+
+  .tn-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .tn-card-title {
+    min-width: 0;
+
+    h2 {
+      cursor: text;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .tn-name-input {
+    width: 100%;
+    padding: 2px 0;
+  }
+
+  .tn-meta {
+    display: flex;
+    gap: 16px;
+    margin-top: 6px;
+  }
+
+  // the workout's own tools wait until the card is under the pointer
+  .tn-actions {
+    display: flex;
+    flex: none;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  .tn-card:hover .tn-actions,
+  .tn-actions:focus-within {
+    opacity: 1;
+  }
+
+  .tn-icon-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .tn-exercises {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tn-exercise {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 40px;
+    padding: 7px 0 5px;
+  }
+
+  .tn-ex-left {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .tn-type {
+    flex: none;
+    width: 66px;
+  }
+
+  .tn-ex-name {
+    min-width: 0;
+  }
+
+  .tn-ex-right {
+    display: flex;
+    flex: none;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .tn-value {
+    min-width: 1ch;
+    padding: 0;
+    text-align: right;
+    background: none;
+    border: 0;
+    outline: none;
+    border-bottom: 1px solid transparent;
+
+    &:hover,
+    &:focus {
+      border-bottom-color: currentColor;
+    }
+  }
+
+  .tn-ex-delete {
+    @include hidden-tool;
+
+    align-self: center;
+    width: 22px;
+    height: 22px;
+  }
+
+  .tn-exercise:hover .tn-ex-delete {
+    opacity: 1;
+  }
+
+  .tn-no-exercises {
+    padding: 10px 0;
+    font-style: italic;
+  }
+
+  .tn-add-ex {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 46px;
+    margin: 0 8px 6px;
+  }
+
+  // new workout, new exercise
+  .tn-modal-backdrop {
+    @include modal-backdrop;
+  }
+
+  .tn-modal-close {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+  }
+
+  .tn-modal-row {
+    display: flex;
+    gap: 14px;
+  }
+
+  .tn-modal-save {
+    align-self: flex-end;
+  }
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// Cathedral
+// ═════════════════════════════════════════════════════════════════════════════
+
+[data-theme="cathedral"] #training-v2 {
+  @include c-page;
+
+  .tn-header {
+    @include c-head;
+  }
+
+  .tn-new {
+    @include c-btn;
+    @include c-btn-primary;
+  }
+
+  .tn-card {
+    @include c-panel;
+  }
+
+  .tn-card-title h2 {
+    font: 600 27px/1.1 var(--f-display);
+    color: var(--c-bright);
+  }
+
+  .tn-name-input {
+    font: 600 27px/1.1 var(--f-display);
+    color: var(--c-bright);
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--c-gold);
+    outline: none;
+  }
+
+  .tn-meta span {
+    @include c-label;
+
+    color: var(--c-gold);
+
+    &.is-rest {
+      color: var(--c-muted);
+    }
+  }
+
+  .tn-icon-btn {
+    @include c-tool;
+
+    &.is-play:hover {
+      color: var(--c-warn);
+    }
+  }
+
+  .tn-icon-btn:not(.is-play):hover {
+    color: var(--c-warn);
+  }
+
+  .tn-exercise {
+    border-bottom: 1px solid var(--c-joint);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  // the kind of exercise, each in its own glass
+  .tn-type {
+    font: 700 11px/1 var(--f-display);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    &.is-reps {
+      color: #74a8e0;
+    }
+
+    &.is-side {
+      color: #ad86dc;
+    }
+
+    &.is-sec {
+      color: var(--c-gold);
+    }
+
+    &.is-fatigue {
+      color: var(--c-warn);
+    }
+  }
+
+  .tn-ex-name {
+    color: var(--c-text);
+  }
+
+  .tn-value {
+    font: 600 22px/1 var(--f-display);
+    font-variant-numeric: lining-nums;
+    color: var(--c-gold-hi);
+  }
+
+  .tn-suffix,
+  .tn-failure {
+    font-size: 15px;
+    font-style: italic;
+    color: var(--c-muted);
+  }
+
+  .tn-failure {
+    color: var(--c-warn);
+  }
+
+  .tn-ex-delete {
+    @include c-tool;
+
+    &:hover {
+      color: var(--c-warn) !important;
+    }
+  }
+
+  .tn-no-exercises {
+    color: var(--c-muted);
+  }
+
+  .tn-add-ex {
+    @include c-label;
+
+    border-top: 1px solid var(--c-joint);
+
+    &:hover {
+      color: var(--c-gold-hi);
+    }
+  }
+
+  .tn-modal-backdrop {
+    @include c-backdrop;
+  }
+
+  .tn-modal {
+    @include c-modal;
+  }
+
+  .tn-modal-close {
+    @include c-tool;
+  }
+
+  .tn-modal-save {
+    @include c-btn;
+    @include c-btn-primary;
+  }
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// Scriptorium
+// ═════════════════════════════════════════════════════════════════════════════
+
+[data-theme="scriptorium"] #training-v2 {
+  @include s-page;
+
+  .tn-header {
+    @include s-head;
+  }
+
+  .tn-new {
+    @include s-btn;
+    @include s-btn-primary;
+  }
+
+  // the workouts in columns of the page, ruled apart in red; the grid is set a
+  // pixel left and up inside a clipped box, so no rule shows on the outer edge
+  .tn-content {
+    overflow: hidden;
+  }
+
+  .tn-grid {
+    gap: 0;
+    margin: -1px 0 0 -1px;
+  }
+
+  .tn-card {
+    border-top: 1px solid var(--s-red-line);
+    border-left: 1px solid var(--s-red-line);
+  }
+
+  .tn-card-body {
+    padding: 20px 30px 8px;
+  }
+
+  .tn-card-title h2 {
+    font: 400 29px/1.1 var(--f-fell);
+    color: var(--s-ink);
+  }
+
+  .tn-name-input {
+    font: 400 29px/1.1 var(--f-fell);
+    color: var(--s-ink);
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--s-vermilion);
+    outline: none;
+  }
+
+  .tn-meta span {
+    font: 400 16px/1.2 var(--f-fell-sc);
+    letter-spacing: 2px;
+    color: var(--s-vermilion);
+
+    &.is-rest {
+      color: var(--s-faded);
+    }
+  }
+
+  .tn-icon-btn {
+    @include s-tool;
+  }
+
+  .tn-exercise {
+    border-bottom: 1px dotted var(--s-rule);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  .tn-type {
+    font: 400 15px/1 var(--f-fell-sc);
+    letter-spacing: 1px;
+
+    &.is-reps {
+      color: #2b4a8b;
+    }
+
+    &.is-side {
+      color: #6e2a62;
+    }
+
+    &.is-sec {
+      color: #a0601a;
+    }
+
+    &.is-fatigue {
+      color: var(--s-vermilion);
+    }
+  }
+
+  .tn-value {
+    font: 400 23px/1 var(--f-fell);
+    font-variant-numeric: lining-nums;
+    color: var(--s-ink);
+  }
+
+  .tn-suffix {
+    font-size: 16px;
+    font-style: italic;
+    color: var(--s-faded);
+  }
+
+  .tn-failure {
+    font-size: 16px;
+    font-style: italic;
+    color: var(--s-vermilion);
+  }
+
+  .tn-ex-delete {
+    @include s-tool;
+  }
+
+  .tn-no-exercises {
+    color: var(--s-faded);
+  }
+
+  .tn-add-ex {
+    margin: 0 0 8px;
+    font: 400 16px/1 var(--f-fell-sc);
+    letter-spacing: 2px;
+    color: var(--s-faded);
+
+    &:hover {
+      color: var(--s-vermilion);
+    }
+  }
+
+  .tn-modal-backdrop {
+    @include s-backdrop;
+  }
+
+  .tn-modal {
+    @include s-modal;
+  }
+
+  .tn-modal-close {
+    @include s-tool;
+  }
+
+  .tn-modal-save {
+    @include s-btn;
+    @include s-btn-primary;
+  }
+}

@@ -1,57 +1,9 @@
-/** biome-ignore-all lint/suspicious/noExplicitAny: recharts label props are untyped */
 import type React from "react";
-import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
-import { fmtBrl } from "../../services/monthlyCashFlowHelper";
+import { useState } from "react";
+import { useTheme } from "../../hooks/useTheme";
 import type { PieData } from "../../types/IFinance";
-
-const RADIAN = Math.PI / 180;
-
-const renderLabel = ({
-	cx,
-	cy,
-	midAngle,
-	innerRadius,
-	outerRadius,
-	percent,
-}: any) => {
-	if (percent < 0.04) return null;
-	const radius = innerRadius + (outerRadius - innerRadius) * 0.55;
-	const x = cx + radius * Math.cos(-midAngle * RADIAN);
-	const y = cy + radius * Math.sin(-midAngle * RADIAN);
-	return (
-		<text
-			x={x}
-			y={y}
-			fill="white"
-			textAnchor="middle"
-			dominantBaseline="central"
-			fontSize={10}
-			fontWeight={700}
-		>
-			{`${(percent * 100).toFixed(0)}%`}
-		</text>
-	);
-};
-
-// the three big wallet classes always get the same color, the rest follow the palette
-const FIXED_COLORS: Record<string, string> = {
-	"Fixed Income": "#a855f7",
-	"Variable Assets": "#3b82f6",
-	Crypto: "#ec4899",
-};
-
-const PALETTE = [
-	"#a855f7",
-	"#3b82f6",
-	"#ec4899",
-	"#14b8a6",
-	"#f97316",
-	"#22c55e",
-	"#06b6d4",
-	"#ef4444",
-	"#84cc16",
-	"#6366f1",
-];
+import AllocationPie from "../finance/AllocationPie";
+import { paneTone, reais } from "./tones";
 
 interface PieCardProps {
 	title: string;
@@ -59,62 +11,47 @@ interface PieCardProps {
 	data: PieData[];
 }
 
+// One of the portfolio's wheels: a rose window in the Cathedral, a volvelle on
+// vellum. Under it the key; pointing at a line lights its pane, and the middle
+// of the wheel names what it holds.
 const PieCard: React.FC<PieCardProps> = ({ title, caption, data }) => {
-	const palette = PALETTE;
-	const total = data.reduce((s, d) => s + d.value, 0);
-	const colorOf = (name: string, i: number) =>
-		FIXED_COLORS[name] ?? palette[i % palette.length];
-	const gap = "#1e1e1e";
+	const theme = useTheme();
+	const [lit, setLit] = useState<number | null>(null);
+
+	const parts = data
+		.filter((d) => d.value > 0)
+		.map((d, i) => ({ ...d, ...paneTone(theme, d.name, i) }));
+	const total = parts.reduce((s, p) => s + p.value, 0);
 
 	return (
-		<section className="iv-card iv-pie">
-			<div className="iv-pie-head">
-				<h3>{title}</h3>
-				{caption && <span>{caption}</span>}
-			</div>
-
-			{data.length === 0 ? (
-				<p className="iv-pie-empty">No data</p>
+		<section className="iv-pie">
+			<AllocationPie
+				title={title}
+				note={caption}
+				data={parts.map((p) => ({ name: p.name, value: p.value, tone: p.pane }))}
+				hub={total > 0 ? reais(total) : "—"}
+				hubNote={total > 0 ? "held" : "nothing yet"}
+				lit={lit}
+				onLight={setLit}
+			/>
+			{parts.length > 0 ? (
+				<ul className="iv-key">
+					{parts.map((p, k) => (
+						<li
+							key={p.name}
+							className={lit === k ? "is-lit" : undefined}
+							style={{ "--tone": p.mark } as React.CSSProperties}
+							onMouseEnter={() => setLit(k)}
+							onMouseLeave={() => setLit(null)}
+						>
+							<i />
+							<span>{p.name}</span>
+							<em>{Math.round((p.value / total) * 100)}%</em>
+						</li>
+					))}
+				</ul>
 			) : (
-				<>
-					<ResponsiveContainer width="100%" height={270}>
-						<PieChart>
-							<Pie
-								data={data}
-								cx="50%"
-								cy="50%"
-								outerRadius={125}
-								dataKey="value"
-								stroke={data.length > 1 ? gap : "none"}
-								strokeWidth={2}
-								labelLine={false}
-								label={renderLabel}
-							>
-								{data.map((entry, i) => (
-									<Cell key={entry.name} fill={colorOf(entry.name, i)} />
-								))}
-							</Pie>
-							<Tooltip
-								formatter={(v) => fmtBrl(v as number)}
-								contentStyle={{
-									background: "#1e1e1e",
-									border: `1px solid ${"#444444"}`,
-									borderRadius: 4,
-									fontSize: 12,
-								}}
-							/>
-						</PieChart>
-					</ResponsiveContainer>
-
-					<div className="iv-legend">
-						{data.map((d, i) => (
-							<span key={d.name}>
-								<i style={{ backgroundColor: colorOf(d.name, i) }} />
-								{d.name} ({total > 0 ? Math.round((d.value / total) * 100) : 0}%)
-							</span>
-						))}
-					</div>
-				</>
+				<p className="iv-pie-empty">Nothing held here yet.</p>
 			)}
 		</section>
 	);

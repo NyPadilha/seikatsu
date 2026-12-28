@@ -1,4 +1,3 @@
-import { BookMarked, Table2 } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
 import { type CalcState, project, readCalc, writeCalc } from "../../services/bookCalc";
@@ -29,7 +28,6 @@ const BookCalculator: React.FC<Props> = ({ id = "1", books = [] }) => {
 		<section className="bk-card bk-calc">
 			<div className="bk-card-head">
 				<div className="bk-card-title">
-					{n === 1 ? <Table2 size={14} /> : <BookMarked size={14} />}
 					<h2>{copy.tag(n)}</h2>
 				</div>
 			</div>
@@ -54,7 +52,7 @@ const BookCalculator: React.FC<Props> = ({ id = "1", books = [] }) => {
 					</select>
 				</label>
 				<label>
-					<span>Total Pages</span>
+					<span>Total pages</span>
 					<input
 						type="number"
 						value={state.totalPages}
@@ -62,7 +60,7 @@ const BookCalculator: React.FC<Props> = ({ id = "1", books = [] }) => {
 					/>
 				</label>
 				<label>
-					<span>Current Page</span>
+					<span>Current page</span>
 					<input
 						type="number"
 						value={state.currentPage}
@@ -70,7 +68,7 @@ const BookCalculator: React.FC<Props> = ({ id = "1", books = [] }) => {
 					/>
 				</label>
 				<label>
-					<span>{n === 1 ? "Pages / Day (Pace)" : "Pages / Day"}</span>
+					<span>{n === 1 ? "Pages a day (pace)" : "Pages a day"}</span>
 					<input
 						type="number"
 						value={state.pagesPerDay}
@@ -78,26 +76,26 @@ const BookCalculator: React.FC<Props> = ({ id = "1", books = [] }) => {
 					/>
 				</label>
 				<label>
-					<span>Target Days</span>
+					<span>Target days</span>
 					<input type="number" value={state.days} onChange={set("days")} />
 				</label>
 			</div>
 
 			<dl className="bk-results">
 				<div>
-					<dt>Days at my pace:</dt>
+					<dt>Days at my pace</dt>
 					<dd className="is-accent">{daysAtPace}</dd>
 				</div>
 				<div>
-					<dt>Finish at my pace:</dt>
+					<dt>Finish at my pace</dt>
 					<dd className="is-accent">{fmt(paceDate)}</dd>
 				</div>
 				<div>
-					<dt>Pages/day needed:</dt>
+					<dt>Pages a day needed</dt>
 					<dd>{pagesNeeded}</dd>
 				</div>
 				<div>
-					<dt>Finish at target:</dt>
+					<dt>Finish at target</dt>
 					<dd className="is-green">{fmt(targetDate)}</dd>
 				</div>
 			</dl>

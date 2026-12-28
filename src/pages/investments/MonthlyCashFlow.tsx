@@ -1,55 +1,38 @@
 import { Plus, Settings, X } from "lucide-react";
 import type React from "react";
 import { useEffect, useMemo, useState } from "react";
-import {
-	Area,
-	AreaChart,
-	CartesianGrid,
-	ResponsiveContainer,
-	Tooltip,
-	XAxis,
-	YAxis,
-} from "recharts";
 import AddMonthModal from "../../components/investments/AddMonthModal";
 import InitialModal from "../../components/investments/InitialModal";
+import TrendChart from "../../components/investments/TrendChart";
+import { LINE, monthOrdinal, shortMonth } from "../../components/investments/tones";
+import { useTheme } from "../../hooks/useTheme";
 import {
 	deleteMonthlyFlow,
 	getAllMonthlyFlow,
 } from "../../services/db/investments";
-import { brlShort, fmtPct, fmtPctSigned } from "../../services/formats";
+import { fmtPct, fmtPctSigned } from "../../services/formats";
 import {
 	computeRows,
 	fmtBrl,
 	getInitial,
 	type InitialValues,
-	monthLabel,
 } from "../../services/monthlyCashFlowHelper";
 import { COPY } from "../../services/copy";
 import type { MonthlyFlow } from "../../types/IFinance";
 
-const CHART_COLORS = {
-	acc: "#8b92a8",
-	cdi: "#a855f7",
-	ibov: "#38bdf8",
-	ifix: "#ec4899",
-	liquid: "#10b981",
-	wallet: "#d9d9d9",
-	axis: "#b2b2b2",
-	grid: "rgba(178, 178, 178, 0.12)",
-	tooltip: "#1e1e1e",
-	tooltipLine: "#444444",
-} as const;
-
 const MonthlyCashFlow: React.FC = () => {
 	const copy = COPY.cashFlow;
+	const theme = useTheme();
 	const [flows, setFlows] = useState<MonthlyFlow[]>([]);
 	const [initial, setInitialState] = useState<InitialValues>(getInitial());
 	const [showAdd, setShowAdd] = useState(false);
 	const [showInitial, setShowInitial] = useState(false);
+	const [loaded, setLoaded] = useState(false);
 
 	const fetchAll = async () => {
 		const data = await getAllMonthlyFlow();
 		setFlows(data);
+		setLoaded(true);
 	};
 
 	useEffect(() => {
@@ -67,264 +50,138 @@ const MonthlyCashFlow: React.FC = () => {
 		setInitialState(getInitial());
 	};
 
-	// Chart data
-	const chartData = rows.map((r) => ({
-		month: monthLabel(r.flow.date),
-		accumulated: Math.round(r.accumulated_injection / 100),
-		ibov_inj: Math.round(r.ibov_w_injection / 100),
-		ifix_inj: Math.round(r.ifix_w_injection / 100),
-		cdi_inj: Math.round(r.cdi_w_injection / 100),
-		wallet: Math.round(r.flow.investments_cents / 100),
-		liquid: Math.round(r.liquid_wallet / 100),
-	}));
-
-	const palette = CHART_COLORS;
-	const axis = {
-		fill: palette.axis,
-		fontSize: 10,
-		fontFamily: "var(--f-mono)",
-	};
-	const first = rows[0] ? monthLabel(rows[0].flow.date) : "";
-	const last = rows.length ? monthLabel(rows[rows.length - 1].flow.date) : "";
+	const ink = LINE[theme];
+	const first = rows[0] ? shortMonth(rows[0].flow.date) : "";
+	const last = rows.length ? shortMonth(rows[rows.length - 1].flow.date) : "";
 
 	return (
 		<main id="monthly-cashflow-v2">
-			{showAdd && (
-				<AddMonthModal onSave={fetchAll} onClose={() => setShowAdd(false)} />
-			)}
-			{showInitial && (
-				<InitialModal
-					onSave={refreshInitial}
-					onClose={() => setShowInitial(false)}
-				/>
-			)}
+			{showAdd && <AddMonthModal onSave={fetchAll} onClose={() => setShowAdd(false)} />}
+			{showInitial && <InitialModal onSave={refreshInitial} onClose={() => setShowInitial(false)} />}
 
-			{/* ── header ── */}
-			<div className="cf-head">
-				<div className="cf-title">
-					<h1>Monthly Results</h1>
-				</div>
-				<div className="cf-actions">
-					<button type="button" onClick={() => setShowInitial(true)}>
-						<Settings size={13} /> Initial Values
-					</button>
-					<button
-						type="button"
-						className="is-primary"
-						onClick={() => setShowAdd(true)}
-					>
-						<Plus size={13} /> Add Month
-					</button>
-				</div>
+			<div className="iv-bar cf-head">
+				{rows.length > 0 && (
+					<span className="iv-sum">
+						{copy.period} <strong>{first} – {last}</strong>
+					</span>
+				)}
+				<button type="button" className="iv-btn" onClick={() => setShowInitial(true)}>
+					<Settings size={14} /> Initial values
+				</button>
+				<button type="button" className="iv-btn is-primary" onClick={() => setShowAdd(true)}>
+					<Plus size={14} /> Add month
+				</button>
 			</div>
 
-			{/* ── table ── */}
-			<section className="cf-card cf-table-card">
-				{rows.length === 0 ? (
-					<div className="cf-empty">
-						No data yet. Set initial values first, then add months.
-					</div>
-				) : (
-					<table className="cf-table">
-						<thead>
-							<tr>
-								<th>Month</th>
-								<th>Received</th>
-								<th>Invested</th>
-								<th className="is-hot">Portfolio</th>
-								<th>IBOV</th>
-								<th>IFIX</th>
-								<th>% Invested</th>
-								<th>Profitability</th>
-								<th>Acc. Injection</th>
-								<th>Value Gen.</th>
-								<th>IBOV w/ Inj.</th>
-								<th>IFIX w/ Inj.</th>
-								<th>CDI w/ Inj.</th>
-								<th>IPCA</th>
-								<th className="is-real">Real Profit</th>
-								<th className="is-hot">Liquid Wallet</th>
-								<th />
-							</tr>
-						</thead>
-						<tbody>
-							{rows.map((r) => (
-								<tr key={r.flow.date}>
-									<td className="cf-date">{monthLabel(r.flow.date)}</td>
-									<td>{fmtBrl(r.flow.received_cents)}</td>
-									<td>{fmtBrl(r.flow.invested_cents)}</td>
-									<td className="is-hot">{fmtBrl(r.flow.investments_cents)}</td>
-									<td>
-										{r.flow.ibov.toLocaleString("pt-BR", {
-											maximumFractionDigits: 0,
-										})}
-									</td>
-									<td>
-										{r.flow.ifix.toLocaleString("pt-BR", {
-											maximumFractionDigits: 0,
-										})}
-									</td>
-									<td>{fmtPct(r.invested_pct)}</td>
-									<td className={r.profitability >= 0 ? "is-up" : "is-down"}>
-										{fmtPctSigned(r.profitability)}
-									</td>
-									<td>{fmtBrl(r.accumulated_injection)}</td>
-									<td className={r.value_generation >= 0 ? "is-up" : "is-down"}>
-										{fmtBrl(r.value_generation)}
-									</td>
-									<td>{fmtBrl(r.ibov_w_injection)}</td>
-									<td>{fmtBrl(r.ifix_w_injection)}</td>
-									<td>{fmtBrl(r.cdi_w_injection)}</td>
-									<td>{fmtPct(r.flow.ipca)}</td>
-									<td className={r.real_profit >= 0 ? "is-up" : "is-down"}>
-										{fmtPctSigned(r.real_profit)}
-									</td>
-									<td className="is-hot">{fmtBrl(r.liquid_wallet)}</td>
-									<td className="cf-del">
-										<button
-											type="button"
-											onClick={() => handleDelete(r.flow.date)}
-											aria-label={`Delete ${monthLabel(r.flow.date)}`}
-										>
-											<X size={12} />
-										</button>
-									</td>
+			{!loaded ? (
+				<div className="iv-empty">Reading the months…</div>
+			) : rows.length === 0 ? (
+				<div className="iv-empty">No months yet. Set the initial values first, then add months.</div>
+			) : (
+				<>
+					{/* ── the portfolio against what was put in, and the benchmarks ── */}
+					<TrendChart
+						className="cf-chart"
+						title="The portfolio, month by month"
+						labels={rows.map((r) => shortMonth(r.flow.date))}
+						at={rows.map((r) => monthOrdinal(r.flow.date))}
+						series={[
+							{
+								key: "wallet",
+								name: "Portfolio",
+								values: rows.map((r) => r.flow.investments_cents),
+								tone: ink.gold,
+								strong: true,
+							},
+							{
+								key: "acc",
+								name: "Contributed",
+								values: rows.map((r) => r.accumulated_injection),
+								tone: ink.plain,
+							},
+							{ key: "liquid", name: "Liquid wallet", values: rows.map((r) => r.liquid_wallet), tone: ink.in },
+							{ key: "cdi", name: "CDI w/ inj.", values: rows.map((r) => r.cdi_w_injection), tone: ink.blue, dashed: true },
+							{ key: "ibov", name: "IBOV w/ inj.", values: rows.map((r) => r.ibov_w_injection), tone: ink.warm, dashed: true },
+							{ key: "ifix", name: "IFIX w/ inj.", values: rows.map((r) => r.ifix_w_injection), tone: ink.purple, dashed: true },
+						]}
+						band={{ over: "wallet", under: "acc" }}
+					/>
+
+					{/* ── the ledger: what came in, what it became, what it is measured against ── */}
+					<section className="iv-panel cf-ledger">
+						<table className="iv-table cf-table">
+							<thead>
+								<tr className="cf-groups">
+									<th />
+									<th colSpan={3}>Flow</th>
+									<th colSpan={6}>Portfolio</th>
+									<th colSpan={6}>Benchmarks</th>
+									<th />
 								</tr>
-							))}
-						</tbody>
-					</table>
-				)}
-			</section>
-
-			{/* ── chart ── */}
-			{rows.length > 0 && (
-				<section className="cf-card cf-chart-card">
-					<div className="cf-chart-head">
-						<h2>
-							Year Flow
-						</h2>
-						<em>
-							{copy.period}: {first} – {last}
-						</em>
-					</div>
-					<ResponsiveContainer width="100%" height={300}>
-						<AreaChart
-							data={chartData}
-							margin={{ top: 10, right: 20, left: 20, bottom: 0 }}
-						>
-							<defs>
-								<linearGradient id="cfWalletGrad" x1="0" y1="0" x2="0" y2="1">
-									<stop
-										offset="5%"
-										stopColor={palette.wallet}
-										stopOpacity={0.3}
-									/>
-									<stop
-										offset="95%"
-										stopColor={palette.wallet}
-										stopOpacity={0}
-									/>
-								</linearGradient>
-							</defs>
-							<CartesianGrid stroke={palette.grid} vertical={false} />
-							<XAxis
-								dataKey="month"
-								tick={axis}
-								axisLine={false}
-								tickLine={false}
-							/>
-							<YAxis
-								tickFormatter={(v: number) => brlShort(v * 100)}
-								tick={axis}
-								axisLine={false}
-								tickLine={false}
-								width={60}
-							/>
-							<Tooltip
-								formatter={(v) => `R$ ${(v as number).toLocaleString("pt-BR")}`}
-								contentStyle={{
-									background: palette.tooltip,
-									border: `1px solid ${palette.tooltipLine}`,
-									borderRadius: 4,
-									fontSize: 12,
-								}}
-								labelStyle={{ color: palette.axis }}
-							/>
-							<Area
-								type="monotone"
-								dataKey="accumulated"
-								name="Acc. Injection"
-								stroke={palette.acc}
-								fill="none"
-								strokeWidth={1}
-								strokeDasharray="4 2"
-								dot={false}
-							/>
-							<Area
-								type="monotone"
-								dataKey="wallet"
-								name="Wallet (Portfolio)"
-								stroke={palette.wallet}
-								fill="url(#cfWalletGrad)"
-								strokeWidth={2.5}
-								dot={{ r: 3, fill: palette.wallet, strokeWidth: 0 }}
-							/>
-							<Area
-								type="monotone"
-								dataKey="ibov_inj"
-								name="IBOV w/ Inj."
-								stroke={palette.ibov}
-								fill="none"
-								strokeWidth={1.5}
-								strokeDasharray="1 3"
-								dot={false}
-							/>
-							<Area
-								type="monotone"
-								dataKey="ifix_inj"
-								name="IFIX w/ Inj."
-								stroke={palette.ifix}
-								fill="none"
-								strokeWidth={1.5}
-								dot={false}
-							/>
-							<Area
-								type="monotone"
-								dataKey="cdi_inj"
-								name="CDI w/ Inj."
-								stroke={palette.cdi}
-								fill="none"
-								strokeWidth={1.5}
-								dot={false}
-							/>
-							<Area
-								type="monotone"
-								dataKey="liquid"
-								name="Liquid Wallet"
-								stroke={palette.liquid}
-								fill="none"
-								strokeWidth={1.5}
-								dot={false}
-							/>
-						</AreaChart>
-					</ResponsiveContainer>
-
-					<div className="cf-legend">
-						{[
-							["Acc. Injection", palette.acc],
-							["CDI w/ Inj.", palette.cdi],
-							["IBOV w/ Inj.", palette.ibov],
-							["IFIX w/ Inj.", palette.ifix],
-							["Liquid Wallet", palette.liquid],
-							["Wallet (Portfolio)", palette.wallet],
-						].map(([label, color]) => (
-							<span key={label}>
-								<i style={{ backgroundColor: color }} />
-								{label}
-							</span>
-						))}
-					</div>
-				</section>
+								<tr>
+									<th>Month</th>
+									<th className="num">Received</th>
+									<th className="num">Invested</th>
+									<th className="num">% Invested</th>
+									<th className="num cf-open">Portfolio</th>
+									<th className="num">Contributed</th>
+									<th className="num">Value gen.</th>
+									<th className="num">Return</th>
+									<th className="num">Real return</th>
+									<th className="num">Liquid wallet</th>
+									<th className="num cf-open">IBOV</th>
+									<th className="num">IFIX</th>
+									<th className="num">IPCA</th>
+									<th className="num">IBOV w/ inj.</th>
+									<th className="num">IFIX w/ inj.</th>
+									<th className="num">CDI w/ inj.</th>
+									<th className="iv-tools" />
+								</tr>
+							</thead>
+							<tbody>
+								{rows.map((r) => (
+									<tr key={r.flow.date}>
+										<td className="iv-label">{shortMonth(r.flow.date)}</td>
+										<td className="num">{fmtBrl(r.flow.received_cents)}</td>
+										<td className="num">{fmtBrl(r.flow.invested_cents)}</td>
+										<td className="num is-quiet">{fmtPct(r.invested_pct)}</td>
+										<td className="num cf-open is-strong">{fmtBrl(r.flow.investments_cents)}</td>
+										<td className="num">{fmtBrl(r.accumulated_injection)}</td>
+										<td className={`num ${r.value_generation >= 0 ? "is-positive" : "is-negative"}`}>
+											{fmtBrl(r.value_generation)}
+										</td>
+										<td className={`num ${r.profitability >= 0 ? "is-positive" : "is-negative"}`}>
+											{fmtPctSigned(r.profitability)}
+										</td>
+										<td className={`num ${r.real_profit >= 0 ? "is-positive" : "is-negative"}`}>
+											{fmtPctSigned(r.real_profit)}
+										</td>
+										<td className="num is-strong">{fmtBrl(r.liquid_wallet)}</td>
+										<td className="num cf-open is-quiet">
+											{r.flow.ibov.toLocaleString("pt-BR", { maximumFractionDigits: 0 })}
+										</td>
+										<td className="num is-quiet">
+											{r.flow.ifix.toLocaleString("pt-BR", { maximumFractionDigits: 0 })}
+										</td>
+										<td className="num is-quiet">{fmtPct(r.flow.ipca)}</td>
+										<td className="num">{fmtBrl(r.ibov_w_injection)}</td>
+										<td className="num">{fmtBrl(r.ifix_w_injection)}</td>
+										<td className="num">{fmtBrl(r.cdi_w_injection)}</td>
+										<td className="iv-tools">
+											<button
+												type="button"
+												onClick={() => handleDelete(r.flow.date)}
+												aria-label={`Delete ${shortMonth(r.flow.date)}`}
+											>
+												<X size={14} />
+											</button>
+										</td>
+									</tr>
+								))}
+							</tbody>
+						</table>
+					</section>
+				</>
 			)}
 		</main>
 	);

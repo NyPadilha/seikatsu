@@ -1,3 +1,4 @@
+import { Play, Plus, Trash2, X } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
 import {
@@ -6,7 +7,6 @@ import {
 	updateExercise,
 	updateWorkout,
 } from "../../services/db/training";
-import { icon } from "../../services/icons";
 import type {
 	Exercise,
 	ExerciseType,
@@ -125,8 +125,9 @@ const WorkoutCard: React.FC<WorkoutCardProps> = ({ workout, onUpdate }) => {
 									rel="noreferrer"
 									className="tn-icon-btn is-play"
 									title="Watch on YouTube"
+									aria-label="Watch on YouTube"
 								>
-									<img src={icon("training-play")} alt="Watch" />
+									<Play size={16} />
 								</a>
 							)}
 							<button
@@ -135,7 +136,7 @@ const WorkoutCard: React.FC<WorkoutCardProps> = ({ workout, onUpdate }) => {
 								onClick={handleDeleteWorkout}
 								aria-label={`Delete ${workout.name}`}
 							>
-								<img src={icon("training-trash")} alt="" />
+								<Trash2 size={16} />
 							</button>
 						</div>
 					</div>
@@ -184,7 +185,7 @@ const WorkoutCard: React.FC<WorkoutCardProps> = ({ workout, onUpdate }) => {
 										onClick={() => handleDeleteExercise(ex.id)}
 										aria-label={`Delete ${ex.name}`}
 									>
-										<img src={icon("close")} alt="" />
+										<X size={13} />
 									</button>
 								</div>
 							</div>
@@ -197,8 +198,8 @@ const WorkoutCard: React.FC<WorkoutCardProps> = ({ workout, onUpdate }) => {
 					className="tn-add-ex"
 					onClick={() => setShowAddExercise(true)}
 				>
-					<img src={icon("goals-plus")} alt="" />
-					Add Exercise
+					<Plus size={14} />
+					Add exercise
 				</button>
 			</section>
 		</>

@@ -41,7 +41,7 @@ const MetricsModal: React.FC<MetricsModalProps> = ({
 	return (
 		<div className="hl-modal-backdrop" onClick={onClose}>
 			<div className="hl-modal" onClick={(e) => e.stopPropagation()}>
-				<button type="button" className="hl-modal-close" onClick={onClose}>
+				<button type="button" className="hl-modal-close" onClick={onClose} aria-label="Close">
 					<X size={14} />
 				</button>
 				<h2>Log Body Metrics</h2>
@@ -93,7 +93,7 @@ const MetricsModal: React.FC<MetricsModalProps> = ({
 				{bmi && (
 					<div className="bmi-preview">
 						<span>BMI: </span>
-						<strong style={{ color: bmiCategory(bmi).color }}>
+						<strong className={`is-${bmiCategory(bmi).label.toLowerCase()}`}>
 							{bmi} — {bmiCategory(bmi).label}
 						</strong>
 					</div>

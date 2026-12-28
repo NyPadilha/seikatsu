@@ -1,0 +1,840 @@
+@use "kit" as *;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Watchlist, in both themes: the week's airings, then the shelves of finished
+// shows and of the season to come. Covers are shown as they are, never
+// stretched: a MyAnimeList cover is 225 × 318.
+// ─────────────────────────────────────────────────────────────────────────────
+
+$cover-w: 225px;
+$cover-h: 318px;
+
+#anime-v2 {
+  @include page-reset;
+
+  .an-header {
+    @include page-head;
+  }
+
+  .an-actions {
+    display: flex;
+    gap: 12px;
+  }
+
+  .an-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  // alone / together, and the season
+  .an-tabs {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .an-tab-list {
+    display: flex;
+    gap: 36px;
+
+    button {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 4px 0 5px;
+      border-bottom: 2px solid transparent;
+    }
+
+    span {
+      font-style: italic;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+  }
+
+  .an-season strong {
+    font-weight: inherit;
+  }
+
+  // the week
+  .an-days {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .an-day-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 14px 22px;
+    text-align: left;
+  }
+
+  .an-day-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .an-day-side {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+  }
+
+  .an-day-deck {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, var(--card-w));
+    gap: 20px;
+    justify-content: space-between;
+    padding: 4px 22px 22px;
+  }
+
+  // the shelves
+  .an-shelf {
+    padding: 22px 28px 24px;
+  }
+
+  .an-shelf-head {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 16px;
+  }
+
+  .an-shelf-title {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .an-shelf-side {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  // covers keep their size: what's left of the row goes between the columns,
+  // so the rows run edge to edge instead of leaving a gap on the right
+  .an-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, var(--card-w));
+    gap: 12px;
+    justify-content: space-between;
+  }
+
+  .an-empty {
+    font-style: italic;
+  }
+
+  // a card: the cover, its tools laid over it, the title and a note below
+  .an-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: var(--card-w);
+  }
+
+  .an-art {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: $cover-w;
+    height: $cover-h;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .an-chip {
+    position: absolute;
+    top: calc(var(--inset) + 8px);
+    left: calc(var(--inset) + 8px);
+    display: flex;
+    align-items: center;
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 26px;
+      font-size: 17px;
+    }
+
+    span {
+      padding: 0 4px;
+      white-space: nowrap;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+  }
+
+  // series and movies say so: under the counter, or in its place once finished
+  .an-kind {
+    position: absolute;
+    top: calc(var(--inset) + 44px);
+    left: calc(var(--inset) + 8px);
+    padding: 4px 8px;
+
+    &.is-top {
+      top: calc(var(--inset) + 8px);
+    }
+  }
+
+  // moving and deleting wait until the card is under the pointer
+  .an-tools {
+    position: absolute;
+    top: calc(var(--inset) + 8px);
+    right: calc(var(--inset) + 8px);
+    display: flex;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity 0.15s;
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+    }
+  }
+
+  .an-card:hover .an-tools,
+  .an-tools:focus-within {
+    opacity: 1;
+  }
+
+  .an-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 4px 4px;
+
+    h3 {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      cursor: text;
+    }
+  }
+
+  .an-desc {
+    min-height: 1.3em;
+    overflow: hidden;
+    font-style: italic;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: text;
+
+    // the hint for an empty note only shows on the card under the pointer
+    &.is-hint {
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+  }
+
+  .an-card:hover .an-desc.is-hint {
+    opacity: 1;
+  }
+
+  .an-edit {
+    width: 100%;
+    padding: 3px 6px;
+  }
+
+  .an-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 4px;
+
+    strong {
+      font-weight: inherit;
+    }
+  }
+
+  // modals
+  .an-modal-backdrop {
+    @include modal-backdrop;
+  }
+
+  .an-modal-close {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+    display: inline-flex;
+  }
+
+  .an-modal-save {
+    align-self: flex-end;
+  }
+
+  .an-modal-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+  }
+
+  .an-modal.is-tags button {
+    height: 34px !important;
+  }
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// Cathedral
+// ═════════════════════════════════════════════════════════════════════════════
+
+[data-theme="cathedral"] #anime-v2 {
+  @include c-page;
+
+  // the cover sits in a stone surround: 6px of stone and a 2px edge each side
+  --inset: 8px;
+  --card-w: calc(#{$cover-w} + 16px);
+
+  .an-header {
+    @include c-head;
+  }
+
+  .an-btn {
+    @include c-btn;
+
+    &.is-primary {
+      @include c-btn-primary;
+    }
+  }
+
+  .an-tab-list button {
+    font: 700 14px/1 var(--f-display);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--c-muted);
+
+    span {
+      font: italic 400 15px/1 var(--f-book);
+      color: var(--c-faint);
+    }
+
+    &:hover {
+      color: var(--c-text);
+    }
+
+    &.is-active {
+      color: var(--c-gold-hi);
+      border-bottom-color: var(--c-gold);
+    }
+  }
+
+  .an-season {
+    @include c-label;
+
+    strong {
+      color: #74a8e0;
+    }
+  }
+
+  // each day a band of stone
+  .an-day {
+    @include c-panel(10px);
+  }
+
+  .an-day-name {
+    font: 700 14px/1 var(--f-display);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--c-text);
+
+    svg {
+      color: var(--c-gold);
+    }
+  }
+
+  .an-day-today {
+    font: italic 400 15px/1 var(--f-book);
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--c-gold-hi);
+  }
+
+  .an-day.is-today .an-day-name {
+    color: var(--c-gold-hi);
+  }
+
+  // a day with nothing airing stays quiet
+  .an-day.is-empty {
+    .an-day-name,
+    .an-day-name svg {
+      color: var(--c-faint);
+    }
+  }
+
+  .an-day.is-empty.is-today .an-day-name {
+    color: var(--c-gold);
+  }
+
+  .an-day-count {
+    font-size: 15px;
+    font-style: italic;
+    color: var(--c-muted);
+  }
+
+  .an-day.is-empty .an-day-count {
+    color: var(--c-faint);
+  }
+
+  .an-day-pending {
+    @include c-label;
+
+    color: var(--c-gold-hi);
+  }
+
+  .an-shelf {
+    @include c-panel;
+  }
+
+  .an-shelf-title h2 {
+    @include c-heading;
+  }
+
+  .an-shelf-head > span,
+  .an-shelf-side > span {
+    font-size: 15px;
+    font-style: italic;
+    color: var(--c-muted);
+  }
+
+  .an-shelf-side {
+    button {
+      @include c-btn;
+
+      height: 32px;
+
+      &:hover {
+        color: var(--c-warn) !important;
+        border-color: var(--c-warn) !important;
+      }
+    }
+  }
+
+  .an-empty {
+    color: var(--c-muted);
+  }
+
+  .an-card {
+    background: var(--c-stone-2);
+    border: 2px solid var(--c-edge);
+    border-radius: 10px;
+    corner-shape: bevel;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+
+    // episodes waiting: the surround takes gold
+    &.is-watch {
+      border-color: var(--c-gold);
+      box-shadow:
+        0 0 0 1px rgba(201, 163, 74, 0.3),
+        0 0 16px rgba(226, 182, 74, 0.16);
+    }
+  }
+
+  .an-art {
+    margin: 6px 6px 0;
+    background: #101114;
+    outline: 1px solid #0b0b0d;
+  }
+
+  .an-art-fallback {
+    color: #1d4e89;
+  }
+
+  .an-chip {
+    color: var(--c-text);
+    background: rgba(12, 13, 15, 0.88);
+    border: 1px solid var(--c-edge);
+
+    span {
+      font: 600 16px/1 var(--f-display);
+    }
+
+    button {
+      color: var(--c-gold);
+
+      &:hover {
+        color: var(--c-gold-hi);
+      }
+    }
+  }
+
+  .an-card.is-watch .an-chip {
+    border-color: var(--c-gold);
+    color: var(--c-gold-hi);
+  }
+
+  .an-kind {
+    font: 700 10px/1 var(--f-display);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #74a8e0;
+    background: rgba(12, 13, 15, 0.88);
+    border: 1px solid var(--c-edge);
+  }
+
+  .an-tools button {
+    color: var(--c-muted);
+    background: rgba(12, 13, 15, 0.88);
+    border: 1px solid var(--c-edge);
+
+    &:hover {
+      color: var(--c-gold-hi);
+    }
+
+    &:last-child:hover {
+      color: var(--c-warn);
+    }
+  }
+
+  .an-info {
+    padding: 10px 12px 12px;
+
+    h3 {
+      font: 600 19px/1.15 var(--f-display);
+      color: var(--c-bright);
+    }
+  }
+
+  .an-desc {
+    font-size: 15px;
+    color: var(--c-muted);
+
+    &.is-hint {
+      color: var(--c-faint);
+    }
+  }
+
+  .an-edit {
+    @include c-field;
+
+    font-size: 15px;
+  }
+
+  .an-meta {
+    @include c-label;
+
+    font-size: 10px;
+    color: var(--c-faint);
+
+    strong {
+      color: var(--c-gold-hi);
+    }
+  }
+
+  .an-modal-backdrop {
+    @include c-backdrop;
+  }
+
+  .an-modal {
+    @include c-modal(440px);
+
+    &.is-tags {
+      width: 380px;
+    }
+
+    &.is-tags button {
+      @include c-btn;
+    }
+
+    &.is-tags .is-accent {
+      @include c-btn-primary;
+    }
+  }
+
+  .an-modal-close {
+    @include c-tool;
+  }
+
+  .an-modal-save {
+    @include c-btn;
+    @include c-btn-primary;
+  }
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// Scriptorium
+// ═════════════════════════════════════════════════════════════════════════════
+
+[data-theme="scriptorium"] #anime-v2 {
+  @include s-page;
+
+  // each cover pasted in like a plate: an inked edge, a second rule outside it
+  --inset: 6px;
+  --card-w: calc(#{$cover-w} + 12px);
+
+  .an-header {
+    @include s-head;
+  }
+
+  .an-btn {
+    @include s-btn;
+
+    &.is-primary {
+      @include s-btn-primary;
+    }
+  }
+
+  .an-tab-list button {
+    font: 400 19px/1 var(--f-fell-sc);
+    letter-spacing: 3px;
+    color: var(--s-faded);
+    border-bottom-width: 3px;
+    border-bottom-style: double;
+
+    span {
+      font: italic 400 16px/1 var(--f-book);
+      color: var(--s-faded);
+    }
+
+    &:hover {
+      color: var(--s-ink);
+    }
+
+    &.is-active {
+      color: var(--s-ink);
+      border-bottom-color: var(--s-vermilion);
+    }
+  }
+
+  .an-season {
+    @include s-label;
+
+    strong {
+      color: #2b4a8b;
+    }
+  }
+
+  // the week as ruled lines of the page
+  .an-days {
+    gap: 0;
+    border-top: 1px solid rgba(168, 48, 31, 0.55);
+  }
+
+  .an-day {
+    border-bottom: 1px dotted var(--s-rule);
+  }
+
+  .an-day-bar {
+    padding: 12px 0;
+  }
+
+  .an-day-deck {
+    padding: 4px 0 22px;
+  }
+
+  .an-day-name {
+    font: 400 19px/1 var(--f-fell-sc);
+    letter-spacing: 3px;
+    color: var(--s-ink);
+
+    svg {
+      color: var(--s-vermilion);
+    }
+  }
+
+  .an-day-today {
+    font: italic 400 16px/1 var(--f-book);
+    letter-spacing: 0;
+    color: var(--s-vermilion);
+  }
+
+  .an-day.is-today .an-day-name {
+    color: var(--s-vermilion);
+  }
+
+  .an-day.is-empty .an-day-name {
+    color: var(--s-faded);
+  }
+
+  .an-day.is-empty.is-today .an-day-name {
+    color: var(--s-vermilion);
+  }
+
+  .an-day-count {
+    font-size: 16px;
+    font-style: italic;
+    color: var(--s-faded);
+  }
+
+  .an-day-pending {
+    font: 400 16px/1 var(--f-fell-sc);
+    letter-spacing: 2px;
+    color: var(--s-vermilion);
+  }
+
+  .an-shelf {
+    padding: 8px 0 0;
+  }
+
+  .an-shelf-title h2 {
+    @include s-heading;
+  }
+
+  .an-shelf-head > span,
+  .an-shelf-side > span {
+    font-size: 16px;
+    font-style: italic;
+    color: var(--s-faded);
+  }
+
+  .an-shelf-side {
+    button {
+      @include s-btn;
+
+      height: 32px;
+
+      &:hover {
+        color: var(--s-vermilion);
+        border-color: var(--s-vermilion) !important;
+      }
+    }
+  }
+
+  .an-empty {
+    color: var(--s-faded);
+  }
+
+  .an-art {
+    margin: 6px;
+    background: rgba(160, 140, 108, 0.18);
+    border: 1px solid var(--s-ink);
+    outline: 1px solid var(--s-rule);
+    outline-offset: 4px;
+  }
+
+  // episodes waiting: the plate is ruled in red
+  .an-card.is-watch .an-art {
+    border-color: var(--s-vermilion);
+    outline-color: var(--s-vermilion);
+  }
+
+  .an-art-fallback {
+    color: #2b4a8b;
+  }
+
+  .an-chip {
+    color: var(--s-ink);
+    background: #f1e6cb;
+    border: 1px solid var(--s-ink);
+
+    span {
+      font: 400 17px/1 var(--f-fell);
+    }
+
+    button {
+      color: var(--s-vermilion);
+    }
+  }
+
+  .an-card.is-watch .an-chip {
+    color: #f6ecd2;
+    background: var(--s-vermilion);
+    border-color: var(--s-vermilion);
+
+    button {
+      color: #f6ecd2;
+    }
+  }
+
+  .an-kind {
+    font: 400 14px/1 var(--f-fell-sc);
+    letter-spacing: 1px;
+    color: #2b4a8b;
+    background: #f1e6cb;
+    border: 1px solid var(--s-ink);
+  }
+
+  .an-tools button {
+    color: var(--s-ink);
+    background: #f1e6cb;
+    border: 1px solid var(--s-ink);
+
+    &:hover {
+      color: var(--s-vermilion);
+    }
+  }
+
+  .an-info {
+    padding: 6px 6px 4px;
+
+    h3 {
+      font: 400 20px/1.15 var(--f-fell);
+      color: var(--s-ink);
+    }
+  }
+
+  .an-desc {
+    font-size: 16px;
+    color: var(--s-faded);
+  }
+
+  .an-edit {
+    @include s-field;
+
+    font-size: 16px;
+  }
+
+  .an-meta {
+    font: 400 14px/1.2 var(--f-fell-sc);
+    letter-spacing: 1px;
+    color: var(--s-faded);
+
+    strong {
+      color: var(--s-vermilion);
+    }
+  }
+
+  .an-modal-backdrop {
+    @include s-backdrop;
+  }
+
+  .an-modal {
+    @include s-modal(440px);
+
+    &.is-tags {
+      width: 380px;
+    }
+
+    &.is-tags button {
+      @include s-btn;
+    }
+
+    &.is-tags .is-accent {
+      @include s-btn-primary;
+    }
+  }
+
+  .an-modal-close {
+    @include s-tool;
+  }
+
+  .an-modal-save {
+    @include s-btn;
+    @include s-btn-primary;
+  }
+}

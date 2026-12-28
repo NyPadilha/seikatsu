@@ -1,13 +1,4 @@
-import {
-	ArrowDownRight,
-	ArrowUpRight,
-	ChevronLeft,
-	ChevronRight,
-	FileUp,
-	ListChecks,
-	Settings,
-	X,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, FileUp, Search, Settings, X } from "lucide-react";
 import type React from "react";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
@@ -80,6 +71,10 @@ export type AssetsView =
 // how many search results the Paper List shows at once
 const PAPER_RESULTS = 50;
 
+const MONTH_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
 const Assets: React.FC<{ view: AssetsView }> = ({ view }) => {
 	const copy = { ...COPY.invAssets, trades: COPY.trades };
 	const [assets, setAssets] = useState<AssetWithPaper[]>([]);
@@ -95,6 +90,7 @@ const Assets: React.FC<{ view: AssetsView }> = ({ view }) => {
 	const [showAddEarning, setShowAddEarning] = useState(false);
 	const [earningsMonth, setEarningsMonth] = useState(toYYYYMM(new Date()));
 	const [tickerTargets, setTickerTargets] = useState<Record<string, number>>(loadTickerTargets);
+	const [loaded, setLoaded] = useState(false);
 
 	const fetchAll = async () => {
 		const [a, t, p, accs, e] = await Promise.all([
@@ -109,6 +105,7 @@ const Assets: React.FC<{ view: AssetsView }> = ({ view }) => {
 		setPapers(p);
 		setEarnings(e);
 		setInvestmentAccounts(accs.filter((a) => a.type === "investment"));
+		setLoaded(true);
 		// fetch prices for current assets
 		if (a.length > 0) {
 			const token = getBrapiToken();
@@ -199,6 +196,23 @@ const Assets: React.FC<{ view: AssetsView }> = ({ view }) => {
 		: [];
 	const shownPapers = foundPapers.slice(0, PAPER_RESULTS);
 
+	// the trade log, a month to a page (it comes newest first)
+	const tradeMonths = useMemo(() => {
+		const out: { month: string; trades: Trade[]; bought: number; sold: number }[] = [];
+		for (const t of trades) {
+			const month = t.date.slice(0, 7);
+			let g = out[out.length - 1];
+			if (!g || g.month !== month) {
+				g = { month, trades: [], bought: 0, sold: 0 };
+				out.push(g);
+			}
+			g.trades.push(t);
+			if (t.quantity > 0) g.bought += t.total_cents;
+			else g.sold += t.total_cents;
+		}
+		return out;
+	}, [trades]);
+
 	return (
 		<main id="assets">
 			{showBrokerageModal && (
@@ -209,12 +223,7 @@ const Assets: React.FC<{ view: AssetsView }> = ({ view }) => {
 					onClose={() => setShowBrokerageModal(false)}
 				/>
 			)}
-			{showAddPaper && (
-				<AddPaperModal
-					onAdd={fetchAll}
-					onClose={() => setShowAddPaper(false)}
-				/>
-			)}
+			{showAddPaper && <AddPaperModal onAdd={fetchAll} onClose={() => setShowAddPaper(false)} />}
 			{showAddEarning && (
 				<AddEarningModal
 					accounts={investmentAccounts}
@@ -225,49 +234,46 @@ const Assets: React.FC<{ view: AssetsView }> = ({ view }) => {
 
 			{/* ── stock actions: brokerage notes and live prices ── */}
 			{(view === "assets" || view === "trades") && (
-				<div className="as-nav">
-					<div className="as-nav-left">
-						<button type="button" onClick={() => setShowBrokerageModal(true)}>
-							<FileUp size={13} /> Upload Note
-						</button>
-						{noToken && (
-							<Link to="/settings" className="as-token-hint">
-								<Settings size={13} /> Add brapi token for live prices
-							</Link>
-						)}
-					</div>
-					<span className="as-portfolio">
-						Assets Value: <strong>{centsToBrl(totalValue)}</strong>
+				<div className="iv-bar as-nav">
+					<span className="iv-sum">
+						Assets value <strong>{centsToBrl(totalValue)}</strong>
 					</span>
+					{noToken && (
+						<Link to="/settings" className="as-token-hint">
+							<Settings size={14} /> Add a brapi token for live prices
+						</Link>
+					)}
+					<button type="button" className="iv-btn" onClick={() => setShowBrokerageModal(true)}>
+						<FileUp size={14} /> Upload note
+					</button>
 				</div>
 			)}
 
-			{/* ── assets view ── */}
+			{/* ── assets view: each category a column of its holdings ── */}
 			{view === "assets" && (
 				<div className="as-content">
-					{Object.keys(grouped).length === 0 && (
-						<div className="as-empty">
-							No assets yet. Import a brokerage note to get started.
-						</div>
+					{!loaded && <div className="iv-empty">Reading the holdings…</div>}
+					{loaded && Object.keys(grouped).length === 0 && (
+						<div className="iv-empty">No assets yet. Import a brokerage note to get started.</div>
 					)}
-					{CATEGORIES.filter((c) => grouped[c]).map((cat) => (
-						<section key={cat} className="as-category">
-							<div className="as-category-head">
-								<h2>
-									{cat}
-								</h2>
-								<span>
-									{centsToBrl(
-										grouped[cat].reduce((s, a) => {
-											const price = prices[a.ticker] ?? a.avg_price_cents;
-											return s + price * a.quantity;
-										}, 0),
-									)}
-								</span>
-							</div>
-							<div className="as-grid">
+					<div className="as-board">
+						{CATEGORIES.filter((c) => grouped[c]).map((cat) => (
+							<section key={cat} className="iv-panel as-category">
+								<header className="as-category-head">
+									<h2 className="iv-heading">{cat}</h2>
+									<strong>
+										{centsToBrl(
+											grouped[cat].reduce((s, a) => {
+												const price = prices[a.ticker] ?? a.avg_price_cents;
+												return s + price * a.quantity;
+											}, 0),
+										)}
+									</strong>
+									<em>{plural(grouped[cat].length, "holding", "holdings")}</em>
+								</header>
 								{grouped[cat].map((asset) => {
 									const currentPrice = prices[asset.ticker] ?? 0;
+									const hasPrice = currentPrice > 0;
 									const marketValue = currentPrice * asset.quantity;
 									const costBasis = asset.avg_price_cents * asset.quantity;
 									const profit = marketValue - costBasis;
@@ -276,50 +282,45 @@ const Assets: React.FC<{ view: AssetsView }> = ({ view }) => {
 									return (
 										<article
 											key={asset.ticker}
-											className={`as-card ${isPositive ? "is-up" : "is-down"}`}
+											className={`as-holding ${hasPrice ? (isPositive ? "is-up" : "is-down") : "is-unpriced"}`}
 										>
-											<div className="as-card-top">
-												<h3>{asset.ticker}</h3>
-												{isPositive ? (
-													<ArrowUpRight size={15} />
-												) : (
-													<ArrowDownRight size={15} />
-												)}
+											<div className="as-holding-top">
+												<h3>
+													<i />
+													{asset.ticker}
+												</h3>
+												<strong>{hasPrice ? centsToBrl(marketValue) : "—"}</strong>
 											</div>
-											<p className="as-name">{asset.name}</p>
-											<p className="as-sector">
-												{asset.sub_category || asset.sector}
-											</p>
-											<div className="as-stats">
-												<div>
-													<span>Qty</span>
-													<strong>{asset.quantity}</strong>
-												</div>
-												<div>
-													<span>Avg</span>
-													<strong>{centsToBrl(asset.avg_price_cents)}</strong>
-												</div>
-												<div>
-													<span>Price</span>
-													<strong>
-														{currentPrice > 0 ? centsToBrl(currentPrice) : "—"}
-													</strong>
-												</div>
-											</div>
-											<div className="as-values">
-												<strong>{centsToBrl(marketValue)}</strong>
-												<span>
-													{isPositive ? "+" : ""}
-													{centsToBrl(profit)} (
-													{profitPct(costBasis, marketValue)}%)
+											<div className="as-holding-mid">
+												<span className="as-name">{asset.name}</span>
+												<span className="as-profit">
+													{hasPrice ? (
+														<>
+															{isPositive ? "+" : ""}
+															{centsToBrl(profit)} ({profitPct(costBasis, marketValue)}%)
+														</>
+													) : (
+														"no live price"
+													)}
 												</span>
 											</div>
+											<div className="as-stats">
+												<span>
+													{asset.quantity} <em>at</em> {centsToBrl(asset.avg_price_cents)} <em>average</em>
+												</span>
+												<span>
+													<em>now</em> {hasPrice ? centsToBrl(currentPrice) : "—"}
+												</span>
+											</div>
+											{(asset.sub_category || asset.sector) && (
+												<p className="as-sector">{asset.sub_category || asset.sector}</p>
+											)}
 										</article>
 									);
 								})}
-							</div>
-						</section>
-					))}
+							</section>
+						))}
+					</div>
 
 					{/* ── reallocation table ── */}
 					{assets.length > 0 &&
@@ -341,6 +342,7 @@ const Assets: React.FC<{ view: AssetsView }> = ({ view }) => {
 									min="0"
 									max="100"
 									defaultValue={value}
+									aria-label={`${key === CASH_KEY ? "Cash" : key} target %`}
 									onBlur={(e) => saveTarget(key, e.target.value)}
 									onKeyDown={(e) => {
 										if (e.key === "Enter") (e.target as HTMLInputElement).blur();
@@ -349,33 +351,26 @@ const Assets: React.FC<{ view: AssetsView }> = ({ view }) => {
 							);
 
 							return (
-								<section className="as-realloc">
-									<div className="as-realloc-head">
-										<div>
-											<h2>
-												<ListChecks size={15} />
-												Reallocation Table
-											</h2>
-										</div>
-										<span
-											className={`as-target ${Math.abs(targetTotal - 100) < 0.05 ? "is-ok" : "is-off"}`}
-										>
-											Target: <strong>{targetTotal.toFixed(1)}%</strong>
+								<section className="iv-panel as-realloc">
+									<header className="as-realloc-head">
+										<h2 className="iv-heading">Reallocation</h2>
+										<span className={`iv-badge ${Math.abs(targetTotal - 100) < 0.05 ? "is-ok" : "is-under"}`}>
+											Target {targetTotal.toFixed(1)}%
 										</span>
-									</div>
-									<table>
+									</header>
+									<table className="iv-table">
 										<thead>
 											<tr>
 												<th>Ticker</th>
 												<th className="num">Qty</th>
 												<th className="num">Avg</th>
 												<th className="num">Price</th>
-												<th className="num">Target %</th>
+												<th className="mid">Target %</th>
 												<th className="num">Actual %</th>
-												<th className="num">Ideal Value</th>
+												<th className="num">Ideal value</th>
 												<th className="num">Difference</th>
 												<th className="num">% Δ</th>
-										<th className="num">Δ Qty</th>
+												<th className="num">Δ Qty</th>
 											</tr>
 										</thead>
 										<tbody>
@@ -383,35 +378,23 @@ const Assets: React.FC<{ view: AssetsView }> = ({ view }) => {
 												const currentPrice = prices[asset.ticker] ?? 0;
 												const marketValue = currentPrice * asset.quantity;
 												const targetPct = tickerTargets[asset.ticker] ?? 0;
-												const actualPct =
-													planTotal > 0 ? (marketValue / planTotal) * 100 : 0;
+												const actualPct = planTotal > 0 ? (marketValue / planTotal) * 100 : 0;
 												const idealValue = (targetPct / 100) * planTotal;
 												const diff = idealValue - marketValue;
-												const deltaPct =
-													marketValue > 0 ? (diff / marketValue) * 100 : 0;
+												const deltaPct = marketValue > 0 ? (diff / marketValue) * 100 : 0;
 												// shares to buy (+) or sell (-) to land on the target
 												const deltaQty =
-													currentPrice > 0
-														? Math.round(idealValue / currentPrice) - asset.quantity
-														: null;
+													currentPrice > 0 ? Math.round(idealValue / currentPrice) - asset.quantity : null;
 
 												return (
 													<tr key={asset.ticker}>
-														<td className="as-ticker">{asset.ticker}</td>
+														<td className="iv-label">{asset.ticker}</td>
 														<td className="num">{asset.quantity}</td>
-														<td className="num">
-															{centsToBrl(asset.avg_price_cents)}
-														</td>
-														<td className="num">
-															{currentPrice > 0 ? centsToBrl(currentPrice) : "—"}
-														</td>
-														<td className="num is-input">
-															{targetInput(asset.ticker, targetPct)}
-														</td>
+														<td className="num is-quiet">{centsToBrl(asset.avg_price_cents)}</td>
+														<td className="num">{currentPrice > 0 ? centsToBrl(currentPrice) : "—"}</td>
+														<td className="mid">{targetInput(asset.ticker, targetPct)}</td>
 														<td className="num">{actualPct.toFixed(1)}%</td>
-														<td className="num is-strong">
-															{centsToBrl(idealValue)}
-														</td>
+														<td className="num is-strong">{centsToBrl(idealValue)}</td>
 														<td className={`num ${tone(diff)}`}>
 															{diff >= 0 ? "+" : ""}
 															{centsToBrl(diff)}
@@ -421,11 +404,11 @@ const Assets: React.FC<{ view: AssetsView }> = ({ view }) => {
 															{deltaPct.toFixed(1)}%
 														</td>
 														{deltaQty === null ? (
-															<td className="num">—</td>
+															<td className="num is-quiet">—</td>
 														) : deltaQty === 0 ? (
-															<td className="num">OK</td>
+															<td className="num as-ok">in place</td>
 														) : (
-															<td className={`num is-strong ${tone(deltaQty)}`}>
+															<td className={`num as-move ${tone(deltaQty)}`}>
 																{deltaQty > 0 ? "buy " : "sell "}
 																{Math.abs(deltaQty)}
 															</td>
@@ -436,29 +419,22 @@ const Assets: React.FC<{ view: AssetsView }> = ({ view }) => {
 											{cashInAccounts > 0 &&
 												(() => {
 													const targetPct = tickerTargets[CASH_KEY] ?? 0;
-													const actualPct =
-														planTotal > 0
-															? (cashInAccounts / planTotal) * 100
-															: 0;
+													const actualPct = planTotal > 0 ? (cashInAccounts / planTotal) * 100 : 0;
 													const idealValue = (targetPct / 100) * planTotal;
 													const diff = idealValue - cashInAccounts;
 													const deltaPct = (diff / cashInAccounts) * 100;
 
 													return (
 														<tr key={CASH_KEY} className="is-cash">
-															<td className="as-ticker">
-																Cash <em>({centsToBrl(cashInAccounts)})</em>
+															<td className="iv-label">
+																Cash <em>{centsToBrl(cashInAccounts)}</em>
 															</td>
-															<td className="num">—</td>
-															<td className="num">—</td>
-															<td className="num">—</td>
-															<td className="num is-input">
-																{targetInput(CASH_KEY, targetPct)}
-															</td>
+															<td className="num is-quiet">—</td>
+															<td className="num is-quiet">—</td>
+															<td className="num is-quiet">—</td>
+															<td className="mid">{targetInput(CASH_KEY, targetPct)}</td>
 															<td className="num">{actualPct.toFixed(1)}%</td>
-															<td className="num is-strong">
-																{centsToBrl(idealValue)}
-															</td>
+															<td className="num is-strong">{centsToBrl(idealValue)}</td>
 															<td className={`num ${tone(diff)}`}>
 																{diff >= 0 ? "+" : ""}
 																{centsToBrl(diff)}
@@ -467,7 +443,7 @@ const Assets: React.FC<{ view: AssetsView }> = ({ view }) => {
 																{deltaPct >= 0 ? "+" : ""}
 																{deltaPct.toFixed(1)}%
 															</td>
-															<td className="num">—</td>
+															<td className="num is-quiet">—</td>
 														</tr>
 													);
 												})()}
@@ -479,94 +455,94 @@ const Assets: React.FC<{ view: AssetsView }> = ({ view }) => {
 				</div>
 			)}
 
-			{/* ── trades view ── */}
+			{/* ── trades view: the log, a month at a time ── */}
 			{view === "trades" && (
-				<div className="tl-content">
-					<div className="tl-head">
-						<div className="tl-title">
-							<h1>Trades Log</h1>
-						</div>
-						<div className="tl-actions">
-							<span className="tl-count">
-								{copy.trades.filtered(trades.length)}
-							</span>
-						</div>
-					</div>
-
-					<section className="tl-card">
-						<table>
-							<thead>
-								<tr>
-									<th>Date</th>
-									<th>Ticker</th>
-									<th className="is-center">Qty</th>
-									<th className="is-right">Price</th>
-									<th className="is-right">Total</th>
-									<th className="is-right">Fees</th>
-									<th className="is-right">IRRF</th>
-									<th className="is-center">Broker</th>
-									<th />
+				<section className="iv-panel tl-ledger">
+					<header className="tl-head">
+						<h2 className="iv-heading">The trade log</h2>
+						<span className="tl-count">{copy.trades.filtered(trades.length)}</span>
+					</header>
+					<table className="iv-table tl-table">
+						<thead>
+							<tr>
+								<th className="tl-day">Day</th>
+								<th>Ticker</th>
+								<th className="num">Qty</th>
+								<th className="num">Price</th>
+								<th className="num">Total</th>
+								<th className="num">Fees</th>
+								<th className="num">IRRF</th>
+								<th className="mid">Broker</th>
+								<th className="iv-tools" />
+							</tr>
+						</thead>
+						{tradeMonths.map((g) => (
+							<tbody key={g.month}>
+								<tr className="tl-month">
+									<td colSpan={9}>
+										<span>{formatMonthLong(g.month)}</span>
+										<em>
+											{plural(g.trades.length, "trade", "trades")}
+											{g.bought > 0 && (
+												<>
+													{" · bought "}
+													<b className="is-positive">{centsToBrl(g.bought)}</b>
+												</>
+											)}
+											{g.sold > 0 && (
+												<>
+													{" · sold "}
+													<b className="is-negative">{centsToBrl(g.sold)}</b>
+												</>
+											)}
+										</em>
+									</td>
 								</tr>
-							</thead>
-							<tbody>
-								{trades.map((t) => (
-									<tr key={t.id} className={t.quantity > 0 ? "" : "is-sell"}>
-										<td className="is-date">
-											{t.date.slice(8)}/{t.date.slice(5, 7)}/
-											{t.date.slice(0, 4)}
+								{g.trades.map((t) => (
+									<tr key={t.id} className={t.quantity > 0 ? "is-buy" : "is-sell"}>
+										<td className="tl-day">{t.date.slice(8)}</td>
+										<td className="iv-label">
+											<i />
+											{t.ticker}
 										</td>
-										<td className="is-ticker">{t.ticker}</td>
-										<td
-											className={`is-center ${t.quantity > 0 ? "is-buy" : "is-sellqty"}`}
-										>
-											{t.quantity > 0 ? `+${t.quantity}` : t.quantity}
-										</td>
-										<td className="is-right">{centsToBrl(t.price_cents)}</td>
-										<td className="is-right is-total">
-											{centsToBrl(t.total_cents)}
-										</td>
-										<td className="is-right is-muted">
-											{t.fees_cents > 0 ? centsToBrl(t.fees_cents) : "—"}
-										</td>
-										<td className="is-right is-muted">
-											{t.irrf_cents > 0 ? centsToBrl(t.irrf_cents) : "—"}
-										</td>
-										<td className="is-center is-muted">{t.broker}</td>
-										<td className="is-del">
+										<td className="num tl-qty">{t.quantity > 0 ? `+${t.quantity}` : `−${-t.quantity}`}</td>
+										<td className="num">{centsToBrl(t.price_cents)}</td>
+										<td className="num is-strong">{centsToBrl(t.total_cents)}</td>
+										<td className="num is-quiet">{t.fees_cents > 0 ? centsToBrl(t.fees_cents) : "—"}</td>
+										<td className="num is-quiet">{t.irrf_cents > 0 ? centsToBrl(t.irrf_cents) : "—"}</td>
+										<td className="mid is-quiet">{t.broker}</td>
+										<td className="iv-tools">
 											<button
 												type="button"
 												onClick={() => handleDeleteTrade(t.id)}
 												aria-label={`Delete trade ${t.ticker}`}
 											>
-												<X size={12} />
+												<X size={14} />
 											</button>
 										</td>
 									</tr>
 								))}
-								{trades.length === 0 && (
-									<tr>
-										<td colSpan={9} className="is-empty">
-											No trades to show.
-										</td>
-									</tr>
-								)}
 							</tbody>
-						</table>
-					</section>
-				</div>
+						))}
+						{trades.length === 0 && (
+							<tbody>
+								<tr>
+									<td colSpan={9} className="is-empty">
+										{loaded ? "No trades yet. Import a brokerage note to begin the log." : "Reading the trade log…"}
+									</td>
+								</tr>
+							</tbody>
+						)}
+					</table>
+				</section>
 			)}
 
-			{/* ── papers view ── */}
+			{/* ── papers view: the register of tickers ── */}
 			{view === "papers" && (
 				<div className="pp-content">
-					<div className="pp-head">
-						<button
-							type="button"
-							className="pp-add"
-							onClick={() => setShowAddPaper(true)}
-						>
-							+ Add Paper
-							</button>
+					<header className="pp-head">
+						<label className="pp-find">
+							<Search size={18} />
 							<input
 								type="search"
 								className="pp-search"
@@ -575,42 +551,44 @@ const Assets: React.FC<{ view: AssetsView }> = ({ view }) => {
 								onChange={(e) => setPaperQuery(e.target.value)}
 								autoFocus
 							/>
-							<span className="pp-count">
-							{copy.papers.count(papers.length)}
-						</span>
-					</div>
+						</label>
+						<span className="pp-count">{loaded ? copy.papers.count(papers.length) : "counting…"}</span>
+						<button type="button" className="iv-btn" onClick={() => setShowAddPaper(true)}>
+							+ Add paper
+						</button>
+					</header>
 
-					<section className="pp-card">
-						<table>
+					<section className="iv-panel pp-register">
+						<table className="iv-table">
 							<thead>
 								<tr>
 									<th>Ticker</th>
 									<th>Name</th>
 									<th>Category</th>
 									<th>Sector</th>
-									<th>Sub Category</th>
-									<th />
+									<th>Sub category</th>
+									<th className="iv-tools" />
 								</tr>
 							</thead>
 							<tbody>
 								{shownPapers.map((p) => (
 									<tr key={p.ticker}>
-										<td className="is-ticker">{p.ticker}</td>
-										<td className="is-name">{p.name}</td>
-										<td className="is-category">{p.category}</td>
-										<td>
+										<td className="iv-label">{p.ticker}</td>
+										<td className="pp-name">{p.name}</td>
+										<td className="pp-category">{p.category}</td>
+										<td className="pp-edit">
 											<input
 												type="text"
 												defaultValue={p.sector}
-												onBlur={(e) =>
-													updatePaper(p.ticker, { sector: e.target.value })
-												}
+												aria-label={`${p.ticker} sector`}
+												onBlur={(e) => updatePaper(p.ticker, { sector: e.target.value })}
 											/>
 										</td>
-										<td>
+										<td className="pp-edit">
 											<input
 												type="text"
 												defaultValue={p.sub_category}
+												aria-label={`${p.ticker} sub category`}
 												onBlur={(e) =>
 													updatePaper(p.ticker, {
 														sub_category: e.target.value,
@@ -618,13 +596,13 @@ const Assets: React.FC<{ view: AssetsView }> = ({ view }) => {
 												}
 											/>
 										</td>
-										<td className="is-del">
+										<td className="iv-tools">
 											<button
 												type="button"
 												onClick={() => handleDeletePaper(p.ticker)}
 												aria-label={`Delete ${p.ticker}`}
 											>
-												<X size={12} />
+												<X size={14} />
 											</button>
 										</td>
 									</tr>
@@ -641,8 +619,7 @@ const Assets: React.FC<{ view: AssetsView }> = ({ view }) => {
 								{foundPapers.length > shownPapers.length && (
 									<tr>
 										<td colSpan={6} className="is-empty">
-											Showing {shownPapers.length} of {foundPapers.length}: type more to
-											narrow it down.
+											Showing {shownPapers.length} of {foundPapers.length}: type more to narrow it down.
 										</td>
 									</tr>
 								)}
@@ -652,92 +629,96 @@ const Assets: React.FC<{ view: AssetsView }> = ({ view }) => {
 				</div>
 			)}
 
-			{/* ── earnings view ── */}
+			{/* ── earnings view: a year of months, and the one chosen ── */}
 			{view === "earnings" &&
 				(() => {
-					const filteredEarnings = earnings.filter(
-						(e) => e.date.slice(0, 7) === earningsMonth,
-					);
-					const earningsTotal = filteredEarnings.reduce(
-						(s, e) => s + e.total_cents,
-						0,
-					);
+					const filteredEarnings = earnings.filter((e) => e.date.slice(0, 7) === earningsMonth);
+					const earningsTotal = filteredEarnings.reduce((s, e) => s + e.total_cents, 0);
+					const year = earningsMonth.slice(0, 4);
+					const yearMonths = MONTH_SHORT.map((label, i) => {
+						const ym = `${year}-${String(i + 1).padStart(2, "0")}`;
+						const sum = earnings.filter((e) => e.date.startsWith(ym)).reduce((s, e) => s + e.total_cents, 0);
+						return { ym, label, sum };
+					});
+					const yearTotal = yearMonths.reduce((s, m) => s + m.sum, 0);
 					return (
 						<div className="ea-content">
-							<div className="ea-head">
-								<span className="ea-total">
-									{copy.earningsTotal}
-									<strong>{centsToBrl(earningsTotal)}</strong>
-								</span>
+							<header className="ea-head">
 								<div className="ea-month">
 									<button
 										type="button"
 										onClick={() => setEarningsMonth(prevMonth(earningsMonth))}
 										aria-label="Previous month"
 									>
-										<ChevronLeft size={14} />
+										<ChevronLeft size={20} />
 									</button>
-									<span>{formatMonthLong(earningsMonth)}</span>
+									<h2>{formatMonthLong(earningsMonth)}</h2>
 									<button
 										type="button"
-										onClick={() =>
-											setEarningsMonth(nextEarningsMonth(earningsMonth))
-										}
+										onClick={() => setEarningsMonth(nextEarningsMonth(earningsMonth))}
 										aria-label="Next month"
 									>
-										<ChevronRight size={14} />
+										<ChevronRight size={20} />
 									</button>
 								</div>
-								<button
-									type="button"
-									className="ea-add"
-									onClick={() => setShowAddEarning(true)}
-								>
-									+ Add Earning
+								<span className="ea-total">
+									{copy.earningsTotal} <strong>{centsToBrl(earningsTotal)}</strong>
+								</span>
+								<button type="button" className="iv-btn is-primary" onClick={() => setShowAddEarning(true)}>
+									+ Add earning
 								</button>
-							</div>
+							</header>
 
-							<section className="ea-card">
-								<table>
+							<nav className="ea-year" aria-label={`Earnings in ${year}`}>
+								{yearMonths.map((m) => (
+									<button
+										key={m.ym}
+										type="button"
+										className={`ea-ym${m.ym === earningsMonth ? " is-active" : ""}${m.sum > 0 ? " has-some" : ""}`}
+										onClick={() => setEarningsMonth(m.ym)}
+									>
+										<span>{m.label}</span>
+										<em>{m.sum > 0 ? centsToBrl(m.sum) : "—"}</em>
+									</button>
+								))}
+								<span className="ea-year-total">
+									{year} <strong>{centsToBrl(yearTotal)}</strong>
+								</span>
+							</nav>
+
+							<section className="iv-panel ea-ledger">
+								<table className="iv-table">
 									<thead>
 										<tr>
 											<th>Date</th>
 											<th>Ticker</th>
-											<th className="is-center">Type</th>
-											<th className="is-center">Qty</th>
-											<th className="is-right">Per Share</th>
-											<th className="is-right">Total</th>
-											<th className="is-center">Broker</th>
-											<th />
+											<th className="mid">Type</th>
+											<th className="num">Qty</th>
+											<th className="num">Per share</th>
+											<th className="num">Total</th>
+											<th className="mid">Broker</th>
+											<th className="iv-tools" />
 										</tr>
 									</thead>
 									<tbody>
 										{filteredEarnings.map((e) => (
 											<tr key={e.id}>
-												<td className="is-date">{formatDate(e.date)}</td>
-												<td className="is-ticker">{e.ticker}</td>
-												<td className="is-center">
-													<i
-														className={`ea-type ${e.type.toLowerCase().replace(" ", "-")}`}
-													>
-														{e.type}
-													</i>
+												<td className="is-quiet">{formatDate(e.date)}</td>
+												<td className="iv-label">{e.ticker}</td>
+												<td className="mid">
+													<i className={`ea-type ${e.type.toLowerCase().replace(" ", "-")}`}>{e.type}</i>
 												</td>
-												<td className="is-center is-qty">{e.quantity}</td>
-												<td className="is-right is-per">
-													{centsToBrl(e.price_cents)}
-												</td>
-												<td className="is-right is-total">
-													{centsToBrl(e.total_cents)}
-												</td>
-												<td className="is-center is-muted">{e.broker}</td>
-												<td className="is-del">
+												<td className="num">{e.quantity}</td>
+												<td className="num is-quiet">{centsToBrl(e.price_cents)}</td>
+												<td className="num is-positive">{centsToBrl(e.total_cents)}</td>
+												<td className="mid is-quiet">{e.broker}</td>
+												<td className="iv-tools">
 													<button
 														type="button"
 														onClick={() => handleDeleteEarning(e)}
 														aria-label={`Delete earning ${e.ticker}`}
 													>
-														<X size={12} />
+														<X size={14} />
 													</button>
 												</td>
 											</tr>
@@ -745,7 +726,7 @@ const Assets: React.FC<{ view: AssetsView }> = ({ view }) => {
 										{filteredEarnings.length === 0 && (
 											<tr>
 												<td colSpan={8} className="is-empty">
-													No earnings for {formatMonthLong(earningsMonth)}.
+													{loaded ? `No earnings in ${formatMonthLong(earningsMonth)}.` : "Reading the earnings…"}
 												</td>
 											</tr>
 										)}

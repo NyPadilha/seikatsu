@@ -1,6 +1,6 @@
 /** biome-ignore-all lint/a11y/noStaticElementInteractions: backdrop click closes the modal */
 /** biome-ignore-all lint/a11y/useKeyWithClickEvents: backdrop click closes the modal */
-import { Clapperboard, X } from "lucide-react";
+import { X } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
 import { createMedia } from "../../services/db/anime";
@@ -51,13 +51,10 @@ const AddMediaModal: React.FC<AddMediaModalProps> = ({ onAdd, close }) => {
 	return (
 		<div className="an-modal-backdrop" onClick={close}>
 			<div className="an-modal" onClick={(e) => e.stopPropagation()}>
-				<button type="button" className="an-modal-close" onClick={close}>
+				<button type="button" className="an-modal-close" onClick={close} aria-label="Close">
 					<X size={14} />
 				</button>
-				<h2 className="an-modal-title">
-					<Clapperboard size={15} />
-					Add Series / Movie
-				</h2>
+				<h2>Add a series or movie</h2>
 
 				<label>
 					<span>Title</span>
@@ -109,8 +106,8 @@ const AddMediaModal: React.FC<AddMediaModalProps> = ({ onAdd, close }) => {
 				)}
 
 				{mode === "weekly" && (
-				<label>
-				<span>Episodes to watch</span>
+					<label>
+						<span>Episodes to watch</span>
 						<input
 							type="number"
 							min="0"
@@ -146,7 +143,7 @@ const AddMediaModal: React.FC<AddMediaModalProps> = ({ onAdd, close }) => {
 					onClick={handleSave}
 					disabled={!title.trim() || saving}
 				>
-					Add to Watchlist
+					Add to watchlist
 				</button>
 			</div>
 		</div>

@@ -7,15 +7,14 @@ import BookReadingCalendar from "../components/books/BookReadingCalendar";
 import BooksHeader from "../components/books/BooksHeader";
 import { sortBooks } from "../services/bookListSorter";
 import { getAllBooks } from "../services/db/books";
-import { icon } from "../services/icons";
 import { COPY } from "../services/copy";
 import type { Book } from "../types/IBooks";
 
 const STATUS_FILTERS: { value: string; label: string }[] = [
 	{ value: "reading", label: "Reading" },
-	{ value: "want-to-read", label: "Want-To-Read" },
+	{ value: "want-to-read", label: "Want to read" },
 	{ value: "read", label: "Read" },
-	{ value: "on-hold", label: "On-Hold" },
+	{ value: "on-hold", label: "On hold" },
 	{ value: "dropped", label: "Dropped" },
 ];
 
@@ -71,10 +70,7 @@ const Books: React.FC = () => {
 	};
 
 	return (
-		<main
-			id="books-v2"
-			style={{ "--chevron": `url("${icon("chevron")}")` } as React.CSSProperties}
-		>
+		<main id="books-v2">
 			<BooksHeader
 				yearCount={booksCount}
 				monthCount={monthCount}
@@ -129,7 +125,7 @@ const Books: React.FC = () => {
 											setStatusFilter(null);
 										}}
 									>
-										This Year
+										This year
 									</button>
 									<button
 										type="button"
@@ -139,7 +135,7 @@ const Books: React.FC = () => {
 											setStatusFilter(null);
 										}}
 									>
-										This Month
+										This month
 									</button>
 								</div>
 							</div>
@@ -162,7 +158,7 @@ const Books: React.FC = () => {
 									<th>Author</th>
 									<th>Status</th>
 									<th>Rating</th>
-									<th className="center">Read Times</th>
+									<th className="center">Times read</th>
 									<th />
 								</tr>
 							</thead>

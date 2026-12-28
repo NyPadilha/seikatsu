@@ -1,4 +1,3 @@
-import { Repeat } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
 import {
@@ -110,10 +109,9 @@ const RecurringPending: React.FC<RecurringPendingProps> = ({
 	if (pending.length === 0) return null;
 
 	return (
-		<section className="dy-card dy-pending">
+		<section className="dy-panel dy-pending">
 			<div className="dy-pending-head">
-				<Repeat size={12} />
-				Recurring — confirm for this month ({pending.length})
+				Recurring: confirm for this month ({pending.length})
 			</div>
 			{pending.map((rule) => (
 				<Row

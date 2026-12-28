@@ -1,6 +1,6 @@
 /** biome-ignore-all lint/a11y/noStaticElementInteractions: backdrop click closes the modal */
 /** biome-ignore-all lint/a11y/useKeyWithClickEvents: backdrop click closes the modal */
-import { Pause, Play, Plus, Repeat, X } from "lucide-react";
+import { Pause, Play, X } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
 import { groupCategories } from "../../services/categories";
@@ -95,13 +95,10 @@ const RecurringModal: React.FC<RecurringModalProps> = ({
 	return (
 		<div className="dy-modal-backdrop" onClick={onClose}>
 			<div className="dy-modal is-large" onClick={(e) => e.stopPropagation()}>
-				<button type="button" className="dy-modal-close" onClick={onClose}>
+				<button type="button" className="dy-modal-close" onClick={onClose} aria-label="Close">
 					<X size={14} />
 				</button>
-				<h2 className="dy-modal-title">
-					<Repeat size={15} />
-					Recurring Transactions
-				</h2>
+				<h2 className="dy-modal-title">Recurring entries</h2>
 
 				{rules.length > 0 && (
 					<div className="dy-rec-list">
@@ -232,8 +229,7 @@ const RecurringModal: React.FC<RecurringModalProps> = ({
 				</label>
 				{error && <p className="dy-rec-error">{error}</p>}
 				<button type="button" className="dy-modal-save" onClick={handleCreate}>
-					<Plus size={13} />
-					Add Recurring
+					Add recurring entry
 				</button>
 			</div>
 		</div>

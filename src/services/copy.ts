@@ -2,45 +2,10 @@ import { WEEKDAYS } from "./dates";
 
 // Every label and title the pages show, in one place.
 
-export type PortalKey =
-	| "anime"
-	| "books"
-	| "finance"
-	| "investments"
-	| "travels"
-	| "training"
-	| "goals"
-	| "health";
-
 const plural = (n: number, one: string, many: string) =>
 	`${n} ${n === 1 ? one : many}`;
 
 export const COPY = {
-	brand: "Seikatsu",
-	yearLabel: "Year",
-	yearValue: (day: number, total: number) => `${day} / ${total}`,
-	income: "Income",
-	expense: "Expenses",
-	balance: "Balance",
-	booksMonth: "Books this month",
-	reading: { title: "Reading", empty: "No book in progress" },
-	portals: {
-		title: "Navigate",
-		anime: (n: number) => `${n} in season`,
-	},
-	horologion: {
-		title: "Daily Planner",
-		list: "Activities",
-		add: "Add Activity",
-		centerTop: "24h",
-		addTitle: "Add Activity",
-		settingsTitle: "Sleep & Fasting",
-	},
-	cycle: {
-		title: "Week Planner",
-		days: WEEKDAYS,
-		tag: (value: string) => (value === "rest" ? "Rest" : value),
-	},
 	goals: {
 		title: "Goals",
 		stats: {
@@ -79,20 +44,13 @@ export const COPY = {
 		season: "Season",
 		days: WEEKDAYS,
 		finished: {
-			title: "Finished Airing",
+			title: "Finished airing",
 			count: (n: number) => String(n),
 		},
 		incoming: {
-			title: "New Season",
+			title: "New season",
 			count: (n: number) => String(n),
 		},
-	},
-	finance: {
-		incomeNote: "Using this month's income:",
-		ideal: { title: "Ideal Allocation" },
-		actual: { title: "This Month" },
-		budget: { title: "Budget Allocation" },
-		yearly: { title: "Income vs Expenses", net: "Net Saved" },
 	},
 	accounts: { desk: "Accounts" },
 	daily: {
@@ -105,9 +63,9 @@ export const COPY = {
 		desk: "Financial Assets",
 		assets: "Assets",
 		liabilities: "Liabilities",
-		netWorth: "Net Worth",
-		land: "Land & Plots",
-		solvency: { title: "No Debts" },
+		netWorth: "Net worth",
+		land: "Land & plots",
+		solvency: { title: "No debts" },
 	},
 	debts: {
 		desk: "Debts",
@@ -120,14 +78,14 @@ export const COPY = {
 	},
 	investments: {
 		desk: "Investments",
-		termsTitle: "Term Targets",
+		termsTitle: "Term targets",
 		termsHint: "Set the term targets to split your cash",
 		cashToInvest: "Cash to invest",
 		chartsTitle: "Charts",
 	},
 	invAssets: {
 		desk: "Assets",
-		earningsTotal: "Total:",
+		earningsTotal: "Received",
 		papers: { count: (n: number) => plural(n, "paper", "papers") },
 	},
 	cashFlow: { period: "Period" },

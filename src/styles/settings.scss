@@ -1,0 +1,565 @@
+@use "kit" as *;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Settings, in both themes: the file everything lives in, the token for live
+// prices, and the calendar the app mirrors itself into.
+// ─────────────────────────────────────────────────────────────────────────────
+
+#settings-v2 {
+  @include page-reset;
+
+  .st-header {
+    @include page-head;
+  }
+
+  .st-stats {
+    display: flex;
+    gap: 44px;
+    padding-bottom: 2px;
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    strong {
+      white-space: nowrap;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+  }
+
+  .st-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .st-column {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+  }
+
+  .st-card {
+    min-width: 0;
+    padding: 22px 28px 24px;
+  }
+
+  .st-card-head {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .st-heading {
+    margin-bottom: 14px;
+  }
+
+  .st-card-head .st-heading {
+    margin-bottom: 0;
+  }
+
+  .st-card-head + .st-lede {
+    margin-top: 14px;
+  }
+
+  .st-lede {
+    max-width: 62ch;
+  }
+
+  .st-path {
+    margin-top: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .st-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .st-link {
+    margin-left: auto;
+    font-style: italic;
+  }
+
+  .st-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    margin-top: 16px;
+
+    input {
+      width: 100%;
+      padding: 8px 10px;
+    }
+  }
+
+  .st-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .st-hint,
+  .st-last {
+    margin-top: 10px;
+    font-style: italic;
+  }
+
+  .st-mirrors {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 7px 0;
+    }
+
+    em {
+      white-space: nowrap;
+    }
+  }
+
+  .st-seal {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+
+    &::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+    }
+  }
+
+  .st-check {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+    cursor: pointer;
+
+    input {
+      appearance: none;
+      display: grid;
+      flex: none;
+      place-content: center;
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      cursor: pointer;
+
+      &::after {
+        content: "";
+        width: 8px;
+        height: 8px;
+        transform: scale(0);
+        transition: transform 0.12s;
+      }
+
+      &:checked::after {
+        transform: scale(1);
+      }
+    }
+  }
+
+  .st-note {
+    margin-top: 16px;
+    font-style: italic;
+  }
+
+  .st-steps {
+    margin: 22px 0 0;
+    padding: 18px 0 0 34px;
+
+    li {
+      padding: 4px 0 4px 6px;
+    }
+
+    strong {
+      font-weight: inherit;
+    }
+  }
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// Cathedral
+// ═════════════════════════════════════════════════════════════════════════════
+
+[data-theme="cathedral"] #settings-v2 {
+  @include c-page;
+
+  .st-header {
+    @include c-head;
+  }
+
+  .st-stats {
+    span {
+      @include c-label;
+    }
+
+    strong {
+      font: 600 30px/1 var(--f-display);
+      color: var(--c-bright);
+    }
+  }
+
+  .st-card {
+    @include c-panel;
+  }
+
+  .st-heading {
+    @include c-heading;
+  }
+
+  .st-lede {
+    color: var(--c-text);
+  }
+
+  // the file's place, cut into the stone
+  .st-path {
+    padding: 9px 12px;
+    font-size: 16px;
+    color: var(--c-muted);
+    background: #111215;
+    border: 1px solid #3a3b40;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+  }
+
+  .st-btn {
+    @include c-btn;
+
+    &.is-primary {
+      @include c-btn-primary;
+    }
+  }
+
+  .st-link {
+    font-size: 17px;
+    color: var(--c-gold);
+    border-bottom: 1px dotted rgba(201, 163, 74, 0.5);
+
+    &:hover {
+      color: var(--c-gold-hi);
+    }
+  }
+
+  .st-field {
+    > span {
+      @include c-label;
+    }
+
+    input {
+      @include c-field;
+
+      font: 400 17px/1.3 var(--f-book);
+    }
+  }
+
+  .st-hint,
+  .st-last {
+    font-size: 16px;
+    color: var(--c-faint);
+  }
+
+  .st-mirrors {
+    border-top: 1px solid var(--c-edge);
+
+    li {
+      border-bottom: 1px solid var(--c-joint);
+    }
+
+    span {
+      color: var(--c-text);
+    }
+
+    em {
+      font-size: 16px;
+      color: var(--c-muted);
+    }
+  }
+
+  // a lamp: lit gold once the calendar is joined
+  .st-seal {
+    @include c-label;
+
+    color: var(--c-faint);
+
+    &::before {
+      border: 1.5px solid var(--c-edge-hi);
+      transform: rotate(45deg);
+    }
+
+    &.is-on {
+      color: var(--c-gold-hi);
+
+      &::before {
+        background: var(--c-gold-hi);
+        border-color: var(--c-gold-hi);
+        box-shadow: 0 0 10px rgba(226, 182, 74, 0.6);
+      }
+    }
+  }
+
+  .st-check {
+    font-size: 17px;
+    color: var(--c-muted);
+
+    input {
+      border: 1.5px solid var(--c-edge-hi);
+      transform: rotate(45deg) scale(0.8);
+
+      &::after {
+        background: var(--c-gold-hi);
+      }
+
+      &:checked {
+        border-color: var(--c-gold);
+      }
+    }
+
+    &:hover {
+      color: var(--c-text);
+
+      input {
+        border-color: var(--c-gold);
+      }
+    }
+  }
+
+  .st-note {
+    font-size: 16px;
+    color: var(--c-muted);
+
+    &.is-ok {
+      color: var(--c-good);
+    }
+
+    &.is-warn {
+      color: var(--c-warn);
+    }
+
+    &.is-wait {
+      color: var(--c-gold-hi);
+    }
+  }
+
+  .st-steps {
+    border-top: 1px solid var(--c-joint);
+    list-style: upper-roman;
+
+    li {
+      font-size: 17px;
+      color: var(--c-muted);
+    }
+
+    li::marker {
+      font: 700 13px/1 var(--f-display);
+      color: var(--c-gold);
+    }
+
+    strong {
+      color: var(--c-text);
+    }
+  }
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// Scriptorium
+// ═════════════════════════════════════════════════════════════════════════════
+
+[data-theme="scriptorium"] #settings-v2 {
+  @include s-page;
+
+  .st-header {
+    @include s-head;
+  }
+
+  .st-stats {
+    span {
+      font: 400 16px/1.2 var(--f-fell-sc);
+      letter-spacing: 2px;
+      color: var(--s-vermilion);
+    }
+
+    strong {
+      font: 400 32px/1 var(--f-fell);
+      color: var(--s-ink);
+    }
+  }
+
+  // no boxes on the page: the sections follow one another, the columns ruled apart
+  .st-columns {
+    gap: 0;
+    padding-top: 8px;
+  }
+
+  .st-column {
+    gap: 34px;
+    padding-right: 44px;
+  }
+
+  .st-card {
+    padding: 0;
+  }
+
+  .st-columns > .st-card {
+    padding-left: 44px;
+    border-left: 1px solid var(--s-red-line);
+  }
+
+  .st-heading {
+    @include s-heading;
+  }
+
+  // the file's place, copied out by hand
+  .st-path {
+    padding: 4px 0 6px;
+    font: italic 400 18px/1.35 var(--f-book);
+    color: var(--s-faded);
+    border-bottom: 1px dotted var(--s-rule);
+  }
+
+  .st-btn {
+    @include s-btn;
+
+    &.is-primary {
+      @include s-btn-primary;
+    }
+  }
+
+  .st-link {
+    font-size: 18px;
+    color: var(--s-vermilion);
+    border-bottom: 1px dotted var(--s-pale-red);
+
+    &:hover {
+      border-bottom-color: var(--s-vermilion);
+    }
+  }
+
+  .st-field {
+    > span {
+      @include s-label;
+    }
+
+    input {
+      @include s-field;
+
+      font: 400 18px/1.3 var(--f-book);
+    }
+  }
+
+  .st-hint,
+  .st-last {
+    font-size: 17px;
+    color: var(--s-faded);
+  }
+
+  .st-mirrors {
+    border-top: 1px solid var(--s-red-line);
+
+    li {
+      border-bottom: 1px dotted var(--s-rule);
+    }
+
+    em {
+      font-size: 17px;
+      color: var(--s-faded);
+    }
+  }
+
+  // a red roundel once the calendar is joined; an empty ring until then
+  .st-seal {
+    @include s-label;
+
+    &::before {
+      border: 1px solid var(--s-faded);
+      border-radius: 50%;
+    }
+
+    &.is-on {
+      color: var(--s-vermilion);
+
+      &::before {
+        background: var(--s-vermilion);
+        border-color: var(--s-vermilion);
+      }
+    }
+  }
+
+  .st-check {
+    font-size: 18px;
+    color: var(--s-ink);
+
+    input {
+      border: 1px solid var(--s-ink);
+      background: rgba(255, 250, 235, 0.5);
+
+      &::after {
+        background: var(--s-vermilion);
+      }
+    }
+
+    &:hover input {
+      border-color: var(--s-vermilion);
+    }
+  }
+
+  .st-note {
+    font-size: 17px;
+    color: var(--s-faded);
+
+    &::before {
+      content: "\261E\00a0";
+      font-family: "Segoe UI Symbol", var(--f-book);
+      font-style: normal;
+      color: var(--s-vermilion);
+    }
+
+    &.is-ok {
+      color: var(--s-verdigris);
+    }
+
+    &.is-warn {
+      color: var(--s-vermilion);
+    }
+
+    &.is-wait {
+      color: var(--s-gold);
+    }
+  }
+
+  .st-steps {
+    border-top: 1px solid var(--s-red-line);
+    list-style: lower-roman;
+
+    li {
+      font-size: 18px;
+      color: var(--s-ink);
+    }
+
+    li::marker {
+      font: 400 18px/1 var(--f-fell);
+      color: var(--s-vermilion);
+    }
+
+    strong {
+      color: var(--s-vermilion);
+    }
+  }
+}

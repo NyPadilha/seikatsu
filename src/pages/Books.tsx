@@ -5,6 +5,8 @@ import BookCalculator from "../components/books/BookCalculator";
 import BookListRow from "../components/books/BookListRow";
 import BookReadingCalendar from "../components/books/BookReadingCalendar";
 import BooksHeader from "../components/books/BooksHeader";
+import { useBox } from "../hooks/useBox";
+import { useStuck } from "../hooks/useStuck";
 import { sortBooks } from "../services/bookListSorter";
 import { getAllBooks } from "../services/db/books";
 import { COPY } from "../services/copy";
@@ -30,6 +32,11 @@ const Books: React.FC = () => {
 	const [thisMonth] = useState<string>(
 		`${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, "0")}`,
 	);
+
+	// the library's head is held under the title bar, and its column names under
+	// that: they need to know how tall the head is
+	const { ref: listHead, h: listHeadH } = useBox();
+	const stuck = useStuck(listHead);
 
 	const readingBooks = books.filter((b) => b.status === "reading");
 
@@ -86,8 +93,11 @@ const Books: React.FC = () => {
 				<div className="bk-main">
 					<BookReadingCalendar books={books} />
 
-					<section className="bk-card bk-list">
-						<div className="bk-list-head">
+					<section
+						className={`bk-card bk-list${stuck ? " is-stuck" : ""}`}
+						style={{ "--bk-head-h": `${listHeadH}px` } as React.CSSProperties}
+					>
+						<div className="bk-list-head" ref={listHead}>
 							<div className="bk-list-title">
 								<h2>{copy.list.title}</h2>
 								<span>{books.length} books</span>

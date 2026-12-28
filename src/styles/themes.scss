@@ -16,7 +16,11 @@
   --f-fell-sc: "IM Fell English SC", "IM Fell English", Georgia, serif;
 }
 
+// <html> carries the theme: its ground shows for the moment a page is still loading
 [data-theme="cathedral"] {
+  background-color: #15161a;
+  color-scheme: dark;
+
   --c-stone: #15161a;
   --c-stone-2: #1c1d21;
   --c-stone-3: #25262b;
@@ -34,6 +38,9 @@
 }
 
 [data-theme="scriptorium"] {
+  background-color: #eee2c4;
+  color-scheme: light;
+
   --s-vellum: #eee2c4;
   --s-ink: #2a1f16;
   --s-faded: #a08c6c;
@@ -43,6 +50,13 @@
   --s-red-line: rgba(168, 48, 31, 0.4);
   --s-gold: #9a7420;
   --s-verdigris: #3a7458;
+}
+
+// refresh icons and loaders
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 // ── frames: an SVG drawn behind a box at its exact size ─────────────────────

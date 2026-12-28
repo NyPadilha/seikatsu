@@ -59,7 +59,7 @@ const AddCryptoModal: React.FC<AddCryptoModalProps> = ({
 	return (
 		<div className="dy-modal-backdrop" onClick={onClose}>
 			<div className="dy-modal" onClick={(e) => e.stopPropagation()}>
-				<button type="button" className="dy-modal-close" onClick={onClose}>
+				<button type="button" className="dy-modal-close" onClick={onClose} aria-label="Close">
 					<X size={14} />
 				</button>
 				<h2 className="dy-modal-title">Add Crypto</h2>

@@ -196,6 +196,14 @@ const Debts: React.FC = () => {
 			{/* ══ MY DEBTS TAB ══ */}
 			{tab === "my-debts" && (
 				<div className="db-layout">
+					{myDebts.length === 0 ? (
+						<section className="db-card db-clear">
+							<p className="db-clear-title">No debts</p>
+							<p className="db-clear-note">
+								Nothing is owed to anyone. A loan or an instalment plan goes in with “Add record”.
+							</p>
+						</section>
+					) : (
 					<section className="db-card db-table">
 						<div className="db-row is-head is-debts">
 							<span>Origin</span>
@@ -206,10 +214,6 @@ const Debts: React.FC = () => {
 							<span className="is-right">Payments left</span>
 							<span />
 						</div>
-
-						{myDebts.length === 0 && (
-							<div className="db-empty">No debts recorded.</div>
-						)}
 
 						{myDebts.map((d) => (
 							<div key={d.id} className="db-row is-debts">
@@ -253,12 +257,11 @@ const Debts: React.FC = () => {
 								Total recorded debt: <strong>{centsToBrl(totalDebt)}</strong>
 							</span>
 							<span className={`is-${diagnosis.cls}`}>
-								{myDebts.length === 0
-									? "No active debts"
-									: `${commitmentPct.toFixed(1)}% of income committed`}
+								{commitmentPct.toFixed(1)}% of income committed
 							</span>
 						</div>
 					</section>
+					)}
 
 					<aside className="db-card db-summary">
 						<h2>Summary</h2>
@@ -323,8 +326,11 @@ const Debts: React.FC = () => {
 						<div className="db-empty">Nobody owes you anything.</div>
 					)}
 
-					{owedToMe.map((o) => (
-						<div key={o.id} className="db-row is-owed">
+					{/* what is still owed first; what has been paid back steps back below it */}
+					{[...owedToMe]
+						.sort((a, c) => a.is_paid - c.is_paid)
+						.map((o) => (
+						<div key={o.id} className={`db-row is-owed${o.is_paid ? " is-settled" : ""}`}>
 							<span className="db-person">{o.person_name}</span>
 							<span className="db-amount is-accent">
 								{centsToBrl(o.value_cents)}

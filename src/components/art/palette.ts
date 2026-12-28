@@ -79,5 +79,3 @@ export const pickedTone = (theme: Theme, hex: string, light = false): string => 
 	return Object.values(GLASS).find(([deep]) => deep === tone)?.[1] ?? tone;
 };
 
-/** a grey matches no glass or pigment: it's told as clear glass, or bare vellum */
-export const isClearTone = (theme: Theme, tone: string): boolean => tone === RING[theme].clear;

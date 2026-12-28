@@ -2930,8 +2930,41 @@ $pages: "#daily-v2, #finance-v2, #cashflow-v2, #debts-v2, #accounts-v2";
     }
   }
 
+  .cf2-figures {
+    display: flex;
+    gap: 36px;
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+    }
+
+    strong {
+      font-weight: inherit;
+      white-space: nowrap;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+  }
+
   .cf2-scroll {
     overflow-x: auto;
+  }
+
+  // a window wide enough needs no sideways scroll, so the months can stay in
+  // sight under the title bar while the categories run on beneath them
+  @media (min-width: 1180px) {
+    .cf2-scroll {
+      overflow: visible;
+    }
+
+    .cf2-table thead th {
+      position: sticky;
+      top: 36px;
+      z-index: 2;
+      padding-top: 12px;
+    }
   }
 
   .cf2-table {
@@ -2979,6 +3012,19 @@ $pages: "#daily-v2, #finance-v2, #cashflow-v2, #debts-v2, #accounts-v2";
     }
   }
 
+  .cf2-figures {
+    span {
+      @include c-label;
+
+      font-size: 11px;
+    }
+
+    strong {
+      font: 600 24px/1 var(--f-display);
+      color: var(--tone, var(--c-bright));
+    }
+  }
+
   .cf2-year {
     strong {
       font: 600 24px/1 var(--f-display);
@@ -3002,6 +3048,9 @@ $pages: "#daily-v2, #finance-v2, #cashflow-v2, #debts-v2, #accounts-v2";
     th {
       font-size: 11px;
       letter-spacing: 2px;
+      // the stone behind it, and its rule drawn in, so it can stay above the rows
+      background-color: var(--c-stone-2);
+      box-shadow: inset 0 -1px 0 var(--c-edge);
     }
 
     td {
@@ -3022,6 +3071,7 @@ $pages: "#daily-v2, #finance-v2, #cashflow-v2, #debts-v2, #accounts-v2";
 
     th.is-now {
       color: var(--c-gold-hi);
+      background: linear-gradient(rgba(201, 163, 74, 0.07), rgba(201, 163, 74, 0.07)), var(--c-stone-2);
     }
 
     .is-strong {
@@ -3089,6 +3139,19 @@ $pages: "#daily-v2, #finance-v2, #cashflow-v2, #debts-v2, #accounts-v2";
     }
   }
 
+  .cf2-figures {
+    span {
+      font: 400 14px/1 var(--f-fell-sc);
+      letter-spacing: 2px;
+      color: var(--s-vermilion);
+    }
+
+    strong {
+      font: 400 26px/1 var(--f-fell);
+      color: var(--tone, var(--s-ink));
+    }
+  }
+
   .cf2-year {
     strong {
       font: 400 26px/1 var(--f-fell);
@@ -3105,6 +3168,11 @@ $pages: "#daily-v2, #finance-v2, #cashflow-v2, #debts-v2, #accounts-v2";
     th {
       font-size: 14px;
       letter-spacing: 1px;
+      // the same skin as the page, fixed to the window so the two meet unseen
+      background-color: var(--s-vellum);
+      background-image: $vellum-texture;
+      background-attachment: fixed;
+      box-shadow: inset 0 -1px 0 rgba(168, 48, 31, 0.55);
     }
 
     td {
@@ -3120,6 +3188,12 @@ $pages: "#daily-v2, #finance-v2, #cashflow-v2, #debts-v2, #accounts-v2";
     .is-now {
       color: var(--s-ink);
       background: rgba(168, 48, 31, 0.06);
+    }
+
+    th.is-now {
+      background-color: var(--s-vellum);
+      background-image: linear-gradient(rgba(168, 48, 31, 0.06), rgba(168, 48, 31, 0.06)), $vellum-texture;
+      background-attachment: fixed;
     }
 
     .is-strong {
@@ -3299,6 +3373,32 @@ $pages: "#daily-v2, #finance-v2, #cashflow-v2, #debts-v2, #accounts-v2";
     font-style: italic;
   }
 
+  // nothing owed: a plain statement in place of an empty table
+  .db-clear {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 220px;
+    text-align: center;
+  }
+
+  .db-clear-note {
+    max-width: 46ch;
+    font-style: italic;
+  }
+
+  // a record paid back is past: it steps back until the pointer comes to it
+  .db-row.is-settled {
+    opacity: 0.55;
+    transition: opacity 0.15s;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
   .db-foot {
     display: flex;
     flex-wrap: wrap;
@@ -3376,6 +3476,20 @@ $pages: "#daily-v2, #finance-v2, #cashflow-v2, #debts-v2, #accounts-v2";
 
       margin-bottom: 10px;
     }
+  }
+
+  .db-clear {
+    padding: 36px 28px;
+  }
+
+  .db-clear-title {
+    font: 600 34px/1 var(--f-display);
+    color: var(--c-good);
+  }
+
+  .db-clear-note {
+    font-size: 17px;
+    color: var(--c-muted);
   }
 
   .db-row {
@@ -3531,8 +3645,18 @@ $pages: "#daily-v2, #finance-v2, #cashflow-v2, #debts-v2, #accounts-v2";
     gap: 0;
   }
 
-  .db-layout > .db-table {
+  .db-layout > .db-card:first-child {
     padding-right: 36px;
+  }
+
+  .db-clear-title {
+    font: 400 38px/1 var(--f-fell);
+    color: var(--s-verdigris);
+  }
+
+  .db-clear-note {
+    font-size: 18px;
+    color: var(--s-faded);
   }
 
   .db-summary {
@@ -3662,154 +3786,168 @@ $pages: "#daily-v2, #finance-v2, #cashflow-v2, #debts-v2, #accounts-v2";
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-// Accounts: where the money is kept
+// Accounts: where the money is kept. A wheel of the kinds of account beside
+// the ledger of the accounts, kind by kind; pointing at either lights the other.
 // ═════════════════════════════════════════════════════════════════════════════
 
 #accounts-v2 {
+  @include pie-base;
+
   .ac-head {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 24px;
-  }
-
-  .ac-title {
-    display: flex;
-    flex: 1;
-    align-items: center;
-    gap: 28px;
-    min-width: 0;
-  }
-
-  .ac-total {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    white-space: nowrap;
-
-    strong {
-      font-weight: inherit;
-      font-variant-numeric: lining-nums tabular-nums;
-    }
   }
 
   .ac-actions {
     display: flex;
     gap: 12px;
-
-    svg {
-      display: none;
-    }
   }
 
-  .ac-grid {
+  .ac-treasury {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 24px;
+    grid-template-columns: 300px minmax(0, 1fr);
+    align-items: start;
+    gap: 64px;
   }
 
-  .ac-card {
+  .fn-pie figcaption small {
+    display: block;
+    margin-top: 6px;
+  }
+
+  .ac-ledger,
+  .ac-archive {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    min-height: 170px;
-    padding: 20px 24px;
+    min-width: 0;
 
-    &.is-archived {
-      opacity: 0.55;
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
     }
   }
 
-  .ac-card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  .ac-ledger {
+    gap: 12px;
   }
 
-  .ac-tools {
+  .ac-group-head,
+  .ac-row,
+  .ac-sum {
     display: flex;
-    gap: 10px;
+    align-items: baseline;
+    gap: 12px;
+    margin: 0;
+    padding: 0 10px;
 
-    button {
-      @include hidden-tool;
+    em {
+      flex: none;
+      width: 46px;
+      text-align: right;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
 
-      display: inline-flex;
-      padding: 2px;
+    strong {
+      flex: none;
+      min-width: 150px;
+      font-weight: inherit;
+      white-space: nowrap;
+      text-align: right;
+      font-variant-numeric: lining-nums tabular-nums;
     }
   }
 
-  .ac-card:hover .ac-tools button {
-    opacity: 1;
+  .ac-group-head {
+    height: 44px;
+    line-height: 44px;
+
+    i {
+      flex: none;
+      align-self: center;
+      width: 10px;
+      height: 10px;
+      transform: rotate(45deg);
+    }
+  }
+
+  // an account sits under its kind, indented past the kind's mark
+  .ac-row {
+    height: 42px;
+    padding-left: 32px;
+    line-height: 42px;
+  }
+
+  .ac-archive .ac-row {
+    padding-left: 10px;
   }
 
   .ac-name {
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  .ac-foot {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    margin-top: auto;
+  .ac-kind {
+    flex: none;
+    font-style: italic;
+  }
 
-    strong {
-      font-weight: inherit;
-      white-space: nowrap;
-      font-variant-numeric: lining-nums tabular-nums;
+  .ac-leader {
+    flex: 1;
+    min-width: 16px;
+  }
+
+  // editing and archiving wait until the row is under the pointer
+  .ac-tools {
+    display: inline-flex;
+    flex: none;
+    align-self: center;
+    gap: 4px;
+
+    button {
+      @include hidden-tool;
+
+      display: inline-flex;
+      padding: 3px;
     }
   }
 
-  // each kind of account in its own colour
-  .ac-card {
-    &.is-bank {
-      --kind: var(--k-bank);
-    }
+  .ac-row:hover .ac-tools button {
+    opacity: 1;
+  }
 
-    &.is-cash {
-      --kind: var(--k-cash);
-    }
+  .ac-sum {
+    margin-top: 2px;
+    padding-top: 14px;
+  }
 
-    &.is-credit {
-      --kind: var(--k-credit);
-    }
+  .ac-archive {
+    gap: 8px;
 
-    &.is-investment {
-      --kind: var(--k-investment);
+    .ac-heading {
+      flex: none;
     }
+  }
 
-    &.is-wallet {
-      --kind: var(--k-wallet);
-    }
+  .ac-empty,
+  .ac-pie-empty {
+    font-style: italic;
+  }
+
+  .ac-pie-empty {
+    align-self: center;
+    text-align: center;
   }
 }
 
 [data-theme="cathedral"] #accounts-v2 {
-  --k-bank: #74a8e0;
-  --k-cash: var(--c-good);
-  --k-credit: #ad86dc;
-  --k-investment: var(--c-gold-hi);
-  --k-wallet: #e5925a;
+  @include c-rose;
 
-  .ac-title h1 {
+  .ac-heading {
     @include c-heading;
-
-    flex: 0 0 auto;
-
-    &::after {
-      display: none;
-    }
-  }
-
-  .ac-total {
-    font-size: 16px;
-    color: var(--c-muted);
-
-    strong {
-      font: 600 26px/1 var(--f-display);
-      color: var(--c-bright);
-    }
   }
 
   .ac-btn {
@@ -3820,18 +3958,96 @@ $pages: "#daily-v2, #finance-v2, #cashflow-v2, #debts-v2, #accounts-v2";
     }
   }
 
-  // each account a slab, its kind marked in glass along the top edge
-  .ac-card {
-    @include c-panel(12px);
+  .ac-treasury,
+  .ac-archive {
+    @include c-panel;
 
-    border-top-color: var(--kind);
+    padding: 30px 40px 28px;
   }
 
-  .ac-type {
-    @include c-label;
+  .fn-pie figcaption {
+    margin-bottom: 10px;
+    font: 700 14px/1 var(--f-display);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--tint);
 
-    font-size: 11px;
-    color: var(--kind);
+    small {
+      font: italic 400 15px/1 var(--f-book);
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--c-faint);
+    }
+  }
+
+  .ac-group {
+    border-bottom: 1px solid var(--c-joint);
+    transition: background 0.2s;
+
+    &.is-lit {
+      background: rgba(201, 163, 74, 0.07);
+    }
+  }
+
+  .ac-group-head {
+    font: 700 14px/44px var(--f-display);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--tone);
+
+    i {
+      background: var(--tone);
+      border: 1px solid #0b0b0d;
+    }
+
+    em {
+      font: italic 400 16px/44px var(--f-book);
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--c-muted);
+    }
+
+    strong {
+      font: 600 23px/44px var(--f-display);
+      letter-spacing: 0;
+      color: var(--c-bright);
+    }
+  }
+
+  .ac-row {
+    font-size: 18px;
+    color: var(--c-text);
+    border-top: 1px solid rgba(44, 45, 51, 0.6);
+
+    em {
+      font-size: 15px;
+      font-style: italic;
+      color: var(--c-faint);
+    }
+
+    strong {
+      font: 600 20px/42px var(--f-display);
+      color: var(--c-text);
+    }
+
+    // an empty account steps back
+    &.is-zero {
+      color: var(--c-faint);
+
+      strong {
+        color: var(--c-faint);
+      }
+    }
+  }
+
+  strong.is-negative {
+    color: var(--out) !important;
+  }
+
+  :is(.ac-group-head, .ac-sum) .ac-leader {
+    align-self: center;
+    height: 1px;
+    background: var(--c-joint);
   }
 
   .ac-tools button {
@@ -3842,61 +4058,48 @@ $pages: "#daily-v2, #finance-v2, #cashflow-v2, #debts-v2, #accounts-v2";
     }
   }
 
-  .ac-name {
-    font: 600 26px/1.15 var(--f-display);
-    color: var(--c-bright);
-  }
+  .ac-sum {
+    border-top: 1px solid var(--c-edge);
+    box-shadow: inset 0 1px 0 rgba(201, 163, 74, 0.16);
 
-  .ac-foot {
     span {
       @include c-label;
-
-      font-size: 11px;
-      color: var(--c-faint);
     }
 
     strong {
-      font: 600 28px/1 var(--f-display);
-      color: var(--c-text);
-
-      &.is-negative {
-        color: var(--out);
-      }
+      font: 600 34px/1 var(--f-display);
+      color: var(--c-gold-hi);
     }
   }
 
-  .ac-archived-title {
-    @include c-heading;
+  .ac-archive {
+    .ac-row {
+      color: var(--c-muted);
+      border-top-color: var(--c-joint);
+    }
 
-    margin-top: 12px;
+    .ac-kind {
+      font-size: 15px;
+      color: var(--c-faint);
+    }
+
+    .ac-row strong {
+      color: var(--c-muted);
+    }
+  }
+
+  .ac-empty,
+  .ac-pie-empty {
+    font-size: 17px;
+    color: var(--c-muted);
   }
 }
 
 [data-theme="scriptorium"] #accounts-v2 {
-  --k-bank: #2b4a8b;
-  --k-cash: var(--s-verdigris);
-  --k-credit: #6e2a62;
-  --k-investment: #9a7420;
-  --k-wallet: #a0601a;
+  @include s-volvelle;
 
-  .ac-title h1 {
+  .ac-heading {
     @include s-heading;
-
-    flex: 0 0 auto;
-
-    &::after {
-      display: none;
-    }
-  }
-
-  .ac-total {
-    font-size: 17px;
-    color: var(--s-faded);
-
-    strong {
-      font: 400 28px/1 var(--f-fell);
-      color: var(--s-ink);
-    }
   }
 
   .ac-btn {
@@ -3907,54 +4110,120 @@ $pages: "#daily-v2, #finance-v2, #cashflow-v2, #debts-v2, #accounts-v2";
     }
   }
 
-  // entries in a ruled grid: the rules show only between them
-  .ac-grid {
-    gap: 0;
-    overflow: hidden;
+  // no box on the page: the wheel and the ledger ruled off below, as a reckoning is
+  .ac-treasury {
+    padding: 8px 0 24px;
+    border-bottom: 3px double var(--s-vermilion);
   }
 
-  .ac-card {
-    margin: 0 -1px -1px 0;
-    padding: 18px 26px 20px;
-    border-right: 1px solid var(--s-red-line);
-    border-bottom: 1px dotted var(--s-rule);
+  .fn-pie figcaption {
+    margin-bottom: 4px;
+    font: 400 18px/1 var(--f-fell-sc);
+    letter-spacing: 3px;
+    color: var(--s-vermilion);
+
+    small {
+      font: italic 400 16px/1 var(--f-fell);
+      letter-spacing: 0;
+      color: var(--s-faded);
+    }
   }
 
-  .ac-type {
-    font: 400 15px/1 var(--f-fell-sc);
-    letter-spacing: 2px;
-    color: var(--kind);
+  .ac-group {
+    border-bottom: 1px solid var(--s-red-line);
+    transition: background 0.2s;
+
+    &.is-lit {
+      background: rgba(255, 250, 235, 0.45);
+    }
+  }
+
+  .ac-group-head {
+    font: 400 19px/44px var(--f-fell-sc);
+    letter-spacing: 3px;
+    color: var(--tone);
+
+    i {
+      width: 12px;
+      height: 9px;
+      transform: none;
+      background: var(--tone);
+      border: 1px solid var(--s-ink);
+    }
+
+    em {
+      font: italic 400 17px/44px var(--f-book);
+      letter-spacing: 0;
+      color: var(--s-faded);
+    }
+
+    strong {
+      font: 400 25px/44px var(--f-fell);
+      letter-spacing: 0;
+      color: var(--s-ink);
+    }
+  }
+
+  .ac-row {
+    font-size: 19px;
+    color: var(--s-ink);
+    border-top: 1px dotted var(--s-rule);
+
+    em {
+      font-size: 16px;
+      font-style: italic;
+      color: var(--s-faded);
+    }
+
+    strong {
+      font: 400 21px/42px var(--f-fell);
+    }
+
+    &.is-zero {
+      color: var(--s-faded);
+    }
+  }
+
+  strong.is-negative {
+    color: var(--out) !important;
+  }
+
+  // a figure stands at the end of a dotted leader, as in an account book
+  :is(.ac-group-head, .ac-sum) .ac-leader {
+    border-bottom: 2px dotted #b49c72;
+    transform: translateY(-6px);
   }
 
   .ac-tools button {
     @include s-tool;
   }
 
-  .ac-name {
-    font: 400 28px/1.15 var(--f-fell);
-    color: var(--s-ink);
-  }
-
-  .ac-foot {
+  .ac-sum {
     span {
-      font: 400 15px/1 var(--f-fell-sc);
-      letter-spacing: 1px;
-      color: var(--s-faded);
+      font: 400 18px/1 var(--f-fell-sc);
+      letter-spacing: 3px;
+      color: var(--s-vermilion);
     }
 
     strong {
-      font: 400 30px/1 var(--f-fell);
+      font: 400 36px/1 var(--f-fell);
       color: var(--s-ink);
-
-      &.is-negative {
-        color: var(--out);
-      }
     }
   }
 
-  .ac-archived-title {
-    @include s-heading;
+  .ac-archive {
+    .ac-row {
+      color: var(--s-faded);
+    }
 
-    margin-top: 12px;
+    .ac-kind {
+      font-size: 16px;
+    }
+  }
+
+  .ac-empty,
+  .ac-pie-empty {
+    font-size: 18px;
+    color: var(--s-faded);
   }
 }

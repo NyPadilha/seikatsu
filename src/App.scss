@@ -1,14 +1,12 @@
-// Global styles: page chrome and the title bar.
-// Every other page is styled in Theme.scss.
+// Global styles: page chrome and the title bar's layout.
+// The themes are in styles/themes.scss, and each page has its own stylesheet.
 
 ::-webkit-scrollbar {
   width: 0px;
 }
 
 :root {
-  font-family: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  color: #FFFFFF;
-  background-color: #2C2C2C;
+  font-family: var(--f-book);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -112,7 +110,6 @@ main main {
 }
 
 #section-page {
-  --pf-nav-h: 54px;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -143,12 +140,6 @@ input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner
 #assets > main {
   flex: 1;
   min-height: 0;
-}
-
-select optgroup {
-  background-color: #2C2C2C;
-  color: #B2B2B2;
-  font-style: normal;
 }
 
 #titlebar .window-controls .settings-btn {

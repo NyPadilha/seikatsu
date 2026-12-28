@@ -1,15 +1,16 @@
 import { ChevronDown, ChevronUp } from "lucide-react";
 import type React from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import AddAnimeModal from "../components/animelist/AddAnimeModal";
 import AddMediaModal from "../components/animelist/AddMediaModal";
 import AnimeCard from "../components/animelist/AnimeCard";
-import AnimeHeader from "../components/animelist/AnimeHeader";
+import AnimeHeader, { AnimeActions } from "../components/animelist/AnimeHeader";
 import {
 	addNewSeason,
 	deleteNewSeason,
 	getAllAnimes,
 } from "../services/db/anime";
+import { useStuck } from "../hooks/useStuck";
 import { COPY } from "../services/copy";
 import { getJsonSetting, getSetting, setSetting } from "../services/settings";
 import { ALONE_TAGS, type Anime, TOGETHER_TAGS } from "../types/IAnime";
@@ -67,6 +68,8 @@ const Animelist: React.FC = () => {
 	const [openDays, setOpenDays] = useState<OpenDays>(() =>
 		readOpenDays(isAlone()),
 	);
+	const bar = useRef<HTMLDivElement>(null);
+	const stuck = useStuck(bar);
 
 	useEffect(() => {
 		getAllAnimes().then(setAnimes);
@@ -126,6 +129,13 @@ const Animelist: React.FC = () => {
 		/>
 	);
 
+	const actions = {
+		fetching: fetchingSeason,
+		onNewSeason: handleAddNewSeason,
+		onAdd: () => setIsAddAnimeModalOpen(true),
+		onAddMedia: () => setIsAddMediaModalOpen(true),
+	};
+
 	return (
 		<main id="anime-v2">
 			{isAddAnimeModalOpen && (
@@ -141,15 +151,11 @@ const Animelist: React.FC = () => {
 				/>
 			)}
 
-			<AnimeHeader
-				fetching={fetchingSeason}
-				onNewSeason={handleAddNewSeason}
-				onAdd={() => setIsAddAnimeModalOpen(true)}
-				onAddMedia={() => setIsAddMediaModalOpen(true)}
-			/>
+			<AnimeHeader {...actions} />
 
 			<div className="an-content">
-				<div className="an-tabs">
+				{/* once the head has scrolled away this bar stays, and the tools come into it */}
+				<div ref={bar} className={`an-tabs${stuck ? " is-stuck" : ""}`}>
 					<div className="an-tab-list">
 						<button
 							type="button"
@@ -168,9 +174,13 @@ const Animelist: React.FC = () => {
 							<span>{countFor(false)} series</span>
 						</button>
 					</div>
-					<p className="an-season">
-						{copy.season}: <strong>{currentSeason()}</strong>
-					</p>
+					{stuck ? (
+						<AnimeActions {...actions} />
+					) : (
+						<p className="an-season">
+							{copy.season}: <strong>{currentSeason()}</strong>
+						</p>
+					)}
 				</div>
 
 				<div className="an-days">

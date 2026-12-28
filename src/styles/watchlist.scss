@@ -1,4 +1,5 @@
 @use "kit" as *;
+@use "materials" as *;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Watchlist, in both themes: the week's airings, then the shelves of finished
@@ -27,12 +28,32 @@ $cover-h: 318px;
     gap: 24px;
   }
 
-  // alone / together, and the season
+  // alone / together, and the season. Once the head has scrolled away the bar
+  // stays under the title bar, the width of the window, and takes the page's
+  // tools with it; it keeps one height either way, so nothing below it jumps.
   .an-tabs {
+    position: sticky;
+    top: 36px;
+    z-index: 10;
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
     gap: 24px;
+    min-height: 60px;
+    margin: -11px calc(var(--page-pad) * -1);
+    padding: 10px var(--page-pad);
+    border-bottom: 1px solid transparent;
+
+    .an-actions {
+      animation: an-arrive 0.18s ease-out;
+    }
+  }
+
+  @keyframes an-arrive {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
   }
 
   .an-tab-list {
@@ -310,6 +331,7 @@ $cover-h: 318px;
   // the cover sits in a stone surround: 6px of stone and a 2px edge each side
   --inset: 8px;
   --card-w: calc(#{$cover-w} + 16px);
+  --page-pad: 48px;
 
   .an-header {
     @include c-head;
@@ -321,6 +343,16 @@ $cover-h: 318px;
     &.is-primary {
       @include c-btn-primary;
     }
+  }
+
+  // held under the title bar: a course of stone with the gold hairline under it
+  .an-tabs.is-stuck {
+    background-color: var(--c-stone);
+    background-image: $stone-texture;
+    border-bottom-color: var(--c-edge);
+    box-shadow:
+      0 1px 0 rgba(201, 163, 74, 0.16),
+      0 12px 24px rgba(0, 0, 0, 0.45);
   }
 
   .an-tab-list button {
@@ -586,6 +618,7 @@ $cover-h: 318px;
   // each cover pasted in like a plate: an inked edge, a second rule outside it
   --inset: 6px;
   --card-w: calc(#{$cover-w} + 12px);
+  --page-pad: 64px;
 
   .an-header {
     @include s-head;
@@ -597,6 +630,14 @@ $cover-h: 318px;
     &.is-primary {
       @include s-btn-primary;
     }
+  }
+
+  // held under the title bar: a strip of the page ruled off in red
+  .an-tabs.is-stuck {
+    background-color: var(--s-vellum);
+    background-image: $vellum-texture;
+    border-bottom-color: var(--s-red-line);
+    box-shadow: 0 10px 18px -12px rgba(60, 40, 20, 0.5);
   }
 
   .an-tab-list button {

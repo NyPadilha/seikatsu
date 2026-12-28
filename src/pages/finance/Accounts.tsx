@@ -1,4 +1,4 @@
-import { Archive, ArchiveRestore, Pencil, Plus, X } from "lucide-react";
+import { Archive, ArchiveRestore, Pencil, X } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
 import AccountModal from "../../components/finance/AccountModal";
@@ -123,7 +123,7 @@ const Accounts: React.FC = () => {
 				<div className="ac-title">
 					<h1>Accounts</h1>
 					<span className="ac-total">
-						Total Balance: <strong>{centsToBrl(totalBalance)}</strong>
+						Total balance <strong>{centsToBrl(totalBalance)}</strong>
 					</span>
 				</div>
 				<div className="ac-actions">
@@ -132,12 +132,10 @@ const Accounts: React.FC = () => {
 						className="ac-btn"
 						onClick={() => setShowArchived(!showArchived)}
 					>
-						<Archive size={12} />
-						{showArchived ? "Hide" : "Show"} Archived ({archived.length})
+						{showArchived ? "Hide" : "Show"} archived ({archived.length})
 					</button>
 					<button type="button" className="ac-btn is-primary" onClick={openCreate}>
-						<Plus size={12} />
-						Create Account
+						New account
 					</button>
 				</div>
 			</div>

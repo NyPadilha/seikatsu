@@ -3,9 +3,21 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import { loadSettings } from "./services/settings";
+import { initTheme } from "./services/theme";
 import "@fontsource-variable/inter";
+import "./fonts";
 import "./App.scss";
 import "./Theme.scss";
+import "./styles/themes.scss";
+import "./styles/home.scss";
+import "./styles/health.scss";
+import "./styles/travels.scss";
+import "./styles/goals.scss";
+import "./styles/training.scss";
+import "./styles/books.scss";
+import "./styles/watchlist.scss";
+import "./styles/finance.scss";
+import "./styles/investments.scss";
 
 // Links to other sites (anime covers, YouTube, travel tools...) open in the
 // default browser instead of replacing the app or opening a bare popup window.
@@ -26,12 +38,14 @@ const root = ReactDOM.createRoot(
 );
 
 // settings are read before the first render, so every page has them at once
+// (the theme among them, so the first frame is already drawn in it)
 loadSettings()
 	.catch((e) => console.error("Failed to load settings:", e))
-	.finally(() =>
+	.finally(() => {
+		initTheme();
 		root.render(
 			<BrowserRouter>
 				<App />
 			</BrowserRouter>,
-		),
-	);
+		);
+	});

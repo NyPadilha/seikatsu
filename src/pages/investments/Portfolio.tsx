@@ -1,9 +1,12 @@
 import type React from "react";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Check, CircleDot, DollarSign, FileUp } from "lucide-react";
+import { Check, FileUp } from "lucide-react";
+import AllocationPie from "../../components/finance/AllocationPie";
 import AllocTable from "../../components/investments/AllocTable";
 import BrokerageNoteModal from "../../components/investments/BrokerageNoteModal";
 import PieCard from "../../components/investments/PieCard";
+import { paneTone, reais } from "../../components/investments/tones";
+import { useTheme } from "../../hooks/useTheme";
 import { getActiveAccounts } from "../../services/db/finance";
 import {
 	getAllAssets,
@@ -42,17 +45,17 @@ const FIXED_TYPES = ["Post-Fixed", "Inflation-Linked", "Prefixed"] as const;
 const TERMS = [
 	{
 		key: "short",
-		title: "Short Term",
+		title: "Short term",
 		subtitle: "Fixed income maturing in less than 1 year",
 	},
 	{
 		key: "medium",
-		title: "Medium Term",
+		title: "Medium term",
 		subtitle: "Fixed income maturing in 1 to 5 years",
 	},
 	{
 		key: "long",
-		title: "Long Term",
+		title: "Long term",
 		subtitle: "Variable assets, crypto and 5y+ fixed income",
 	},
 ] as const;
@@ -94,6 +97,7 @@ const splitCash = (gaps: number[], amount: number): number[] => {
 
 const Portfolio: React.FC = () => {
 	const copy = COPY.investments;
+	const theme = useTheme();
 	const [assets, setAssets] = useState<AssetWithPaper[]>([]);
 	const [fixedIncome, setFixedIncome] = useState<FixedIncomeAsset[]>([]);
 	const [crypto, setCrypto] = useState<CryptoAsset[]>([]);
@@ -102,6 +106,8 @@ const Portfolio: React.FC = () => {
 	const [loading, setLoading] = useState(true);
 	const [investmentAccounts, setInvestmentAccounts] = useState<Account[]>([]);
 	const [usdBrl, setUsdBrl] = useState<string | null>(null);
+	// the wallet line (or pane) the pointer is on
+	const [lit, setLit] = useState<number | null>(null);
 	// the paper list, loaded when the note popup opens (null: closed)
 	const [notePapers, setNotePapers] = useState<Paper[] | null>(null);
 
@@ -249,11 +255,21 @@ const Portfolio: React.FC = () => {
 	};
 
 	// ── pie data ──
-	const walletPie: PieData[] = [
-		{ name: "Fixed Income", value: totals.fixed },
-		{ name: "Variable Assets", value: totals.variable },
-		{ name: "Crypto", value: totals.crypto },
-	].filter((d) => d.value > 0);
+	// the wallet: its three classes in their glass, the broker cash left clear
+	const wallet = [
+		{ name: "Fixed Income", label: "Fixed income", value: totals.fixed },
+		{ name: "Variable Assets", label: "Variable assets", value: totals.variable },
+		{ name: "Crypto", label: "Crypto", value: totals.crypto },
+		{ name: "Cash", label: "Cash", value: cash, blank: true },
+	].map((d, i) => ({ ...d, ...paneTone(theme, d.name, i) }));
+	const walletParts = wallet.filter((d) => d.value > 0);
+	// a share too small to round to 1% still says it is there
+	const share = (v: number) => {
+		if (loading || totals.total <= 0) return "—";
+		const p = (v / totals.total) * 100;
+		return v > 0 && p < 1 ? "<1%" : `${Math.round(p)}%`;
+	};
+	const money = (v: number) => (loading ? "—" : fmtBrl(v));
 
 	const assetAllocPie: PieData[] = useMemo(() => {
 		const groups: Record<string, number> = {};
@@ -301,151 +317,135 @@ const Portfolio: React.FC = () => {
 
 	return (
 		<main id="investments-v2">
-		{notePapers && (
-			<BrokerageNoteModal
-				papers={notePapers}
-				accounts={investmentAccounts}
-				onImport={fetchAll}
-				onClose={() => setNotePapers(null)}
-			/>
-		)}
-		<div className="iv-content">
-		{/* ── actions + portfolio totals ── */}
-		<div className="iv-top">
-		<div className="iv-nav">
-			<button type="button" onClick={openNote}>
-				<FileUp size={12} />
-				Upload Note
-			</button>
-			<span className={`iv-rate${usdBrl ? "" : " is-off"}`}>
-				<DollarSign size={12} />
-				USD / BRL: <strong>{usdBrl ? `R$ ${usdBrl}` : "unavailable"}</strong>
-			</span>
-		</div>
+			{notePapers && (
+				<BrokerageNoteModal
+					papers={notePapers}
+					accounts={investmentAccounts}
+					onImport={fetchAll}
+					onClose={() => setNotePapers(null)}
+				/>
+			)}
 
-					<div className="iv-totals">
-						<div>
-							<span>Fixed Income</span>
-							<strong>{fmtBrl(totals.fixed)}</strong>
-						</div>
-						<div>
-							<span>Variable Assets</span>
-							<strong>{fmtBrl(totals.variable)}</strong>
-						</div>
-						<div>
-							<span>Crypto</span>
-							<strong>{fmtBrl(totals.crypto)}</strong>
-						</div>
-						<div>
-							<span>Cash</span>
-							<strong>{fmtBrl(cash)}</strong>
-						</div>
-						<div className="is-total">
-							<span>Total Portfolio</span>
-							<strong>{fmtBrl(totals.total)}</strong>
-						</div>
+			<div className="iv-bar">
+				<span className={`iv-rate${usdBrl ? "" : " is-off"}`}>
+					USD / BRL <strong>{usdBrl ? `R$ ${usdBrl}` : "unavailable"}</strong>
+				</span>
+				<button type="button" className="iv-btn" onClick={openNote}>
+					<FileUp size={14} />
+					Upload note
+				</button>
+			</div>
+
+			{/* ── the wallet: its wheel, its reckoning, and the terms that split it ── */}
+			<section className="iv-panel iv-treasury">
+				<AllocationPie
+					title="Wallet"
+					note="Broad classes"
+					data={walletParts.map((d) => ({ name: d.label, value: d.value, tone: d.pane, blank: d.blank }))}
+					hub={loading ? "—" : reais(totals.total)}
+					hubNote={loading ? "counting" : "in all"}
+					lit={lit}
+					onLight={setLit}
+				/>
+
+				<div className="iv-reckoning">
+					<h2 className="iv-heading">The reckoning</h2>
+					<ul>
+						{wallet.map((d) => {
+							const k = walletParts.indexOf(d);
+							return (
+								<li
+									key={d.name}
+									className={`iv-reck-row${d.blank ? " is-blank" : ""}${k >= 0 && lit === k ? " is-lit" : ""}${d.value > 0 ? "" : " is-zero"}`}
+									style={{ "--tone": d.mark } as React.CSSProperties}
+									onMouseEnter={() => k >= 0 && setLit(k)}
+									onMouseLeave={() => setLit(null)}
+								>
+									<i />
+									<span>{d.label}</span>
+									<b className="iv-leader" />
+									<em>{share(d.value)}</em>
+									<strong>{money(d.value)}</strong>
+								</li>
+							);
+						})}
+					</ul>
+					<div className="iv-reck-total">
+						<span>Total portfolio</span>
+						<b className="iv-leader" />
+						<strong>{money(totals.total)}</strong>
 					</div>
 				</div>
 
-				{/* ── term targets ── */}
-				<section className="iv-card iv-terms">
-					<h2>{copy.termsTitle}</h2>
+				<div className="iv-terms">
+					<h2 className="iv-heading">{copy.termsTitle}</h2>
 					{TERMS.map((t) => (
-						<label key={t.key}>
+						<label key={t.key} className="iv-term-row" style={{ "--p": Math.min(termPct(t.key), 100) / 100 } as React.CSSProperties}>
 							<span>{t.title}</span>
+							<i className="iv-term-bar" />
 							<input
 								type="number"
 								value={termPct(t.key)}
 								min={0}
 								max={100}
 								step={1}
-								onChange={(e) =>
-									handleTargetChange("term", t.key, Number(e.target.value))
-								}
+								onChange={(e) => handleTargetChange("term", t.key, Number(e.target.value))}
 							/>
 							<em>%</em>
 						</label>
 					))}
-					<span className={`iv-badge is-${termState}`}>
-						{termPctSum}%{" "}
-						{termState === "ok" ? (
-							<Check size={11} />
-						) : termState === "over" ? (
-							"⚠"
-						) : null}
-					</span>
-					<p>
-						{termPctSum > 0 ? (
-							<>
-								{copy.cashToInvest}
-								<strong>{fmtBrl(cash)}</strong>
-							</>
-						) : (
-							copy.termsHint
-						)}
-					</p>
-				</section>
+					<div className="iv-terms-foot">
+						<span className={`iv-badge is-${termState}`}>
+							{termPctSum}% {termState === "ok" ? <Check size={13} /> : termState === "over" ? "⚠" : null}
+						</span>
+						<p>
+							{termPctSum > 0 ? (
+								<>
+									{copy.cashToInvest} <strong>{money(cash)}</strong>
+								</>
+							) : (
+								copy.termsHint
+							)}
+						</p>
+					</div>
+				</div>
+			</section>
 
-				{loading && (
-					<div className="iv-loading">Loading portfolio data...</div>
-				)}
+			{loading && <div className="iv-empty">Loading the portfolio…</div>}
 
-				{!loading && (
-					<>
-						{/* ── allocation tables ── */}
-						{TERMS.map((t) => (
-							<AllocTable
-								key={t.key}
-								title={t.title}
-								subtitle={t.subtitle}
-								rows={rowsFor(t.key)}
-								total={plan[t.key].current}
-								term={
-									termPctSum > 0
-										? { pct: termPct(t.key), ...plan[t.key] }
-										: undefined
-								}
-								tableKey={t.key}
-								onTargetChange={handleTargetChange}
-							/>
-						))}
+			{!loading && (
+				<>
+					{/* ── allocation tables ── */}
+					{TERMS.map((t) => (
+						<AllocTable
+							key={t.key}
+							title={t.title}
+							subtitle={t.subtitle}
+							rows={rowsFor(t.key)}
+							total={plan[t.key].current}
+							term={termPctSum > 0 ? { pct: termPct(t.key), ...plan[t.key] } : undefined}
+							tableKey={t.key}
+							onTargetChange={handleTargetChange}
+						/>
+					))}
 
-						{/* ── pie charts ── */}
-						<h2 className="iv-charts-title">
-							<CircleDot size={15} />
-							{copy.chartsTitle}
-						</h2>
+					{/* ── the other wheels, in a row ── */}
+					<section className="iv-panel iv-windows">
+						<h2 className="iv-heading">{copy.chartsTitle}</h2>
 						<div className="iv-pies">
-							<PieCard title="Wallet" caption="Broad Classes" data={walletPie} />
+							<PieCard title="Assets allocation" caption="Equities & risk" data={assetAllocPie} />
 							<PieCard
-								title="Assets Allocation"
-								caption="Equities & Risk"
-								data={assetAllocPie}
-							/>
-							<PieCard
-								title="Brazil Stocks"
-								caption={`${brStocksPie.length} Holdings`}
+								title="Brazil stocks"
+								caption={brStocksPie.length === 1 ? "1 holding" : `${brStocksPie.length} holdings`}
 								data={brStocksPie}
 							/>
-							<PieCard
-								title="Variable Income / Sector"
-								caption="Sector Exposure"
-								data={sectorPie}
-							/>
-							<PieCard
-								title="Variable Income / Sub Category"
-								caption="Granular Asset Class"
-								data={subCatPie}
-							/>
-							<PieCard
-								title="Crypto"
-								caption="Digital Store of Value"
-								data={cryptoPie}
-							/>
+							<PieCard title="By sector" caption="Variable income" data={sectorPie} />
+							<PieCard title="By sub category" caption="Variable income" data={subCatPie} />
+							<PieCard title="Crypto" caption="Digital store of value" data={cryptoPie} />
 						</div>
-					</>
-				)}
-			</div>
+					</section>
+				</>
+			)}
 		</main>
 	);
 };

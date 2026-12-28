@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, Table2 } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import type React from "react";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { groupCategories } from "../../services/categories";
@@ -124,10 +124,7 @@ const CashFlow: React.FC = () => {
 	return (
 		<main id="cashflow-v2">
 			<div className="cf2-head">
-				<h1>
-					<Table2 size={16} />
-					Cash Flow
-				</h1>
+				<h1>Cash flow</h1>
 				<div className="cf2-year">
 					<button type="button" onClick={() => setYear(year - 1)} aria-label="Previous year">
 						<ChevronLeft size={14} />
@@ -161,23 +158,23 @@ const CashFlow: React.FC = () => {
 								<td colSpan={15}>Income</td>
 							</tr>
 							{typeBlock("income", incomeRows)}
-							{summaryRow("Total Income", (m) => monthSum(incomeRows, m), "is-income")}
+							{summaryRow("Total income", (m) => monthSum(incomeRows, m), "is-income")}
 
 							<tr className="cf2-section is-expense">
 								<td colSpan={15}>Expenses</td>
 							</tr>
 							{typeBlock("expense", expenseRows)}
-							{summaryRow("Total Expenses", (m) => monthSum(expenseRows, m), "is-expense")}
+							{summaryRow("Total expenses", (m) => monthSum(expenseRows, m), "is-expense")}
 
 							{summaryRow(
 								"Balance",
 								(m) => monthSum(incomeRows, m) - monthSum(expenseRows, m),
 								"is-balance",
 							)}
-							{summaryRow("Fixed Expenses", (m) => fixedSplit.fixed[m])}
-							{summaryRow("Variable Expenses", (m) => fixedSplit.variable[m])}
+							{summaryRow("Fixed expenses", (m) => fixedSplit.fixed[m])}
+							{summaryRow("Variable expenses", (m) => fixedSplit.variable[m])}
 							<tr className="cf2-sum is-rate">
-								<td className="cf2-name">Savings Rate</td>
+								<td className="cf2-name">Savings rate</td>
 								{MONTHS.map((m, i) => {
 									const inc = monthSum(incomeRows, i + 1);
 									const rate =

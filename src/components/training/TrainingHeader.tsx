@@ -1,33 +1,19 @@
 import type React from "react";
-import { icon } from "../../services/icons";
 import { COPY } from "../../services/copy";
+import PageTitle from "../art/PageTitle";
 
 interface TrainingHeaderProps {
 	onNew: () => void;
 }
 
-const TrainingHeader: React.FC<TrainingHeaderProps> = ({ onNew }) => {
-	const copy = COPY.training;
+const TrainingHeader: React.FC<TrainingHeaderProps> = ({ onNew }) => (
+	<header className="tn-header">
+		<PageTitle section="training" title={COPY.training.title} />
 
-	return (
-		<header className="tn-header">
-			<div className="tn-brand">
-				<div className="tn-logo">
-					<img src={icon("training-header")} alt="" />
-				</div>
-				<div className="tn-brand-text">
-					<div className="tn-brand-row">
-						<h1>{copy.title}</h1>
-					</div>
-				</div>
-			</div>
-
-			<button type="button" className="tn-new" onClick={onNew}>
-				<img src={icon("training-new")} alt="" />
-				New Workout
-			</button>
-		</header>
-	);
-};
+		<button type="button" className="tn-new" onClick={onNew}>
+			New workout
+		</button>
+	</header>
+);
 
 export default TrainingHeader;

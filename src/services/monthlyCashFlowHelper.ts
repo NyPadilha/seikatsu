@@ -33,14 +33,6 @@ export const fmtBrl = (v: number) => centsToBrl(Math.round(v));
 export const toYYYYMM = (d: Date) =>
 	`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
 
-export const monthLabel = (ym: string) => {
-	const [y, m] = ym.split("-").map(Number);
-	return new Date(y, m - 1, 1).toLocaleDateString("pt-BR", {
-		month: "short",
-		year: "2-digit",
-	});
-};
-
 interface ComputedRow {
 	flow: MonthlyFlow;
 	invested_pct: number;

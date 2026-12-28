@@ -1,4 +1,4 @@
-import { Calendar, RefreshCw, TrendingUp } from "lucide-react";
+import { RefreshCw } from "lucide-react";
 import type React from "react";
 import { useEffect, useMemo, useState } from "react";
 import BuyModal from "../../components/investments/BuyModal";
@@ -28,6 +28,7 @@ const FixedIncome: React.FC = () => {
 	const [selling, setSelling] = useState<FixedIncomeAsset | null>(null);
 	const [refreshing, setRefreshing] = useState(false);
 	const [cdiRate, setCdiRate] = useState<number | null>(null);
+	const [loaded, setLoaded] = useState(false);
 
 	const fetchAll = async () => {
 		const [a, accs] = await Promise.all([
@@ -36,6 +37,7 @@ const FixedIncome: React.FC = () => {
 		]);
 		setAssets(a);
 		setAccounts(accs.filter((acc) => acc.type === "investment"));
+		setLoaded(true);
 	};
 
 	useEffect(() => {
@@ -89,104 +91,83 @@ const FixedIncome: React.FC = () => {
 
 	return (
 		<main id="fixed-income-v2" className="hd-page">
-			{showBuy && (
-				<BuyModal
-					accounts={accounts}
-					onSave={fetchAll}
-					onClose={() => setShowBuy(false)}
-				/>
-			)}
+			{showBuy && <BuyModal accounts={accounts} onSave={fetchAll} onClose={() => setShowBuy(false)} />}
 			{selling && (
-				<SellModal
-					asset={selling}
-					accounts={accounts}
-					onSave={fetchAll}
-					onClose={() => setSelling(null)}
-				/>
+				<SellModal asset={selling} accounts={accounts} onSave={fetchAll} onClose={() => setSelling(null)} />
 			)}
 
-			{/* ── header ── */}
-			<div className="hd-head">
-				<div className="hd-title">
-					<h1>Fixed Income</h1>
-					<div className="hd-totals">
-						<div>
-							<span>Applied</span>
-							<strong>{centsToBrl(totalApplied)}</strong>
-						</div>
-						<div>
-							<span>Net Value</span>
-							<strong className="is-up">{centsToBrl(totalNet)}</strong>
-						</div>
-						<div>
-							<span>Profit</span>
-							<strong className="is-up">
-								+{centsToBrl(totalNet - totalApplied)}{" "}
-								<small>({profitPct(totalApplied, totalNet)}%)</small>
-							</strong>
-						</div>
+			{/* ── what is lent out, and what it has made ── */}
+			<header className="iv-bar hd-head">
+				<div className="hd-totals">
+					<div>
+						<span>Applied</span>
+						<strong>{centsToBrl(totalApplied)}</strong>
+					</div>
+					<div>
+						<span>Net value</span>
+						<strong>{centsToBrl(totalNet)}</strong>
+					</div>
+					<div className={totalNet >= totalApplied ? "is-positive" : "is-negative"}>
+						<span>Profit</span>
+						<strong>
+							{totalNet >= totalApplied ? "+" : ""}
+							{centsToBrl(totalNet - totalApplied)} <small>{profitPct(totalApplied, totalNet)}%</small>
+						</strong>
 					</div>
 				</div>
 				<div className="hd-actions">
 					<button
 						type="button"
+						className="iv-btn"
 						onClick={handleRefreshAll}
 						disabled={refreshing || assets.length === 0}
-						title="Recalculate net values using CDI rate"
+						title="Recalculate net values using the CDI rate"
 					>
-						<RefreshCw size={13} className={refreshing ? "is-spinning" : ""} />
-						{refreshing ? "Updating..." : "Refresh Values"}
+						<RefreshCw size={14} className={refreshing ? "is-spinning" : ""} />
+						{refreshing ? "Updating…" : "Refresh values"}
 					</button>
-					<button
-						type="button"
-						className="is-buy"
-						onClick={() => setShowBuy(true)}
-					>
+					<button type="button" className="iv-btn is-primary" onClick={() => setShowBuy(true)}>
 						+ Buy
 					</button>
 				</div>
-			</div>
+			</header>
 
-			{/* ── cards ── */}
+			{!loaded && <div className="iv-empty">Reading the holdings…</div>}
+			{loaded && assets.length === 0 && <div className="iv-empty">No fixed income yet. Buy one to begin.</div>}
+
 			<div className="hd-grid">
-				{assets.length === 0 && (
-					<div className="hd-empty">
-						No fixed income assets yet. Click Buy to add one.
-					</div>
-				)}
 				{assets.map((asset) => {
 					const days = daysUntil(asset.maturity);
 					const isMatured = days <= 0;
 					const isSoon = days > 0 && days <= 30;
 					const profit = asset.net_cents - asset.applied_cents;
 					const pct = profitPct(asset.applied_cents, asset.net_cents);
+					// how much of the term has run, issuance to maturity
+					const term =
+						(new Date(`${asset.maturity}T00:00:00`).getTime() - new Date(`${asset.issuance}T00:00:00`).getTime()) /
+						86400000;
+					const run = term > 0 ? Math.min(1, Math.max(0, 1 - days / term)) : 1;
 
 					return (
 						<article
 							key={asset.id}
-							className={`hd-card${isMatured ? " is-matured" : isSoon ? " is-soon" : ""}`}
+							className={`iv-panel hd-card${isMatured ? " is-matured" : isSoon ? " is-soon" : ""}`}
 						>
-							<div className="hd-card-top">
+							<header className="hd-card-top">
 								<div>
 									<h3 title={asset.name}>{asset.name}</h3>
 									<p>
-										<span>{asset.broker}</span>
-										{asset.quantity > 1 && <em>×{asset.quantity}</em>}
+										{asset.broker}
+										{asset.quantity > 1 && <em> × {asset.quantity}</em>}
+										<span className="hd-chips">
+											{asset.rate.includes(asset.indexer) ? asset.rate : `${asset.indexer} · ${asset.rate}`}
+										</span>
 									</p>
 								</div>
 								<span className="hd-badge">
-									{isMatured
-										? "Matured"
-										: isSoon
-											? `${days}d left`
-											: formatDate(asset.maturity)}
+									{isMatured ? "Matured" : isSoon ? `${days} days left` : `until ${formatDate(asset.maturity)}`}
 								</span>
-							</div>
-
-							<div className="hd-chips">
-								<span>{asset.indexer}</span>
-								<span>{asset.rate}</span>
-							</div>
+							</header>
 
 							<div className="hd-stats">
 								<div>
@@ -199,27 +180,31 @@ const FixedIncome: React.FC = () => {
 								</div>
 								<div>
 									<span>Net</span>
-									<strong className="is-up">{centsToBrl(asset.net_cents)}</strong>
+									<strong>{centsToBrl(asset.net_cents)}</strong>
 								</div>
 							</div>
 
-							<div className="hd-foot">
-								<span className="is-up">
-									<TrendingUp size={12} />+{centsToBrl(profit)} ({pct}%)
+							<div className="hd-track" style={{ "--run": run } as React.CSSProperties}>
+								<span className="hd-track-bar">
+									<i />
+									<b />
 								</span>
-								<span className="hd-dates">
-									<Calendar size={11} />
-									{formatDate(asset.issuance)} → {formatDate(asset.maturity)}
+								<span className="hd-track-dates">
+									<span>{formatDate(asset.issuance)}</span>
+									<em>{isMatured ? "the term has run" : `${Math.round(run * 100)}% of the term run`}</em>
+									<span>{formatDate(asset.maturity)}</span>
 								</span>
 							</div>
 
-							<button
-								type="button"
-								className="hd-sell"
-								onClick={() => setSelling(asset)}
-							>
-								{isMatured ? "Redeem" : "Sell / Redeem"}
-							</button>
+							<footer className="hd-foot">
+								<span className={profit >= 0 ? "is-positive" : "is-negative"}>
+									{profit >= 0 ? "+" : ""}
+									{centsToBrl(profit)} <small>{pct}%</small>
+								</span>
+								<button type="button" className="hd-sell" onClick={() => setSelling(asset)}>
+									{isMatured ? "Redeem" : "Sell / redeem"}
+								</button>
+							</footer>
 						</article>
 					);
 				})}

@@ -1,4 +1,4 @@
-import { Plus, Tags, X } from "lucide-react";
+import { X } from "lucide-react";
 import type React from "react";
 import { Fragment, useEffect, useState } from "react";
 import {
@@ -88,13 +88,10 @@ const CategoriesModal: React.FC<CategoriesModalProps> = ({
 				className="dy-modal is-large"
 				onClick={(e) => e.stopPropagation()}
 			>
-				<button type="button" className="dy-modal-close" onClick={onClose}>
+				<button type="button" className="dy-modal-close" onClick={onClose} aria-label="Close">
 					<X size={14} />
 				</button>
-				<h2 className="dy-modal-title">
-					<Tags size={15} />
-					Categories
-				</h2>
+				<h2 className="dy-modal-title">Categories</h2>
 
 				<div className="dy-cat-columns">
 					{column("income", "Income")}
@@ -130,7 +127,6 @@ const CategoriesModal: React.FC<CategoriesModalProps> = ({
 						onKeyDown={(e) => e.key === "Enter" && handleCreate()}
 					/>
 					<button type="button" onClick={handleCreate}>
-						<Plus size={13} />
 						Add
 					</button>
 				</div>

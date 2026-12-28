@@ -1,0 +1,20 @@
+@use "sass:list";
+
+// The materials both themes are made of, shared by every stylesheet that needs them.
+
+// fractal noise as a tile: grain, mottling, the texture of a material
+@function noise($alpha, $freq, $oct, $rgb, $size: 300, $seed: 0) {
+  @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='#{$size}' height='#{$size}'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='#{$freq}' numOctaves='#{$oct}' seed='#{$seed}' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 #{list.nth($rgb, 1)} 0 0 0 0 #{list.nth($rgb, 2)} 0 0 0 0 #{list.nth($rgb, 3)} 0 0 0 #{$alpha} 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+// stone: a fine grain, slow mottling, and the faint joints of the courses
+$stone-texture:
+  noise(0.045, 0.85, 3, 1 1 1, 260),
+  noise(0.07, 0.012, 2, 1 1 1, 900, 4),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='72'%3E%3Cpath d='M0 .5H180M0 36.5H180M45 0V36M135 36V72' stroke='%23ffffff' stroke-opacity='.03' stroke-width='2'/%3E%3C/svg%3E");
+
+// vellum: a fine grain, the slow mottling of skin, and a few darker specks
+$vellum-texture:
+  noise(0.07, 0.9, 3, 0.35 0.22 0.08),
+  noise(0.16, 0.006, 2, 0.55 0.38 0.15, 900),
+  noise(0.08, 0.03, 2, 0.5 0.35 0.12, 600);

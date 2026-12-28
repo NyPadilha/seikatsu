@@ -1,4 +1,4 @@
-import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
 import { CALC_EVENT, project, readCalc } from "../../services/bookCalc";
@@ -113,7 +113,9 @@ const BookReadingCalendar: React.FC<Props> = ({ books }) => {
 	// under a transparent <select>, so the padding never shows in the cell.
 	const PAD = "  ";
 	const bookSelect = (ds: string, slot: 0 | 1, value: number) => {
-		const selected = activeBooks.find((b) => b.id === value);
+		// a book keeps its name on the days it was read, even once it's finished
+		const selected = books.find((b) => b.id === value);
+		const options = selected && !activeBooks.includes(selected) ? [selected, ...activeBooks] : activeBooks;
 		return (
 			<span className="bk-slot-wrap">
 				<span className={`bk-slot${value ? " has-book" : ""}`}>
@@ -126,7 +128,7 @@ const BookReadingCalendar: React.FC<Props> = ({ books }) => {
 					title={selected?.title}
 				>
 					<option value={0}>{`${PAD}—${PAD}`}</option>
-					{activeBooks.map((b) => (
+					{options.map((b) => (
 						<option key={b.id} value={b.id}>
 							{`${PAD}${b.title}${PAD}`}
 						</option>
@@ -140,7 +142,6 @@ const BookReadingCalendar: React.FC<Props> = ({ books }) => {
 		<section className="bk-card bk-calendar">
 			<div className="bk-cal-head">
 				<div className="bk-cal-title">
-					<CalendarDays size={14} />
 					<h2>{copy.calendar.title}</h2>
 				</div>
 				<div className="bk-cal-nav">
@@ -184,6 +185,7 @@ const BookReadingCalendar: React.FC<Props> = ({ books }) => {
 								"bk-day",
 								outside ? "is-outside" : "",
 								isToday ? "is-today" : "",
+								!outside && ds < today ? "is-past" : "",
 								hasFinish ? "is-finish" : "",
 								id1 || id2 ? "is-assigned" : "",
 							]

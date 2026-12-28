@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowUpRight, RefreshCw } from "lucide-react";
+import { RefreshCw } from "lucide-react";
 import type React from "react";
 import { useEffect, useMemo, useState } from "react";
 import AddCryptoModal from "../../components/investments/AddCryptoModal";
@@ -38,6 +38,7 @@ const Crypto: React.FC = () => {
 	const [showAdd, setShowAdd] = useState(false);
 	const [selling, setSelling] = useState<CryptoAsset | null>(null);
 	const [refreshing, setRefreshing] = useState(false);
+	const [loaded, setLoaded] = useState(false);
 
 	const fetchAll = async () => {
 		const [a, accs] = await Promise.all([getAllCrypto(), getActiveAccounts()]);
@@ -62,6 +63,7 @@ const Crypto: React.FC = () => {
 			]);
 			setAssets(a);
 			setAccounts(accs.filter((acc) => acc.type === "investment"));
+			setLoaded(true);
 			await fetchPrices(a);
 		};
 		init();
@@ -108,58 +110,48 @@ const Crypto: React.FC = () => {
 				/>
 			)}
 
-			{/* ── header ── */}
-			<div className="hd-head">
-				<div className="hd-title">
-					<h1>Crypto</h1>
-					<div className="hd-totals">
-						<div>
-							<span>Cost</span>
-							<strong>{centsToBrl(totalCost)}</strong>
-						</div>
-						<div>
-							<span>Value</span>
-							<strong className="is-up">{centsToBrl(totalValue)}</strong>
-						</div>
-						{totalCost > 0 && (
-							<div>
-								<span>Profit</span>
-								<strong
-									className={totalValue >= totalCost ? "is-up" : "is-down"}
-								>
-									{totalValue >= totalCost ? "+" : ""}
-									{centsToBrl(totalValue - totalCost)}{" "}
-									<small>
-										({(((totalValue - totalCost) / totalCost) * 100).toFixed(2)}
-										%)
-									</small>
-								</strong>
-							</div>
-						)}
+			{/* ── what the coins cost, and what they fetch ── */}
+			<header className="iv-bar hd-head">
+				<div className="hd-totals">
+					<div>
+						<span>Cost</span>
+						<strong>{centsToBrl(totalCost)}</strong>
 					</div>
+					<div>
+						<span>Value</span>
+						<strong>{centsToBrl(totalValue)}</strong>
+					</div>
+					{totalCost > 0 && (
+						<div className={totalValue >= totalCost ? "is-positive" : "is-negative"}>
+							<span>Profit</span>
+							<strong>
+								{totalValue >= totalCost ? "+" : ""}
+								{centsToBrl(totalValue - totalCost)}{" "}
+								<small>{(((totalValue - totalCost) / totalCost) * 100).toFixed(2)}%</small>
+							</strong>
+						</div>
+					)}
 				</div>
 				<div className="hd-actions">
 					<button
 						type="button"
+						className="iv-btn"
 						onClick={handleRefresh}
 						disabled={refreshing || assets.length === 0}
 					>
-						<RefreshCw size={13} className={refreshing ? "is-spinning" : ""} />
-						{refreshing ? "Updating..." : "Refresh"}
+						<RefreshCw size={14} className={refreshing ? "is-spinning" : ""} />
+						{refreshing ? "Updating…" : "Refresh prices"}
 					</button>
-					<button type="button" className="is-buy" onClick={() => setShowAdd(true)}>
+					<button type="button" className="iv-btn is-primary" onClick={() => setShowAdd(true)}>
 						+ Add
 					</button>
 				</div>
-			</div>
+			</header>
 
-			{/* ── cards ── */}
+			{!loaded && <div className="iv-empty">Reading the coins…</div>}
+			{loaded && assets.length === 0 && <div className="iv-empty">No crypto yet. Add a coin to begin.</div>}
+
 			<div className="hd-grid">
-				{assets.length === 0 && (
-					<div className="hd-empty">
-						No crypto assets yet. Click Add to get started.
-					</div>
-				)}
 				{assets.map((asset) => {
 					const currentPrice = prices[asset.coingecko_id] ?? 0;
 					const currentValue = Math.round(currentPrice * asset.quantity);
@@ -170,17 +162,15 @@ const Crypto: React.FC = () => {
 					return (
 						<article
 							key={asset.id}
-							className={`hd-card ${hasPrice ? (isPositive ? "is-profit" : "is-loss") : ""}`}
+							className={`iv-panel hd-card${hasPrice ? (isPositive ? " is-profit" : " is-loss") : ""}`}
 						>
-							<div className="hd-card-top">
+							<header className="hd-card-top">
 								<div>
 									<h3>{asset.symbol}</h3>
-									<p>
-										<span>{asset.coin}</span>
-									</p>
+									<p>{asset.coin}</p>
 								</div>
 								<span className="hd-badge">{asset.exchange}</span>
-							</div>
+							</header>
 
 							<div className="hd-stats">
 								<div>
@@ -188,7 +178,7 @@ const Crypto: React.FC = () => {
 									<strong>{formatQty(asset.quantity)}</strong>
 								</div>
 								<div>
-									<span>Avg Price</span>
+									<span>Avg price</span>
 									<strong>{centsToBrl(asset.avg_price_cents)}</strong>
 								</div>
 								<div>
@@ -200,36 +190,29 @@ const Crypto: React.FC = () => {
 							<div className="hd-rows">
 								<div>
 									<span>Cost</span>
+									<b className="iv-leader" />
 									<strong>{centsToBrl(asset.total_paid_cents)}</strong>
 								</div>
 								<div>
 									<span>Value</span>
+									<b className="iv-leader" />
 									<strong>{hasPrice ? centsToBrl(currentValue) : "—"}</strong>
 								</div>
 							</div>
 
-							{hasPrice && (
-								<div className="hd-foot">
-									<span className={isPositive ? "is-up" : "is-down"}>
-										{isPositive ? (
-											<ArrowUpRight size={12} />
-										) : (
-											<ArrowDownRight size={12} />
-										)}
+							<footer className="hd-foot">
+								{hasPrice ? (
+									<span className={isPositive ? "is-positive" : "is-negative"}>
 										{isPositive ? "+" : ""}
-										{centsToBrl(profit)} (
-										{profitPct(asset.total_paid_cents, currentValue)}%)
+										{centsToBrl(profit)} <small>{profitPct(asset.total_paid_cents, currentValue)}%</small>
 									</span>
-								</div>
-							)}
-
-							<button
-								type="button"
-								className="hd-sell"
-								onClick={() => setSelling(asset)}
-							>
-								Sell
-							</button>
+								) : (
+									<span className="is-quiet">no price yet</span>
+								)}
+								<button type="button" className="hd-sell" onClick={() => setSelling(asset)}>
+									Sell
+								</button>
+							</footer>
 						</article>
 					);
 				})}

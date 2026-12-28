@@ -1,0 +1,571 @@
+@use "materials" as *;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// The pieces every page is built from, in both themes. Mixins only: a page
+// includes what it needs under its own id, so nothing here prints by itself.
+//   c-*  Cathedral    dressed stone, gold, glass
+//   s-*  Scriptorium  vellum, ink, red rubrics
+// ─────────────────────────────────────────────────────────────────────────────
+
+// what every page clears away first, whatever the theme
+@mixin page-reset {
+  position: relative;
+  // every <main> is a centred column (App.scss): a page fills the width instead
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(100vh - 36px);
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+    padding: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: default;
+  }
+
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th {
+    text-align: left;
+    font-weight: inherit;
+  }
+
+  .num {
+    text-align: right;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .mid {
+    text-align: center;
+  }
+
+  input[type="number"] {
+    appearance: textfield;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      appearance: none;
+      margin: 0;
+    }
+  }
+
+  select {
+    appearance: none;
+    padding-right: 34px !important;
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 14px;
+    cursor: pointer;
+  }
+}
+
+// a page's head: its name on the left, its tools on the right
+@mixin page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+// something that waits unseen until its row is under the pointer; the page
+// says which row, with `.row:hover .tool { opacity: 1 }`
+@mixin hidden-tool {
+  opacity: 0;
+  transition: opacity 0.15s;
+
+  &:focus-visible {
+    opacity: 1;
+  }
+}
+
+@mixin modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin modal-box($width: 440px) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: $width;
+  max-width: calc(100vw - 48px);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 28px 30px 26px;
+
+  label {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 8px 10px;
+    outline: none;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// Cathedral
+// ═════════════════════════════════════════════════════════════════════════════
+
+$c-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 5l4 4 4-4' fill='none' stroke='%23c9a34a' stroke-width='1.4'/%3E%3C/svg%3E");
+
+@mixin c-page {
+  padding: 0 48px 32px;
+  background-color: var(--c-stone);
+  background-image: $stone-texture;
+  color: var(--c-text);
+  font: 400 18px/1.35 var(--f-book);
+  color-scheme: dark;
+
+  select {
+    background-image: $c-chevron;
+  }
+
+  select option {
+    background: var(--c-stone-2);
+    color: var(--c-text);
+  }
+}
+
+// under the page's name, a joint in the stone with a gold hairline
+@mixin c-head {
+  min-height: 96px;
+  margin-bottom: 26px;
+  padding: 22px 0 18px;
+  border-bottom: 1px solid var(--c-edge);
+  box-shadow: 0 1px 0 rgba(201, 163, 74, 0.16);
+}
+
+// a slab of dressed stone: corners cut at 45°, a fine line set in from the edge
+@mixin c-panel($cut: 16px) {
+  background-color: var(--c-stone-2);
+  border: 2px solid var(--c-edge);
+  border-radius: $cut;
+  corner-shape: bevel;
+  box-shadow:
+    inset 0 0 0 5px var(--c-stone-2),
+    inset 0 0 0 6px var(--c-joint),
+    0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+// a panel's heading: gold capitals running into a rule
+@mixin c-heading {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  white-space: nowrap;
+  font: 700 15px/1 var(--f-display);
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--c-gold);
+
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--c-edge);
+  }
+}
+
+@mixin c-label {
+  font: 700 12px/1.2 var(--f-display);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+@mixin c-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 18px;
+  font: 700 13px/1 var(--f-display);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--c-muted);
+  background: rgba(15, 16, 19, 0.6);
+  border: 1px solid var(--c-edge);
+  border-radius: 8px;
+  corner-shape: bevel;
+
+  &:hover:not(:disabled) {
+    color: var(--c-text);
+    border-color: var(--c-edge-hi);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+  }
+}
+
+@mixin c-btn-primary {
+  color: var(--c-gold-hi);
+  background: #3e2f10;
+  border-color: var(--c-gold);
+
+  &:hover:not(:disabled) {
+    color: var(--c-bright);
+    background: #4a3812;
+    border-color: var(--c-gold-hi);
+  }
+}
+
+// a small square tool: add, delete, play
+@mixin c-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--c-muted);
+
+  &:hover:not(:disabled) {
+    color: var(--c-gold-hi);
+  }
+}
+
+@mixin c-field {
+  color: var(--c-text);
+  background-color: #111215;
+  border: 1px solid #3a3b40;
+  border-radius: 0;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+  outline: none;
+
+  &:focus {
+    border-color: var(--c-gold);
+  }
+
+  &::placeholder {
+    font-style: italic;
+    color: var(--c-faint);
+  }
+}
+
+@mixin c-table {
+  th {
+    padding: 0 10px 10px;
+    font: 700 12px/1.2 var(--f-display);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--c-faint);
+    border-bottom: 1px solid var(--c-edge);
+  }
+
+  td {
+    height: 42px;
+    padding: 0 10px;
+    border-bottom: 1px solid var(--c-joint);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  th:first-child,
+  td:first-child {
+    padding-left: 0;
+  }
+
+  th:last-child,
+  td:last-child {
+    padding-right: 0;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  tfoot td {
+    height: 46px;
+    border-top: 1px solid var(--c-edge);
+    border-bottom: 0;
+  }
+}
+
+@mixin c-modal($width: 440px) {
+  @include modal-box($width);
+
+  color: var(--c-text);
+  font: 400 17px/1.35 var(--f-book);
+  background: var(--c-stone-2);
+  border: 2px solid var(--c-edge);
+  outline: 1px solid var(--c-joint);
+  outline-offset: -8px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+
+  h2 {
+    font: 700 16px/1.2 var(--f-display);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--c-gold);
+  }
+
+  label > span {
+    @include c-label;
+  }
+
+  input,
+  select,
+  textarea {
+    @include c-field;
+
+    font: 400 17px/1.3 var(--f-book);
+  }
+}
+
+@mixin c-backdrop {
+  background: rgba(5, 5, 6, 0.6);
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// Scriptorium
+// ═════════════════════════════════════════════════════════════════════════════
+
+$s-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 5l4 4 4-4' fill='none' stroke='%23a8301f' stroke-width='1.4'/%3E%3C/svg%3E");
+
+@mixin s-page {
+  padding: 0 64px 32px;
+  background-color: var(--s-vellum);
+  background-image: $vellum-texture;
+  color: var(--s-ink);
+  font: 400 19px/1.35 var(--f-book);
+  color-scheme: light;
+
+  // the page darkens toward its edges, like old skin
+  &::after {
+    content: "";
+    position: fixed;
+    inset: 36px 0 0;
+    z-index: 20;
+    pointer-events: none;
+    box-shadow:
+      inset 0 0 150px rgba(120, 78, 28, 0.36),
+      inset 0 0 40px rgba(120, 78, 28, 0.18);
+  }
+
+  select {
+    background-image: $s-chevron;
+  }
+
+  select option {
+    background: var(--s-vellum);
+    color: var(--s-ink);
+  }
+}
+
+// the head of the page, ruled off with a double red line
+@mixin s-head {
+  min-height: 108px;
+  margin-bottom: 24px;
+  padding: 20px 0 14px;
+  border-bottom: 3px double var(--s-vermilion);
+}
+
+// a rubric: red small capitals running into a faint red rule
+@mixin s-heading {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  white-space: nowrap;
+  font: 400 19px/1.2 var(--f-fell-sc);
+  letter-spacing: 4px;
+  color: var(--s-vermilion);
+
+  &::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid var(--s-vermilion);
+    opacity: 0.45;
+  }
+}
+
+@mixin s-label {
+  font: 400 15px/1.2 var(--f-fell-sc);
+  letter-spacing: 2px;
+  color: var(--s-faded);
+}
+
+@mixin s-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px;
+  font: 400 16px/1 var(--f-fell-sc);
+  letter-spacing: 2px;
+  white-space: nowrap;
+  color: var(--s-ink);
+  background: rgba(255, 250, 235, 0.35);
+  border: 1px solid var(--s-rule);
+
+  &:hover:not(:disabled) {
+    border-color: var(--s-ink);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+  }
+}
+
+@mixin s-btn-primary {
+  color: #f6ecd2;
+  background: var(--s-vermilion);
+  border-color: var(--s-vermilion);
+
+  &:hover:not(:disabled) {
+    background: #8f2618;
+    border-color: #8f2618;
+  }
+}
+
+@mixin s-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--s-faded);
+
+  &:hover:not(:disabled) {
+    color: var(--s-vermilion);
+  }
+}
+
+@mixin s-field {
+  color: var(--s-ink);
+  background-color: rgba(255, 250, 235, 0.5);
+  border: 0;
+  border-bottom: 1px solid var(--s-rule);
+  border-radius: 0;
+  outline: none;
+
+  &:focus {
+    border-bottom-color: var(--s-vermilion);
+  }
+
+  &::placeholder {
+    font-style: italic;
+    color: var(--s-faded);
+  }
+}
+
+@mixin s-table {
+  th {
+    padding: 0 10px 8px;
+    font: 400 15px/1.2 var(--f-fell-sc);
+    letter-spacing: 2px;
+    color: var(--s-vermilion);
+    border-bottom: 1px solid rgba(168, 48, 31, 0.55);
+  }
+
+  td {
+    height: 40px;
+    padding: 0 10px;
+    border-bottom: 1px dotted var(--s-rule);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  th:first-child,
+  td:first-child {
+    padding-left: 0;
+  }
+
+  th:last-child,
+  td:last-child {
+    padding-right: 0;
+  }
+
+  tfoot td {
+    height: 46px;
+    border-top: 1px solid rgba(168, 48, 31, 0.55);
+    border-bottom: 0;
+  }
+}
+
+@mixin s-modal($width: 440px) {
+  @include modal-box($width);
+
+  color: var(--s-ink);
+  font: 400 18px/1.35 var(--f-book);
+  background-color: #f1e6cb;
+  background-image: $vellum-texture;
+  border: 3px double var(--s-vermilion);
+  box-shadow: 0 12px 40px rgba(60, 40, 20, 0.35);
+
+  h2 {
+    font: 400 21px/1.2 var(--f-fell-sc);
+    letter-spacing: 3px;
+    color: var(--s-vermilion);
+  }
+
+  label > span {
+    @include s-label;
+  }
+
+  input,
+  select,
+  textarea {
+    @include s-field;
+
+    font: 400 18px/1.3 var(--f-book);
+  }
+}
+
+@mixin s-backdrop {
+  background: rgba(60, 40, 20, 0.35);
+}

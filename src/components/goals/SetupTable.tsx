@@ -1,3 +1,4 @@
+import { Check, X } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
 import {
@@ -6,7 +7,6 @@ import {
 	updateSetupItem,
 } from "../../services/db/goals";
 import { brlInputToCents, centsToBrl } from "../../services/formats";
-import { icon } from "../../services/icons";
 import { COPY } from "../../services/copy";
 import type { SetupItem } from "../../types/IGoals";
 import EditableCell from "./EditableCell";
@@ -79,8 +79,7 @@ const SetupTable: React.FC<SetupTableProps> = ({ items, onChange }) => {
 					className="gl-add-btn"
 					onClick={() => setAdding(true)}
 				>
-					<img src={icon("goals-plus")} alt="" />
-					Add Item
+					Add item
 				</button>
 			</div>
 
@@ -153,7 +152,7 @@ const SetupTable: React.FC<SetupTableProps> = ({ items, onChange }) => {
 										aria-pressed={!!item.owned}
 									>
 										{item.owned ? (
-											<img src={icon("goals-owned")} alt="" />
+											<Check size={13} strokeWidth={2.75} />
 										) : null}
 									</button>
 								</td>
@@ -163,7 +162,7 @@ const SetupTable: React.FC<SetupTableProps> = ({ items, onChange }) => {
 										onClick={() => remove(item.id)}
 										aria-label={`Delete ${item.name}`}
 									>
-										<img src={icon("goals-add-cancel")} alt="" />
+										<X size={14} />
 									</button>
 								</td>
 							</tr>
@@ -213,7 +212,7 @@ const SetupTable: React.FC<SetupTableProps> = ({ items, onChange }) => {
 							</td>
 							<td className="gl-del is-visible">
 								<button type="button" onClick={resetAdd} aria-label="Cancel">
-									<img src={icon("goals-add-cancel")} alt="" />
+									<X size={14} />
 								</button>
 							</td>
 						</tr>

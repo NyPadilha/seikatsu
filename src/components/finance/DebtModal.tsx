@@ -62,10 +62,10 @@ const DebtModal: React.FC<DebtModalProps> = ({
 				className="dy-modal"
 				onClick={(e) => e.stopPropagation()}
 			>
-				<button type="button" className="dy-modal-close" onClick={onClose}>
+				<button type="button" className="dy-modal-close" onClick={onClose} aria-label="Close">
 					<X size={14} />
 				</button>
-				<h2 className="dy-modal-title is-expense">{debt ? "Edit Debt" : "Add Debt"}</h2>
+				<h2 className="dy-modal-title is-expense">{debt ? "Edit debt" : "Add debt"}</h2>
 
 				<label>
 					<span>Origin</span>
@@ -96,7 +96,7 @@ const DebtModal: React.FC<DebtModalProps> = ({
 				</label>
 
 				<label>
-					<span>Updated Value (R$)</span>
+					<span>Updated value (R$)</span>
 					<input
 						type="number"
 						step="0.01"
@@ -119,7 +119,7 @@ const DebtModal: React.FC<DebtModalProps> = ({
 				</label>
 
 				<label>
-					<span>Monthly Payment (R$)</span>
+					<span>Monthly payment (R$)</span>
 					<input
 						type="number"
 						step="0.01"
@@ -130,7 +130,7 @@ const DebtModal: React.FC<DebtModalProps> = ({
 				</label>
 
 				<label>
-					<span>Outstanding Payments</span>
+					<span>Payments left</span>
 					<input
 						type="number"
 						step="1"
@@ -142,7 +142,7 @@ const DebtModal: React.FC<DebtModalProps> = ({
 				</label>
 
 				<label>
-					<span>Start Date</span>
+					<span>Start date</span>
 					<input
 						type="date"
 						value={startDate}
@@ -180,7 +180,7 @@ const DebtModal: React.FC<DebtModalProps> = ({
 					className="dy-modal-save is-expense"
 					onClick={handleSave}
 				>
-					{debt ? "Save Changes" : "Add Debt"}
+					{debt ? "Save changes" : "Add debt"}
 				</button>
 			</div>
 		</div>

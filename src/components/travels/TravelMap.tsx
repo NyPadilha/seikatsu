@@ -1,26 +1,34 @@
 import "leaflet/dist/leaflet.css";
 import type React from "react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
 	CircleMarker,
 	MapContainer,
 	Polyline,
 	TileLayer,
 	Tooltip,
+	useMap,
 } from "react-leaflet";
+import { useTheme } from "../../hooks/useTheme";
+import type { Theme } from "../../services/theme";
 import type { Travel, TravelStatus } from "../../types/ITravel";
+import { STATUS_TONE } from "./status";
 
-// ── status colours ────────────────────────────────────────────────────────────
-// completed trips take the theme accent, the others keep one color per status
-const STATUS_COLOR: Record<TravelStatus, string> = {
-	completed: "#d9d9d9",
-	upcoming: "#a855f7",
-	confirmed: "#3b82f6",
-	planning: "#f59e0b",
-	cancelled: "#ef4444",
+// ── tiles and inks per theme ──────────────────────────────────────────────────
+// the dark map for the Cathedral; a light one for the Scriptorium, which the
+// page's vellum shows through (see travels.scss)
+const TILES: Record<Theme, string> = {
+	cathedral:
+		"https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+	scriptorium:
+		"https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
 };
-const ROUTE_COLOR = "#d9d9d9";
-const COMPLETED_COLOR = "#d9d9d9";
+
+/** the dotted route between a travel's stops, and the rim around each pin */
+const INK: Record<Theme, { route: string; rim: string }> = {
+	cathedral: { route: "#c9a34a", rim: "#0b0b0d" },
+	scriptorium: { route: "#2a1f16", rim: "#2a1f16" },
+};
 
 // ── geocoding cache ───────────────────────────────────────────────────────────
 const GEO_CACHE_KEY = "travels-geo-cache";
@@ -90,6 +98,15 @@ interface Pin {
 	status: TravelStatus;
 }
 
+/** frames the map on wherever the travels went, whenever the pins change */
+const FitPins: React.FC<{ points: [number, number][] }> = ({ points }) => {
+	const map = useMap();
+	useEffect(() => {
+		if (points.length > 0) map.fitBounds(points, { padding: [32, 32], maxZoom: 5 });
+	}, [map, points]);
+	return null;
+};
+
 interface TravelMapProps {
 	travels: Travel[];
 }
@@ -97,6 +114,8 @@ interface TravelMapProps {
 // ── component ─────────────────────────────────────────────────────────────────
 const TravelMap: React.FC<TravelMapProps> = ({ travels }) => {
 	const [pins, setPins] = useState<Pin[]>([]);
+	const points = useMemo(() => pins.map((p) => p.latlng), [pins]);
+	const theme = useTheme();
 	// useRef so the geocoding loop always sees the latest cache without re-renders
 	const cacheRef = useRef<GeoCache>(loadCache());
 
@@ -158,7 +177,8 @@ const TravelMap: React.FC<TravelMapProps> = ({ travels }) => {
 			style={{ width: "100%", height: "100%" }}
 		>
 			<TileLayer
-				url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+				key={theme}
+				url={TILES[theme]}
 				attribution="Tiles &copy; Esri"
 			/>
 			{/* dotted route between the destinations of each travel */}
@@ -169,7 +189,7 @@ const TravelMap: React.FC<TravelMapProps> = ({ travels }) => {
 						key={`route-${id}`}
 						positions={route.map((p) => p.latlng)}
 						pathOptions={{
-							color: ROUTE_COLOR,
+							color: INK[theme].route,
 							weight: 1.5,
 							opacity: 0.7,
 							dashArray: "2 6",
@@ -184,12 +204,9 @@ const TravelMap: React.FC<TravelMapProps> = ({ travels }) => {
 					center={pin.latlng}
 					radius={7}
 					pathOptions={{
-						color: "#1e1e1e",
+						color: INK[theme].rim,
 						weight: 2,
-						fillColor:
-							pin.status === "completed"
-								? COMPLETED_COLOR
-								: STATUS_COLOR[pin.status],
+						fillColor: STATUS_TONE[theme][pin.status],
 						fillOpacity: 0.95,
 					}}
 				>
@@ -198,6 +215,7 @@ const TravelMap: React.FC<TravelMapProps> = ({ travels }) => {
 					</Tooltip>
 				</CircleMarker>
 			))}
+			<FitPins points={points} />
 		</MapContainer>
 	);
 };

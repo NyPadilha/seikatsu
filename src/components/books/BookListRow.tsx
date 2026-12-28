@@ -1,8 +1,7 @@
-import { Book as BookIcon, ScrollText, Star } from "lucide-react";
+import { Book as BookIcon, ScrollText, Star, X } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
 import { deleteBook, updateBook } from "../../services/db/books";
-import { icon } from "../../services/icons";
 import type { Book, Status, Type } from "../../types/IBooks";
 
 interface BookListRowProps {
@@ -71,7 +70,11 @@ const BookListRow: React.FC<BookListRowProps> = ({
 
 	return (
 		<tr className={`bk-row is-${status}`}>
-			<td className="bk-type" onClick={handleTypeChange}>
+			<td
+				className="bk-type"
+				onClick={handleTypeChange}
+				title={type === "magazine" ? "Magazine (click to make it a book)" : "Book (click to make it a magazine)"}
+			>
 				{type === "magazine" ? (
 					<ScrollText size={14} />
 				) : (
@@ -113,12 +116,12 @@ const BookListRow: React.FC<BookListRowProps> = ({
 					onChange={({ target }) => handleStatus(target.value as Status)}
 					className={`bk-status-select is-${status}`}
 				>
-					<option value="on-hold">On-Hold</option>
+					<option value="on-hold">On hold</option>
 					<option value="reading">Reading</option>
 					<option value="rereading">Rereading</option>
 					<option value="read">Read</option>
 					<option value="dropped">Dropped</option>
-					<option value="want-to-read">Want to Read</option>
+					<option value="want-to-read">Want to read</option>
 				</select>
 			</td>
 			<td
@@ -176,7 +179,7 @@ const BookListRow: React.FC<BookListRowProps> = ({
 			</td>
 			<td className="bk-del">
 				<button type="button" onClick={delBook} aria-label={`Delete ${title}`}>
-					<img src={icon("close")} alt="" />
+					<X size={14} />
 				</button>
 			</td>
 		</tr>

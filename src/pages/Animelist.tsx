@@ -1,4 +1,4 @@
-import { CheckCircle2, ChevronDown, ChevronUp, Sparkles } from "lucide-react";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
 import AddAnimeModal from "../components/animelist/AddAnimeModal";
@@ -157,7 +157,7 @@ const Animelist: React.FC = () => {
 							onClick={() => chooseTab(true)}
 						>
 							{copy.alone}
-							<span>{countFor(true)} Series</span>
+							<span>{countFor(true)} series</span>
 						</button>
 						<button
 							type="button"
@@ -165,7 +165,7 @@ const Animelist: React.FC = () => {
 							onClick={() => chooseTab(false)}
 						>
 							{copy.together}
-							<span>{countFor(false)} Series</span>
+							<span>{countFor(false)} series</span>
 						</button>
 					</div>
 					<p className="an-season">
@@ -179,10 +179,11 @@ const Animelist: React.FC = () => {
 						const key = DAY_KEYS[idx];
 						const open = openDays[key] !== false;
 						const pending = list.reduce((n, a) => n + a.eps_to_watch, 0);
+						const isToday = idx === new Date().getDay();
 						return (
 							<section
 								key={tag}
-								className={`an-day${open ? " is-open" : ""}${list.length === 0 ? " is-empty" : ""}${pending > 0 ? " has-pending" : ""}`}
+								className={`an-day${open ? " is-open" : ""}${list.length === 0 ? " is-empty" : ""}${pending > 0 ? " has-pending" : ""}${isToday ? " is-today" : ""}`}
 							>
 								<button
 									type="button"
@@ -193,6 +194,7 @@ const Animelist: React.FC = () => {
 									<span className="an-day-name">
 										{open ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
 										{copy.days[idx]}
+										{isToday && <span className="an-day-today">today</span>}
 									</span>
 									<span className="an-day-side">
 										{pending > 0 && (
@@ -200,7 +202,7 @@ const Animelist: React.FC = () => {
 												{pending} {pending === 1 ? "ep" : "eps"} to watch
 											</span>
 										)}
-										<span className="an-day-count">{list.length} Series</span>
+										<span className="an-day-count">{list.length} series</span>
 									</span>
 								</button>
 								{open && list.length > 0 && (
@@ -216,7 +218,6 @@ const Animelist: React.FC = () => {
 				<section className="an-shelf">
 					<div className="an-shelf-head">
 						<div className="an-shelf-title">
-							<CheckCircle2 size={14} />
 							<h2>{copy.finished.title}</h2>
 						</div>
 						<span>{copy.finished.count(finished.length)}</span>
@@ -229,14 +230,13 @@ const Animelist: React.FC = () => {
 				<section className="an-shelf">
 					<div className="an-shelf-head">
 						<div className="an-shelf-title">
-							<Sparkles size={14} />
 							<h2>{copy.incoming.title}</h2>
 						</div>
 						<div className="an-shelf-side">
 							<span>{copy.incoming.count(incoming.length)}</span>
 							{incoming.length > 0 && (
 								<button type="button" onClick={handleDeleteNewSeason}>
-									Delete Season
+									Delete season
 								</button>
 							)}
 						</div>
@@ -246,7 +246,7 @@ const Animelist: React.FC = () => {
 					</div>
 					{incoming.length === 0 && (
 						<p className="an-empty">
-							Nothing here yet. Use “Get New Season” to fetch it.
+							Nothing here yet. Use “Get new season” to fetch it.
 						</p>
 					)}
 				</section>

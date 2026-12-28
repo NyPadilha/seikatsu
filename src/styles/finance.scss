@@ -1,0 +1,3960 @@
+@use "kit" as *;
+@use "materials" as *;
+@use "charts" as *;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Finance, in both themes: the section's head with its tabs (shared with
+// Investments), then Daily, Budget, Cash flow, Debts and Accounts.
+//
+// The head and the page under it are two boxes; both lay the stone (or the
+// vellum) fixed to the window, so the texture runs on across the seam.
+// ─────────────────────────────────────────────────────────────────────────────
+
+$pages: "#daily-v2, #finance-v2, #cashflow-v2, #debts-v2, #accounts-v2";
+
+// ── the section head: its name, and its pages as tabs beside it ─────────────
+// --glass and --tint are the section's own colour, --other the colour of the
+// section the arrow leads to; SectionTabs sets them.
+
+#section-page .pf-tabs {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 40px;
+  box-sizing: border-box;
+
+  .pf-tab-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    min-width: 0;
+  }
+
+  .pf-tab {
+    position: relative;
+    flex-shrink: 0;
+    font: inherit;
+    white-space: nowrap;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+
+    > span {
+      position: relative;
+      z-index: 1;
+    }
+  }
+
+  // the arch over the open tab, drawn at the tab's size; a wide tab's arch
+  // springs below it, so it is cut at the tab's foot
+  .pf-arch {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    .frame-art {
+      overflow: hidden;
+    }
+  }
+
+  .pf-back {
+    flex-shrink: 0;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+}
+
+[data-theme="cathedral"] #section-page .pf-tabs {
+  min-height: 66px;
+  padding: 0 48px;
+  color: var(--c-text);
+  background-color: var(--c-stone);
+  background-image: $stone-texture;
+  background-attachment: fixed;
+
+  .pf-tab-list {
+    align-self: flex-end;
+    align-items: flex-end;
+    gap: 6px;
+  }
+
+  .pf-tab,
+  .pf-back {
+    height: 42px;
+    padding: 0 22px;
+    font: 700 15px/42px var(--f-display);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+
+  .pf-tab:hover,
+  .pf-tab.is-active {
+    color: var(--c-text);
+  }
+
+  .pf-back {
+    margin-left: 18px;
+    padding-right: 0;
+    color: var(--other);
+
+    &:hover {
+      color: var(--c-bright);
+    }
+  }
+
+  .tab-face {
+    fill: color-mix(in srgb, var(--glass) 18%, transparent);
+    stroke: var(--glass);
+    stroke-width: 1.5;
+  }
+
+  .tab-sill {
+    fill: var(--tint);
+  }
+
+  // Investments has eleven tabs: they draw closer together
+  &.is-crowded {
+    .pf-tab-list {
+      gap: 0;
+    }
+
+    .pf-tab,
+    .pf-back {
+      padding: 0 11px;
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+  }
+}
+
+[data-theme="scriptorium"] #section-page .pf-tabs {
+  min-height: 79px;
+  padding: 0 64px 3px;
+  color: var(--s-ink);
+  background-color: var(--s-vellum);
+  background-image: $vellum-texture;
+  background-attachment: fixed;
+
+  // a double red rule under the head, set in from the page's edges
+  &::after {
+    content: "";
+    position: absolute;
+    right: 64px;
+    bottom: 0;
+    left: 64px;
+    border-top: 3px double var(--s-vermilion);
+  }
+
+  .pf-tab-list {
+    align-items: center;
+    gap: 40px;
+  }
+
+  .pf-tab,
+  .pf-back {
+    padding: 4px 0;
+    font: 400 19px/1 var(--f-fell-sc);
+    letter-spacing: 3px;
+    color: var(--s-faded);
+    border-bottom: 3px double transparent;
+  }
+
+  .pf-tab:hover {
+    color: var(--s-ink);
+  }
+
+  .pf-tab.is-active {
+    color: var(--s-ink);
+    border-bottom-color: var(--tint);
+  }
+
+  .pf-back {
+    color: var(--other);
+
+    &:hover {
+      color: var(--s-ink);
+    }
+  }
+
+  &.is-crowded {
+    .pf-tab-list {
+      gap: 20px;
+    }
+
+    .pf-tab,
+    .pf-back {
+      font-size: 17px;
+      letter-spacing: 2px;
+    }
+  }
+}
+
+// ── what the five pages share ───────────────────────────────────────────────
+
+:is(#{$pages}) {
+  @include page-reset;
+
+  flex: 1;
+  gap: 24px;
+  min-height: 0;
+
+  // the money words: in, out, moved between accounts, owed on a card
+  .is-income,
+  .is-positive,
+  .is-in {
+    --tone: var(--in);
+  }
+
+  .is-expense,
+  .is-negative,
+  .is-out,
+  .is-red,
+  .is-over {
+    --tone: var(--out);
+  }
+
+  .is-transfer {
+    --tone: var(--move);
+  }
+
+  .is-credit,
+  .is-paybill {
+    --tone: var(--credit);
+  }
+
+  .is-warning {
+    --tone: var(--caution);
+  }
+
+  // popups: the same frame on every page
+  .dy-modal-backdrop,
+  .fn-modal-backdrop,
+  .ac-modal-backdrop {
+    @include modal-backdrop;
+  }
+
+  .dy-modal-close,
+  .fn-modal-close,
+  .ac-modal-close {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+    display: inline-flex;
+  }
+
+  .dy-modal-save,
+  .fn-modal-save,
+  .ac-modal-save {
+    align-self: flex-end;
+  }
+
+  .dy-modal-title {
+    padding-right: 30px;
+  }
+
+  .dy-check {
+    flex-direction: row !important;
+    align-items: center;
+    gap: 10px !important;
+    cursor: pointer;
+
+    input {
+      width: 16px !important;
+      height: 16px;
+      margin: 0;
+    }
+  }
+
+  .dy-bill-shortcuts {
+    display: flex;
+    gap: 8px;
+
+    button {
+      flex: 1;
+    }
+  }
+}
+
+[data-theme="cathedral"] :is(#{$pages}) {
+  @include c-page;
+
+  --in: var(--c-good);
+  --out: var(--c-warn);
+  --move: #74a8e0;
+  --credit: #ad86dc;
+  --caution: #e5925a;
+
+  padding-top: 30px;
+  background-attachment: fixed;
+
+  select optgroup {
+    font-style: normal;
+    color: var(--c-gold);
+    background: var(--c-stone-2);
+  }
+
+  .dy-modal-backdrop,
+  .fn-modal-backdrop,
+  .ac-modal-backdrop {
+    @include c-backdrop;
+  }
+
+  .dy-modal,
+  .fn-modal,
+  .ac-modal {
+    @include c-modal(440px);
+
+    &.is-large {
+      width: min(860px, calc(100vw - 96px));
+    }
+  }
+
+  .dy-modal-title {
+    color: var(--tone, var(--c-gold));
+  }
+
+  .dy-modal-close,
+  .fn-modal-close,
+  .ac-modal-close {
+    @include c-tool;
+  }
+
+  .dy-modal-save,
+  .fn-modal-save,
+  .ac-modal-save {
+    @include c-btn;
+    @include c-btn-primary;
+  }
+
+  .dy-check {
+    input {
+      accent-color: var(--c-gold);
+    }
+
+    span {
+      font: italic 400 16px/1.2 var(--f-book) !important;
+      letter-spacing: 0 !important;
+      text-transform: none !important;
+      color: var(--c-muted) !important;
+    }
+  }
+
+  .dy-bill-info {
+    padding: 10px 14px;
+    font-size: 16px;
+    color: var(--c-muted);
+    background: rgba(12, 13, 15, 0.5);
+    border: 1px solid var(--c-joint);
+
+    strong {
+      font-weight: inherit;
+      color: var(--out);
+    }
+  }
+
+  .dy-bill-shortcuts button {
+    @include c-btn;
+
+    height: 32px;
+    padding: 0 10px;
+    letter-spacing: 2px;
+  }
+
+  .dy-no-bills {
+    font-style: italic;
+    color: var(--c-muted);
+  }
+}
+
+[data-theme="scriptorium"] :is(#{$pages}) {
+  @include s-page;
+
+  --in: var(--s-verdigris);
+  --out: var(--s-vermilion);
+  --move: #2b4a8b;
+  --credit: #6e2a62;
+  --caution: #a0601a;
+
+  padding-top: 30px;
+  background-attachment: fixed;
+
+  select optgroup {
+    font-style: normal;
+    color: var(--s-vermilion);
+    background: var(--s-vellum);
+  }
+
+  .dy-modal-backdrop,
+  .fn-modal-backdrop,
+  .ac-modal-backdrop {
+    @include s-backdrop;
+  }
+
+  .dy-modal,
+  .fn-modal,
+  .ac-modal {
+    @include s-modal(440px);
+
+    &.is-large {
+      width: min(860px, calc(100vw - 96px));
+    }
+  }
+
+  .dy-modal-title {
+    color: var(--tone, var(--s-vermilion));
+  }
+
+  .dy-modal-close,
+  .fn-modal-close,
+  .ac-modal-close {
+    @include s-tool;
+  }
+
+  .dy-modal-save,
+  .fn-modal-save,
+  .ac-modal-save {
+    @include s-btn;
+    @include s-btn-primary;
+  }
+
+  .dy-check {
+    input {
+      accent-color: var(--s-vermilion);
+    }
+
+    span {
+      font: italic 400 17px/1.2 var(--f-book) !important;
+      letter-spacing: 0 !important;
+      color: var(--s-faded) !important;
+    }
+  }
+
+  .dy-bill-info {
+    padding: 4px 0 4px 16px;
+    font-size: 17px;
+    font-style: italic;
+    color: var(--s-faded);
+    border-left: 2px solid var(--s-vermilion);
+
+    strong {
+      font-weight: inherit;
+      font-style: normal;
+      color: var(--out);
+    }
+  }
+
+  .dy-bill-shortcuts button {
+    @include s-btn;
+
+    height: 32px;
+    padding: 0 10px;
+  }
+
+  .dy-no-bills {
+    font-style: italic;
+    color: var(--s-faded);
+  }
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// Daily: the month at the side (its sums, the ways to log, what's held, what
+// each budget group has left), and the ledger, kept by day
+// ═════════════════════════════════════════════════════════════════════════════
+
+// Daily and Budget fill the window: the ledger and the groups scroll inside
+// their panels, instead of the page growing under them
+#section-page:has(> #daily-v2, > #finance-v2) {
+  height: calc(100vh - 36px);
+}
+
+#section-page > #daily-v2,
+#section-page > #finance-v2 {
+  min-height: 640px;
+}
+
+#daily-v2 {
+  display: grid;
+  grid-template-columns: 430px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 26px;
+
+  .dy-side,
+  .dy-main {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .dy-panel {
+    position: relative;
+    box-sizing: border-box;
+    flex-shrink: 0;
+  }
+
+  .dy-heading {
+    margin: 0 0 8px;
+  }
+
+  // the month and its three sums
+  .dy-month {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    button {
+      padding: 0 6px;
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+  }
+
+  .dy-fig,
+  .dy-held-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+
+    strong {
+      font-weight: inherit;
+      white-space: nowrap;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--tone, inherit);
+    }
+  }
+
+  // the four ways to log money, and two quieter ones for setting things up
+  .dy-act-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .dy-act {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    white-space: nowrap;
+    color: var(--tone);
+    cursor: pointer;
+
+    &.is-bill {
+      --tone: var(--bill);
+    }
+  }
+
+  .dy-quiet {
+    display: flex;
+    justify-content: center;
+    gap: 26px;
+    margin-top: 12px;
+
+    button {
+      padding: 0;
+      font: italic 400 16px/1.2 var(--f-book);
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+  }
+
+  // what each budget group has left: a came filling with the month's spending
+  .dy-budget {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    flex-shrink: 1;
+    min-height: 0;
+  }
+
+  .dy-bars {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .dy-bar {
+    margin-bottom: 11px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    p {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0;
+    }
+  }
+
+  .dy-bar-name,
+  .dy-bar-note {
+    white-space: nowrap;
+  }
+
+  .dy-bar-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--tint);
+  }
+
+  .dy-came {
+    position: relative;
+
+    i {
+      display: block;
+      width: var(--fill);
+      height: 100%;
+    }
+  }
+
+  // sifting the ledger
+  .dy-filters {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .dy-selects {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+  }
+
+  .dy-types {
+    display: flex;
+    flex-shrink: 0;
+
+    button {
+      font: inherit;
+      text-transform: capitalize;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+  }
+
+  // the ledger
+  .dy-ledger {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    flex-shrink: 1;
+    min-height: 0;
+  }
+
+  .dy-ledger-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .dy-row {
+    display: grid;
+    grid-template-columns: 170px 250px minmax(0, 1fr) minmax(180px, 330px) 56px;
+    align-items: center;
+    min-height: 34px;
+
+    &.is-head {
+      flex-shrink: 0;
+    }
+
+    .is-right {
+      text-align: right;
+    }
+  }
+
+  .dy-value {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--tone);
+  }
+
+  .dy-category {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    white-space: nowrap;
+
+    i {
+      flex-shrink: 0;
+      font-style: normal;
+    }
+  }
+
+  .dy-category-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .dy-fixed {
+    flex-shrink: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .dy-obs {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-style: italic;
+  }
+
+  .dy-account {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: right;
+
+    em {
+      font-style: normal;
+    }
+  }
+
+  .dy-tools {
+    display: flex;
+    justify-content: flex-end;
+    gap: 14px;
+    visibility: hidden;
+
+    button {
+      display: inline-flex;
+      padding: 0;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+  }
+
+  .dy-row:hover .dy-tools,
+  .dy-row:focus-within .dy-tools {
+    visibility: visible;
+  }
+
+  .dy-day-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    box-sizing: border-box;
+    margin: 0;
+  }
+
+  .dy-day-net {
+    white-space: nowrap;
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--tone);
+  }
+
+  .dy-empty,
+  .dy-foot {
+    margin: 0;
+    text-align: center;
+    font-style: italic;
+  }
+
+  .dy-empty {
+    padding: 48px 0;
+  }
+
+  // the month's recurring entries, waiting to be confirmed
+  .dy-pending-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 160px 120px auto auto;
+    align-items: center;
+    gap: 12px;
+    min-height: 42px;
+
+    button {
+      cursor: pointer;
+    }
+  }
+
+  .dy-pending-name {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    em {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  // the categories popup
+  .dy-cat-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    min-height: 0;
+  }
+
+  .dy-cat-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+
+    h3 {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      max-height: 340px;
+      margin: 0;
+      padding: 0;
+      overflow-y: auto;
+      list-style: none;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 30px;
+    }
+
+    li.is-group {
+      min-height: 34px;
+      padding-top: 8px;
+    }
+
+    li.is-empty {
+      justify-content: center;
+      font-style: italic;
+    }
+
+    li button {
+      @include hidden-tool;
+
+      display: inline-flex;
+      padding: 3px;
+    }
+
+    li:hover button {
+      opacity: 1;
+    }
+  }
+
+  .dy-cat-add {
+    display: flex;
+    gap: 10px;
+
+    select {
+      width: 150px !important;
+      flex-shrink: 0;
+    }
+
+    input {
+      flex: 1;
+    }
+
+    button svg {
+      display: none;
+    }
+  }
+
+  // the recurring popup: a list that scrolls keeps its height; the popup scrolls instead
+  .dy-rec-list {
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    max-height: 300px;
+    overflow-y: auto;
+  }
+
+  .dy-rec-row {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 4px 0;
+
+    &.is-off {
+      opacity: 0.45;
+    }
+
+    button {
+      display: inline-flex;
+      padding: 3px;
+    }
+  }
+
+  .dy-rec-name {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+
+    em {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  .dy-rec-value {
+    white-space: nowrap;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .dy-rec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 16px;
+  }
+}
+
+// ── Daily in the Cathedral: slabs of stone, glass sills, a ledger of joints ──
+
+[data-theme="cathedral"] #daily-v2 {
+  --neutral: #b9b6ae;
+  --bill: var(--c-gold-hi);
+
+  padding-top: 10px;
+  padding-bottom: 18px;
+
+  .dy-panel {
+    @include c-panel(18px);
+
+    padding: 18px 26px;
+  }
+
+  .dy-heading {
+    @include c-heading;
+
+    flex: none;
+    font-size: 14px;
+    letter-spacing: 4px;
+    color: var(--tint);
+  }
+
+  .dy-month {
+    padding-bottom: 10px;
+    font: 700 16px/1.2 var(--f-display);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--c-text);
+    border-bottom: 1px solid var(--c-joint);
+
+    button {
+      font: 400 22px/1 var(--f-book);
+      letter-spacing: 0;
+      color: var(--c-muted);
+
+      &:hover {
+        color: var(--c-gold-hi);
+      }
+    }
+  }
+
+  .dy-fig {
+    line-height: 46px;
+    border-bottom: 1px solid var(--c-joint);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    span {
+      @include c-label;
+
+      font-size: 14px;
+      letter-spacing: 4px;
+    }
+
+    strong {
+      font: 600 31px/46px var(--f-display);
+    }
+  }
+
+  // a button is a small slab with a sill of its own glass
+  .dy-acts {
+    padding-top: 20px;
+    padding-bottom: 14px;
+  }
+
+  .dy-act {
+    font: 700 19px/1 var(--f-display);
+    background: #1b1c20;
+    border: 1.5px solid var(--c-edge);
+    border-radius: 8px;
+    corner-shape: bevel;
+    box-shadow: inset 0 -4px 0 var(--sill);
+
+    &:hover {
+      background: #212228;
+      border-color: var(--c-edge-hi);
+    }
+
+    &.is-income {
+      --sill: #1f6b45;
+    }
+
+    &.is-expense {
+      --sill: #8e1a2e;
+    }
+
+    &.is-transfer {
+      --sill: #1d4e89;
+    }
+
+    &.is-bill {
+      --sill: #a87410;
+    }
+  }
+
+  .dy-quiet button {
+    color: var(--c-muted);
+
+    &:hover {
+      color: var(--c-text);
+    }
+  }
+
+  .dy-held-row {
+    font-size: 19px;
+    line-height: 34px;
+
+    strong {
+      font: 600 22px/34px var(--f-display);
+    }
+  }
+
+  // the came: a channel of lead, glass to the share spent; past the plan it
+  // turns red with a mark at its end, or gold when it's money invested
+  .dy-bars {
+    margin-right: -8px;
+    padding-right: 8px;
+  }
+
+  .dy-bar {
+    p {
+      font-size: 18px;
+    }
+
+    .dy-bar-note {
+      font-size: 16px;
+      color: var(--c-muted);
+    }
+
+    &.is-over .dy-bar-note {
+      color: var(--c-warn);
+    }
+
+    &.is-beyond .dy-bar-note {
+      color: var(--c-gold-hi);
+    }
+  }
+
+  .dy-came {
+    height: 8px;
+    margin-top: 4px;
+    padding: 2px;
+    box-sizing: border-box;
+    background: #0b0b0d;
+    border: 1px solid #3a3b40;
+
+    i {
+      background: var(--glass);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    }
+  }
+
+  .dy-bar.is-over .dy-came {
+    i {
+      background: #8e1a2e;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: -5px;
+      right: -6px;
+      width: 4px;
+      height: 16px;
+      background: var(--c-warn);
+    }
+  }
+
+  .dy-bar.is-beyond .dy-came i {
+    background: var(--c-gold);
+  }
+
+  // filters
+  .dy-filters {
+    @include c-panel(14px);
+
+    height: 62px;
+    padding: 0 26px;
+  }
+
+  .dy-selects {
+    gap: 34px;
+
+    label > span {
+      @include c-label;
+
+      font-size: 14px;
+      letter-spacing: 4px;
+    }
+
+    select {
+      @include c-field;
+
+      min-width: 160px;
+      height: 36px;
+      padding: 0 14px;
+      font: 400 18px/1 var(--f-book);
+      background-color: #121316;
+      border-color: var(--c-edge);
+    }
+  }
+
+  .dy-types {
+    border: 1px solid var(--c-edge);
+
+    button {
+      padding: 0 18px;
+      font: 700 14px/34px var(--f-display);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--c-muted);
+      border-left: 1px solid var(--c-edge);
+
+      &:first-child {
+        border-left: 0;
+      }
+
+      &:hover {
+        color: var(--c-text);
+      }
+
+      &.is-active {
+        color: var(--tint);
+        background: color-mix(in srgb, var(--tint) 14%, transparent);
+      }
+    }
+  }
+
+  // the ledger
+  .dy-ledger {
+    padding: 14px 14px 0;
+  }
+
+  .dy-row {
+    padding: 0 12px;
+    font-size: 18px;
+    border-bottom: 1px solid #222328;
+
+    &.is-head {
+      font: 700 13px/1 var(--f-display);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--c-faint);
+      border-bottom-color: var(--c-edge);
+
+      > span:first-child {
+        padding-right: 28px;
+      }
+
+      > span:nth-child(4) {
+        padding-right: 22px;
+      }
+    }
+
+    &:not(.is-head):hover {
+      background: rgba(201, 163, 74, 0.07);
+    }
+  }
+
+  .dy-day-head {
+    height: 31px;
+    padding: 0 12px 4px;
+    font: 700 14px/1 var(--f-display);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--c-muted);
+    border-bottom: 1px solid var(--c-joint);
+
+    &.is-today {
+      color: var(--c-gold);
+    }
+  }
+
+  .dy-day-net {
+    font: 500 16px/1 var(--f-book);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .dy-value {
+    padding-right: 28px;
+    font-weight: 500;
+  }
+
+  .dy-category {
+    color: var(--c-text);
+
+    i {
+      width: 9px;
+      height: 9px;
+      transform: rotate(45deg);
+      background: var(--dot);
+      border: 1px solid #0b0b0d;
+    }
+  }
+
+  .dy-fixed {
+    padding: 0 5px;
+    font: 700 11px/16px var(--f-display);
+    letter-spacing: 2px;
+    color: var(--c-faint);
+    border: 1px solid var(--c-edge);
+
+    &.is-on {
+      color: var(--c-gold);
+      border-color: #6b5a2c;
+    }
+
+    &:hover {
+      color: var(--c-text);
+    }
+  }
+
+  .dy-obs {
+    padding-right: 20px;
+    color: #bdb7aa;
+  }
+
+  .dy-account {
+    padding-right: 22px;
+    color: var(--c-muted);
+
+    em {
+      color: var(--c-text);
+    }
+  }
+
+  .dy-tools button {
+    color: var(--c-muted);
+
+    &:hover {
+      color: var(--c-gold-hi);
+    }
+
+    &.is-delete:hover {
+      color: var(--c-warn);
+    }
+  }
+
+  .dy-empty,
+  .dy-foot {
+    font-size: 16px;
+    color: var(--c-faint);
+  }
+
+  .dy-foot {
+    line-height: 40px;
+  }
+
+  // what waits to be confirmed sits behind a gold edge
+  .dy-pending {
+    padding: 14px 26px 10px;
+    border-color: #6b5a2c;
+  }
+
+  .dy-pending-head {
+    @include c-heading;
+
+    margin-bottom: 6px;
+    font-size: 14px;
+    letter-spacing: 4px;
+  }
+
+  .dy-pending-row {
+    border-bottom: 1px solid var(--c-joint);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    input {
+      @include c-field;
+
+      height: 32px;
+      padding: 0 10px;
+      font: 400 16px/1 var(--f-book);
+    }
+
+    .is-add {
+      @include c-btn;
+      @include c-btn-primary;
+
+      height: 32px;
+    }
+
+    .is-skip {
+      @include c-btn;
+
+      height: 32px;
+    }
+  }
+
+  .dy-pending-name {
+    font-size: 18px;
+
+    em {
+      font-size: 15px;
+      color: var(--c-muted);
+    }
+  }
+
+  // the popups
+  .dy-cat-column {
+    h3 {
+      padding-bottom: 8px;
+      font: 700 14px/1.2 var(--f-display);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--tone, var(--c-text));
+      border-bottom: 1px solid var(--c-edge);
+
+      span {
+        font: italic 400 15px/1 var(--f-book);
+        letter-spacing: 0;
+        color: var(--c-muted);
+      }
+    }
+
+    li {
+      border-bottom: 1px solid var(--c-joint);
+    }
+
+    li.is-group {
+      @include c-label;
+
+      font-size: 11px;
+      color: var(--c-gold);
+      border-bottom: 0;
+    }
+
+    li.is-empty {
+      color: var(--c-faint);
+    }
+
+    li button {
+      @include c-tool;
+
+      &:hover {
+        color: var(--c-warn) !important;
+      }
+    }
+  }
+
+  .dy-cat-add button {
+    @include c-btn;
+  }
+
+  .dy-rec-row {
+    border-bottom: 1px solid var(--c-joint);
+
+    button {
+      @include c-tool;
+    }
+  }
+
+  .dy-rec-name em {
+    font-size: 15px;
+    color: var(--c-muted);
+  }
+
+  .dy-rec-value {
+    font: 600 18px/1 var(--f-display);
+    color: var(--tone);
+  }
+
+  .dy-rec-error {
+    font-style: italic;
+    color: var(--c-warn);
+  }
+}
+
+// ── Daily in the Scriptorium: one page, ruled in red, kept like an account book ──
+
+[data-theme="scriptorium"] #daily-v2 {
+  --neutral: #8a7350;
+  --bill: var(--s-gold);
+
+  grid-template-columns: 420px minmax(0, 1fr);
+  gap: 0;
+  padding-top: 0;
+  padding-bottom: 18px;
+
+  .dy-side {
+    gap: 0;
+    padding: 16px 40px 0 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+    border-right: 1px solid var(--s-red-line);
+  }
+
+  .dy-main {
+    gap: 0;
+    padding: 16px 0 0 40px;
+  }
+
+  .dy-heading {
+    @include s-heading;
+
+    flex: none;
+  }
+
+  .dy-month {
+    padding-bottom: 8px;
+    font: 400 21px/1.2 var(--f-fell-sc);
+    letter-spacing: 4px;
+    color: var(--s-vermilion);
+    border-bottom: 1px dotted var(--s-rule);
+
+    button {
+      font: 400 22px/1 var(--f-book);
+      letter-spacing: 0;
+      color: var(--s-vermilion);
+
+      &:hover {
+        color: var(--s-ink);
+      }
+    }
+  }
+
+  // a figure stands at the end of a dotted leader, as in an account book
+  .dy-fig,
+  .dy-held-row {
+    gap: 10px;
+
+    &::after {
+      content: "";
+      order: 1;
+      flex: 1;
+      border-bottom: 2px dotted #b49c72;
+      transform: translateY(-6px);
+    }
+
+    strong {
+      order: 2;
+    }
+  }
+
+  .dy-fig {
+    line-height: 48px;
+
+    span {
+      font: 400 18px/1 var(--f-fell-sc);
+      letter-spacing: 3px;
+      color: var(--s-faded);
+    }
+
+    strong {
+      font: 400 30px/48px var(--f-fell);
+    }
+  }
+
+  .dy-act-grid {
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .dy-act {
+    font: 400 21px/1 var(--f-fell);
+    background: rgba(255, 250, 235, 0.28);
+    border: 1px solid rgba(42, 31, 22, 0.45);
+    border-bottom: 3px solid var(--tone);
+
+    &:hover {
+      background: rgba(255, 250, 235, 0.55);
+    }
+
+    &.is-bill {
+      border-bottom-color: #b08a2e;
+    }
+  }
+
+  .dy-quiet {
+    gap: 28px;
+    margin: 12px 0 22px;
+
+    button {
+      font-size: 18px;
+      color: var(--s-faded);
+
+      &:hover {
+        color: var(--s-ink);
+      }
+    }
+  }
+
+  .dy-held {
+    margin-bottom: 18px;
+  }
+
+  .dy-held-row {
+    line-height: 36px;
+
+    span {
+      font-size: 20px;
+    }
+
+    strong {
+      font: 400 23px/36px var(--f-fell);
+    }
+  }
+
+  // each group's share is an inked line; past the plan an arrow runs on past its end
+  .dy-budget {
+    flex: none;
+  }
+
+  .dy-bars {
+    overflow: visible;
+  }
+
+  .dy-bar {
+    p {
+      font-size: 19px;
+    }
+
+    .dy-bar-note {
+      font-size: 17px;
+      font-style: italic;
+      color: var(--s-faded);
+    }
+
+    &.is-over .dy-bar-note {
+      color: var(--s-vermilion);
+    }
+
+    &.is-beyond .dy-bar-note {
+      color: var(--s-gold);
+    }
+  }
+
+  .dy-came {
+    height: 1px;
+    margin-top: 7px;
+    background: #8a7350;
+
+    i {
+      position: absolute;
+      top: -2px;
+      left: 0;
+      height: 5px;
+      background: var(--tint);
+    }
+  }
+
+  .dy-bar.is-over .dy-came {
+    i {
+      background: var(--s-vermilion);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: -2px;
+      right: -26px;
+      width: 22px;
+      height: 5px;
+      background: var(--s-vermilion);
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+    }
+  }
+
+  .dy-bar.is-beyond .dy-came i {
+    background: #b08a2e;
+  }
+
+  // filters, written on the line like the rest of the page
+  .dy-filters {
+    height: 50px;
+    border-bottom: 1px dotted var(--s-rule);
+  }
+
+  .dy-selects {
+    gap: 46px;
+
+    label > span {
+      font: 400 18px/1 var(--f-fell-sc);
+      letter-spacing: 3px;
+      color: var(--s-faded);
+    }
+
+    select {
+      @include s-field;
+
+      min-width: 220px;
+      padding: 0 30px 2px 2px;
+      font: 400 20px/1.2 var(--f-book);
+      background-color: transparent;
+      border-bottom-color: var(--s-ink);
+    }
+  }
+
+  .dy-types {
+    gap: 6px;
+
+    button {
+      padding: 3px 12px;
+      font: 400 18px/1 var(--f-fell-sc);
+      letter-spacing: 3px;
+      color: var(--s-faded);
+
+      &:hover {
+        color: var(--s-ink);
+      }
+
+      &.is-active {
+        color: var(--s-vermilion);
+        outline: 2px solid var(--s-vermilion);
+        outline-offset: -2px;
+      }
+    }
+  }
+
+  // the ledger: red rules run down each day's entries and break at its heading
+  .dy-ledger {
+    margin-top: 8px;
+  }
+
+  .dy-row {
+    align-items: stretch;
+    font-size: 19px;
+
+    > span {
+      padding: 0 14px;
+      line-height: 34px;
+    }
+
+    > span:nth-child(2),
+    > span:nth-child(3),
+    > span:nth-child(4) {
+      border-left: 1px solid rgba(168, 48, 31, 0.28);
+    }
+
+    &.is-head {
+      min-height: 36px;
+      font: 400 16px/36px var(--f-fell-sc);
+      letter-spacing: 3px;
+      color: var(--s-vermilion);
+      border-bottom: 1px solid rgba(168, 48, 31, 0.55);
+
+      > span {
+        line-height: 36px;
+      }
+    }
+
+    &:not(.is-head):hover {
+      background: rgba(154, 116, 32, 0.13);
+    }
+  }
+
+  .dy-day-head {
+    height: 32px;
+    padding: 0 2px 4px;
+    font: 400 17px/1 var(--f-fell-sc);
+    letter-spacing: 3px;
+    color: var(--s-vermilion);
+    border-bottom: 1px dotted var(--s-rule);
+
+    &.is-today .dy-day-name::before {
+      content: "☞  ";
+      font-family: "Segoe UI Symbol", var(--f-book);
+    }
+  }
+
+  .dy-day-net {
+    font: 400 18px/1 var(--f-book);
+    letter-spacing: 0;
+  }
+
+  .dy-category {
+    gap: 8px;
+
+    // the pilcrow: manuscripts marked each paragraph with a coloured ¶
+    i::before {
+      content: "¶";
+      font: 600 21px/1 var(--f-book);
+      color: var(--dot);
+    }
+  }
+
+  .dy-fixed {
+    padding: 0;
+    font: 400 13px/1 var(--f-fell-sc);
+    letter-spacing: 2px;
+    color: var(--s-faded);
+    border: 0;
+
+    &.is-on {
+      color: var(--s-gold);
+    }
+
+    &:hover {
+      color: var(--s-ink);
+    }
+  }
+
+  .dy-account {
+    color: var(--s-faded);
+
+    em {
+      color: var(--s-ink);
+    }
+  }
+
+  .dy-tools {
+    align-items: center;
+
+    button {
+      color: var(--s-ink);
+
+      &:hover {
+        color: var(--s-vermilion);
+      }
+    }
+  }
+
+  .dy-empty,
+  .dy-foot {
+    font-size: 18px;
+    color: var(--s-faded);
+  }
+
+  .dy-foot {
+    margin-top: 12px;
+  }
+
+  // a marginal note in red: these wait for you
+  .dy-pending {
+    margin: 12px 0 4px;
+    padding: 4px 0 6px 16px;
+    border-left: 2px solid var(--s-vermilion);
+  }
+
+  .dy-pending-head {
+    @include s-heading;
+
+    font-size: 17px;
+  }
+
+  .dy-pending-row {
+    border-bottom: 1px dotted var(--s-rule);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    input {
+      @include s-field;
+
+      height: 30px;
+      padding: 0 4px;
+      font: 400 17px/1 var(--f-book);
+    }
+
+    .is-add {
+      @include s-btn;
+      @include s-btn-primary;
+
+      height: 30px;
+    }
+
+    .is-skip {
+      @include s-btn;
+
+      height: 30px;
+    }
+  }
+
+  .dy-pending-name {
+    font-size: 19px;
+
+    em {
+      font-size: 16px;
+      color: var(--s-faded);
+    }
+  }
+
+  // the popups
+  .dy-cat-column {
+    h3 {
+      padding-bottom: 6px;
+      font: 400 19px/1.2 var(--f-fell-sc);
+      letter-spacing: 2px;
+      color: var(--tone, var(--s-ink));
+      border-bottom: 1px solid rgba(168, 48, 31, 0.55);
+
+      span {
+        font: italic 400 16px/1 var(--f-book);
+        letter-spacing: 0;
+        color: var(--s-faded);
+      }
+    }
+
+    li {
+      border-bottom: 1px dotted var(--s-rule);
+    }
+
+    li.is-group {
+      font: 400 15px/1.2 var(--f-fell-sc);
+      letter-spacing: 2px;
+      color: var(--s-vermilion);
+      border-bottom: 0;
+    }
+
+    li.is-empty {
+      color: var(--s-faded);
+    }
+
+    li button {
+      @include s-tool;
+    }
+  }
+
+  .dy-cat-add button {
+    @include s-btn;
+  }
+
+  .dy-rec-row {
+    border-bottom: 1px dotted var(--s-rule);
+
+    button {
+      @include s-tool;
+    }
+  }
+
+  .dy-rec-name em {
+    font-size: 16px;
+    color: var(--s-faded);
+  }
+
+  .dy-rec-value {
+    font: 400 19px/1 var(--f-fell);
+    color: var(--tone);
+  }
+
+  .dy-rec-error {
+    font-style: italic;
+    color: var(--s-vermilion);
+  }
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// Budget: the income it's planned from and its groups at the side; the plan
+// against the month, and the year
+// ═════════════════════════════════════════════════════════════════════════════
+
+#finance-v2 {
+  display: grid;
+  grid-template-columns: 430px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 26px;
+
+  .fn-side,
+  .fn-main {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .fn-panel {
+    position: relative;
+    box-sizing: border-box;
+    flex-shrink: 0;
+  }
+
+  .fn-heading {
+    margin: 0;
+  }
+
+  // the income it's planned from
+  .fn-money {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    cursor: text;
+
+    em {
+      font-style: normal;
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+  }
+
+  .fn-note {
+    margin: 10px 0 0;
+    font-style: italic;
+
+    strong {
+      font-weight: inherit;
+      font-style: normal;
+      color: var(--in);
+    }
+  }
+
+  // the groups, each taking its share of the income
+  .fn-groups {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    flex-shrink: 1;
+    min-height: 0;
+  }
+
+  .fn-groups-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    .fn-heading {
+      flex: 1;
+    }
+  }
+
+  .fn-planned {
+    white-space: nowrap;
+  }
+
+  .fn-group-list {
+    flex: 1;
+    min-height: 0;
+    margin: 4px -12px 0;
+    padding: 0 12px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .fn-group {
+    position: relative;
+    margin: 0 -12px;
+    padding: 12px 12px 11px;
+  }
+
+  .fn-group-top {
+    display: grid;
+    grid-template-columns: minmax(0, max-content) auto minmax(40px, 1fr) 116px;
+    align-items: baseline;
+  }
+
+  .fn-group-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+
+    i {
+      flex-shrink: 0;
+      font-style: normal;
+    }
+  }
+
+  .fn-group-tools {
+    display: flex;
+    gap: 12px;
+    padding: 0 10px;
+    visibility: hidden;
+
+    button {
+      display: inline-flex;
+      padding: 0;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+
+      &:disabled {
+        opacity: 0.3;
+        cursor: default;
+      }
+    }
+  }
+
+  .fn-group:hover .fn-group-tools,
+  .fn-group:focus-within .fn-group-tools {
+    visibility: visible;
+  }
+
+  .fn-group-pct,
+  .fn-group-amount {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  // the share, dragged; --p is the share as a fraction
+  .fn-range {
+    display: block;
+    width: 100%;
+    height: 22px;
+    margin: 4px 0 2px;
+    background: transparent;
+    appearance: none;
+    cursor: pointer;
+
+    &::-webkit-slider-thumb {
+      appearance: none;
+    }
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  .fn-chips {
+    display: block;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font: inherit;
+    font-style: italic;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .fn-add {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 0;
+    }
+
+    button {
+      cursor: pointer;
+    }
+  }
+
+  // the new group's colour, as the theme will lay it; the picker sits unseen on top
+  .fn-swatch {
+    position: relative;
+    flex-shrink: 0;
+    background: var(--swatch);
+    cursor: pointer;
+
+    input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+  }
+
+  // the month: the plan, what came of it, and the reckoning beside them
+  .fn-month {
+    display: grid;
+    grid-template-columns: minmax(0, 330px) minmax(0, 330px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  @include pie-base;
+
+  .fn-table {
+    min-width: 0;
+  }
+
+  .fn-tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 120px 130px 160px;
+    align-items: baseline;
+    white-space: nowrap;
+
+    > span:not(:first-child) {
+      text-align: right;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+  }
+
+  .fn-tr-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    overflow: hidden;
+
+    i {
+      flex-shrink: 0;
+      font-style: normal;
+    }
+  }
+
+  // the year
+  .fn-year {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    flex-shrink: 1;
+    min-height: 300px;
+  }
+
+  .fn-year-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+
+    .fn-heading {
+      flex: none;
+
+      &::after {
+        display: none;
+      }
+    }
+  }
+
+  .fn-keys {
+    display: flex;
+    gap: 22px;
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    i {
+      display: inline-block;
+    }
+  }
+
+  .fn-totals {
+    display: flex;
+    gap: 34px;
+    white-space: nowrap;
+
+    strong {
+      margin-left: 8px;
+      font-weight: inherit;
+      color: var(--tone, inherit);
+    }
+  }
+
+  .fn-year-plot {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    margin-top: 6px;
+
+    svg {
+      position: absolute;
+      inset: 0;
+      display: block;
+      overflow: visible;
+    }
+
+    text {
+      pointer-events: none;
+    }
+  }
+
+  @include lines-base;
+
+  // assigning categories to a group
+  .fn-assign-list {
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    max-height: 52vh;
+    overflow-y: auto;
+  }
+
+  .fn-assign-row {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 10px;
+    min-height: 34px;
+    padding: 0 6px;
+    cursor: pointer;
+
+    svg {
+      flex-shrink: 0;
+    }
+  }
+
+  .fn-modal h2 {
+    padding-right: 30px;
+  }
+}
+
+// ── Budget in the Cathedral: slabs of stone, two rose windows, glass in the year ──
+
+[data-theme="cathedral"] #finance-v2 {
+  padding-top: 10px;
+  padding-bottom: 18px;
+
+  .fn-panel {
+    @include c-panel(18px);
+
+    padding: 20px 28px;
+  }
+
+  .fn-heading {
+    @include c-heading;
+
+    font-size: 14px;
+    letter-spacing: 4px;
+    color: var(--tint);
+  }
+
+  .fn-money {
+    align-items: center;
+    box-sizing: border-box;
+    height: 52px;
+    margin-top: 12px;
+    padding: 0 16px;
+    background: #0f1013;
+    border: 1px solid var(--c-edge);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+
+    &:focus-within {
+      border-color: var(--c-gold);
+    }
+
+    em {
+      font-size: 18px;
+      color: var(--c-muted);
+    }
+
+    input {
+      height: 100%;
+      padding: 0;
+      font: 600 30px/1 var(--f-display);
+      color: var(--c-bright);
+      background: none;
+      border: 0;
+      outline: none;
+    }
+  }
+
+  .fn-note {
+    font-size: 16px;
+    color: var(--c-muted);
+  }
+
+  .fn-planned {
+    font: 700 14px/1 var(--f-display);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--c-gold);
+
+    &.is-under {
+      color: var(--c-muted);
+    }
+
+    &.is-over {
+      color: var(--c-warn);
+    }
+  }
+
+  .fn-group {
+    border-bottom: 1px solid var(--c-joint);
+
+    &:hover {
+      background: rgba(201, 163, 74, 0.07);
+    }
+  }
+
+  .fn-group-name {
+    font-size: 20px;
+    color: var(--c-text);
+
+    i {
+      width: 10px;
+      height: 10px;
+      transform: rotate(45deg);
+      background: var(--tint);
+      border: 1px solid #0b0b0d;
+    }
+  }
+
+  .fn-group-tools button {
+    color: var(--c-muted);
+
+    &:hover:not(:disabled) {
+      color: var(--c-gold-hi);
+    }
+  }
+
+  .fn-group-pct {
+    font: 700 23px/1 var(--f-display);
+    color: var(--c-gold);
+  }
+
+  .fn-group-amount {
+    font-size: 17px;
+    color: var(--c-muted);
+  }
+
+  // a channel of lead filled with the group's glass to its share; a gold diamond to drag
+  .fn-range {
+    &::-webkit-slider-runnable-track {
+      box-sizing: border-box;
+      height: 10px;
+      background:
+        linear-gradient(var(--glass), var(--glass)) no-repeat 2px 50% / max(0px, calc(9px + (100% - 18px) * var(--p) - 2px)) 4px,
+        #0b0b0d;
+      border: 1px solid #3a3b40;
+    }
+
+    &::-webkit-slider-thumb {
+      width: 18px;
+      height: 18px;
+      margin-top: -5px;
+      background: var(--c-gold);
+      clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    }
+
+    &:hover::-webkit-slider-thumb,
+    &:focus-visible::-webkit-slider-thumb {
+      background: var(--c-gold-hi);
+    }
+  }
+
+  .fn-chips {
+    font-size: 15px;
+    color: var(--c-muted);
+
+    &:hover {
+      color: var(--c-text);
+    }
+
+    em {
+      color: var(--c-faint);
+    }
+  }
+
+  .fn-add {
+    input[type="text"] {
+      @include c-field;
+
+      height: 40px;
+      padding: 0 14px;
+      font: 400 17px/1 var(--f-book);
+      background-color: #0f1013;
+      border-color: var(--c-edge);
+    }
+
+    button {
+      height: 40px;
+      padding: 0 14px;
+      font: 700 13px/1 var(--f-display);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--tint);
+      background: #0f1013;
+      border: 1px solid var(--c-edge);
+
+      &:hover {
+        color: var(--c-bright);
+        border-color: var(--c-edge-hi);
+      }
+    }
+  }
+
+  .fn-swatch {
+    width: 40px;
+    height: 40px;
+    box-sizing: border-box;
+    border: 1px solid var(--c-edge);
+  }
+
+  // the rose windows
+  .fn-month {
+    padding-bottom: 14px;
+  }
+
+  .fn-pie figcaption {
+    margin: 12px 0 4px;
+    font: 700 14px/1 var(--f-display);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+
+  @include c-rose;
+
+  // the reckoning
+  .fn-table {
+    margin-top: 18px;
+  }
+
+  .fn-tr {
+    height: 39px;
+    font-size: 18px;
+    line-height: 39px;
+    border-bottom: 1px solid var(--c-joint);
+
+    &.is-head {
+      font: 700 13px/39px var(--f-display);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--c-faint);
+      border-bottom-color: var(--c-edge);
+    }
+
+    &.is-free {
+      border-bottom: 0;
+
+      .fn-tr-name {
+        font-style: italic;
+        color: var(--c-muted);
+      }
+
+      i {
+        background: #c4c8ca;
+      }
+    }
+
+    .is-expense {
+      color: var(--c-warn);
+    }
+  }
+
+  .fn-tr-name i {
+    width: 9px;
+    height: 9px;
+    transform: rotate(45deg);
+    background: var(--tint);
+    border: 1px solid #0b0b0d;
+  }
+
+  .fn-tr-plan,
+  .fn-tr-left {
+    color: var(--c-muted);
+  }
+
+  .fn-tr-left {
+    &.is-beyond {
+      color: var(--c-gold-hi);
+    }
+
+    &.is-expense {
+      color: var(--c-warn);
+    }
+  }
+
+  // the year
+  .fn-keys {
+    font-size: 16px;
+    color: var(--c-muted);
+
+    i {
+      width: 10px;
+      height: 10px;
+      transform: rotate(45deg);
+      border: 1px solid #0b0b0d;
+    }
+
+    .is-in i {
+      background: #1f6b45;
+    }
+
+    .is-out i {
+      background: #8e1a2e;
+    }
+  }
+
+  .fn-totals {
+    font-size: 17px;
+    color: var(--c-muted);
+
+    strong {
+      font: 600 22px/1 var(--f-display);
+      color: var(--tone, var(--c-text));
+    }
+  }
+
+  @include c-lines;
+
+  // the popup
+  .fn-assign-left {
+    font-size: 16px;
+    font-style: italic;
+    color: var(--c-muted);
+  }
+
+  .fn-assign-row {
+    color: var(--c-muted);
+    border-bottom: 1px solid var(--c-joint);
+
+    &:hover {
+      color: var(--c-text);
+    }
+
+    &.is-selected {
+      color: var(--c-bright);
+
+      svg {
+        color: var(--c-gold-hi);
+      }
+    }
+  }
+}
+
+// ── Budget in the Scriptorium: one page ruled in red, two volvelles, a hatched year ──
+
+[data-theme="scriptorium"] #finance-v2 {
+  grid-template-columns: 420px minmax(0, 1fr);
+  gap: 0;
+  padding-top: 0;
+  padding-bottom: 18px;
+
+  .fn-side {
+    gap: 0;
+    padding: 18px 40px 0 0;
+    border-right: 1px solid var(--s-red-line);
+  }
+
+  .fn-main {
+    gap: 0;
+    padding: 18px 0 0 40px;
+  }
+
+  .fn-heading {
+    @include s-heading;
+
+    margin-bottom: 8px;
+  }
+
+  .fn-money {
+    margin-top: 6px;
+    padding: 4px 4px 2px;
+    border-bottom: 1px solid var(--s-ink);
+
+    &:focus-within {
+      border-bottom-color: var(--s-vermilion);
+    }
+
+    em {
+      font-size: 19px;
+      color: var(--s-faded);
+    }
+
+    input {
+      padding: 0;
+      font: 400 32px/1.1 var(--f-fell);
+      color: var(--s-ink);
+      background: none;
+      border: 0;
+      outline: none;
+    }
+  }
+
+  .fn-note {
+    margin: 8px 0 22px;
+    font-size: 17px;
+    color: var(--s-faded);
+  }
+
+  .fn-groups-head .fn-heading {
+    margin: 0;
+  }
+
+  .fn-group-list {
+    flex: 0 1 auto;
+  }
+
+  .fn-planned {
+    font: 400 16px/1 var(--f-fell-sc);
+    letter-spacing: 3px;
+    color: var(--s-gold);
+
+    &.is-under {
+      color: var(--s-faded);
+    }
+
+    &.is-over {
+      color: var(--s-vermilion);
+    }
+  }
+
+  .fn-group {
+    padding: 11px 12px 10px;
+    border-bottom: 1px dotted var(--s-rule);
+
+    &:hover {
+      background: rgba(154, 116, 32, 0.13);
+    }
+  }
+
+  .fn-group-name {
+    align-items: baseline;
+    gap: 8px;
+    font: 400 23px/1.2 var(--f-fell);
+
+    i::before {
+      content: "¶";
+      font: 600 22px/1 var(--f-book);
+      color: var(--tint);
+    }
+  }
+
+  .fn-group-tools button {
+    color: var(--s-ink);
+
+    &:hover:not(:disabled) {
+      color: var(--s-vermilion);
+    }
+  }
+
+  .fn-group-pct {
+    font: 400 24px/1 var(--f-fell);
+    color: var(--s-vermilion);
+  }
+
+  .fn-group-amount {
+    font-size: 18px;
+    color: var(--s-faded);
+  }
+
+  // an inked line, the share laid on it in pigment; a red swallowtail to drag
+  .fn-range {
+    &::-webkit-slider-runnable-track {
+      height: 18px;
+      background:
+        linear-gradient(var(--tint), var(--tint)) no-repeat 0 50% / calc(5px + (100% - 10px) * var(--p)) 5px,
+        linear-gradient(#8a7350, #8a7350) no-repeat 0 50% / 100% 1px;
+    }
+
+    &::-webkit-slider-thumb {
+      width: 10px;
+      height: 18px;
+      background: var(--s-vermilion);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+    }
+  }
+
+  .fn-chips {
+    font-size: 16px;
+    color: var(--s-faded);
+
+    &:hover {
+      color: var(--s-ink);
+    }
+  }
+
+  .fn-add {
+    align-items: baseline;
+    gap: 16px;
+    margin-top: 18px;
+
+    input[type="text"] {
+      padding: 0 2px 2px;
+      font: italic 400 18px/1.2 var(--f-book);
+      color: var(--s-ink);
+      background: none;
+      border: 0;
+      border-bottom: 1px solid var(--s-ink);
+      outline: none;
+
+      &::placeholder {
+        color: var(--s-faded);
+      }
+
+      &:focus {
+        border-bottom-color: var(--s-vermilion);
+      }
+    }
+
+    button {
+      padding: 0;
+      font: 400 17px/1 var(--f-fell-sc);
+      letter-spacing: 3px;
+      color: var(--s-vermilion);
+      background: none;
+      border: 0;
+
+      &:hover {
+        color: var(--s-ink);
+      }
+    }
+  }
+
+  .fn-swatch {
+    align-self: center;
+    width: 26px;
+    height: 20px;
+    box-sizing: border-box;
+    border: 1px solid var(--s-ink);
+  }
+
+  // the volvelles
+  .fn-month {
+    gap: 16px;
+  }
+
+  .fn-pie figcaption {
+    margin-bottom: 2px;
+    font: 400 18px/1 var(--f-fell-sc);
+    letter-spacing: 4px;
+    color: var(--s-vermilion);
+  }
+
+  @include s-volvelle;
+
+  // the reckoning
+  .fn-table {
+    padding-left: 16px;
+  }
+
+  .fn-tr {
+    grid-template-columns: minmax(0, 1fr) 112px 152px 156px;
+    height: 38px;
+    font-size: 19px;
+    line-height: 38px;
+    border-bottom: 1px dotted var(--s-rule);
+
+    > span {
+      padding: 0 10px;
+    }
+
+    &.is-head {
+      font: 400 16px/38px var(--f-fell-sc);
+      letter-spacing: 3px;
+      color: var(--s-vermilion);
+      border-bottom: 1px solid rgba(168, 48, 31, 0.55);
+    }
+
+    &.is-free {
+      border-bottom: 0;
+
+      .fn-tr-name {
+        font-style: italic;
+        color: var(--s-faded);
+      }
+
+      i::before {
+        color: var(--s-faded);
+      }
+    }
+
+    .is-expense {
+      color: var(--s-vermilion);
+    }
+  }
+
+  .fn-tr-name {
+    gap: 8px;
+
+    i::before {
+      content: "¶";
+      font: 600 19px/1 var(--f-book);
+      color: var(--tint);
+    }
+  }
+
+  .fn-tr-plan {
+    color: var(--s-faded);
+  }
+
+  .fn-tr-left {
+    font-style: italic;
+    color: var(--s-faded);
+
+    &.is-beyond {
+      color: var(--s-gold);
+    }
+
+    &.is-expense {
+      color: var(--s-vermilion);
+    }
+  }
+
+  // the year, under a faint red rule
+  .fn-year {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--s-red-line);
+  }
+
+  .fn-year-head {
+    align-items: baseline;
+  }
+
+  .fn-keys {
+    font-size: 17px;
+    font-style: italic;
+    color: var(--s-faded);
+
+    span {
+      text-transform: lowercase;
+    }
+
+    i {
+      width: 16px;
+      height: 10px;
+      border: 1px solid var(--s-ink);
+    }
+
+    .is-in i {
+      background: var(--s-verdigris);
+    }
+
+    .is-out i {
+      background: var(--s-vermilion);
+    }
+  }
+
+  .fn-totals {
+    gap: 30px;
+    font: 400 17px/1 var(--f-fell-sc);
+    letter-spacing: 2px;
+    color: var(--s-faded);
+
+    strong {
+      font: 400 24px/1 var(--f-fell);
+      letter-spacing: 0;
+      color: var(--tone, var(--s-ink));
+    }
+  }
+
+  @include s-lines;
+
+  // the popup
+  .fn-assign-left {
+    font-size: 17px;
+    font-style: italic;
+    color: var(--s-faded);
+  }
+
+  .fn-assign-row {
+    color: var(--s-faded);
+    border-bottom: 1px dotted var(--s-rule);
+
+    &:hover {
+      color: var(--s-ink);
+    }
+
+    &.is-selected {
+      color: var(--s-ink);
+
+      svg {
+        color: var(--s-vermilion);
+      }
+    }
+  }
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// Cash flow: each category, month by month
+// ═════════════════════════════════════════════════════════════════════════════
+
+#cashflow-v2 {
+  .cf2-head {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .cf2-year {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    strong {
+      min-width: 64px;
+      text-align: center;
+      font-weight: inherit;
+    }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+    }
+  }
+
+  .cf2-scroll {
+    overflow-x: auto;
+  }
+
+  .cf2-table {
+    min-width: 980px;
+
+    th,
+    td {
+      padding: 0 6px;
+      white-space: nowrap;
+    }
+
+    th:first-child,
+    td:first-child {
+      padding-left: 0;
+    }
+
+    .cf2-name {
+      max-width: 210px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    td[colspan] {
+      overflow: visible;
+    }
+  }
+
+  .cf2-empty,
+  .cf2-note {
+    font-style: italic;
+  }
+
+  .cf2-empty {
+    padding: 40px 0;
+    text-align: center;
+  }
+}
+
+[data-theme="cathedral"] #cashflow-v2 {
+  .cf2-head h1 {
+    @include c-heading;
+
+    svg {
+      display: none;
+    }
+  }
+
+  .cf2-year {
+    strong {
+      font: 600 24px/1 var(--f-display);
+      color: var(--c-bright);
+    }
+
+    button {
+      @include c-tool;
+    }
+  }
+
+  .cf2-scroll {
+    padding: 16px 26px 10px;
+
+    @include c-panel;
+  }
+
+  .cf2-table {
+    @include c-table;
+
+    th {
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    td {
+      height: 36px;
+      font-size: 16px;
+      color: var(--c-muted);
+    }
+
+    td.cf2-name {
+      color: var(--c-text);
+    }
+
+    // this month's column, lit
+    .is-now {
+      color: var(--c-bright);
+      background: rgba(201, 163, 74, 0.07);
+    }
+
+    th.is-now {
+      color: var(--c-gold-hi);
+    }
+
+    .is-strong {
+      color: var(--c-text);
+    }
+
+    .is-over {
+      color: var(--c-warn);
+    }
+  }
+
+  .cf2-section td {
+    height: 46px;
+    padding-top: 12px;
+    font: 700 13px/1 var(--f-display);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--tone);
+    border-bottom-color: var(--c-edge);
+  }
+
+  .cf2-sum td {
+    font: 600 17px/1 var(--f-display);
+    color: var(--c-text);
+  }
+
+  .cf2-sum.is-group td {
+    font: italic 400 16px/1 var(--f-book);
+    color: var(--c-muted);
+  }
+
+  .cf2-sum.is-group td.cf2-name {
+    font: 700 11px/1 var(--f-display);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--c-gold);
+  }
+
+  .cf2-sum.is-income td,
+  .cf2-sum.is-expense td {
+    color: var(--tone);
+    border-top: 1px solid var(--c-edge);
+  }
+
+  .cf2-sum.is-balance td {
+    font-size: 19px;
+    color: var(--c-bright);
+    border-top: 1px solid var(--c-edge);
+    border-bottom: 1px solid var(--c-edge);
+  }
+
+  .cf2-empty,
+  .cf2-note {
+    font-size: 16px;
+    color: var(--c-muted);
+  }
+}
+
+[data-theme="scriptorium"] #cashflow-v2 {
+  .cf2-head h1 {
+    @include s-heading;
+
+    svg {
+      display: none;
+    }
+  }
+
+  .cf2-year {
+    strong {
+      font: 400 26px/1 var(--f-fell);
+    }
+
+    button {
+      @include s-tool;
+    }
+  }
+
+  .cf2-table {
+    @include s-table;
+
+    th {
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    td {
+      height: 36px;
+      font-size: 17px;
+      color: var(--s-faded);
+    }
+
+    td.cf2-name {
+      color: var(--s-ink);
+    }
+
+    .is-now {
+      color: var(--s-ink);
+      background: rgba(168, 48, 31, 0.06);
+    }
+
+    .is-strong {
+      color: var(--s-ink);
+    }
+
+    .is-over {
+      color: var(--s-vermilion);
+    }
+  }
+
+  .cf2-section td {
+    height: 46px;
+    padding-top: 12px;
+    font: 400 19px/1 var(--f-fell-sc);
+    letter-spacing: 3px;
+    color: var(--tone);
+    border-bottom: 1px solid rgba(168, 48, 31, 0.55);
+  }
+
+  .cf2-sum td {
+    font: 400 18px/1 var(--f-fell);
+    color: var(--s-ink);
+  }
+
+  .cf2-sum.is-group td {
+    font: italic 400 17px/1 var(--f-book);
+    color: var(--s-faded);
+  }
+
+  .cf2-sum.is-group td.cf2-name {
+    font: 400 15px/1 var(--f-fell-sc);
+    letter-spacing: 2px;
+    color: var(--s-vermilion);
+  }
+
+  .cf2-sum.is-income td,
+  .cf2-sum.is-expense td {
+    color: var(--tone);
+    border-top: 1px solid var(--s-rule);
+  }
+
+  // the balance ruled off above and below, as a sum is in an account book
+  .cf2-sum.is-balance td {
+    font-size: 20px;
+    border-top: 1px solid var(--s-ink);
+    border-bottom: 3px double var(--s-ink);
+  }
+
+  .cf2-empty,
+  .cf2-note {
+    font-size: 17px;
+    color: var(--s-faded);
+  }
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// Debts: what I owe, and what's owed to me
+// ═════════════════════════════════════════════════════════════════════════════
+
+#debts-v2 {
+  .db-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .db-tabs {
+    display: flex;
+    gap: 36px;
+
+    button {
+      padding: 4px 0 5px;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+
+    svg {
+      display: none;
+    }
+  }
+
+  .db-add svg {
+    display: none;
+  }
+
+  .db-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .db-card {
+    min-width: 0;
+  }
+
+  .db-row {
+    display: grid;
+    align-items: center;
+    column-gap: 14px;
+    min-height: 46px;
+
+    > span {
+      min-width: 0;
+    }
+
+    &.is-debts {
+      grid-template-columns: 1.3fr 1.1fr 140px 80px 140px 130px 56px;
+    }
+
+    &.is-owed {
+      grid-template-columns: 1.1fr 120px 1.5fr 1fr 1fr 110px 90px 190px;
+    }
+
+    .is-right {
+      text-align: right;
+    }
+  }
+
+  .db-person,
+  .db-mono,
+  .db-obs {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .db-amount {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .db-mono {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .db-status {
+    font-style: normal;
+  }
+
+  .db-tools {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+
+    > button:not(.db-pay-btn) {
+      @include hidden-tool;
+
+      display: inline-flex;
+      padding: 3px;
+    }
+  }
+
+  .db-row:hover .db-tools > button {
+    opacity: 1;
+  }
+
+  .db-pay {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    select {
+      width: 120px;
+      height: 30px;
+      padding-left: 8px;
+    }
+  }
+
+  .db-empty {
+    padding: 28px 0;
+    text-align: center;
+    font-style: italic;
+  }
+
+  .db-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0 2px;
+
+    strong {
+      font-weight: inherit;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+  }
+
+  .db-summary-rows {
+    display: flex;
+    flex-direction: column;
+
+    > div {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0;
+    }
+
+    strong,
+    .db-income {
+      font-weight: inherit;
+      white-space: nowrap;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    hr {
+      width: 100%;
+      margin: 8px 0;
+      border: 0;
+    }
+  }
+}
+
+[data-theme="cathedral"] #debts-v2 {
+  .db-tabs button {
+    font: 700 14px/1 var(--f-display);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--c-muted);
+
+    &:hover {
+      color: var(--c-text);
+    }
+
+    &.is-active {
+      color: var(--c-gold-hi);
+      border-bottom-color: var(--c-gold);
+    }
+  }
+
+  .db-add {
+    @include c-btn;
+    @include c-btn-primary;
+  }
+
+  .db-card {
+    padding: 14px 28px 12px;
+
+    @include c-panel;
+  }
+
+  .db-summary {
+    padding: 22px 26px;
+
+    h2 {
+      @include c-heading;
+
+      margin-bottom: 10px;
+    }
+  }
+
+  .db-row {
+    font-size: 17px;
+    color: var(--c-muted);
+    border-bottom: 1px solid var(--c-joint);
+
+    &.is-head {
+      min-height: 36px;
+      border-bottom-color: var(--c-edge);
+
+      > span {
+        @include c-label;
+
+        font-size: 11px;
+        white-space: nowrap;
+        color: var(--c-faint);
+      }
+    }
+  }
+
+  .db-person {
+    color: var(--c-text);
+  }
+
+  .db-amount {
+    font: 600 19px/1 var(--f-display);
+    color: var(--tone, var(--c-text));
+  }
+
+  .db-amount.is-accent {
+    color: var(--c-good);
+  }
+
+  .db-obs {
+    font-style: italic;
+  }
+
+  .db-mono.is-muted {
+    color: var(--c-faint);
+  }
+
+  .db-status {
+    @include c-label;
+
+    font-size: 10px;
+
+    &.is-paid {
+      color: var(--c-good);
+    }
+
+    &.is-pending {
+      color: #e5925a;
+    }
+  }
+
+  .db-tools > button:not(.db-pay-btn) {
+    @include c-tool;
+
+    &.is-danger:hover {
+      color: var(--c-warn);
+    }
+  }
+
+  .db-pay-btn,
+  .db-pay button {
+    @include c-btn;
+
+    height: 30px;
+    padding: 0 12px;
+    letter-spacing: 2px;
+  }
+
+  .db-pay .is-confirm {
+    @include c-btn-primary;
+  }
+
+  .db-pay select {
+    @include c-field;
+
+    font: 400 15px/1 var(--f-book);
+  }
+
+  .db-empty {
+    color: var(--c-muted);
+  }
+
+  .db-foot {
+    font-size: 16px;
+    color: var(--c-muted);
+
+    strong {
+      font: 600 19px/1 var(--f-display);
+      color: var(--c-text);
+    }
+
+    > span:last-child {
+      font-style: italic;
+      color: var(--tone, var(--c-muted));
+    }
+  }
+
+  .db-summary-rows {
+    span {
+      font-size: 16px;
+      color: var(--c-muted);
+    }
+
+    strong,
+    .db-income {
+      font: 600 20px/1 var(--f-display);
+      color: var(--tone, var(--c-text));
+    }
+
+    .db-income {
+      border-bottom: 1px dotted var(--c-edge-hi);
+
+      &:hover {
+        color: var(--c-gold-hi);
+      }
+    }
+
+    hr {
+      border-top: 1px solid var(--c-joint);
+    }
+  }
+}
+
+[data-theme="scriptorium"] #debts-v2 {
+  .db-tabs button {
+    font: 400 19px/1 var(--f-fell-sc);
+    letter-spacing: 2px;
+    color: var(--s-faded);
+    border-bottom-width: 3px;
+    border-bottom-style: double;
+
+    &:hover {
+      color: var(--s-ink);
+    }
+
+    &.is-active {
+      color: var(--s-ink);
+      border-bottom-color: var(--s-vermilion);
+    }
+  }
+
+  .db-add {
+    @include s-btn;
+    @include s-btn-primary;
+  }
+
+  .db-layout {
+    gap: 0;
+  }
+
+  .db-layout > .db-table {
+    padding-right: 36px;
+  }
+
+  .db-summary {
+    padding-left: 32px;
+    border-left: 1px solid var(--s-red-line);
+
+    h2 {
+      @include s-heading;
+
+      margin-bottom: 8px;
+    }
+  }
+
+  .db-row {
+    font-size: 18px;
+    color: var(--s-faded);
+    border-bottom: 1px dotted var(--s-rule);
+
+    &.is-head {
+      min-height: 34px;
+      border-bottom: 1px solid rgba(168, 48, 31, 0.55);
+
+      > span {
+        font: 400 15px/1.2 var(--f-fell-sc);
+        letter-spacing: 2px;
+        white-space: nowrap;
+        color: var(--s-vermilion);
+      }
+    }
+  }
+
+  .db-person {
+    color: var(--s-ink);
+  }
+
+  .db-amount {
+    font: 400 20px/1 var(--f-fell);
+    color: var(--tone, var(--s-ink));
+  }
+
+  .db-amount.is-accent {
+    color: var(--s-verdigris);
+  }
+
+  .db-obs {
+    font-style: italic;
+  }
+
+  .db-status {
+    font: 400 15px/1 var(--f-fell-sc);
+    letter-spacing: 1px;
+
+    &.is-paid {
+      color: var(--s-verdigris);
+    }
+
+    &.is-pending {
+      color: #a0601a;
+    }
+  }
+
+  .db-tools > button:not(.db-pay-btn) {
+    @include s-tool;
+  }
+
+  .db-pay-btn,
+  .db-pay button {
+    @include s-btn;
+
+    height: 30px;
+    padding: 0 12px;
+  }
+
+  .db-pay .is-confirm {
+    @include s-btn-primary;
+  }
+
+  .db-pay select {
+    @include s-field;
+
+    font: 400 16px/1 var(--f-book);
+  }
+
+  .db-empty {
+    color: var(--s-faded);
+  }
+
+  .db-foot {
+    font-size: 17px;
+    color: var(--s-faded);
+
+    strong {
+      font: 400 20px/1 var(--f-fell);
+      color: var(--s-ink);
+    }
+
+    > span:last-child {
+      font-style: italic;
+      color: var(--tone, var(--s-faded));
+    }
+  }
+
+  .db-summary-rows {
+    span {
+      font-size: 17px;
+      color: var(--s-faded);
+    }
+
+    strong,
+    .db-income {
+      font: 400 22px/1 var(--f-fell);
+      color: var(--tone, var(--s-ink));
+    }
+
+    .db-income {
+      border-bottom: 1px dotted var(--s-rule);
+
+      &:hover {
+        color: var(--s-vermilion);
+      }
+    }
+
+    hr {
+      border-top: 1px solid var(--s-red-line);
+    }
+  }
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// Accounts: where the money is kept
+// ═════════════════════════════════════════════════════════════════════════════
+
+#accounts-v2 {
+  .ac-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .ac-title {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 28px;
+    min-width: 0;
+  }
+
+  .ac-total {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    white-space: nowrap;
+
+    strong {
+      font-weight: inherit;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+  }
+
+  .ac-actions {
+    display: flex;
+    gap: 12px;
+
+    svg {
+      display: none;
+    }
+  }
+
+  .ac-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .ac-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 170px;
+    padding: 20px 24px;
+
+    &.is-archived {
+      opacity: 0.55;
+    }
+  }
+
+  .ac-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ac-tools {
+    display: flex;
+    gap: 10px;
+
+    button {
+      @include hidden-tool;
+
+      display: inline-flex;
+      padding: 2px;
+    }
+  }
+
+  .ac-card:hover .ac-tools button {
+    opacity: 1;
+  }
+
+  .ac-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ac-foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-top: auto;
+
+    strong {
+      font-weight: inherit;
+      white-space: nowrap;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+  }
+
+  // each kind of account in its own colour
+  .ac-card {
+    &.is-bank {
+      --kind: var(--k-bank);
+    }
+
+    &.is-cash {
+      --kind: var(--k-cash);
+    }
+
+    &.is-credit {
+      --kind: var(--k-credit);
+    }
+
+    &.is-investment {
+      --kind: var(--k-investment);
+    }
+
+    &.is-wallet {
+      --kind: var(--k-wallet);
+    }
+  }
+}
+
+[data-theme="cathedral"] #accounts-v2 {
+  --k-bank: #74a8e0;
+  --k-cash: var(--c-good);
+  --k-credit: #ad86dc;
+  --k-investment: var(--c-gold-hi);
+  --k-wallet: #e5925a;
+
+  .ac-title h1 {
+    @include c-heading;
+
+    flex: 0 0 auto;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  .ac-total {
+    font-size: 16px;
+    color: var(--c-muted);
+
+    strong {
+      font: 600 26px/1 var(--f-display);
+      color: var(--c-bright);
+    }
+  }
+
+  .ac-btn {
+    @include c-btn;
+
+    &.is-primary {
+      @include c-btn-primary;
+    }
+  }
+
+  // each account a slab, its kind marked in glass along the top edge
+  .ac-card {
+    @include c-panel(12px);
+
+    border-top-color: var(--kind);
+  }
+
+  .ac-type {
+    @include c-label;
+
+    font-size: 11px;
+    color: var(--kind);
+  }
+
+  .ac-tools button {
+    @include c-tool;
+
+    &.is-danger:hover {
+      color: var(--c-warn);
+    }
+  }
+
+  .ac-name {
+    font: 600 26px/1.15 var(--f-display);
+    color: var(--c-bright);
+  }
+
+  .ac-foot {
+    span {
+      @include c-label;
+
+      font-size: 11px;
+      color: var(--c-faint);
+    }
+
+    strong {
+      font: 600 28px/1 var(--f-display);
+      color: var(--c-text);
+
+      &.is-negative {
+        color: var(--out);
+      }
+    }
+  }
+
+  .ac-archived-title {
+    @include c-heading;
+
+    margin-top: 12px;
+  }
+}
+
+[data-theme="scriptorium"] #accounts-v2 {
+  --k-bank: #2b4a8b;
+  --k-cash: var(--s-verdigris);
+  --k-credit: #6e2a62;
+  --k-investment: #9a7420;
+  --k-wallet: #a0601a;
+
+  .ac-title h1 {
+    @include s-heading;
+
+    flex: 0 0 auto;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  .ac-total {
+    font-size: 17px;
+    color: var(--s-faded);
+
+    strong {
+      font: 400 28px/1 var(--f-fell);
+      color: var(--s-ink);
+    }
+  }
+
+  .ac-btn {
+    @include s-btn;
+
+    &.is-primary {
+      @include s-btn-primary;
+    }
+  }
+
+  // entries in a ruled grid: the rules show only between them
+  .ac-grid {
+    gap: 0;
+    overflow: hidden;
+  }
+
+  .ac-card {
+    margin: 0 -1px -1px 0;
+    padding: 18px 26px 20px;
+    border-right: 1px solid var(--s-red-line);
+    border-bottom: 1px dotted var(--s-rule);
+  }
+
+  .ac-type {
+    font: 400 15px/1 var(--f-fell-sc);
+    letter-spacing: 2px;
+    color: var(--kind);
+  }
+
+  .ac-tools button {
+    @include s-tool;
+  }
+
+  .ac-name {
+    font: 400 28px/1.15 var(--f-fell);
+    color: var(--s-ink);
+  }
+
+  .ac-foot {
+    span {
+      font: 400 15px/1 var(--f-fell-sc);
+      letter-spacing: 1px;
+      color: var(--s-faded);
+    }
+
+    strong {
+      font: 400 30px/1 var(--f-fell);
+      color: var(--s-ink);
+
+      &.is-negative {
+        color: var(--out);
+      }
+    }
+  }
+
+  .ac-archived-title {
+    @include s-heading;
+
+    margin-top: 12px;
+  }
+}

@@ -48,14 +48,14 @@ const TagModal: React.FC<TagModalProps> = ({ id, close, newTag }) => {
 					className="is-wide"
 					onClick={() => handleUpdate("finished_airing")}
 				>
-					Finished Airing
+					Finished airing
 				</button>
 				<button
 					type="button"
 					className="is-wide is-accent"
 					onClick={() => handleUpdate("new_season")}
 				>
-					New Season
+					New season
 				</button>
 			</div>
 		</div>

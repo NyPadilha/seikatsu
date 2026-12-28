@@ -47,7 +47,7 @@ const AddAnimeModal: React.FC<AddAnimeModalProps> = ({ onAdd, close }) => {
 	return (
 		<div className="an-modal-backdrop" onClick={close}>
 			<div className="an-modal" onClick={(e) => e.stopPropagation()}>
-				<h2>Add Anime</h2>
+				<h2>Add anime</h2>
 				<label>
 					<span>MyAnimeList URL</span>
 					<input

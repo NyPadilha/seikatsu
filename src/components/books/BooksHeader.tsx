@@ -1,10 +1,10 @@
-import { BookOpen } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
-import { createGoal, getAllGoals, updateGoal } from "../../services/db/goals";
-import { icon } from "../../services/icons";
 import { COPY } from "../../services/copy";
+import { createGoal, getAllGoals, updateGoal } from "../../services/db/goals";
 import type { Goal } from "../../types/IGoals";
+import PageTitle from "../art/PageTitle";
+import { fmtCount } from "../home/words";
 
 const YEAR = new Date().getFullYear();
 
@@ -15,21 +15,12 @@ interface BooksHeaderProps {
 }
 
 // the year goal is the annual goal tracked by "books" on the Goals page
-const BooksHeader: React.FC<BooksHeaderProps> = ({
-	yearCount,
-	monthCount,
-	onAdd,
-}) => {
-	const copy = COPY.books;
+const BooksHeader: React.FC<BooksHeaderProps> = ({ yearCount, monthCount, onAdd }) => {
 	const [goal, setGoal] = useState<Goal | null>(null);
 	const [editing, setEditing] = useState(false);
 
 	const load = async () =>
-		setGoal(
-			(await getAllGoals()).find(
-				(g) => g.type === "annual" && g.tracker === "books",
-			) ?? null,
-		);
+		setGoal((await getAllGoals()).find((g) => g.type === "annual" && g.tracker === "books") ?? null);
 
 	useEffect(() => {
 		load();
@@ -63,27 +54,18 @@ const BooksHeader: React.FC<BooksHeaderProps> = ({
 		target <= 0
 			? null
 			: yearCount >= target
-				? "done!"
+				? "done"
 				: diff >= 0
 					? `on pace +${diff.toFixed(1)}`
 					: `behind ${(-diff).toFixed(1)}`;
 
 	return (
 		<header className="bk-header">
-			<div className="bk-brand">
-				<div className="bk-logo">
-					<BookOpen size={20} />
-				</div>
-				<div className="bk-brand-text">
-					<div className="bk-brand-row">
-						<h1>{copy.title}</h1>
-					</div>
-				</div>
-			</div>
+			<PageTitle section="books" title={COPY.books.title} />
 
 			<div className="bk-header-right">
 				<div className="bk-stat">
-					<span>Books Read This Year</span>
+					<span>Read this year</span>
 					{editing ? (
 						<input
 							type="number"
@@ -107,25 +89,20 @@ const BooksHeader: React.FC<BooksHeaderProps> = ({
 									: "Click to set a year goal (creates an annual goal)"
 							}
 						>
+							{pace && <em className={diff >= 0 || yearCount >= target ? "" : "is-behind"}>{pace}</em>}
 							<strong>
-								{yearCount}
-								{target > 0 && ` / ${target}`}
+								{fmtCount(yearCount)}
+								{target > 0 && ` of ${target}`}
 							</strong>
-							{pace && (
-								<em className={diff >= 0 || yearCount >= target ? "" : "is-behind"}>
-									{pace}
-								</em>
-							)}
 						</button>
 					)}
 				</div>
 				<div className="bk-stat">
-					<span>Books Read This Month</span>
-					<strong>{monthCount}</strong>
+					<span>Read this month</span>
+					<strong>{fmtCount(monthCount)}</strong>
 				</div>
 				<button type="button" className="bk-add" onClick={onAdd}>
-					<img src={icon("training-new")} alt="" />
-					Add Book
+					Add book
 				</button>
 			</div>
 		</header>

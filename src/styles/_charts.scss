@@ -1,0 +1,439 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// Wheels and lines, shared by Budget and the Investments pages.
+// ─────────────────────────────────────────────────────────────────────────────
+
+// what a wheel needs in either theme: it scales to its column, and its words let the pointer through to the panes
+@mixin pie-base {
+  .fn-pie {
+    margin: 0;
+
+    figcaption {
+      text-align: center;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    text {
+      text-anchor: middle;
+      pointer-events: none;
+    }
+  }
+
+  .pie-hit {
+    fill: transparent;
+  }
+}
+
+// what the line charts need in either theme
+@mixin lines-base {
+  .yr-hit {
+    fill: transparent;
+  }
+
+  .yr-line {
+    fill: none;
+    stroke-linejoin: round;
+  }
+
+  .yr-note {
+    position: absolute;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    pointer-events: none;
+
+    span {
+      color: var(--tone);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+  }
+}
+
+// the rose window: stone, glass between leads, a ring of bosses
+@mixin c-rose {
+  .rose-stone {
+    fill: #26272c;
+    stroke: #55565c;
+    stroke-width: 2.5;
+  }
+
+  .rose-dark {
+    fill: #1a1b1f;
+  }
+
+  .rose-glass {
+    pointer-events: none;
+  }
+
+  .rose-net {
+    fill: none;
+    stroke: #0b0b0d;
+    stroke-width: 1.8;
+    opacity: 0.9;
+  }
+
+  .rose-lit {
+    fill: rgba(255, 240, 200, 0.18);
+    pointer-events: none;
+  }
+
+  .rose-lead,
+  .rose-came {
+    fill: none;
+    stroke: #0b0b0d;
+    stroke-width: 4;
+  }
+
+  .rose-boss {
+    fill: #303137;
+    stroke: #0b0b0d;
+    stroke-width: 1.5;
+  }
+
+  .rose-hub {
+    fill: #111215;
+    stroke: #55565c;
+    stroke-width: 3;
+  }
+
+  .rose-pct {
+    font: 700 17px var(--f-display);
+    fill: #f1e6c8;
+    stroke: #0b0b0d;
+    stroke-width: 3;
+    paint-order: stroke;
+  }
+
+  .rose-hub-top {
+    font: 700 21px var(--f-display);
+    fill: #f1e6c8;
+
+    &.is-small {
+      font-size: 17px;
+    }
+  }
+
+  .rose-hub-sub {
+    font: italic 400 13px var(--f-book);
+    fill: var(--c-muted);
+  }
+}
+
+// the volvelle: a paper wheel ticked to a hundred, shares in pigment, bare vellum hatched
+@mixin s-volvelle {
+  .vv-rim {
+    fill: #e7d8b4;
+    stroke: var(--s-ink);
+    stroke-width: 1.4;
+  }
+
+  .vv-face {
+    fill: var(--s-vellum);
+    stroke: var(--s-ink);
+    stroke-width: 1;
+  }
+
+  .vv-tick {
+    stroke: var(--s-ink);
+    stroke-width: 0.5;
+
+    &.is-five {
+      stroke-width: 1;
+    }
+  }
+
+  .vv-count {
+    font: 400 11px var(--f-fell);
+    fill: var(--s-vermilion);
+  }
+
+  .vv-edge {
+    stroke: var(--s-ink);
+    stroke-width: 1.2;
+  }
+
+  .vv-lit {
+    fill: rgba(255, 250, 235, 0.24);
+    stroke: var(--s-ink);
+    stroke-width: 1.8;
+    pointer-events: none;
+  }
+
+  .vv-hub {
+    fill: var(--s-vellum);
+    stroke: var(--s-ink);
+    stroke-width: 1.2;
+  }
+
+  .vv-hub-line {
+    fill: none;
+    stroke: var(--s-ink);
+    stroke-width: 0.5;
+  }
+
+  .vv-pct {
+    font: 400 18px var(--f-fell);
+    fill: #f3e9cf;
+
+    &.is-blank {
+      fill: var(--s-ink);
+      stroke: var(--s-vellum);
+      stroke-width: 4;
+      paint-order: stroke;
+    }
+  }
+
+  .vv-hub-top {
+    font: 400 19px var(--f-fell);
+    fill: var(--s-ink);
+
+    &.is-small {
+      font-size: 16px;
+    }
+  }
+
+  .vv-hub-sub {
+    font: italic 400 13px var(--f-fell);
+    fill: var(--s-faded);
+  }
+}
+
+// lines over stone: joints for the scale, glass between the lines, gold for what is pointed at
+@mixin c-lines {
+  .yr-rule {
+    stroke: #2c2d33;
+    stroke-width: 1;
+  }
+
+  .yr-base {
+    stroke: #55565c;
+    stroke-width: 2;
+  }
+
+  .yr-scale {
+    font: 600 15px var(--f-display);
+    fill: var(--c-faint);
+    text-anchor: end;
+  }
+
+  .yr-glass {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  .yr-pane {
+    &.is-in {
+      fill: #1f6b45;
+    }
+
+    &.is-out {
+      fill: #8e1a2e;
+    }
+  }
+
+  .yr-net {
+    fill: none;
+    stroke: #0b0b0d;
+    stroke-width: 1.4;
+    opacity: 0.85;
+  }
+
+  .yr-guide {
+    stroke: var(--c-edge-hi);
+    stroke-dasharray: 2 4;
+  }
+
+  .yr-line {
+    stroke-width: 2;
+
+    &.is-in {
+      stroke: #6cc496;
+    }
+
+    &.is-out {
+      stroke: #e2687f;
+    }
+  }
+
+  .yr-point {
+    stroke: #0b0b0d;
+    stroke-width: 1.5;
+
+    &.is-in {
+      fill: #6cc496;
+    }
+
+    &.is-out {
+      fill: #e2687f;
+    }
+  }
+
+  .yr-deficit {
+    font: italic 400 15px var(--f-book);
+    fill: var(--c-warn);
+    text-anchor: middle;
+
+    &.is-lead {
+      text-anchor: end;
+    }
+  }
+
+  .yr-month {
+    font: 700 14px var(--f-display);
+    letter-spacing: 3px;
+    fill: var(--c-muted);
+    text-anchor: middle;
+
+    &.is-now {
+      fill: var(--c-gold-hi);
+    }
+
+    &.is-later {
+      fill: var(--c-faint);
+    }
+  }
+
+  .yr-sofar,
+  .yr-nothing {
+    font: italic 400 13px var(--f-book);
+    fill: var(--c-faint);
+    text-anchor: middle;
+  }
+
+  .yr-nothing {
+    font-size: 16px;
+  }
+
+  .yr-note {
+    padding: 6px 12px;
+    font-size: 15px;
+    background: rgba(17, 18, 21, 0.94);
+    border: 1px solid var(--c-edge);
+
+    b {
+      font: 700 13px/1.6 var(--f-display);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--c-gold);
+    }
+  }
+}
+
+// lines in ink on vellum, the ground between them washed and hatched
+@mixin s-lines {
+  .yr-rule {
+    stroke: var(--s-rule);
+    stroke-width: 0.8;
+    stroke-dasharray: 1.5 3;
+  }
+
+  .yr-base {
+    stroke: var(--s-ink);
+    stroke-width: 1.2;
+  }
+
+  .yr-scale {
+    font: 400 16px var(--f-fell);
+    fill: var(--s-faded);
+    text-anchor: end;
+  }
+
+  .yr-wash {
+    opacity: 0.14;
+    pointer-events: none;
+
+    &.is-in {
+      fill: var(--s-verdigris);
+    }
+
+    &.is-out {
+      fill: var(--s-vermilion);
+    }
+  }
+
+  .yr-guide {
+    stroke: var(--s-faded);
+    stroke-dasharray: 2 4;
+  }
+
+  .yr-line {
+    stroke-width: 1.6;
+
+    &.is-in {
+      stroke: var(--s-verdigris);
+    }
+
+    &.is-out {
+      stroke: var(--s-vermilion);
+    }
+  }
+
+  .yr-point {
+    fill: var(--s-vellum);
+    stroke-width: 1.5;
+
+    &.is-in {
+      stroke: var(--s-verdigris);
+    }
+
+    &.is-out {
+      stroke: var(--s-vermilion);
+    }
+  }
+
+  .yr-deficit {
+    font: italic 400 16px var(--f-fell);
+    fill: var(--s-vermilion);
+    text-anchor: middle;
+
+    &.is-lead {
+      text-anchor: end;
+    }
+  }
+
+  .yr-month {
+    font: 400 17px var(--f-fell-sc);
+    letter-spacing: 2px;
+    fill: #7a6448;
+    text-anchor: middle;
+
+    &.is-now {
+      fill: var(--s-vermilion);
+    }
+
+    &.is-later {
+      fill: var(--s-rule);
+    }
+  }
+
+  .yr-sofar,
+  .yr-nothing {
+    font: italic 400 14px var(--f-fell);
+    fill: var(--s-faded);
+    text-anchor: middle;
+  }
+
+  .yr-nothing {
+    font-size: 18px;
+  }
+
+  .yr-note {
+    padding: 4px 12px;
+    font-size: 16px;
+    background: rgba(241, 230, 203, 0.96);
+    border: 1px solid var(--s-rule);
+
+    b {
+      font: 400 15px/1.6 var(--f-fell-sc);
+      letter-spacing: 2px;
+      color: var(--s-vermilion);
+    }
+  }
+}

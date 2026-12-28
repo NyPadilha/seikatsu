@@ -1,4 +1,4 @@
-import { ArrowDownLeft, Pencil, Plus, ReceiptText, X } from "lucide-react";
+import { Pencil, X } from "lucide-react";
 import type React from "react";
 import { useEffect, useMemo, useState } from "react";
 import DebtModal from "../../components/finance/DebtModal";
@@ -29,7 +29,7 @@ import { toDateStr } from "../../services/dates";
 
 
 const diagnosisLabel = (pct: number) => {
-	if (pct < 30) return { text: "Under Control", cls: "positive" };
+	if (pct < 30) return { text: "Under control", cls: "positive" };
 	if (pct < 50) return { text: "Caution", cls: "warning" };
 	return { text: "Critical", cls: "negative" };
 };
@@ -178,21 +178,18 @@ const Debts: React.FC = () => {
 						className={tab === "my-debts" ? "is-active" : ""}
 						onClick={() => setTab("my-debts")}
 					>
-						<ReceiptText size={14} />
-						My Debts ({myDebts.length})
+						My debts ({myDebts.length})
 					</button>
 					<button
 						type="button"
 						className={tab === "owed-to-me" ? "is-active" : ""}
 						onClick={() => setTab("owed-to-me")}
 					>
-						<ArrowDownLeft size={14} />
-						Owed to Me ({owedToMe.length})
+						Owed to me ({owedToMe.length})
 					</button>
 				</div>
 				<button type="button" className="db-add" onClick={openAdd}>
-					<Plus size={13} />
-					Add Record
+					Add record
 				</button>
 			</div>
 
@@ -203,10 +200,10 @@ const Debts: React.FC = () => {
 						<div className="db-row is-head is-debts">
 							<span>Origin</span>
 							<span>Creditor</span>
-							<span className="is-right">Updated Value</span>
+							<span className="is-right">Updated value</span>
 							<span className="is-right">CET</span>
-							<span className="is-right">Monthly Payment</span>
-							<span className="is-right">Outstanding</span>
+							<span className="is-right">Monthly</span>
+							<span className="is-right">Payments left</span>
 							<span />
 						</div>
 
@@ -267,7 +264,7 @@ const Debts: React.FC = () => {
 						<h2>Summary</h2>
 						<div className="db-summary-rows">
 							<div>
-								<span>Total Debt</span>
+								<span>Total debt</span>
 								<strong>{centsToBrl(totalDebt)}</strong>
 							</div>
 							<div>
@@ -275,14 +272,14 @@ const Debts: React.FC = () => {
 								<strong>{weightedCet.toFixed(2)}%</strong>
 							</div>
 							<div>
-								<span>Total Monthly Payment</span>
+								<span>Paid each month</span>
 								<strong>{centsToBrl(totalMonthly)}</strong>
 							</div>
 
 							<hr />
 
 							<div>
-								<span>Monthly Income</span>
+								<span>Monthly income</span>
 								<Link
 									to="/finance?tab=budget"
 									className="db-income"
@@ -292,7 +289,7 @@ const Debts: React.FC = () => {
 								</Link>
 							</div>
 							<div>
-								<span>% Income Committed</span>
+								<span>Income committed</span>
 								<strong className={`is-${diagnosis.cls}`}>
 									{commitmentPct.toFixed(1)}%
 								</strong>
@@ -315,8 +312,8 @@ const Debts: React.FC = () => {
 						<span>Person</span>
 						<span className="is-right">Value</span>
 						<span>Description</span>
-						<span>From Account</span>
-						<span>Received In</span>
+						<span>From account</span>
+						<span>Received in</span>
 						<span>Date</span>
 						<span>Status</span>
 						<span />

@@ -20,6 +20,7 @@ import {
 } from "../../services/db/investments";
 import { fetchPrices, getBrapiToken } from "../../services/investmentsHelper";
 import { COPY } from "../../services/copy";
+import { fmtBrl } from "../../services/monthlyCashFlowHelper";
 import type {
 	NetWorthSnapshot,
 	Account,
@@ -30,40 +31,40 @@ import type {
 import type { SetupItem } from "../../types/IGoals";
 
 const PERSONAL_KEYS = [
-	{ key: "personal_own_properties", label: "Own Properties" },
+	{ key: "personal_own_properties", label: "Own properties" },
 	{
 		key: "personal_income_properties",
-		label: "Income-Generating Real Estate",
+		label: "Income-generating real estate",
 	},
-	{ key: "personal_vehicles", label: "Vehicles & Transport" },
+	{ key: "personal_vehicles", label: "Vehicles & transport" },
 	{ key: "personal_land", label: "" }, // themed, see LAND_KEY
-	{ key: "personal_company", label: "Own Enterprise (Market Value)" },
-	{ key: "personal_other", label: "Other Valuables & Collectibles" },
+	{ key: "personal_company", label: "Own enterprise (market value)" },
+	{ key: "personal_other", label: "Other valuables & collectibles" },
 ];
 const LAND_KEY = "personal_land";
 
 const LIABILITY_CURRENT_KEYS = [
-	{ key: "liab_personal_credit", label: "Personal Loan / Credit Line" },
-	{ key: "liab_other_current", label: "Other Short Obligations" },
+	{ key: "liab_personal_credit", label: "Personal loan / credit line" },
+	{ key: "liab_other_current", label: "Other short obligations" },
 ];
 
 const LIABILITY_NONCURRENT_KEYS = [
-	{ key: "liab_real_estate", label: "Mortgage & Real Estate Debt" },
-	{ key: "liab_vehicle", label: "Vehicle Financing / Lease" },
-	{ key: "liab_educational", label: "Educational Debt (Student Loan)" },
-	{ key: "liab_other_noncurrent", label: "Other Long Obligations" },
+	{ key: "liab_real_estate", label: "Mortgage & real estate debt" },
+	{ key: "liab_vehicle", label: "Vehicle financing / lease" },
+	{ key: "liab_educational", label: "Educational debt (student loan)" },
+	{ key: "liab_other_noncurrent", label: "Other long obligations" },
 ];
 
 // nicer names for the investment rows
 const FIXED_LABELS: Record<string, string> = {
-	CDBs: "CDBs (Fixed Income)",
-	"Fixed Income IF": "Inflation-Linked Fixed Income",
-	"Fixed Income Prefixed": "Prefixed Fixed Income",
+	CDBs: "CDBs (fixed income)",
+	"Fixed Income IF": "Inflation-linked fixed income",
+	"Fixed Income Prefixed": "Prefixed fixed income",
 };
 const ASSET_LABELS: Record<string, string> = {
-	"BR Stocks": "BR Stocks (B3 Equities)",
-	FIIs: "FIIs (Real Estate Funds)",
-	"US Stocks": "US Stocks & Global Equities",
+	"BR Stocks": "BR stocks (B3 equities)",
+	FIIs: "FIIs (real estate funds)",
+	"US Stocks": "US stocks & global equities",
 };
 
 const classifyFixed = (f: FixedIncomeAsset): string => {
@@ -236,70 +237,63 @@ const FinancialAssets: React.FC = () => {
 	if (loading)
 		return (
 			<main id="financial-assets-v2">
-				<div className="fa-loading">Loading...</div>
+				<div className="iv-empty">Loading…</div>
 			</main>
 		);
 
 	return (
 		<main id="financial-assets-v2">
+			{/* ── the balance: what is owned, less what is owed ── */}
+			<section className="iv-panel fa-balance">
+				<div className="fa-side is-assets">
+					<span>Total {copy.assets.toLowerCase()}</span>
+					<strong>{fmtBrl(totalAssets)}</strong>
+				</div>
+				<span className="fa-op">−</span>
+				<div className="fa-side is-liabilities">
+					<span>Total {copy.liabilities.toLowerCase()}</span>
+					<strong>{fmtBrl(totalLiabilities)}</strong>
+				</div>
+				<span className="fa-op">=</span>
+				<div className={`fa-net${netWorth < 0 ? " is-negative" : ""}`}>
+					<span>{copy.netWorth}</span>
+					<strong>{fmtBrl(netWorth)}</strong>
+				</div>
+				<div className="fa-account">
+					<span>Total in account</span>
+					<strong>{fmtBrl(totalInAccount)}</strong>
+				</div>
+			</section>
+
 			<div className="fa-grid">
 				{/* ══ ASSETS ══ */}
-				<div className="fa-column">
-					<h1 className="fa-column-title">{copy.assets}</h1>
+				<section className="iv-panel fa-column is-assets">
+					<h2 className="iv-heading fa-column-title">{copy.assets}</h2>
 					<table className="fa-table">
 						<tbody>
-							<StaticRow
-								label="Total Assets"
-								value={totalAssets}
-								highlight="accent"
-							/>
-
 							{/* Current Assets */}
-							<SectionRow label="Current Assets" value={currentAssetsTotal} />
+							<SectionRow label="Current assets" value={currentAssetsTotal} />
 							<StaticRow label="Cash" value={cashTotal} indent />
-							<StaticRow label="Checking Account" value={bankTotal} indent />
+							<StaticRow label="Checking account" value={bankTotal} indent />
 
 							{/* Financial Investments */}
-							<SectionRow
-								label="Financial Investments"
-								value={financialTotal}
-							/>
-							<StaticRow
-								label="Checking Account (Broker)"
-								value={investmentAccountsTotal}
-								indent
-							/>
+							<SectionRow label="Financial investments" value={financialTotal} />
+							<StaticRow label="Checking account (broker)" value={investmentAccountsTotal} indent />
 							{FIXED_TYPES.map((t) =>
 								fixedByType[t] !== undefined ? (
-									<StaticRow
-										key={t}
-										label={FIXED_LABELS[t] ?? t}
-										value={fixedByType[t]}
-										indent
-									/>
+									<StaticRow key={t} label={FIXED_LABELS[t] ?? t} value={fixedByType[t]} indent />
 								) : null,
 							)}
 							{ASSET_CATEGORIES.map((cat) =>
 								assetByCategory[cat] !== undefined ? (
-									<StaticRow
-										key={cat}
-										label={ASSET_LABELS[cat] ?? cat}
-										value={assetByCategory[cat]}
-										indent
-									/>
+									<StaticRow key={cat} label={ASSET_LABELS[cat] ?? cat} value={assetByCategory[cat]} indent />
 								) : null,
 							)}
-							{cryptoTotal > 0 && (
-								<StaticRow label="Crypto" value={cryptoTotal} indent />
-							)}
+							{cryptoTotal > 0 && <StaticRow label="Crypto" value={cryptoTotal} indent />}
 
 							{/* Personal Assets */}
-							<SectionRow label="Personal Assets" value={personalTotal} />
-							<StaticRow
-								label="Setup"
-								value={setupTotal}
-								indent
-							/>
+							<SectionRow label="Personal assets" value={personalTotal} />
+							<StaticRow label="Setup" value={setupTotal} indent />
 							{PERSONAL_KEYS.map(({ key, label }) => (
 								<EditableRow
 									key={key}
@@ -309,53 +303,21 @@ const FinancialAssets: React.FC = () => {
 									indent
 								/>
 							))}
-
-							{/* Summary */}
-							<StaticRow
-								label="Total in Account"
-								value={totalInAccount}
-								highlight="dark"
-							/>
-							<StaticRow
-								label="Total Assets"
-								value={totalAssets}
-								highlight="dark"
-							/>
-							<StaticRow
-								label="Total Liabilities"
-								value={totalLiabilities}
-								highlight="dark"
-							/>
-							<StaticRow
-								label={copy.netWorth}
-								value={netWorth}
-								highlight="accent"
-							/>
 						</tbody>
+						<tfoot>
+							<StaticRow label={`Total ${copy.assets.toLowerCase()}`} value={totalAssets} highlight="total" />
+						</tfoot>
 					</table>
-				</div>
+				</section>
 
 				{/* ══ LIABILITIES ══ */}
-				<div className="fa-column">
-					<h1 className="fa-column-title">{copy.liabilities}</h1>
+				<section className="iv-panel fa-column is-liabilities">
+					<h2 className="iv-heading fa-column-title">{copy.liabilities}</h2>
 					<table className="fa-table">
 						<tbody>
-							<StaticRow
-								label="Total Liabilities"
-								value={totalLiabilities}
-								highlight="accent"
-							/>
-
 							{/* Current Liabilities */}
-							<SectionRow
-								label="Current Liabilities (Short-Term)"
-								value={currentLiabTotal}
-							/>
-							<StaticRow
-								label="Credit Card Revolving Debt"
-								value={cardDebt}
-								indent
-							/>
+							<SectionRow label="Current liabilities (short term)" value={currentLiabTotal} />
+							<StaticRow label="Credit card revolving debt" value={cardDebt} indent />
 							{LIABILITY_CURRENT_KEYS.map(({ key, label }) => (
 								<EditableRow
 									key={key}
@@ -367,10 +329,7 @@ const FinancialAssets: React.FC = () => {
 							))}
 
 							{/* Non-Current Liabilities */}
-							<SectionRow
-								label="Non-Current Liabilities (Long-Term)"
-								value={nonCurrentLiabTotal}
-							/>
+							<SectionRow label="Non-current liabilities (long term)" value={nonCurrentLiabTotal} />
 							{LIABILITY_NONCURRENT_KEYS.map(({ key, label }) => (
 								<EditableRow
 									key={key}
@@ -381,19 +340,25 @@ const FinancialAssets: React.FC = () => {
 								/>
 							))}
 						</tbody>
+						<tfoot>
+							<StaticRow
+								label={`Total ${copy.liabilities.toLowerCase()}`}
+								value={totalLiabilities}
+								highlight="total"
+							/>
+						</tfoot>
 					</table>
 
 					{totalLiabilities === 0 && (
 						<div className="fa-solvency">
-							<span className="fa-solvency-icon">
-								<ShieldCheck size={18} />
-							</span>
+							<ShieldCheck size={22} />
 							<div>
-								<h2>{copy.solvency.title}</h2>
+								<h3>{copy.solvency.title}</h3>
+								<p>Nothing is owed: everything above is yours outright.</p>
 							</div>
 						</div>
 					)}
-				</div>
+				</section>
 			</div>
 
 			<NetWorthChart history={history} />

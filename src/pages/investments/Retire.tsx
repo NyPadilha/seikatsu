@@ -1,4 +1,4 @@
-import { Pencil, Plus, Table2, X } from "lucide-react";
+import { Pencil, Plus, X } from "lucide-react";
 import type React from "react";
 import { useEffect, useMemo, useState } from "react";
 import RetireGoalModal from "../../components/retire/RetireGoalModal";
@@ -65,6 +65,7 @@ const Retire: React.FC = () => {
 	const [nextYearMaxFixed, setNextYearMaxFixed] = useState("0.00");
 
 	const [totalCurrentAssets, setTotalCurrentAssets] = useState(0);
+	const [loaded, setLoaded] = useState(false);
 
 	const fetchAll = async () => {
 		const [g, settings] = await Promise.all([
@@ -81,6 +82,7 @@ const Retire: React.FC = () => {
 		setNextYearSalary((settings.next_year_salary_cents / 100).toFixed(2));
 		setNextYearMinFixed((settings.next_year_min_fixed_cents / 100).toFixed(2));
 		setNextYearMaxFixed((settings.next_year_max_fixed_cents / 100).toFixed(2));
+		setLoaded(true);
 	};
 
 	useEffect(() => {
@@ -254,32 +256,37 @@ const Retire: React.FC = () => {
 			{/* ══ PARTS 1 / 2 / 3 ══ */}
 			<div className="rt-top">
 				{/* ── Part 1: Goals + Summary ── */}
-				<section className="rt-card rt-goals">
+				<section className="iv-panel rt-card rt-goals">
 					<div className="rt-card-head">
-						<div>
-							<h2>Part 1 | Lifestyle in Retirement</h2>
-						</div>
+						<h2 className="rt-part">
+							<em>Part I</em>
+							Lifestyle in retirement
+						</h2>
 						<button
 							type="button"
-							className="rt-add"
+							className="iv-btn rt-add"
 							onClick={() => {
 								setEditingGoal(undefined);
 								setShowModal(true);
 							}}
 						>
-							<Plus size={12} />
-							Add Goal
+							<Plus size={14} />
+							Add goal
 						</button>
 					</div>
 
-					{goals.length === 0 ? (
-						<div className="rt-empty">No goals added yet.</div>
+					{!loaded ? (
+						<div className="rt-empty">Reading the goals…</div>
+					) : goals.length === 0 ? (
+						<div className="rt-empty">No goals yet: add what the retired life should hold.</div>
 					) : (
 						<div className="rt-goal-list">
 							{goals.map((g) => (
 								<div key={g.id} className="rt-goal">
 									<span>{g.name}</span>
+									<b className="iv-leader" />
 									<strong>{centsToBrl(g.monthly_cost_cents)}</strong>
+									<em>a month</em>
 									<span className="rt-tools">
 										<button
 											type="button"
@@ -289,7 +296,7 @@ const Retire: React.FC = () => {
 											}}
 											aria-label={`Edit ${g.name}`}
 										>
-											<Pencil size={11} />
+											<Pencil size={14} />
 										</button>
 										<button
 											type="button"
@@ -297,7 +304,7 @@ const Retire: React.FC = () => {
 											onClick={() => handleDeleteGoal(g.id)}
 											aria-label={`Delete ${g.name}`}
 										>
-											<X size={11} />
+											<X size={14} />
 										</button>
 									</span>
 								</div>
@@ -307,7 +314,7 @@ const Retire: React.FC = () => {
 
 					<div className="rt-summary">
 						<div className="rt-summary-row">
-							<span>Current Monthly Cost of Living</span>
+							<span>Current monthly cost of living</span>
 							<label className="rt-money">
 								<em>R$</em>
 								<input
@@ -320,34 +327,40 @@ const Retire: React.FC = () => {
 							</label>
 						</div>
 						<div className="rt-summary-row is-sub">
-							<span>+ Goals Monthly Cost</span>
+							<span>+ the goals, a month</span>
 							<strong>{centsToBrl(totalRetireGoalsCost)}</strong>
 						</div>
 						<div className="rt-summary-row is-total">
-							<span>Total Monthly Expense in Retirement</span>
+							<span>Monthly expense in retirement</span>
 							<strong>{centsToBrl(totalMonthlyExpense)}</strong>
 						</div>
 					</div>
 				</section>
 
 				{/* ── Part 2: Simplified ── */}
-				<section className="rt-card rt-side">
-					<h2>Part 2 | Simplified Need</h2>
+				<section className="iv-panel rt-card rt-side">
+					<h2 className="rt-part">
+						<em>Part II</em>
+						Simplified need
+					</h2>
 					<div className="rt-figure">
-						<span>Monthly Expense × 4</span>
+						<span>Monthly expense × 4</span>
 						<strong>{centsToBrl(neededSimple)}</strong>
 					</div>
 				</section>
 
 				{/* ── Part 3: Patrimony Goal ── */}
-				<section className="rt-card rt-side">
-					<h2>Part 3 | Patrimony Goal</h2>
+				<section className="iv-panel rt-card rt-side">
+					<h2 className="rt-part">
+						<em>Part III</em>
+						Patrimony goal
+					</h2>
 					<div className="rt-figure is-conservative">
-						<span>Conservative — annual ÷ 0.04</span>
+						<span>Conservative <em>annual ÷ 0.04</em></span>
 						<strong>{centsToBrl(needed4pct)}</strong>
 					</div>
 					<div className="rt-figure is-moderate">
-						<span>Moderate — annual ÷ 0.06</span>
+						<span>Moderate <em>annual ÷ 0.06</em></span>
 						<strong>{centsToBrl(needed6pct)}</strong>
 					</div>
 					<p className="rt-note">
@@ -357,8 +370,8 @@ const Retire: React.FC = () => {
 			</div>
 
 			{/* ══ PROGRESS TO GOAL ══ */}
-			<section className="rt-card rt-progress">
-				<h2>Progress to Patrimony Goal</h2>
+			<section className="iv-panel rt-card rt-progress">
+				<h2 className="iv-heading">Progress to the patrimony goal</h2>
 				{(
 					[
 						["Conservative (4%)", needed4pct, 0.04],
@@ -374,18 +387,18 @@ const Retire: React.FC = () => {
 							<div className="rt-progress-info">
 								<span>{label}</span>
 								<strong>
-									{centsToBrl(totalCurrentAssets)} / {centsToBrl(target)}
+									{centsToBrl(totalCurrentAssets)} <small>of</small> {centsToBrl(target)}
 								</strong>
 								<em>{pct.toFixed(1)}%</em>
 							</div>
-							<div className="rt-bar">
-								<i style={{ width: `${Math.min(100, pct)}%` }} />
+							<div className="rt-bar" style={{ "--p": Math.min(100, pct) / 100 } as React.CSSProperties}>
+								<i />
 							</div>
 							<div className="rt-progress-eta">
 								<span>Missing {centsToBrl(Math.max(0, target - totalCurrentAssets))}</span>
 								{tysSalary > 0 && (
 									<span>
-										ETA at current savings rate:{" "}
+										At the current savings rate{" "}
 										<strong>
 											{fmtYears(fastYears)}
 											{fastYears !== slowYears && ` – ${fmtYears(slowYears)}`}
@@ -399,16 +412,15 @@ const Retire: React.FC = () => {
 			</section>
 
 			{/* ══ ANNUAL PLANNING ══ */}
-			<h2 className="rt-planning-title">
-				<Table2 size={16} />
-				Annual Planning
-			</h2>
+			<h2 className="iv-heading rt-planning-title">Annual planning</h2>
 
 			<div className="rt-years">
 				{/* ── This Year ── */}
-				<section className="rt-card rt-year">
+				<section className="iv-panel rt-card rt-year">
 					<div className="rt-year-head">
-						<h3>This Year ({currentYear})</h3>
+						<h3>
+							This year <em>{currentYear}</em>
+						</h3>
 						{yearSettings(
 							thisYearSalary,
 							setThisYearSalary,
@@ -427,7 +439,7 @@ const Retire: React.FC = () => {
 						</div>
 						<div className="rt-trow is-now">
 							<span>Now</span>
-							<span>-</span>
+							<span>—</span>
 							<span>{centsToBrl(totalCurrentAssets)}</span>
 						</div>
 						{thisYearRows.map((row) => (
@@ -446,9 +458,11 @@ const Retire: React.FC = () => {
 				</section>
 
 				{/* ── Next Year ── */}
-				<section className="rt-card rt-year">
+				<section className="iv-panel rt-card rt-year">
 					<div className="rt-year-head">
-						<h3>Next Year ({currentYear + 1})</h3>
+						<h3>
+							Next year <em>{currentYear + 1}</em>
+						</h3>
 						{yearSettings(
 							nextYearSalary,
 							setNextYearSalary,
